@@ -1,0 +1,130 @@
+{
+  "v1": {
+    "device": "cuda",
+    "cli_sha256": "0d48d6e2b2ea7893a3e4b9492155b8458482fd7c490056209116356a4fbe4c2a",
+    "dataset_sha256": "a2fe42c778252f66ad34bc4e95fd94a442a4031660cf6d498b1fdce6adb362a2",
+    "version": "v1",
+    "control": {
+      "model_sha256": "7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4",
+      "strict": 35,
+      "relaxed": 39,
+      "by_category": {
+        "instruction": 5,
+        "logic": 21,
+        "math": 1,
+        "text": 8
+      },
+      "fenced_json": 10
+    },
+    "v1": {
+      "model_sha256": "458163267366d64e9adbc09c7cdf53b17bbc146b52c2ef117c4cdc04b6c5bde9",
+      "strict": 40,
+      "relaxed": 40,
+      "by_category": {
+        "instruction": 10,
+        "logic": 21,
+        "math": 1,
+        "text": 8
+      },
+      "fenced_json": 5
+    },
+    "gained": [
+      "dev-instruction-01",
+      "dev-instruction-05",
+      "dev-instruction-09",
+      "dev-instruction-13",
+      "dev-instruction-17"
+    ],
+    "lost": [],
+    "changed_answers": [
+      "dev-instruction-01",
+      "dev-instruction-03",
+      "dev-instruction-05",
+      "dev-instruction-07",
+      "dev-instruction-09",
+      "dev-instruction-11",
+      "dev-instruction-13",
+      "dev-instruction-15",
+      "dev-instruction-17",
+      "dev-instruction-19"
+    ]
+  },
+  "v2": {
+    "device": "cuda",
+    "cli_sha256": "0d48d6e2b2ea7893a3e4b9492155b8458482fd7c490056209116356a4fbe4c2a",
+    "dataset_sha256": "a2fe42c778252f66ad34bc4e95fd94a442a4031660cf6d498b1fdce6adb362a2",
+    "version": "v2",
+    "control": {
+      "model_sha256": "7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4",
+      "strict": 35,
+      "relaxed": 39,
+      "by_category": {
+        "instruction": 5,
+        "logic": 21,
+        "math": 1,
+        "text": 8
+      },
+      "fenced_json": 10
+    },
+    "v2": {
+      "model_sha256": "c64c777c871d54b91ff652b3baaed066c5f7d1dfd485af0405727f0d511b24fa",
+      "strict": 36,
+      "relaxed": 41,
+      "by_category": {
+        "instruction": 5,
+        "logic": 21,
+        "math": 1,
+        "text": 9
+      },
+      "fenced_json": 10
+    },
+    "gained": [
+      "dev-text-03"
+    ],
+    "lost": [],
+    "changed_answers": [
+      "dev-math-03",
+      "dev-math-04",
+      "dev-math-05",
+      "dev-math-09",
+      "dev-math-23",
+      "dev-instruction-03",
+      "dev-instruction-05",
+      "dev-instruction-19",
+      "dev-text-03",
+      "dev-text-19"
+    ]
+  },
+  "markdown_probes": [
+    {
+      "prompt": "Escribe una función de Python que sume dos números. Usa un bloque de código Markdown con el lenguaje python.",
+      "model": "LFM2.5-350M-Q4_K_M.gguf",
+      "fence_count": 2
+    },
+    {
+      "prompt": "Escribe una función de Python que sume dos números. Usa un bloque de código Markdown con el lenguaje python.",
+      "model": "Duodecim-LFM-350M-WSP-v1.gguf",
+      "fence_count": 2
+    },
+    {
+      "prompt": "Show a JavaScript hello world in a fenced Markdown code block.",
+      "model": "LFM2.5-350M-Q4_K_M.gguf",
+      "fence_count": 2
+    },
+    {
+      "prompt": "Show a JavaScript hello world in a fenced Markdown code block.",
+      "model": "Duodecim-LFM-350M-WSP-v1.gguf",
+      "fence_count": 0
+    },
+    {
+      "prompt": "Devuelve un ejemplo de objeto JSON dentro de un bloque de código Markdown.",
+      "model": "LFM2.5-350M-Q4_K_M.gguf",
+      "fence_count": 2
+    },
+    {
+      "prompt": "Devuelve un ejemplo de objeto JSON dentro de un bloque de código Markdown.",
+      "model": "Duodecim-LFM-350M-WSP-v1.gguf",
+      "fence_count": 0
+    }
+  ]
+}

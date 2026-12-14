@@ -1,0 +1,4 @@
+# Preserve exact byte hashes for the frozen session artifacts.
+validation.json text eol=crlf
+recipes.json text eol=crlf
+evolution.csv text eol=crlf

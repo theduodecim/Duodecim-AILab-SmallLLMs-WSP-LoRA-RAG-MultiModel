@@ -1,0 +1,1574 @@
+{
+  "checkpoint": "d6b8dca",
+  "parameters": 354483968,
+  "bytes": 229312224,
+  "dataset_sha256": "a2fe42c778252f66ad34bc4e95fd94a442a4031660cf6d498b1fdce6adb362a2",
+  "cli_sha256": "0d48d6e2b2ea7893a3e4b9492155b8458482fd7c490056209116356a4fbe4c2a",
+  "best": "v10",
+  "ranking": [
+    "v10",
+    "v12",
+    "v9",
+    "v3",
+    "v7",
+    "v8",
+    "v5",
+    "v1",
+    "v6",
+    "v2",
+    "v4",
+    "control",
+    "v11"
+  ],
+  "models": [
+    {
+      "id": "control",
+      "parent": null,
+      "sha256": "7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4",
+      "file": "LFM2.5-350M-Q4_K_M.gguf",
+      "strict": 35,
+      "relaxed": 39,
+      "counts": {
+        "math": 1,
+        "logic": 21,
+        "instruction": 5,
+        "text": 8
+      },
+      "correct": [
+        "dev-math-22",
+        "dev-logic-01",
+        "dev-logic-02",
+        "dev-logic-03",
+        "dev-logic-04",
+        "dev-logic-07",
+        "dev-logic-08",
+        "dev-logic-09",
+        "dev-logic-10",
+        "dev-logic-13",
+        "dev-logic-14",
+        "dev-logic-15",
+        "dev-logic-16",
+        "dev-logic-19",
+        "dev-logic-20",
+        "dev-logic-21",
+        "dev-logic-22",
+        "dev-logic-25",
+        "dev-logic-26",
+        "dev-logic-27",
+        "dev-logic-28",
+        "dev-logic-29",
+        "dev-instruction-02",
+        "dev-instruction-06",
+        "dev-instruction-10",
+        "dev-instruction-14",
+        "dev-instruction-18",
+        "dev-text-04",
+        "dev-text-05",
+        "dev-text-06",
+        "dev-text-08",
+        "dev-text-11",
+        "dev-text-13",
+        "dev-text-16",
+        "dev-text-20"
+      ],
+      "weights": 0,
+      "pct": 0.0,
+      "tensors": [],
+      "hypothesis": "Original Q4_K_M sin cambios.",
+      "diagnostics": {
+        "markdown": 3,
+        "variables": 0,
+        "tools": 0,
+        "truncated": 0,
+        "sha": "f487a922ed9ba606d6676647612354a9d2a1035f29ad9a34a6593f2904bddd40",
+        "model": "7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4",
+        "valid_json": 0
+      },
+      "tg": 396.96,
+      "tg_sd": 60.35,
+      "pp": 2998.05,
+      "pp_sd": 1181.13,
+      "vs_control": {
+        "delta": 0,
+        "speed": 0.0,
+        "won": [],
+        "lost": []
+      },
+      "vs_parent": {
+        "delta": 0,
+        "speed": 0.0,
+        "won": [],
+        "lost": []
+      },
+      "eligible": true,
+      "status": "control"
+    },
+    {
+      "id": "v1",
+      "parent": "control",
+      "sha256": "458163267366d64e9adbc09c7cdf53b17bbc146b52c2ef117c4cdc04b6c5bde9",
+      "file": "Duodecim-LFM-350M-WSP-v1.gguf",
+      "strict": 40,
+      "relaxed": 40,
+      "counts": {
+        "math": 1,
+        "logic": 21,
+        "instruction": 10,
+        "text": 8
+      },
+      "correct": [
+        "dev-math-22",
+        "dev-logic-01",
+        "dev-logic-02",
+        "dev-logic-03",
+        "dev-logic-04",
+        "dev-logic-07",
+        "dev-logic-08",
+        "dev-logic-09",
+        "dev-logic-10",
+        "dev-logic-13",
+        "dev-logic-14",
+        "dev-logic-15",
+        "dev-logic-16",
+        "dev-logic-19",
+        "dev-logic-20",
+        "dev-logic-21",
+        "dev-logic-22",
+        "dev-logic-25",
+        "dev-logic-26",
+        "dev-logic-27",
+        "dev-logic-28",
+        "dev-logic-29",
+        "dev-instruction-01",
+        "dev-instruction-02",
+        "dev-instruction-05",
+        "dev-instruction-06",
+        "dev-instruction-09",
+        "dev-instruction-10",
+        "dev-instruction-13",
+        "dev-instruction-14",
+        "dev-instruction-17",
+        "dev-instruction-18",
+        "dev-text-04",
+        "dev-text-05",
+        "dev-text-06",
+        "dev-text-08",
+        "dev-text-11",
+        "dev-text-13",
+        "dev-text-16",
+        "dev-text-20"
+      ],
+      "weights": 1009,
+      "pct": 0.00028463910672541333,
+      "tensors": [
+        "token_embd.weight"
+      ],
+      "hypothesis": "Reducir un 20 % la escala del delimitador Markdown para producir JSON sin envoltura.",
+      "diagnostics": {
+        "markdown": 1,
+        "variables": 0,
+        "tools": 0,
+        "truncated": 0,
+        "sha": "f487a922ed9ba606d6676647612354a9d2a1035f29ad9a34a6593f2904bddd40",
+        "model": "458163267366d64e9adbc09c7cdf53b17bbc146b52c2ef117c4cdc04b6c5bde9",
+        "valid_json": 5
+      },
+      "tg": 387.09,
+      "tg_sd": 48.07,
+      "pp": 2915.78,
+      "pp_sd": 968.41,
+      "vs_control": {
+        "delta": 5,
+        "speed": -9.87,
+        "won": [
+          "dev-instruction-01",
+          "dev-instruction-05",
+          "dev-instruction-09",
+          "dev-instruction-13",
+          "dev-instruction-17"
+        ],
+        "lost": []
+      },
+      "vs_parent": {
+        "delta": 5,
+        "speed": -9.87,
+        "won": [
+          "dev-instruction-01",
+          "dev-instruction-05",
+          "dev-instruction-09",
+          "dev-instruction-13",
+          "dev-instruction-17"
+        ],
+        "lost": []
+      },
+      "changes": {
+        "math": 0,
+        "logic": 0,
+        "instruction": 10,
+        "text": 0
+      },
+      "eligible": true,
+      "status": "mejora"
+    },
+    {
+      "id": "v2",
+      "parent": "control",
+      "sha256": "c64c777c871d54b91ff652b3baaed066c5f7d1dfd485af0405727f0d511b24fa",
+      "file": "Duodecim-LFM-350M-WSP-v2.gguf",
+      "strict": 36,
+      "relaxed": 41,
+      "counts": {
+        "math": 1,
+        "logic": 21,
+        "instruction": 5,
+        "text": 9
+      },
+      "correct": [
+        "dev-math-22",
+        "dev-logic-01",
+        "dev-logic-02",
+        "dev-logic-03",
+        "dev-logic-04",
+        "dev-logic-07",
+        "dev-logic-08",
+        "dev-logic-09",
+        "dev-logic-10",
+        "dev-logic-13",
+        "dev-logic-14",
+        "dev-logic-15",
+        "dev-logic-16",
+        "dev-logic-19",
+        "dev-logic-20",
+        "dev-logic-21",
+        "dev-logic-22",
+        "dev-logic-25",
+        "dev-logic-26",
+        "dev-logic-27",
+        "dev-logic-28",
+        "dev-logic-29",
+        "dev-instruction-02",
+        "dev-instruction-06",
+        "dev-instruction-10",
+        "dev-instruction-14",
+        "dev-instruction-18",
+        "dev-text-03",
+        "dev-text-04",
+        "dev-text-05",
+        "dev-text-06",
+        "dev-text-08",
+        "dev-text-11",
+        "dev-text-13",
+        "dev-text-16",
+        "dev-text-20"
+      ],
+      "weights": 192,
+      "pct": 5.416323933724416e-05,
+      "tensors": [
+        "blk.10.attn_q_norm.weight",
+        "blk.12.attn_q_norm.weight",
+        "blk.14.attn_q_norm.weight"
+      ],
+      "hypothesis": "Reducir un 10 % las ganancias de consulta tardías para evitar copiar distractores.",
+      "diagnostics": {
+        "markdown": 3,
+        "variables": 0,
+        "tools": 0,
+        "truncated": 0,
+        "sha": "f487a922ed9ba606d6676647612354a9d2a1035f29ad9a34a6593f2904bddd40",
+        "model": "c64c777c871d54b91ff652b3baaed066c5f7d1dfd485af0405727f0d511b24fa",
+        "valid_json": 0
+      },
+      "tg": 415.4,
+      "tg_sd": 5.04,
+      "pp": 3526.33,
+      "pp_sd": 41.75,
+      "vs_control": {
+        "delta": 1,
+        "speed": 18.44,
+        "won": [
+          "dev-text-03"
+        ],
+        "lost": []
+      },
+      "vs_parent": {
+        "delta": 1,
+        "speed": 18.44,
+        "won": [
+          "dev-text-03"
+        ],
+        "lost": []
+      },
+      "changes": {
+        "math": 5,
+        "logic": 0,
+        "instruction": 3,
+        "text": 2
+      },
+      "eligible": true,
+      "status": "mejora"
+    },
+    {
+      "id": "v3",
+      "parent": "v1",
+      "sha256": "caf4b2f813ded88ef609b733a99154ed59a2588863d16b323b9b423fa5461fce",
+      "file": "Duodecim-LFM-350M-WSP-v3.gguf",
+      "strict": 41,
+      "relaxed": 41,
+      "counts": {
+        "math": 1,
+        "logic": 21,
+        "instruction": 10,
+        "text": 9
+      },
+      "correct": [
+        "dev-math-22",
+        "dev-logic-01",
+        "dev-logic-02",
+        "dev-logic-03",
+        "dev-logic-04",
+        "dev-logic-07",
+        "dev-logic-08",
+        "dev-logic-09",
+        "dev-logic-10",
+        "dev-logic-13",
+        "dev-logic-14",
+        "dev-logic-15",
+        "dev-logic-16",
+        "dev-logic-19",
+        "dev-logic-20",
+        "dev-logic-21",
+        "dev-logic-22",
+        "dev-logic-25",
+        "dev-logic-26",
+        "dev-logic-27",
+        "dev-logic-28",
+        "dev-logic-29",
+        "dev-instruction-01",
+        "dev-instruction-02",
+        "dev-instruction-05",
+        "dev-instruction-06",
+        "dev-instruction-09",
+        "dev-instruction-10",
+        "dev-instruction-13",
+        "dev-instruction-14",
+        "dev-instruction-17",
+        "dev-instruction-18",
+        "dev-text-03",
+        "dev-text-04",
+        "dev-text-05",
+        "dev-text-06",
+        "dev-text-08",
+        "dev-text-11",
+        "dev-text-13",
+        "dev-text-16",
+        "dev-text-20"
+      ],
+      "weights": 1201,
+      "pct": 0.0003388023460626575,
+      "tensors": [
+        "blk.10.attn_q_norm.weight",
+        "blk.12.attn_q_norm.weight",
+        "blk.14.attn_q_norm.weight",
+        "token_embd.weight"
+      ],
+      "hypothesis": "Combinar la reducción de cercas Markdown de v1 con la atención tardía más suave de v2 para conservar objetos JSON y reducir la copia de distractores.",
+      "diagnostics": {
+        "markdown": 1,
+        "variables": 0,
+        "tools": 0,
+        "truncated": 0,
+        "sha": "f487a922ed9ba606d6676647612354a9d2a1035f29ad9a34a6593f2904bddd40",
+        "model": "caf4b2f813ded88ef609b733a99154ed59a2588863d16b323b9b423fa5461fce",
+        "valid_json": 5
+      },
+      "tg": 406.08,
+      "tg_sd": 14.73,
+      "pp": 3447.0,
+      "pp_sd": 131.33,
+      "vs_control": {
+        "delta": 6,
+        "speed": 9.12,
+        "won": [
+          "dev-instruction-01",
+          "dev-instruction-05",
+          "dev-instruction-09",
+          "dev-instruction-13",
+          "dev-instruction-17",
+          "dev-text-03"
+        ],
+        "lost": []
+      },
+      "vs_parent": {
+        "delta": 1,
+        "speed": 18.99,
+        "won": [
+          "dev-text-03"
+        ],
+        "lost": []
+      },
+      "changes": {
+        "math": 5,
+        "logic": 0,
+        "instruction": 2,
+        "text": 2
+      },
+      "eligible": true,
+      "status": "mejora"
+    },
+    {
+      "id": "v4",
+      "parent": "v3",
+      "sha256": "8c69f2c63ba65ab066fadd6da5ad519884b0469fedfb3c9926713986d3e29d7f",
+      "file": "Duodecim-LFM-350M-WSP-v4.gguf",
+      "strict": 36,
+      "relaxed": 41,
+      "counts": {
+        "math": 1,
+        "logic": 21,
+        "instruction": 5,
+        "text": 9
+      },
+      "correct": [
+        "dev-math-22",
+        "dev-logic-01",
+        "dev-logic-02",
+        "dev-logic-03",
+        "dev-logic-04",
+        "dev-logic-07",
+        "dev-logic-08",
+        "dev-logic-09",
+        "dev-logic-10",
+        "dev-logic-13",
+        "dev-logic-14",
+        "dev-logic-15",
+        "dev-logic-16",
+        "dev-logic-19",
+        "dev-logic-20",
+        "dev-logic-21",
+        "dev-logic-22",
+        "dev-logic-25",
+        "dev-logic-26",
+        "dev-logic-27",
+        "dev-logic-28",
+        "dev-logic-29",
+        "dev-instruction-02",
+        "dev-instruction-06",
+        "dev-instruction-10",
+        "dev-instruction-14",
+        "dev-instruction-18",
+        "dev-text-03",
+        "dev-text-04",
+        "dev-text-05",
+        "dev-text-06",
+        "dev-text-08",
+        "dev-text-11",
+        "dev-text-13",
+        "dev-text-16",
+        "dev-text-20"
+      ],
+      "weights": 1201,
+      "pct": 0.0003388023460626575,
+      "tensors": [
+        "blk.10.attn_q_norm.weight",
+        "blk.12.attn_q_norm.weight",
+        "blk.14.attn_q_norm.weight",
+        "token_embd.weight"
+      ],
+      "hypothesis": "Reducir a 8 % la atenuación del delimitador de Markdown para recuperar bloques solicitados sin perder objetos JSON. Se mantiene la atención de v3.",
+      "diagnostics": {
+        "markdown": 3,
+        "variables": 0,
+        "tools": 0,
+        "truncated": 0,
+        "sha": "f487a922ed9ba606d6676647612354a9d2a1035f29ad9a34a6593f2904bddd40",
+        "model": "8c69f2c63ba65ab066fadd6da5ad519884b0469fedfb3c9926713986d3e29d7f",
+        "valid_json": 0
+      },
+      "tg": 421.85,
+      "tg_sd": 2.28,
+      "pp": 3532.42,
+      "pp_sd": 17.36,
+      "vs_control": {
+        "delta": 1,
+        "speed": 24.89,
+        "won": [
+          "dev-text-03"
+        ],
+        "lost": []
+      },
+      "vs_parent": {
+        "delta": -5,
+        "speed": 15.77,
+        "won": [],
+        "lost": [
+          "dev-instruction-01",
+          "dev-instruction-05",
+          "dev-instruction-09",
+          "dev-instruction-13",
+          "dev-instruction-17"
+        ]
+      },
+      "changes": {
+        "math": 0,
+        "logic": 0,
+        "instruction": 10,
+        "text": 0
+      },
+      "eligible": true,
+      "status": "retroceso"
+    },
+    {
+      "id": "v5",
+      "parent": "v3",
+      "sha256": "4200edceb5ce4a33c15d6f7f415960de3244b93ab023733d8eada287cb69288f",
+      "file": "Duodecim-LFM-350M-WSP-v5.gguf",
+      "strict": 41,
+      "relaxed": 41,
+      "counts": {
+        "math": 1,
+        "logic": 21,
+        "instruction": 10,
+        "text": 9
+      },
+      "correct": [
+        "dev-math-22",
+        "dev-logic-01",
+        "dev-logic-02",
+        "dev-logic-03",
+        "dev-logic-04",
+        "dev-logic-07",
+        "dev-logic-08",
+        "dev-logic-09",
+        "dev-logic-10",
+        "dev-logic-13",
+        "dev-logic-14",
+        "dev-logic-15",
+        "dev-logic-16",
+        "dev-logic-19",
+        "dev-logic-20",
+        "dev-logic-21",
+        "dev-logic-22",
+        "dev-logic-25",
+        "dev-logic-26",
+        "dev-logic-27",
+        "dev-logic-28",
+        "dev-logic-29",
+        "dev-instruction-01",
+        "dev-instruction-02",
+        "dev-instruction-05",
+        "dev-instruction-06",
+        "dev-instruction-09",
+        "dev-instruction-10",
+        "dev-instruction-13",
+        "dev-instruction-14",
+        "dev-instruction-17",
+        "dev-instruction-18",
+        "dev-text-03",
+        "dev-text-04",
+        "dev-text-05",
+        "dev-text-06",
+        "dev-text-08",
+        "dev-text-11",
+        "dev-text-13",
+        "dev-text-16",
+        "dev-text-20"
+      ],
+      "weights": 14500,
+      "pct": 0.00409045297078146,
+      "tensors": [
+        "blk.10.attn_q_norm.weight",
+        "blk.12.attn_q_norm.weight",
+        "blk.14.attn_q_norm.weight",
+        "blk.14.ffn_up.weight",
+        "token_embd.weight"
+      ],
+      "hypothesis": "Aumentar 25 % la proyección ascendente de los 13 canales del bloque 14 con contraste numérico superior a dos para comprobar si distinguen mejor los operandos.",
+      "diagnostics": {
+        "markdown": 1,
+        "variables": 0,
+        "tools": 0,
+        "truncated": 0,
+        "sha": "f487a922ed9ba606d6676647612354a9d2a1035f29ad9a34a6593f2904bddd40",
+        "model": "4200edceb5ce4a33c15d6f7f415960de3244b93ab023733d8eada287cb69288f",
+        "valid_json": 5
+      },
+      "tg": 415.66,
+      "tg_sd": 4.69,
+      "pp": 3405.94,
+      "pp_sd": 261.39,
+      "vs_control": {
+        "delta": 6,
+        "speed": 18.7,
+        "won": [
+          "dev-instruction-01",
+          "dev-instruction-05",
+          "dev-instruction-09",
+          "dev-instruction-13",
+          "dev-instruction-17",
+          "dev-text-03"
+        ],
+        "lost": []
+      },
+      "vs_parent": {
+        "delta": 0,
+        "speed": 9.58,
+        "won": [],
+        "lost": []
+      },
+      "changes": {
+        "math": 0,
+        "logic": 0,
+        "instruction": 1,
+        "text": 0
+      },
+      "eligible": true,
+      "status": "empate"
+    },
+    {
+      "id": "v6",
+      "parent": "v3",
+      "sha256": "239d3bd568c4db6fc77ca855a6aa5f973b93a841027cfd2e5985ac6f93cdb72a",
+      "file": "Duodecim-LFM-350M-WSP-v6.gguf",
+      "strict": 40,
+      "relaxed": 40,
+      "counts": {
+        "math": 0,
+        "logic": 21,
+        "instruction": 10,
+        "text": 9
+      },
+      "correct": [
+        "dev-logic-01",
+        "dev-logic-02",
+        "dev-logic-03",
+        "dev-logic-04",
+        "dev-logic-07",
+        "dev-logic-08",
+        "dev-logic-09",
+        "dev-logic-10",
+        "dev-logic-13",
+        "dev-logic-14",
+        "dev-logic-15",
+        "dev-logic-16",
+        "dev-logic-19",
+        "dev-logic-20",
+        "dev-logic-21",
+        "dev-logic-22",
+        "dev-logic-25",
+        "dev-logic-26",
+        "dev-logic-27",
+        "dev-logic-28",
+        "dev-logic-29",
+        "dev-instruction-01",
+        "dev-instruction-02",
+        "dev-instruction-05",
+        "dev-instruction-06",
+        "dev-instruction-09",
+        "dev-instruction-10",
+        "dev-instruction-13",
+        "dev-instruction-14",
+        "dev-instruction-17",
+        "dev-instruction-18",
+        "dev-text-03",
+        "dev-text-04",
+        "dev-text-05",
+        "dev-text-06",
+        "dev-text-08",
+        "dev-text-11",
+        "dev-text-13",
+        "dev-text-16",
+        "dev-text-20"
+      ],
+      "weights": 14513,
+      "pct": 0.004094120273444919,
+      "tensors": [
+        "blk.10.attn_q_norm.weight",
+        "blk.12.attn_q_norm.weight",
+        "blk.14.attn_q_norm.weight",
+        "blk.14.ffn_up.weight",
+        "token_embd.weight"
+      ],
+      "hypothesis": "Ablacionar los mismos 13 canales de v5. Si participan en identificar números, eliminarlos debe cambiar las predicciones aritméticas aunque reforzarlos no haya dado aciertos.",
+      "diagnostics": {
+        "markdown": 1,
+        "variables": 0,
+        "tools": 0,
+        "truncated": 0,
+        "sha": "f487a922ed9ba606d6676647612354a9d2a1035f29ad9a34a6593f2904bddd40",
+        "model": "239d3bd568c4db6fc77ca855a6aa5f973b93a841027cfd2e5985ac6f93cdb72a",
+        "valid_json": 5
+      },
+      "tg": 422.94,
+      "tg_sd": 1.65,
+      "pp": 3552.16,
+      "pp_sd": 67.21,
+      "vs_control": {
+        "delta": 5,
+        "speed": 25.98,
+        "won": [
+          "dev-instruction-01",
+          "dev-instruction-05",
+          "dev-instruction-09",
+          "dev-instruction-13",
+          "dev-instruction-17",
+          "dev-text-03"
+        ],
+        "lost": [
+          "dev-math-22"
+        ]
+      },
+      "vs_parent": {
+        "delta": -1,
+        "speed": 16.86,
+        "won": [],
+        "lost": [
+          "dev-math-22"
+        ]
+      },
+      "changes": {
+        "math": 15,
+        "logic": 2,
+        "instruction": 0,
+        "text": 1
+      },
+      "eligible": true,
+      "status": "retroceso"
+    },
+    {
+      "id": "v7",
+      "parent": "v3",
+      "sha256": "e49c4e6a8a8216456806795f0a4cb11b4c5fc81717d1c1071e861eb82547a201",
+      "file": "Duodecim-LFM-350M-WSP-v7.gguf",
+      "strict": 41,
+      "relaxed": 41,
+      "counts": {
+        "math": 1,
+        "logic": 21,
+        "instruction": 10,
+        "text": 9
+      },
+      "correct": [
+        "dev-math-22",
+        "dev-logic-01",
+        "dev-logic-02",
+        "dev-logic-03",
+        "dev-logic-04",
+        "dev-logic-07",
+        "dev-logic-08",
+        "dev-logic-09",
+        "dev-logic-10",
+        "dev-logic-13",
+        "dev-logic-14",
+        "dev-logic-15",
+        "dev-logic-16",
+        "dev-logic-19",
+        "dev-logic-20",
+        "dev-logic-21",
+        "dev-logic-22",
+        "dev-logic-25",
+        "dev-logic-26",
+        "dev-logic-27",
+        "dev-logic-28",
+        "dev-logic-29",
+        "dev-instruction-01",
+        "dev-instruction-02",
+        "dev-instruction-05",
+        "dev-instruction-06",
+        "dev-instruction-09",
+        "dev-instruction-10",
+        "dev-instruction-13",
+        "dev-instruction-14",
+        "dev-instruction-17",
+        "dev-instruction-18",
+        "dev-text-03",
+        "dev-text-04",
+        "dev-text-05",
+        "dev-text-06",
+        "dev-text-08",
+        "dev-text-11",
+        "dev-text-13",
+        "dev-text-16",
+        "dev-text-20"
+      ],
+      "weights": 1393,
+      "pct": 0.0003929655853999016,
+      "tensors": [
+        "blk.10.attn_q_norm.weight",
+        "blk.12.attn_q_norm.weight",
+        "blk.14.attn_q_norm.weight",
+        "blk.2.attn_q_norm.weight",
+        "blk.5.attn_q_norm.weight",
+        "blk.8.attn_q_norm.weight",
+        "token_embd.weight"
+      ],
+      "hypothesis": "Aumentar 12 % la ganancia de consulta en los bloques 2, 5 y 8. Una atención inicial más concentrada podría retener operandos y nombres antes de las capas finales.",
+      "diagnostics": {
+        "markdown": 1,
+        "variables": 0,
+        "tools": 0,
+        "truncated": 0,
+        "sha": "f487a922ed9ba606d6676647612354a9d2a1035f29ad9a34a6593f2904bddd40",
+        "model": "e49c4e6a8a8216456806795f0a4cb11b4c5fc81717d1c1071e861eb82547a201",
+        "valid_json": 5
+      },
+      "tg": 422.09,
+      "tg_sd": 3.07,
+      "pp": 3571.21,
+      "pp_sd": 23.55,
+      "vs_control": {
+        "delta": 6,
+        "speed": 25.13,
+        "won": [
+          "dev-instruction-01",
+          "dev-instruction-05",
+          "dev-instruction-09",
+          "dev-instruction-13",
+          "dev-instruction-17",
+          "dev-text-03"
+        ],
+        "lost": []
+      },
+      "vs_parent": {
+        "delta": 0,
+        "speed": 16.01,
+        "won": [],
+        "lost": []
+      },
+      "changes": {
+        "math": 6,
+        "logic": 0,
+        "instruction": 0,
+        "text": 4
+      },
+      "eligible": true,
+      "status": "empate"
+    },
+    {
+      "id": "v8",
+      "parent": "v3",
+      "sha256": "ddf0c440e026bfd9e859089d4a12fbbdb77fbbea7e1a3ac5c753f2d429121eac",
+      "file": "Duodecim-LFM-350M-WSP-v8.gguf",
+      "strict": 41,
+      "relaxed": 41,
+      "counts": {
+        "math": 1,
+        "logic": 21,
+        "instruction": 10,
+        "text": 9
+      },
+      "correct": [
+        "dev-math-22",
+        "dev-logic-01",
+        "dev-logic-02",
+        "dev-logic-03",
+        "dev-logic-04",
+        "dev-logic-07",
+        "dev-logic-08",
+        "dev-logic-09",
+        "dev-logic-10",
+        "dev-logic-13",
+        "dev-logic-14",
+        "dev-logic-15",
+        "dev-logic-16",
+        "dev-logic-19",
+        "dev-logic-20",
+        "dev-logic-21",
+        "dev-logic-22",
+        "dev-logic-25",
+        "dev-logic-26",
+        "dev-logic-27",
+        "dev-logic-28",
+        "dev-logic-29",
+        "dev-instruction-01",
+        "dev-instruction-02",
+        "dev-instruction-05",
+        "dev-instruction-06",
+        "dev-instruction-09",
+        "dev-instruction-10",
+        "dev-instruction-13",
+        "dev-instruction-14",
+        "dev-instruction-17",
+        "dev-instruction-18",
+        "dev-text-03",
+        "dev-text-04",
+        "dev-text-05",
+        "dev-text-06",
+        "dev-text-08",
+        "dev-text-11",
+        "dev-text-13",
+        "dev-text-16",
+        "dev-text-20"
+      ],
+      "weights": 2203,
+      "pct": 0.0006214667513539004,
+      "tensors": [
+        "blk.10.attn_q_norm.weight",
+        "blk.12.attn_q_norm.weight",
+        "blk.14.attn_q_norm.weight",
+        "token_embd.weight"
+      ],
+      "hypothesis": "Reforzar 15 % la apertura de listas compactas. Los objetos ya respetan el formato, pero las cinco listas empiezan con texto explicativo. Medir también si se anidan listas incorrectamente.",
+      "diagnostics": {
+        "markdown": 1,
+        "variables": 0,
+        "tools": 0,
+        "truncated": 0,
+        "sha": "f487a922ed9ba606d6676647612354a9d2a1035f29ad9a34a6593f2904bddd40",
+        "model": "ddf0c440e026bfd9e859089d4a12fbbdb77fbbea7e1a3ac5c753f2d429121eac",
+        "valid_json": 10
+      },
+      "tg": 421.04,
+      "tg_sd": 4.24,
+      "pp": 3593.1,
+      "pp_sd": 32.1,
+      "vs_control": {
+        "delta": 6,
+        "speed": 24.08,
+        "won": [
+          "dev-instruction-01",
+          "dev-instruction-05",
+          "dev-instruction-09",
+          "dev-instruction-13",
+          "dev-instruction-17",
+          "dev-text-03"
+        ],
+        "lost": []
+      },
+      "vs_parent": {
+        "delta": 0,
+        "speed": 14.96,
+        "won": [],
+        "lost": []
+      },
+      "changes": {
+        "math": 0,
+        "logic": 0,
+        "instruction": 5,
+        "text": 0
+      },
+      "eligible": true,
+      "status": "empate"
+    },
+    {
+      "id": "v9",
+      "parent": "v4",
+      "sha256": "2a64f23486a6b030e98acca8e7bffe8d089671d8aee255fb1b4fdb2cfdc9223f",
+      "file": "Duodecim-LFM-350M-WSP-v9.gguf",
+      "strict": 41,
+      "relaxed": 41,
+      "counts": {
+        "math": 1,
+        "logic": 21,
+        "instruction": 10,
+        "text": 9
+      },
+      "correct": [
+        "dev-math-22",
+        "dev-logic-01",
+        "dev-logic-02",
+        "dev-logic-03",
+        "dev-logic-04",
+        "dev-logic-07",
+        "dev-logic-08",
+        "dev-logic-09",
+        "dev-logic-10",
+        "dev-logic-13",
+        "dev-logic-14",
+        "dev-logic-15",
+        "dev-logic-16",
+        "dev-logic-19",
+        "dev-logic-20",
+        "dev-logic-21",
+        "dev-logic-22",
+        "dev-logic-25",
+        "dev-logic-26",
+        "dev-logic-27",
+        "dev-logic-28",
+        "dev-logic-29",
+        "dev-instruction-01",
+        "dev-instruction-02",
+        "dev-instruction-05",
+        "dev-instruction-06",
+        "dev-instruction-09",
+        "dev-instruction-10",
+        "dev-instruction-13",
+        "dev-instruction-14",
+        "dev-instruction-17",
+        "dev-instruction-18",
+        "dev-text-03",
+        "dev-text-04",
+        "dev-text-05",
+        "dev-text-06",
+        "dev-text-08",
+        "dev-text-11",
+        "dev-text-13",
+        "dev-text-16",
+        "dev-text-20"
+      ],
+      "weights": 3202,
+      "pct": 0.000903284856030499,
+      "tensors": [
+        "blk.10.attn_q_norm.weight",
+        "blk.12.attn_q_norm.weight",
+        "blk.14.attn_q_norm.weight",
+        "token_embd.weight"
+      ],
+      "hypothesis": "Reforzar los inicios de objeto con salto de línea y de lista compacta en v4. Se busca conservar el Markdown solicitado sin perder la sintaxis JSON recuperada por v8.",
+      "diagnostics": {
+        "markdown": 3,
+        "variables": 0,
+        "tools": 0,
+        "truncated": 0,
+        "sha": "f487a922ed9ba606d6676647612354a9d2a1035f29ad9a34a6593f2904bddd40",
+        "model": "2a64f23486a6b030e98acca8e7bffe8d089671d8aee255fb1b4fdb2cfdc9223f",
+        "valid_json": 5
+      },
+      "tg": 422.37,
+      "tg_sd": 3.96,
+      "pp": 3577.21,
+      "pp_sd": 36.47,
+      "vs_control": {
+        "delta": 6,
+        "speed": 25.41,
+        "won": [
+          "dev-instruction-01",
+          "dev-instruction-05",
+          "dev-instruction-09",
+          "dev-instruction-13",
+          "dev-instruction-17",
+          "dev-text-03"
+        ],
+        "lost": []
+      },
+      "vs_parent": {
+        "delta": 5,
+        "speed": 0.52,
+        "won": [
+          "dev-instruction-01",
+          "dev-instruction-05",
+          "dev-instruction-09",
+          "dev-instruction-13",
+          "dev-instruction-17"
+        ],
+        "lost": []
+      },
+      "changes": {
+        "math": 0,
+        "logic": 0,
+        "instruction": 5,
+        "text": 0
+      },
+      "eligible": true,
+      "status": "mejora"
+    },
+    {
+      "id": "v10",
+      "parent": "v9",
+      "sha256": "0a89de7aff49d34f43405602d438a38a47e54d7b4b12bbedb3d389855b6a7f54",
+      "file": "Duodecim-LFM-350M-WSP-v10.gguf",
+      "strict": 43,
+      "relaxed": 43,
+      "counts": {
+        "math": 1,
+        "logic": 21,
+        "instruction": 10,
+        "text": 11
+      },
+      "correct": [
+        "dev-math-22",
+        "dev-logic-01",
+        "dev-logic-02",
+        "dev-logic-03",
+        "dev-logic-04",
+        "dev-logic-07",
+        "dev-logic-08",
+        "dev-logic-09",
+        "dev-logic-10",
+        "dev-logic-13",
+        "dev-logic-14",
+        "dev-logic-15",
+        "dev-logic-16",
+        "dev-logic-19",
+        "dev-logic-20",
+        "dev-logic-21",
+        "dev-logic-22",
+        "dev-logic-25",
+        "dev-logic-26",
+        "dev-logic-27",
+        "dev-logic-28",
+        "dev-logic-29",
+        "dev-instruction-01",
+        "dev-instruction-02",
+        "dev-instruction-05",
+        "dev-instruction-06",
+        "dev-instruction-09",
+        "dev-instruction-10",
+        "dev-instruction-13",
+        "dev-instruction-14",
+        "dev-instruction-17",
+        "dev-instruction-18",
+        "dev-text-03",
+        "dev-text-04",
+        "dev-text-05",
+        "dev-text-06",
+        "dev-text-08",
+        "dev-text-10",
+        "dev-text-11",
+        "dev-text-13",
+        "dev-text-16",
+        "dev-text-19",
+        "dev-text-20"
+      ],
+      "weights": 9344,
+      "pct": 0.0026359443144125493,
+      "tensors": [
+        "blk.10.attn_q_norm.weight",
+        "blk.12.attn_q_norm.weight",
+        "blk.14.attn_q_norm.weight",
+        "blk.3.shortconv.conv.weight",
+        "blk.4.shortconv.conv.weight",
+        "token_embd.weight"
+      ],
+      "hypothesis": "Aumentar un 18 % el coeficiente central de cada filtro en los bloques 3 y 4 y restaurar la norma individual. Probar si retener más del token adyacente ayuda a vincular operaciones, nombres y variables.",
+      "diagnostics": {
+        "markdown": 3,
+        "variables": 0,
+        "tools": 0,
+        "truncated": 0,
+        "sha": "f487a922ed9ba606d6676647612354a9d2a1035f29ad9a34a6593f2904bddd40",
+        "model": "0a89de7aff49d34f43405602d438a38a47e54d7b4b12bbedb3d389855b6a7f54",
+        "valid_json": 5
+      },
+      "tg": 421.79,
+      "tg_sd": 1.48,
+      "pp": 3531.33,
+      "pp_sd": 44.22,
+      "vs_control": {
+        "delta": 8,
+        "speed": 24.83,
+        "won": [
+          "dev-instruction-01",
+          "dev-instruction-05",
+          "dev-instruction-09",
+          "dev-instruction-13",
+          "dev-instruction-17",
+          "dev-text-03",
+          "dev-text-10",
+          "dev-text-19"
+        ],
+        "lost": []
+      },
+      "vs_parent": {
+        "delta": 2,
+        "speed": -0.58,
+        "won": [
+          "dev-text-10",
+          "dev-text-19"
+        ],
+        "lost": []
+      },
+      "changes": {
+        "math": 3,
+        "logic": 1,
+        "instruction": 2,
+        "text": 5
+      },
+      "eligible": true,
+      "status": "mejora"
+    },
+    {
+      "id": "v11",
+      "parent": "v10",
+      "sha256": "f928874ced57138c80746828433a3bb5349355a98f83bff51c22beb130a4c2d6",
+      "file": "Duodecim-LFM-350M-WSP-v11.gguf",
+      "strict": 39,
+      "relaxed": 39,
+      "counts": {
+        "math": 0,
+        "logic": 20,
+        "instruction": 9,
+        "text": 10
+      },
+      "correct": [
+        "dev-logic-01",
+        "dev-logic-02",
+        "dev-logic-03",
+        "dev-logic-04",
+        "dev-logic-07",
+        "dev-logic-08",
+        "dev-logic-10",
+        "dev-logic-13",
+        "dev-logic-14",
+        "dev-logic-15",
+        "dev-logic-16",
+        "dev-logic-19",
+        "dev-logic-20",
+        "dev-logic-21",
+        "dev-logic-22",
+        "dev-logic-25",
+        "dev-logic-26",
+        "dev-logic-27",
+        "dev-logic-28",
+        "dev-logic-29",
+        "dev-instruction-01",
+        "dev-instruction-02",
+        "dev-instruction-06",
+        "dev-instruction-09",
+        "dev-instruction-10",
+        "dev-instruction-13",
+        "dev-instruction-14",
+        "dev-instruction-17",
+        "dev-instruction-18",
+        "dev-text-03",
+        "dev-text-04",
+        "dev-text-05",
+        "dev-text-06",
+        "dev-text-08",
+        "dev-text-11",
+        "dev-text-13",
+        "dev-text-16",
+        "dev-text-19",
+        "dev-text-20"
+      ],
+      "weights": 11392,
+      "pct": 0.0032136855340098203,
+      "tensors": [
+        "blk.10.attn_q_norm.weight",
+        "blk.12.attn_q_norm.weight",
+        "blk.14.attn_q_norm.weight",
+        "blk.14.ffn_norm.weight",
+        "blk.15.ffn_norm.weight",
+        "blk.3.shortconv.conv.weight",
+        "blk.4.shortconv.conv.weight",
+        "token_embd.weight"
+      ],
+      "hypothesis": "Reducir 8 % las ganancias de normalización del MLP de los bloques 14 y 15, las de mayor RMS. Probar si el modelo prioriza las opciones del contexto al elegir herramientas y palabras en español.",
+      "diagnostics": {
+        "markdown": 2,
+        "variables": 0,
+        "tools": 0,
+        "truncated": 1,
+        "sha": "f487a922ed9ba606d6676647612354a9d2a1035f29ad9a34a6593f2904bddd40",
+        "model": "f928874ced57138c80746828433a3bb5349355a98f83bff51c22beb130a4c2d6",
+        "valid_json": 5
+      },
+      "tg": 424.66,
+      "tg_sd": 3.82,
+      "pp": 3575.9,
+      "pp_sd": 49.68,
+      "vs_control": {
+        "delta": 4,
+        "speed": 27.7,
+        "won": [
+          "dev-instruction-01",
+          "dev-instruction-09",
+          "dev-instruction-13",
+          "dev-instruction-17",
+          "dev-text-03",
+          "dev-text-19"
+        ],
+        "lost": [
+          "dev-logic-09",
+          "dev-math-22"
+        ]
+      },
+      "vs_parent": {
+        "delta": -4,
+        "speed": 2.87,
+        "won": [],
+        "lost": [
+          "dev-instruction-05",
+          "dev-logic-09",
+          "dev-math-22",
+          "dev-text-10"
+        ]
+      },
+      "changes": {
+        "math": 3,
+        "logic": 2,
+        "instruction": 5,
+        "text": 3
+      },
+      "eligible": false,
+      "status": "descartado"
+    },
+    {
+      "id": "v12",
+      "parent": "v10",
+      "sha256": "4f2f7fcf18df224a73d29c61109267f190ddbf27730e0ddcde08b48da40f4656",
+      "file": "Duodecim-LFM-350M-WSP-v12.gguf",
+      "strict": 43,
+      "relaxed": 43,
+      "counts": {
+        "math": 1,
+        "logic": 21,
+        "instruction": 10,
+        "text": 11
+      },
+      "correct": [
+        "dev-math-22",
+        "dev-logic-01",
+        "dev-logic-02",
+        "dev-logic-03",
+        "dev-logic-04",
+        "dev-logic-07",
+        "dev-logic-08",
+        "dev-logic-09",
+        "dev-logic-10",
+        "dev-logic-13",
+        "dev-logic-14",
+        "dev-logic-15",
+        "dev-logic-16",
+        "dev-logic-19",
+        "dev-logic-20",
+        "dev-logic-21",
+        "dev-logic-22",
+        "dev-logic-25",
+        "dev-logic-26",
+        "dev-logic-27",
+        "dev-logic-28",
+        "dev-logic-29",
+        "dev-instruction-01",
+        "dev-instruction-02",
+        "dev-instruction-05",
+        "dev-instruction-06",
+        "dev-instruction-09",
+        "dev-instruction-10",
+        "dev-instruction-13",
+        "dev-instruction-14",
+        "dev-instruction-17",
+        "dev-instruction-18",
+        "dev-text-03",
+        "dev-text-04",
+        "dev-text-05",
+        "dev-text-06",
+        "dev-text-08",
+        "dev-text-10",
+        "dev-text-11",
+        "dev-text-13",
+        "dev-text-16",
+        "dev-text-19",
+        "dev-text-20"
+      ],
+      "weights": 9345,
+      "pct": 0.0026362264146174304,
+      "tensors": [
+        "blk.10.attn_q_norm.weight",
+        "blk.12.attn_q_norm.weight",
+        "blk.14.attn_q_norm.weight",
+        "blk.3.shortconv.conv.weight",
+        "blk.4.shortconv.conv.weight",
+        "token_embd.weight"
+      ],
+      "hypothesis": "Probar una dosis mayor en las convoluciones que recuperaron dos respuestas en español. Cambiar el factor central de 1,18 a 1,35 sobre el original y conservar las normas para verificar si mejora la retención de términos y operandos.",
+      "diagnostics": {
+        "markdown": 3,
+        "variables": 0,
+        "tools": 0,
+        "truncated": 0,
+        "sha": "f487a922ed9ba606d6676647612354a9d2a1035f29ad9a34a6593f2904bddd40",
+        "model": "4f2f7fcf18df224a73d29c61109267f190ddbf27730e0ddcde08b48da40f4656",
+        "valid_json": 5
+      },
+      "tg": 425.82,
+      "tg_sd": 1.51,
+      "pp": 3570.29,
+      "pp_sd": 63.77,
+      "vs_control": {
+        "delta": 8,
+        "speed": 28.86,
+        "won": [
+          "dev-instruction-01",
+          "dev-instruction-05",
+          "dev-instruction-09",
+          "dev-instruction-13",
+          "dev-instruction-17",
+          "dev-text-03",
+          "dev-text-10",
+          "dev-text-19"
+        ],
+        "lost": []
+      },
+      "vs_parent": {
+        "delta": 0,
+        "speed": 4.03,
+        "won": [],
+        "lost": []
+      },
+      "changes": {
+        "math": 4,
+        "logic": 0,
+        "instruction": 0,
+        "text": 2
+      },
+      "eligible": true,
+      "status": "empate"
+    }
+  ],
+  "freeze": {
+    "id": "v10",
+    "sha256": "0a89de7aff49d34f43405602d438a38a47e54d7b4b12bbedb3d389855b6a7f54",
+    "parent": "v9",
+    "dev": 43,
+    "control": "7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4",
+    "cli": "0d48d6e2b2ea7893a3e4b9492155b8458482fd7c490056209116356a4fbe4c2a",
+    "dataset": "a2fe42c778252f66ad34bc4e95fd94a442a4031660cf6d498b1fdce6adb362a2",
+    "ranking": [
+      "v10",
+      "v12",
+      "v9",
+      "v3",
+      "v7",
+      "v8",
+      "v5",
+      "v1",
+      "v6",
+      "v2",
+      "v4",
+      "control",
+      "v11"
+    ],
+    "development_csv_sha256": "42d3e7cd6af8141b4d484556f70e6975c1849be1a098ae4c987de52198c15ffb",
+    "recipes_sha256": "50ee4b25e6b891a873c56f25bca5800de26897affa03b797a3ff83471a3ec981"
+  },
+  "validation": {
+    "candidate": "v10",
+    "suite_sha256": "2dfb3ce87ad365ba18879e61d18f2a001e1905cf137605cf193873df9d61cff6",
+    "n": 40,
+    "models": {
+      "control": {
+        "sha256": "7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4",
+        "correct": 3,
+        "by_category": {
+          "Aritmética": {
+            "n": 8,
+            "correct": 0
+          },
+          "Variables": {
+            "n": 6,
+            "correct": 0
+          },
+          "JSON": {
+            "n": 6,
+            "correct": 0
+          },
+          "Español": {
+            "n": 6,
+            "correct": 1
+          },
+          "Lógica": {
+            "n": 6,
+            "correct": 1
+          },
+          "markdown": {
+            "n": 4,
+            "correct": 1
+          },
+          "Herramientas": {
+            "n": 4,
+            "correct": 0
+          }
+        },
+        "passed": [
+          "new-26",
+          "new-32",
+          "new-34"
+        ],
+        "truncated": 0,
+        "truncated_ids": []
+      },
+      "v10": {
+        "sha256": "0a89de7aff49d34f43405602d438a38a47e54d7b4b12bbedb3d389855b6a7f54",
+        "correct": 5,
+        "by_category": {
+          "Aritmética": {
+            "n": 8,
+            "correct": 0
+          },
+          "Variables": {
+            "n": 6,
+            "correct": 0
+          },
+          "JSON": {
+            "n": 6,
+            "correct": 2
+          },
+          "Español": {
+            "n": 6,
+            "correct": 1
+          },
+          "Lógica": {
+            "n": 6,
+            "correct": 1
+          },
+          "markdown": {
+            "n": 4,
+            "correct": 1
+          },
+          "Herramientas": {
+            "n": 4,
+            "correct": 0
+          }
+        },
+        "passed": [
+          "new-15",
+          "new-17",
+          "new-26",
+          "new-32",
+          "new-34"
+        ],
+        "truncated": 0,
+        "truncated_ids": []
+      }
+    },
+    "won": [
+      "new-15",
+      "new-17"
+    ],
+    "lost": []
+  },
+  "secondary": {
+    "control": {
+      "Aritmética": [
+        "new-01",
+        "new-02",
+        "new-03",
+        "new-04",
+        "new-05",
+        "new-07"
+      ],
+      "Variables": [
+        "new-09",
+        "new-13",
+        "new-14"
+      ],
+      "JSON": [
+        "new-15",
+        "new-17",
+        "new-19"
+      ]
+    },
+    "v10": {
+      "Aritmética": [
+        "new-01",
+        "new-02",
+        "new-03",
+        "new-04",
+        "new-05",
+        "new-06",
+        "new-07"
+      ],
+      "Variables": [
+        "new-09",
+        "new-10",
+        "new-13",
+        "new-14"
+      ],
+      "JSON": [
+        "new-15",
+        "new-17",
+        "new-18"
+      ]
+    }
+  }
+}

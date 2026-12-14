@@ -1,0 +1,74 @@
+{
+  "version": "v4",
+  "model": "Duodecim-LFM-350M-WSP-v4.gguf",
+  "parent": "v3",
+  "parent_sha256": "caf4b2f813ded88ef609b733a99154ed59a2588863d16b323b9b423fa5461fce",
+  "sha256": "8c69f2c63ba65ab066fadd6da5ad519884b0469fedfb3c9926713986d3e29d7f",
+  "original": "7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4",
+  "bytes": 229312224,
+  "parameters": 354483968,
+  "hypothesis": "Reducir a 8 % la atenuación del delimitador de Markdown para recuperar bloques solicitados sin perder objetos JSON. Se mantiene la atención de v3.",
+  "recipe": [
+    [
+      "row",
+      "```",
+      0.92
+    ]
+  ],
+  "touched": [
+    "token_embd.weight"
+  ],
+  "changed_weights": 1201,
+  "edits": [
+    {
+      "tensor": "token_embd.weight",
+      "offset": 24477184,
+      "row": 26298,
+      "before": 1.728534698486328e-05,
+      "after": 1.5914440155029297e-05,
+      "changed": 254
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 24477394,
+      "row": 26298,
+      "before": 1.3470649719238281e-05,
+      "after": 1.239776611328125e-05,
+      "changed": 254
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 24477604,
+      "row": 26298,
+      "before": 1.8775463104248047e-05,
+      "after": 1.728534698486328e-05,
+      "changed": 252
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 24477814,
+      "row": 26298,
+      "before": -1.341104507446289e-05,
+      "after": -1.233816146850586e-05,
+      "changed": 249
+    },
+    {
+      "tensor": "blk.10.attn_q_norm.weight",
+      "offset": 165540320,
+      "changed": 64,
+      "factor": 0.9
+    },
+    {
+      "tensor": "blk.12.attn_q_norm.weight",
+      "offset": 186840032,
+      "changed": 64,
+      "factor": 0.9
+    },
+    {
+      "tensor": "blk.14.attn_q_norm.weight",
+      "offset": 208139744,
+      "changed": 64,
+      "factor": 0.9
+    }
+  ]
+}

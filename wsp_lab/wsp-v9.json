@@ -1,0 +1,143 @@
+{
+  "version": "v9",
+  "model": "Duodecim-LFM-350M-WSP-v9.gguf",
+  "parent": "v4",
+  "parent_sha256": "8c69f2c63ba65ab066fadd6da5ad519884b0469fedfb3c9926713986d3e29d7f",
+  "sha256": "2a64f23486a6b030e98acca8e7bffe8d089671d8aee255fb1b4fdb2cfdc9223f",
+  "original": "7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4",
+  "bytes": 229312224,
+  "parameters": 354483968,
+  "hypothesis": "Reforzar los inicios de objeto con salto de línea y de lista compacta en v4. Se busca conservar el Markdown solicitado sin perder la sintaxis JSON recuperada por v8.",
+  "recipe": [
+    [
+      "row",
+      "{Ċ",
+      1.14
+    ],
+    [
+      "row",
+      "[",
+      1.15
+    ]
+  ],
+  "touched": [
+    "token_embd.weight"
+  ],
+  "changed_weights": 3202,
+  "edits": [
+    {
+      "tensor": "token_embd.weight",
+      "offset": 24477184,
+      "row": 26298,
+      "before": 1.728534698486328e-05,
+      "after": 1.5914440155029297e-05,
+      "changed": 254
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 24477394,
+      "row": 26298,
+      "before": 1.3470649719238281e-05,
+      "after": 1.239776611328125e-05,
+      "changed": 254
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 24477604,
+      "row": 26298,
+      "before": 1.8775463104248047e-05,
+      "after": 1.728534698486328e-05,
+      "changed": 252
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 24477814,
+      "row": 26298,
+      "before": -1.341104507446289e-05,
+      "after": -1.233816146850586e-05,
+      "changed": 249
+    },
+    {
+      "tensor": "blk.10.attn_q_norm.weight",
+      "offset": 165540320,
+      "changed": 64,
+      "factor": 0.9
+    },
+    {
+      "tensor": "blk.12.attn_q_norm.weight",
+      "offset": 186840032,
+      "changed": 64,
+      "factor": 0.9
+    },
+    {
+      "tensor": "blk.14.attn_q_norm.weight",
+      "offset": 208139744,
+      "changed": 64,
+      "factor": 0.9
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 5090824,
+      "row": 3219,
+      "before": -1.5616416931152344e-05,
+      "after": -1.7821788787841797e-05,
+      "changed": 247
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 5091034,
+      "row": 3219,
+      "before": -1.4126300811767578e-05,
+      "after": -1.609325408935547e-05,
+      "changed": 251
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 5091244,
+      "row": 3219,
+      "before": -2.0444393157958984e-05,
+      "after": -2.3305416107177734e-05,
+      "changed": 249
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 5091454,
+      "row": 3219,
+      "before": 1.728534698486328e-05,
+      "after": 1.9729137420654297e-05,
+      "changed": 252
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 2863984,
+      "row": 568,
+      "before": 2.008676528930664e-05,
+      "after": 2.3126602172851562e-05,
+      "changed": 252
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 2864194,
+      "row": 568,
+      "before": 1.6748905181884766e-05,
+      "after": 1.9252300262451172e-05,
+      "changed": 251
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 2864404,
+      "row": 568,
+      "before": -2.002716064453125e-05,
+      "after": -2.300739288330078e-05,
+      "changed": 249
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 2864614,
+      "row": 568,
+      "before": -1.9073486328125e-05,
+      "after": -2.193450927734375e-05,
+      "changed": 250
+    }
+  ]
+}

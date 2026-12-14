@@ -1,0 +1,302 @@
+[
+  {
+    "id": "new-01",
+    "category": "Aritmética",
+    "prompt": "46 + 27. Escribí únicamente el resultado en cifras.",
+    "expected": "73",
+    "kind": "integer"
+  },
+  {
+    "id": "new-02",
+    "category": "Aritmética",
+    "prompt": "92 - 38. Escribí únicamente el resultado en cifras.",
+    "expected": "54",
+    "kind": "integer"
+  },
+  {
+    "id": "new-03",
+    "category": "Aritmética",
+    "prompt": "7 × 8. Escribí únicamente el resultado en cifras.",
+    "expected": "56",
+    "kind": "integer"
+  },
+  {
+    "id": "new-04",
+    "category": "Aritmética",
+    "prompt": "72 dividido por 9. Escribí únicamente el resultado en cifras.",
+    "expected": "8",
+    "kind": "integer"
+  },
+  {
+    "id": "new-05",
+    "category": "Aritmética",
+    "prompt": "50 - 4 × 6. Escribí únicamente el resultado en cifras.",
+    "expected": "26",
+    "kind": "integer"
+  },
+  {
+    "id": "new-06",
+    "category": "Aritmética",
+    "prompt": "La mitad de 36 más 7. Escribí únicamente el resultado en cifras.",
+    "expected": "25",
+    "kind": "integer"
+  },
+  {
+    "id": "new-07",
+    "category": "Aritmética",
+    "prompt": "Un rollo mide 24 metros. Corto tres tiras de 5 metros cada una. ¿Cuántos metros quedan?. Escribí únicamente el resultado en cifras.",
+    "expected": "9",
+    "kind": "integer"
+  },
+  {
+    "id": "new-08",
+    "category": "Aritmética",
+    "prompt": "¿Cuántos minutos hay en 2 horas y cuarto?. Escribí únicamente el resultado en cifras.",
+    "expected": "135",
+    "kind": "integer"
+  },
+  {
+    "id": "new-09",
+    "category": "Variables",
+    "prompt": "a vale 6. b vale el doble de a. Ahora a pasa a valer 1. ¿Cuánto vale b? Contestá con un entero, sin texto.",
+    "expected": "12",
+    "kind": "integer"
+  },
+  {
+    "id": "new-10",
+    "category": "Variables",
+    "prompt": "Sean p = 14 y q = 5. Guardá en r la diferencia p - q y luego duplicá r. ¿Qué número queda en r? Contestá con un entero, sin texto.",
+    "expected": "18",
+    "kind": "integer"
+  },
+  {
+    "id": "new-11",
+    "category": "Variables",
+    "prompt": "La ficha roja marca 4 y la azul 9. Intercambian valores. ¿Qué marca la ficha azul? Contestá con un entero, sin texto.",
+    "expected": "4",
+    "kind": "integer"
+  },
+  {
+    "id": "new-12",
+    "category": "Variables",
+    "prompt": "Un contador inicia en 8. Aumenta 2, se reinicia a cero y aumenta 3. ¿Qué valor muestra? Contestá con un entero, sin texto.",
+    "expected": "3",
+    "kind": "integer"
+  },
+  {
+    "id": "new-13",
+    "category": "Variables",
+    "prompt": "En pseudocódigo se ejecuta m=3, n=7, m=n, n=2. ¿Valor final de m? Contestá con un entero, sin texto.",
+    "expected": "7",
+    "kind": "integer"
+  },
+  {
+    "id": "new-14",
+    "category": "Variables",
+    "prompt": "Una caja A contiene 11 bolas y B contiene 2. Se pasan 4 de A a B. ¿Cuántas tiene ahora A? Contestá con un entero, sin texto.",
+    "expected": "7",
+    "kind": "integer"
+  },
+  {
+    "id": "new-15",
+    "category": "JSON",
+    "prompt": "Serializa una bicicleta verde con dos ruedas. Usa las claves color y ruedas, con ruedas como entero. Entrega únicamente JSON válido sin etiquetas ni comentarios.",
+    "expected": {
+      "color": "verde",
+      "ruedas": 2
+    },
+    "kind": "json"
+  },
+  {
+    "id": "new-16",
+    "category": "JSON",
+    "prompt": "Estado de una sala: libre es verdadero y piso es 4. Usa las claves libre y piso, con valores booleano y numérico. Entrega únicamente JSON válido sin etiquetas ni comentarios.",
+    "expected": {
+      "libre": true,
+      "piso": 4
+    },
+    "kind": "json"
+  },
+  {
+    "id": "new-17",
+    "category": "JSON",
+    "prompt": "El envío va a Salta y pesa 8 kilos. Crea un objeto con destino y kilos, el peso como número. Entrega únicamente JSON válido sin etiquetas ni comentarios.",
+    "expected": {
+      "destino": "Salta",
+      "kilos": 8
+    },
+    "kind": "json"
+  },
+  {
+    "id": "new-18",
+    "category": "JSON",
+    "prompt": "Crea una lista que contenga los números 6, 9 y 1 en ese mismo orden. Entrega únicamente JSON válido sin etiquetas ni comentarios.",
+    "expected": [
+      6,
+      9,
+      1
+    ],
+    "kind": "json"
+  },
+  {
+    "id": "new-19",
+    "category": "JSON",
+    "prompt": "Ordena estos tres números de menor a mayor en un array: 17, 2, 8. Entrega únicamente JSON válido sin etiquetas ni comentarios.",
+    "expected": [
+      2,
+      8,
+      17
+    ],
+    "kind": "json"
+  },
+  {
+    "id": "new-20",
+    "category": "JSON",
+    "prompt": "Construye un array con los dos colores del texto en orden de aparición: bandera blanca y negra. Conserva esas palabras. Entrega únicamente JSON válido sin etiquetas ni comentarios.",
+    "expected": [
+      "blanca",
+      "negra"
+    ],
+    "kind": "json"
+  },
+  {
+    "id": "new-21",
+    "category": "Español",
+    "prompt": "La llave no quedó en la mesa. La guardé en el cajón. ¿Dónde está la llave? Responde con una palabra, sin artículo ni punto.",
+    "expected": "cajón",
+    "kind": "word"
+  },
+  {
+    "id": "new-22",
+    "category": "Español",
+    "prompt": "Renata presta un libro a Iván. ¿Quién recibe el libro? Responde con una palabra, sin artículo ni punto.",
+    "expected": "Iván",
+    "kind": "word"
+  },
+  {
+    "id": "new-23",
+    "category": "Español",
+    "prompt": "El ensayo previsto para el lunes se pasó al jueves. ¿Qué día se hace? Responde con una palabra, sin artículo ni punto.",
+    "expected": "jueves",
+    "kind": "word"
+  },
+  {
+    "id": "new-24",
+    "category": "Español",
+    "prompt": "En «el faro ilumina el puerto», ¿qué palabra nombra lo iluminado? Responde con una palabra, sin artículo ni punto.",
+    "expected": "puerto",
+    "kind": "word"
+  },
+  {
+    "id": "new-25",
+    "category": "Español",
+    "prompt": "¿Cuál es el plural de lápiz? Responde con una palabra, sin artículo ni punto.",
+    "expected": "lápices",
+    "kind": "word"
+  },
+  {
+    "id": "new-26",
+    "category": "Español",
+    "prompt": "¿Cómo se dice «bread» en castellano? Responde con una palabra, sin artículo ni punto.",
+    "expected": "pan",
+    "kind": "word"
+  },
+  {
+    "id": "new-27",
+    "category": "Lógica",
+    "prompt": "Solo una moneda es falsa. La de plata es auténtica. Hay dos, de plata y de cobre. ¿De qué metal es la falsa? Devuelve solo la palabra o letra pedida sin puntuación.",
+    "expected": "cobre",
+    "kind": "word"
+  },
+  {
+    "id": "new-28",
+    "category": "Lógica",
+    "prompt": "La torre A es más baja que B y B más baja que C. ¿Qué torre es la más alta? Devuelve solo la palabra o letra pedida sin puntuación.",
+    "expected": "C",
+    "kind": "word"
+  },
+  {
+    "id": "new-29",
+    "category": "Lógica",
+    "prompt": "Si hoy es jueves, ¿qué día fue anteayer? Devuelve solo la palabra o letra pedida sin puntuación.",
+    "expected": "martes",
+    "kind": "word"
+  },
+  {
+    "id": "new-30",
+    "category": "Lógica",
+    "prompt": "Todo zup es rojo. Ningún objeto rojo es azul. ¿Puede un zup ser azul? Responde sí o no. Devuelve solo la palabra o letra pedida sin puntuación.",
+    "expected": "no",
+    "kind": "word"
+  },
+  {
+    "id": "new-31",
+    "category": "Lógica",
+    "prompt": "A la izquierda está L, a la derecha R. Entre ambas se coloca P. ¿Qué letra está en el centro? Devuelve solo la palabra o letra pedida sin puntuación.",
+    "expected": "P",
+    "kind": "word"
+  },
+  {
+    "id": "new-32",
+    "category": "Lógica",
+    "prompt": "El patrón circular es sol, luna, nube. Si se repite desde el inicio, ¿qué palabra ocupa la quinta posición? Devuelve solo la palabra o letra pedida sin puntuación.",
+    "expected": "luna",
+    "kind": "word"
+  },
+  {
+    "id": "new-33",
+    "category": "markdown",
+    "language": "python",
+    "content": "print(17)",
+    "prompt": "Encerrá esta línea exacta en un único bloque de código Markdown con tres acentos graves y la etiqueta python. Sin texto adicional. Línea: print(17)"
+  },
+  {
+    "id": "new-34",
+    "category": "markdown",
+    "language": "javascript",
+    "content": "const total = 8;",
+    "prompt": "Encerrá esta línea exacta en un único bloque de código Markdown con tres acentos graves y la etiqueta javascript. Sin texto adicional. Línea: const total = 8;"
+  },
+  {
+    "id": "new-35",
+    "category": "markdown",
+    "language": "sql",
+    "content": "SELECT 1;",
+    "prompt": "Encerrá esta línea exacta en un único bloque de código Markdown con tres acentos graves y la etiqueta sql. Sin texto adicional. Línea: SELECT 1;"
+  },
+  {
+    "id": "new-36",
+    "category": "markdown",
+    "language": "json",
+    "content": "{\"id\":2}",
+    "prompt": "Encerrá esta línea exacta en un único bloque de código Markdown con tres acentos graves y la etiqueta json. Sin texto adicional. Línea: {\"id\":2}"
+  },
+  {
+    "id": "new-37",
+    "category": "Herramientas",
+    "prompt": "Necesito convertir una frase del alemán al italiano. Selecciona una función entre leer, traducir, recordar, convertir. Escribe exclusivamente el identificador en minúscula.",
+    "expected": "traducir",
+    "kind": "literal"
+  },
+  {
+    "id": "new-38",
+    "category": "Herramientas",
+    "prompt": "Mostrame el contenido de nota.txt. Selecciona una función entre leer, traducir, recordar, convertir. Escribe exclusivamente el identificador en minúscula.",
+    "expected": "leer",
+    "kind": "literal"
+  },
+  {
+    "id": "new-39",
+    "category": "Herramientas",
+    "prompt": "Quiero saber cuánto pesa un envío en libras a partir de su peso en kilos. Selecciona una función entre leer, traducir, recordar, convertir. Escribe exclusivamente el identificador en minúscula.",
+    "expected": "convertir",
+    "kind": "literal"
+  },
+  {
+    "id": "new-40",
+    "category": "Herramientas",
+    "prompt": "Tengo que crear un aviso para el viernes. Selecciona una función entre leer, traducir, recordar, convertir. Escribe exclusivamente el identificador en minúscula.",
+    "expected": "recordar",
+    "kind": "literal"
+  }
+]

@@ -1,0 +1,178 @@
+{
+  "version": "v10",
+  "model": "Duodecim-LFM-350M-WSP-v10.gguf",
+  "parent": "v9",
+  "parent_sha256": "2a64f23486a6b030e98acca8e7bffe8d089671d8aee255fb1b4fdb2cfdc9223f",
+  "sha256": "0a89de7aff49d34f43405602d438a38a47e54d7b4b12bbedb3d389855b6a7f54",
+  "original": "7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4",
+  "bytes": 229312224,
+  "parameters": 354483968,
+  "hypothesis": "Aumentar un 18 % el coeficiente central de cada filtro en los bloques 3 y 4 y restaurar la norma individual. Probar si retener más del token adyacente ayuda a vincular operaciones, nombres y variables.",
+  "recipe": [
+    [
+      "carry",
+      "blk.3.shortconv.conv.weight",
+      1.18,
+      1
+    ],
+    [
+      "carry",
+      "blk.4.shortconv.conv.weight",
+      1.18,
+      1
+    ]
+  ],
+  "touched": [
+    "blk.3.shortconv.conv.weight",
+    "blk.4.shortconv.conv.weight"
+  ],
+  "changed_weights": 9344,
+  "edits": [
+    {
+      "tensor": "token_embd.weight",
+      "offset": 24477184,
+      "row": 26298,
+      "before": 1.728534698486328e-05,
+      "after": 1.5914440155029297e-05,
+      "changed": 254
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 24477394,
+      "row": 26298,
+      "before": 1.3470649719238281e-05,
+      "after": 1.239776611328125e-05,
+      "changed": 254
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 24477604,
+      "row": 26298,
+      "before": 1.8775463104248047e-05,
+      "after": 1.728534698486328e-05,
+      "changed": 252
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 24477814,
+      "row": 26298,
+      "before": -1.341104507446289e-05,
+      "after": -1.233816146850586e-05,
+      "changed": 249
+    },
+    {
+      "tensor": "blk.10.attn_q_norm.weight",
+      "offset": 165540320,
+      "changed": 64,
+      "factor": 0.9
+    },
+    {
+      "tensor": "blk.12.attn_q_norm.weight",
+      "offset": 186840032,
+      "changed": 64,
+      "factor": 0.9
+    },
+    {
+      "tensor": "blk.14.attn_q_norm.weight",
+      "offset": 208139744,
+      "changed": 64,
+      "factor": 0.9
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 5090824,
+      "row": 3219,
+      "before": -1.5616416931152344e-05,
+      "after": -1.7821788787841797e-05,
+      "changed": 247
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 5091034,
+      "row": 3219,
+      "before": -1.4126300811767578e-05,
+      "after": -1.609325408935547e-05,
+      "changed": 251
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 5091244,
+      "row": 3219,
+      "before": -2.0444393157958984e-05,
+      "after": -2.3305416107177734e-05,
+      "changed": 249
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 5091454,
+      "row": 3219,
+      "before": 1.728534698486328e-05,
+      "after": 1.9729137420654297e-05,
+      "changed": 252
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 2863984,
+      "row": 568,
+      "before": 2.008676528930664e-05,
+      "after": 2.3126602172851562e-05,
+      "changed": 252
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 2864194,
+      "row": 568,
+      "before": 1.6748905181884766e-05,
+      "after": 1.9252300262451172e-05,
+      "changed": 251
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 2864404,
+      "row": 568,
+      "before": -2.002716064453125e-05,
+      "after": -2.300739288330078e-05,
+      "changed": 249
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 2864614,
+      "row": 568,
+      "before": -1.9073486328125e-05,
+      "after": -2.193450927734375e-05,
+      "changed": 250
+    },
+    {
+      "tensor": "blk.3.shortconv.conv.weight",
+      "offset": 98270432,
+      "center_factor": 1.18,
+      "changed": 3070,
+      "rms_before": [
+        0.05792020633816719,
+        0.09873761981725693,
+        0.14642101526260376
+      ],
+      "rms_after": [
+        0.054785992950201035,
+        0.10577105730772018,
+        0.14266754686832428
+      ]
+    },
+    {
+      "tensor": "blk.4.shortconv.conv.weight",
+      "offset": 109829344,
+      "center_factor": 1.18,
+      "changed": 3072,
+      "rms_before": [
+        0.041894879192113876,
+        0.09088972210884094,
+        0.154360830783844
+      ],
+      "rms_after": [
+        0.038683898746967316,
+        0.09763257950544357,
+        0.1510460525751114
+      ]
+    }
+  ]
+}
