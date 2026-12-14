@@ -42,3 +42,17 @@ This is an application-level allowlist, not an OS security boundary. A concurren
 ## WSP integration
 
 V1 reportedly reached 40% development accuracy versus 35% in the contemporaneous CLI control, and 50% instruction accuracy vs 25%; server-based confirmation and independent validation remain pending. The Nano Agent is separate from weight modification, and its success must be measured separately. No changes to main, benchmark datasets or model weights.
+
+
+## Browser interface — Chat / Agent
+
+The existing llama.cpp web UI is not modified. This standalone local client uses the same already-running llama-server and the same safe_tools runtime. From the agent worktree, after updating to the latest feat/nano-agent commit:
+
+    py -m unittest discover -s nano_agent -v
+    py .\nano_agent\web.py --model-port 8097 --port 8098
+
+Open http://127.0.0.1:8098 (use 127.0.0.1, not localhost). If the already running llama-server uses 8080 or another port, substitute that number for --model-port. Do not start a second model. If no server is running, use the server command above first.
+
+Chat mode sends ordinary single-turn text. Agent mode makes one schema-constrained request or handles direct arithmetic without inference. File writes must be previewed and explicitly confirmed in the browser. Confirmation uses an expiring single-use token and cannot change the requested path or content. Only the actual tool result is reported as executed. All generated text is displayed as text, never rendered as HTML. No automatic execution, editing, deletion or overwrite. Web server is loopback-only and uses host/origin and CSRF checks. Application-level isolation limitations still apply. No persistent conversation context in v0; the visible history is just a display log. No streaming yet.
+
+Generation metrics are reported from llama-server when available, with wall latency separately. Measure the existing dry-run acceptance benchmark on an idle GPU before claiming >=200 tok/s in Agent mode. The web tests mock the model and exercise the confirmation flow and local HTTP security; no GPU is needed. If local networking is blocked by the execution environment, run from the normal PowerShell terminal.
