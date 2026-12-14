@@ -1,0 +1,26 @@
+{
+  "id": "v10",
+  "sha256": "0a89de7aff49d34f43405602d438a38a47e54d7b4b12bbedb3d389855b6a7f54",
+  "parent": "v9",
+  "dev": 43,
+  "control": "7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4",
+  "cli": "0d48d6e2b2ea7893a3e4b9492155b8458482fd7c490056209116356a4fbe4c2a",
+  "dataset": "a2fe42c778252f66ad34bc4e95fd94a442a4031660cf6d498b1fdce6adb362a2",
+  "ranking": [
+    "v10",
+    "v12",
+    "v9",
+    "v3",
+    "v7",
+    "v8",
+    "v5",
+    "v1",
+    "v6",
+    "v2",
+    "v4",
+    "control",
+    "v11"
+  ],
+  "development_csv_sha256": "42d3e7cd6af8141b4d484556f70e6975c1849be1a098ae4c987de52198c15ffb",
+  "recipes_sha256": "50ee4b25e6b891a873c56f25bca5800de26897affa03b797a3ff83471a3ec981"
+}

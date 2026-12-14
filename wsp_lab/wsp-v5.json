@@ -1,0 +1,175 @@
+{
+  "version": "v5",
+  "model": "Duodecim-LFM-350M-WSP-v5.gguf",
+  "parent": "v3",
+  "parent_sha256": "caf4b2f813ded88ef609b733a99154ed59a2588863d16b323b9b423fa5461fce",
+  "sha256": "4200edceb5ce4a33c15d6f7f415960de3244b93ab023733d8eada287cb69288f",
+  "original": "7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4",
+  "bytes": 229312224,
+  "parameters": 354483968,
+  "hypothesis": "Aumentar 25 % la proyección ascendente de los 13 canales del bloque 14 con contraste numérico superior a dos para comprobar si distinguen mejor los operandos.",
+  "recipe": [
+    [
+      "numeric_ffn",
+      "blk.14.ffn_up.weight",
+      1.25,
+      13
+    ]
+  ],
+  "touched": [
+    "blk.14.ffn_up.weight"
+  ],
+  "changed_weights": 14500,
+  "edits": [
+    {
+      "offset": 24477184,
+      "before": 1.728534698486328e-05,
+      "after": 1.3828277587890625e-05,
+      "changed": 254,
+      "tensor": "token_embd.weight"
+    },
+    {
+      "offset": 24477394,
+      "before": 1.3470649719238281e-05,
+      "after": 1.0788440704345703e-05,
+      "changed": 254,
+      "tensor": "token_embd.weight"
+    },
+    {
+      "offset": 24477604,
+      "before": 1.8775463104248047e-05,
+      "after": 1.5020370483398438e-05,
+      "changed": 252,
+      "tensor": "token_embd.weight"
+    },
+    {
+      "offset": 24477814,
+      "before": -1.341104507446289e-05,
+      "after": -1.0728836059570312e-05,
+      "changed": 249,
+      "tensor": "token_embd.weight"
+    },
+    {
+      "tensor": "blk.10.attn_q_norm.weight",
+      "offset": 165540320,
+      "changed": 64,
+      "factor": 0.9
+    },
+    {
+      "tensor": "blk.12.attn_q_norm.weight",
+      "offset": 186840032,
+      "changed": 64,
+      "factor": 0.9
+    },
+    {
+      "tensor": "blk.14.attn_q_norm.weight",
+      "offset": 208139744,
+      "changed": 64,
+      "factor": 0.9
+    },
+    {
+      "tensor": "blk.14.ffn_up.weight",
+      "index": 2706,
+      "offset": 216657760,
+      "factor": 1.25,
+      "ratio": 9.66191,
+      "changed": 1024
+    },
+    {
+      "tensor": "blk.14.ffn_up.weight",
+      "index": 2964,
+      "offset": 216806368,
+      "factor": 1.25,
+      "ratio": 5.12928,
+      "changed": 1024
+    },
+    {
+      "tensor": "blk.14.ffn_up.weight",
+      "index": 541,
+      "offset": 215410720,
+      "factor": 1.25,
+      "ratio": 3.42358,
+      "changed": 1024
+    },
+    {
+      "tensor": "blk.14.ffn_up.weight",
+      "index": 2874,
+      "offset": 216754528,
+      "factor": 1.25,
+      "ratio": 3.21522,
+      "changed": 1024
+    },
+    {
+      "tensor": "blk.14.ffn_up.weight",
+      "index": 3128,
+      "offset": 216900832,
+      "factor": 1.25,
+      "ratio": 2.96122,
+      "changed": 1024
+    },
+    {
+      "tensor": "blk.14.ffn_up.weight",
+      "index": 1322,
+      "offset": 215860576,
+      "factor": 1.25,
+      "ratio": 2.73077,
+      "changed": 1020
+    },
+    {
+      "tensor": "blk.14.ffn_up.weight",
+      "index": 4395,
+      "offset": 217630624,
+      "factor": 1.25,
+      "ratio": 2.55165,
+      "changed": 1024
+    },
+    {
+      "tensor": "blk.14.ffn_up.weight",
+      "index": 1081,
+      "offset": 215721760,
+      "factor": 1.25,
+      "ratio": 2.54952,
+      "changed": 1015
+    },
+    {
+      "tensor": "blk.14.ffn_up.weight",
+      "index": 2687,
+      "offset": 216646816,
+      "factor": 1.25,
+      "ratio": 2.46647,
+      "changed": 1024
+    },
+    {
+      "tensor": "blk.14.ffn_up.weight",
+      "index": 4418,
+      "offset": 217643872,
+      "factor": 1.25,
+      "ratio": 2.39997,
+      "changed": 1024
+    },
+    {
+      "tensor": "blk.14.ffn_up.weight",
+      "index": 1622,
+      "offset": 216033376,
+      "factor": 1.25,
+      "ratio": 2.14597,
+      "changed": 1024
+    },
+    {
+      "tensor": "blk.14.ffn_up.weight",
+      "index": 3892,
+      "offset": 217340896,
+      "factor": 1.25,
+      "ratio": 2.1202,
+      "changed": 1024
+    },
+    {
+      "tensor": "blk.14.ffn_up.weight",
+      "index": 2798,
+      "offset": 216710752,
+      "factor": 1.25,
+      "ratio": 2.00964,
+      "changed": 1024
+    }
+  ]
+}

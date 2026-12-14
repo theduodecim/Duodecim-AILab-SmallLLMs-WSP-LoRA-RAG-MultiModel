@@ -254,25 +254,43 @@ Experimental objectives:
 
 Targets are experimental and are not guaranteed improvements.
 
-Proposed model:
+### Measured WSP results · 2026-12-14
 
-```text
-Duodecim-LFM-350M-WSP-v1.gguf
-```
+The HTTP evaluator timed out before the first case because this environment denied loopback connections. The paired CUDA runs below use llama-completion b12977, the embedded Jinja template and unchanged lab.score on all 100 dev cases. The CLI control matched 95 historical responses and all 100 prompt token counts. Use the CLI control for weight deltas.
 
-WSP implementation is currently pending.
+| Metric | Historical server | Original CLI | WSP v1 CLI | WSP v2 CLI |
+|---|---:|---:|---:|---:|
+| Strict | 34/100 | 35/100 | **40/100** | 36/100 |
+| Relaxed | 38/100 | 39/100 | 40/100 | 41/100 |
+| Mathematics | 1/30 | 1/30 | 1/30 | 1/30 |
+| Logic | 21/30 | 21/30 | 21/30 | 21/30 |
+| Instructions | 5/20 | 5/20 | **10/20** | 5/20 |
+| Spanish and comprehension | 7/20 | 8/20 | 8/20 | **9/20** |
 
-### Evaluate Future Model Variants
+V1 reduced four Q6_K scales in the shared Markdown fence row. Five JSON object prompts passed, all five array prompts still failed. Requested Markdown fences appeared in 1/3 exploratory probes versus 3/3 for the control. V2 independently reduced late query normalization weights by 10%. It fixed one Spanish choice and left all logic answers unchanged. Neither intervention established improved arithmetic or general reasoning.
+
+| Synthetic CUDA test (t/s, five repeats) | Original rerun | WSP v1 | WSP v2 |
+|---|---:|---:|---:|
+| pp512 | 2998.05 ± 1181.13 | 2915.78 ± 968.41 | 3526.33 ± 41.75 |
+| tg256 | 396.96 ± 60.35 | 387.09 ± 48.07 | 415.40 ± 5.04 |
+
+All files retain 354,483,968 parameters and 229,312,224 bytes (216.41 MiB of tensor data reported by llama-bench). No speedup is inferred. See [experiment log](WSP_PROGRESS.md) for reproduction, limitations and server verification.
 
 ```powershell
-py .\wsp_lab\lab.py run --label wsp-v1 --model ".\models\Duodecim-LFM-350M-WSP-v1.gguf" --split dev
+py wsp_lab/wsp.py inspect
+py wsp_lab/wsp.py v1
+py wsp_lab/wsp.py v2
+py wsp_lab/offline_dev.py --version v1
+py wsp_lab/offline_dev.py --version v2
 ```
 
-After freezing the variant:
+### Session 2 · frozen WSP v10
 
-```powershell
-py .\wsp_lab\lab.py run --label wsp-v1 --model ".\models\Duodecim-LFM-350M-WSP-v1.gguf" --split holdout
-```
+[Interactive evolution dashboard](wsp_lab/evolution.html) · [Results CSV](wsp_lab/evolution.csv) · [Research notes](SESSION2.md) · [Reproduction log](WSP_PROGRESS.md)
+
+Ten additional interventions were tested on development only. The selected model, Duodecim-LFM-350M-WSP-v10.gguf, changed 9,344 effective weights (0.002636%) and retained 354,483,968 parameters. CUDA tg256 averaged 421.79 ± 1.48 tokens/s. V10 scored 43/100 strict versus 35/100 for the matched original and 40/100 for v1. The eight gains over the original were five JSON objects and three Spanish answers. Math stayed at 1/30 and logic at 21/30.
+
+An independent 40-prompt check created after freezing v10 scored 5/40 versus 3/40. Both additional strict passes came from removing Markdown fences around already correct objects. These results support a narrow formatting improvement. They do not establish general reasoning gains. This separate suite has a different task mix from development.
 
 ## 9. Future Local Agent
 
@@ -341,10 +359,10 @@ git pull origin main
 - [X] Original model backup
 - [X] 100 development tests
 - [X] 40 holdout tests
-- [ ] Weight-space architecture analysis
-- [ ] Direct weight modification
-- [ ] Experimental WSP model
-- [ ] Before/after benchmark comparison
+- [X] Weight-space architecture analysis
+- [X] Direct weight modification
+- [X] Experimental WSP model
+- [X] Before/after benchmark comparison
 - [ ] Independent generalization evaluation
 - [ ] Local agent with tools
 - [ ] Alternative inference engine benchmarks

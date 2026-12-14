@@ -1,0 +1,100 @@
+{
+  "version": "v7",
+  "model": "Duodecim-LFM-350M-WSP-v7.gguf",
+  "parent": "v3",
+  "parent_sha256": "caf4b2f813ded88ef609b733a99154ed59a2588863d16b323b9b423fa5461fce",
+  "sha256": "e49c4e6a8a8216456806795f0a4cb11b4c5fc81717d1c1071e861eb82547a201",
+  "original": "7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4",
+  "bytes": 229312224,
+  "parameters": 354483968,
+  "hypothesis": "Aumentar 12 % la ganancia de consulta en los bloques 2, 5 y 8. Una atención inicial más concentrada podría retener operandos y nombres antes de las capas finales.",
+  "recipe": [
+    [
+      "norm",
+      "blk.2.attn_q_norm.weight",
+      1.12
+    ],
+    [
+      "norm",
+      "blk.5.attn_q_norm.weight",
+      1.12
+    ],
+    [
+      "norm",
+      "blk.8.attn_q_norm.weight",
+      1.12
+    ]
+  ],
+  "touched": [
+    "blk.2.attn_q_norm.weight",
+    "blk.5.attn_q_norm.weight",
+    "blk.8.attn_q_norm.weight"
+  ],
+  "changed_weights": 1393,
+  "edits": [
+    {
+      "offset": 24477184,
+      "before": 1.728534698486328e-05,
+      "after": 1.3828277587890625e-05,
+      "changed": 254,
+      "tensor": "token_embd.weight"
+    },
+    {
+      "offset": 24477394,
+      "before": 1.3470649719238281e-05,
+      "after": 1.0788440704345703e-05,
+      "changed": 254,
+      "tensor": "token_embd.weight"
+    },
+    {
+      "offset": 24477604,
+      "before": 1.8775463104248047e-05,
+      "after": 1.5020370483398438e-05,
+      "changed": 252,
+      "tensor": "token_embd.weight"
+    },
+    {
+      "offset": 24477814,
+      "before": -1.341104507446289e-05,
+      "after": -1.0728836059570312e-05,
+      "changed": 249,
+      "tensor": "token_embd.weight"
+    },
+    {
+      "tensor": "blk.10.attn_q_norm.weight",
+      "offset": 165540320,
+      "changed": 64,
+      "factor": 0.9
+    },
+    {
+      "tensor": "blk.12.attn_q_norm.weight",
+      "offset": 186840032,
+      "changed": 64,
+      "factor": 0.9
+    },
+    {
+      "tensor": "blk.14.attn_q_norm.weight",
+      "offset": 208139744,
+      "changed": 64,
+      "factor": 0.9
+    },
+    {
+      "tensor": "blk.2.attn_q_norm.weight",
+      "offset": 82037728,
+      "changed": 64,
+      "factor": 1.12
+    },
+    {
+      "tensor": "blk.5.attn_q_norm.weight",
+      "offset": 113679840,
+      "changed": 64,
+      "factor": 1.12
+    },
+    {
+      "tensor": "blk.8.attn_q_norm.weight",
+      "offset": 145321952,
+      "changed": 64,
+      "factor": 1.12
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "v3": {
+    "parent": "v1",
+    "hypothesis": "Combinar la reducción de cercas Markdown de v1 con la atención tardía más suave de v2 para conservar objetos JSON y reducir la copia de distractores.",
+    "recipe": [
+      [
+        "norm",
+        "blk.10.attn_q_norm.weight",
+        0.9
+      ],
+      [
+        "norm",
+        "blk.12.attn_q_norm.weight",
+        0.9
+      ],
+      [
+        "norm",
+        "blk.14.attn_q_norm.weight",
+        0.9
+      ]
+    ]
+  },
+  "v4": {
+    "parent": "v3",
+    "hypothesis": "Reducir a 8 % la atenuación del delimitador de Markdown para recuperar bloques solicitados sin perder objetos JSON. Se mantiene la atención de v3.",
+    "recipe": [
+      [
+        "row",
+        "```",
+        0.92
+      ]
+    ]
+  },
+  "v5": {
+    "parent": "v3",
+    "hypothesis": "Aumentar 25 % la proyección ascendente de los 13 canales del bloque 14 con contraste numérico superior a dos para comprobar si distinguen mejor los operandos.",
+    "recipe": [
+      [
+        "numeric_ffn",
+        "blk.14.ffn_up.weight",
+        1.25,
+        13
+      ]
+    ]
+  },
+  "v6": {
+    "parent": "v3",
+    "hypothesis": "Ablacionar los mismos 13 canales de v5. Si participan en identificar números, eliminarlos debe cambiar las predicciones aritméticas aunque reforzarlos no haya dado aciertos.",
+    "recipe": [
+      [
+        "numeric_ffn",
+        "blk.14.ffn_up.weight",
+        0,
+        13
+      ]
+    ]
+  },
+  "v7": {
+    "parent": "v3",
+    "hypothesis": "Aumentar 12 % la ganancia de consulta en los bloques 2, 5 y 8. Una atención inicial más concentrada podría retener operandos y nombres antes de las capas finales.",
+    "recipe": [
+      [
+        "norm",
+        "blk.2.attn_q_norm.weight",
+        1.12
+      ],
+      [
+        "norm",
+        "blk.5.attn_q_norm.weight",
+        1.12
+      ],
+      [
+        "norm",
+        "blk.8.attn_q_norm.weight",
+        1.12
+      ]
+    ]
+  },
+  "v8": {
+    "parent": "v3",
+    "hypothesis": "Reforzar 15 % la apertura de listas compactas. Los objetos ya respetan el formato, pero las cinco listas empiezan con texto explicativo. Medir también si se anidan listas incorrectamente.",
+    "recipe": [
+      [
+        "row",
+        "[",
+        1.15
+      ]
+    ]
+  },
+  "v9": {
+    "parent": "v4",
+    "hypothesis": "Reforzar los inicios de objeto con salto de línea y de lista compacta en v4. Se busca conservar el Markdown solicitado sin perder la sintaxis JSON recuperada por v8.",
+    "recipe": [
+      [
+        "row",
+        "{Ċ",
+        1.14
+      ],
+      [
+        "row",
+        "[",
+        1.15
+      ]
+    ]
+  },
+  "v10": {
+    "parent": "v9",
+    "hypothesis": "Aumentar un 18 % el coeficiente central de cada filtro en los bloques 3 y 4 y restaurar la norma individual. Probar si retener más del token adyacente ayuda a vincular operaciones, nombres y variables.",
+    "recipe": [
+      [
+        "carry",
+        "blk.3.shortconv.conv.weight",
+        1.18,
+        1
+      ],
+      [
+        "carry",
+        "blk.4.shortconv.conv.weight",
+        1.18,
+        1
+      ]
+    ]
+  },
+  "v11": {
+    "parent": "v10",
+    "hypothesis": "Reducir 8 % las ganancias de normalización del MLP de los bloques 14 y 15, las de mayor RMS. Probar si el modelo prioriza las opciones del contexto al elegir herramientas y palabras en español.",
+    "recipe": [
+      [
+        "norm",
+        "blk.14.ffn_norm.weight",
+        0.92
+      ],
+      [
+        "norm",
+        "blk.15.ffn_norm.weight",
+        0.92
+      ]
+    ]
+  },
+  "v12": {
+    "parent": "v10",
+    "hypothesis": "Probar una dosis mayor en las convoluciones que recuperaron dos respuestas en español. Cambiar el factor central de 1,18 a 1,35 sobre el original y conservar las normas para verificar si mejora la retención de términos y operandos.",
+    "recipe": [
+      [
+        "carry",
+        "blk.3.shortconv.conv.weight",
+        1.35,
+        1
+      ],
+      [
+        "carry",
+        "blk.4.shortconv.conv.weight",
+        1.35,
+        1
+      ]
+    ]
+  }
+}

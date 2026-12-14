@@ -1,0 +1,96 @@
+{
+  "candidate": "v10",
+  "suite_sha256": "2dfb3ce87ad365ba18879e61d18f2a001e1905cf137605cf193873df9d61cff6",
+  "n": 40,
+  "models": {
+    "control": {
+      "sha256": "7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4",
+      "correct": 3,
+      "by_category": {
+        "Aritmética": {
+          "n": 8,
+          "correct": 0
+        },
+        "Variables": {
+          "n": 6,
+          "correct": 0
+        },
+        "JSON": {
+          "n": 6,
+          "correct": 0
+        },
+        "Español": {
+          "n": 6,
+          "correct": 1
+        },
+        "Lógica": {
+          "n": 6,
+          "correct": 1
+        },
+        "markdown": {
+          "n": 4,
+          "correct": 1
+        },
+        "Herramientas": {
+          "n": 4,
+          "correct": 0
+        }
+      },
+      "passed": [
+        "new-26",
+        "new-32",
+        "new-34"
+      ],
+      "truncated": 0,
+      "truncated_ids": []
+    },
+    "v10": {
+      "sha256": "0a89de7aff49d34f43405602d438a38a47e54d7b4b12bbedb3d389855b6a7f54",
+      "correct": 5,
+      "by_category": {
+        "Aritmética": {
+          "n": 8,
+          "correct": 0
+        },
+        "Variables": {
+          "n": 6,
+          "correct": 0
+        },
+        "JSON": {
+          "n": 6,
+          "correct": 2
+        },
+        "Español": {
+          "n": 6,
+          "correct": 1
+        },
+        "Lógica": {
+          "n": 6,
+          "correct": 1
+        },
+        "markdown": {
+          "n": 4,
+          "correct": 1
+        },
+        "Herramientas": {
+          "n": 4,
+          "correct": 0
+        }
+      },
+      "passed": [
+        "new-15",
+        "new-17",
+        "new-26",
+        "new-32",
+        "new-34"
+      ],
+      "truncated": 0,
+      "truncated_ids": []
+    }
+  },
+  "won": [
+    "new-15",
+    "new-17"
+  ],
+  "lost": []
+}

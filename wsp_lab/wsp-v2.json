@@ -1,0 +1,32 @@
+{
+  "original": "7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4",
+  "model": "Duodecim-LFM-350M-WSP-v2.gguf",
+  "sha256": "c64c777c871d54b91ff652b3baaed066c5f7d1dfd485af0405727f0d511b24fa",
+  "bytes": 229312224,
+  "scale_factor": 0.9,
+  "dtype": "F32",
+  "edits": [
+    {
+      "tensor": "blk.10.attn_q_norm.weight",
+      "offset": 165540320,
+      "changed": 64,
+      "rms_before": 1.6836389342132854,
+      "rms_after": 1.5152750413096845
+    },
+    {
+      "tensor": "blk.12.attn_q_norm.weight",
+      "offset": 186840032,
+      "changed": 64,
+      "rms_before": 1.6082605702458637,
+      "rms_after": 1.447434511151676
+    },
+    {
+      "tensor": "blk.14.attn_q_norm.weight",
+      "offset": 208139744,
+      "changed": 64,
+      "rms_before": 1.5994849736133303,
+      "rms_after": 1.4395364753069257
+    }
+  ],
+  "changed_weights": 192
+}
