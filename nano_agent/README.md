@@ -80,3 +80,6 @@ Restart only web.py after updating, keep llama-server running. In Agent mode try
     Crea un PDF educativo llamado ia.pdf titulado Introducción a la IA, con dos secciones, un concepto clave, una tabla de dos columnas y un consejo.
 
 Confirm the preview. The PDF is in agent_workspace. If a model output is invalid, no file is created. The model's facts and formatting may still be wrong. All content is escaped; no external resources. Existing PDFs cannot be overwritten. Creation uses one inference and CPU rendering; 200 tok/s is a target, not a verified PDF-mode benchmark. This initial version is for short documents, not arbitrary-length reports.
+
+### Assisted PDF routing
+Direct affirmative PDF requests use a narrow application router. The model receives a title/content schema, while the application sets a simple relative filename and style. No additional inference. The UI labels assisted PDF routing; the raw model benchmark bypasses it. This improves tool usability, not model intelligence. Existing path validation and confirmation remain mandatory. Invalid model output is rejected.

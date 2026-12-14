@@ -70,10 +70,13 @@ class Runtime:
         action, metrics = self.agent_call(self.port, prompt)
         tool = validate(action)
         if tool in WRITE_TOOLS:
-            if tool == "create_pdf":
-                self.workspace.pdf_path(action["path"])
-            else:
-                self.workspace.path(action["path"], file_only=tool == "create_file")
+            try:
+                if tool == "create_pdf":
+                    self.workspace.pdf_path(action["path"])
+                else:
+                    self.workspace.path(action["path"], file_only=tool == "create_file")
+            except (ValueError, OSError) as exc:
+                raise ValueError(f"{exc}. Herramienta: {tool}; ruta propuesta: {ascii(action['path'][:180])}") from exc
             self.pending = {"id": secrets.token_urlsafe(24), "action": action,
                             "expires": time.monotonic() + TTL}
             return {"status": "pending", "id": self.pending["id"], "action": action,

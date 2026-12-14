@@ -44,12 +44,38 @@ def strict_load(raw):
     return json.loads(raw, object_pairs_hook=pairs,
                       parse_constant=lambda x: (_ for _ in ()).throw(ValueError(x)))
 
-def call_model(port, prompt):
-    payload = {"messages": [{"role": "system", "content": SYSTEM},
+
+PDF_SYSTEM = """Redacta el documento solicitado en español, salvo otro idioma pedido.
+Devuelve JSON con title y content. Usa contenido real basado en la petición, sin inventar datos de la clase.
+En content: # sección, ## subtítulo, !key concepto, !tip consejo, !warn aviso, !flow A > B, !metric indicador, - lista, | A | B | y filas de tabla, código entre ~~~. No HTML ni emojis. Completa el documento antes de terminar."""
+PDF_CONTENT_SCHEMA = {"type":"object","properties":{"title":{"type":"string"},"content":{"type":"string"}},"required":["title","content"],"additionalProperties":False}
+
+def pdf_intent(prompt):
+    """Conservative routing for affirmative, direct PDF creation requests.
+    Paths are selected by application code, never by the content model.
+    """
+    if not re.match(r"^\s*(?:por favor[ ,]+)?(?:crea(?:me)?|genera(?:me)?|prepara(?:me)?|haz(?:me)?|elabora(?:me)?|redacta(?:me)?|hac[eé](?:me)?|arm[aá](?:me)?)\b[^\n.!?]{0,70}\bpdf\b", prompt, re.I):
+        return None
+    names = re.findall(r"""[^\s"'<>|,;!?()\[\]]+\.pdf\b""", prompt, re.I)
+    if len(set(names)) > 1:
+        raise ValueError("Solicita un solo PDF por turno")
+    path = names[0] if names else "documento_" + time.strftime("%Y%m%d_%H%M%S") + ".pdf"
+    if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,75}\.pdf", path, re.I):
+        raise ValueError("Usa un nombre de PDF simple, sin carpetas ni rutas absolutas")
+    style = "educativo"
+    if re.search(r"\b(?:estilo|pdf)\s+(?:t[eé]cnico)\b", prompt, re.I):
+        style = "tecnico"
+    elif re.search(r"\b(?:estilo|pdf)\s+ejecutivo\b", prompt, re.I):
+        style = "ejecutivo"
+    return path, style
+
+def call_model(port, prompt, *, route=True):
+    pdf = pdf_intent(prompt) if route else None
+    payload = {"messages": [{"role": "system", "content": PDF_SYSTEM if pdf else SYSTEM},
                             {"role": "user", "content": prompt}],
-               "temperature": 0, "seed": 42, "max_tokens": 1100, "stream": False,
+               "temperature": 0, "seed": 42, "max_tokens": 1100 if pdf else 768, "stream": False,
                "cache_prompt": True,
-               "response_format": {"type": "json_schema", "schema": SCHEMA}}
+               "response_format": {"type": "json_schema", "schema": PDF_CONTENT_SCHEMA if pdf else SCHEMA}}
     req = urllib.request.Request(f"http://127.0.0.1:{port}/v1/chat/completions",
                                 data=json.dumps(payload).encode("utf-8"),
                                 headers={"Content-Type": "application/json"})
@@ -62,6 +88,10 @@ def call_model(port, prompt):
     raw = choice["message"]["content"]
     try:
         action = strict_load(raw)
+        if pdf:
+            if type(action) is not dict or set(action) != {"title","content"}:
+                raise ValueError("El modelo no entregó título y contenido del PDF")
+            action = {"tool":"create_pdf","path":pdf[0],"style":pdf[1],**action}
         validate(action)
     except (ValueError, TypeError) as exc:
         raise ValueError(f"{exc}. JSON del modelo (no ejecutado): {ascii(str(raw)[:350])}") from exc
@@ -69,7 +99,8 @@ def call_model(port, prompt):
     metrics = {"tps": timings.get("predicted_per_second"),
                "tokens": timings.get("predicted_n", data.get("usage", {}).get("completion_tokens")),
                "generation_ms": timings.get("predicted_ms"),
-               "wall_ms": (time.perf_counter() - start) * 1000}
+               "wall_ms": (time.perf_counter() - start) * 1000,
+               "routing": "pdf_explicit" if pdf else "model"}
     return action, metrics
 
 def display(value):
@@ -96,7 +127,7 @@ def benchmark(port):
     long_speeds = []
     for prompt, expected in cases:
         try:
-            action, m = call_model(port, prompt)
+            action, m = call_model(port, prompt, route=False)
             ok = all(action.get(k) == v for k, v in expected.items())
             if expected["tool"] == "calculate":
                 ok = ok and calculate(action["expression"]) == 130

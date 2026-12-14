@@ -24,7 +24,7 @@ function add(text, kind, metrics){
     const speed = typeof metrics.tps === "number" ? metrics.tps.toFixed(2) + " tok/s" : "sin medición de generación";
     const count = metrics.tokens == null ? "" : metrics.tokens + " tokens · ";
     const elapsed = typeof metrics.wall_ms === "number" ? " · " + (metrics.wall_ms/1000).toFixed(2) + " s total" : "";
-    meta.textContent = count + speed + elapsed;
+    meta.textContent = count + speed + elapsed + (metrics.routing === 'pdf_explicit' ? ' · PDF: ruta asistida' : '');
     card.appendChild(meta);
   }
   $("messages").appendChild(card);
