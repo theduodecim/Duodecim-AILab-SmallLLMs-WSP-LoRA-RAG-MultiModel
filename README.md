@@ -1,3 +1,371 @@
+ @'
+
+# Small Models with Weight-Space Programming
+
+Experimental research project focused on improving small language models through Weight-Space Programming (WSP), without increasing their parameter count.
+
+## Objectives
+
+- Run local models at 200+ tokens per second.
+- Improve intrinsic reasoning through direct weight modifications.
+- Preserve model architecture and parameter count.
+- Evaluate improvements through reproducible benchmarks.
+- Develop a lightweight local agent with filesystem access and tools.
+- Avoid external inference APIs.
+
+## Hardware
+
+| Component        | Specification      |
+| ---------------- | ------------------ |
+| GPU              | NVIDIA GTX 1660 Ti |
+| VRAM             | 6 GB               |
+| Architecture     | Turing SM 7.5      |
+| Memory bandwidth | 288 GB/s           |
+| NVIDIA Driver    | 621.24             |
+| CUDA             | 13.5               |
+| OS               | Windows            |
+| Python           | 3.14.7             |
+| Inference Engine | llama.cpp b12977   |
+
+## 1. Environment Verification
+
+```powershell
+ollama --version
+nvidia-smi
+py --version
+Get-Command llama-cli, llama-bench -ErrorAction SilentlyContinue
+```
+
+Ollama is optional and is not required for this experiment.
+
+## 2. Install llama.cpp with CUDA
+
+Download the same build used in the original benchmark:
+
+```powershell
+$release = Invoke-RestMethod "https://api.github.com/repos/ggml-org/llama.cpp/releases/tags/b12977"
+
+New-Item -ItemType Directory -Force -Path ".\engines\llama.cpp" | Out-Null
+
+$assets = $release.assets | Where-Object {
+    $_.name -like "*win-cuda-13.5-x64.zip"
+}
+
+foreach ($asset in $assets) {
+    curl.exe -L --fail --progress-bar $asset.browser_download_url -o $asset.name
+
+    if ($LASTEXITCODE -ne 0) {
+        throw "Download failed"
+    }
+
+    Expand-Archive -Path $asset.name -DestinationPath ".\engines\llama.cpp" -Force
+    Remove-Item $asset.name
+}
+```
+
+### Verify GPU detection
+
+```powershell
+.\engines\llama.cpp\llama-cli.exe --list-devices
+```
+
+Verified output:
+
+```text
+CUDA0: NVIDIA GeForce GTX 1660 Ti (6143 MiB, 5134 MiB free)
+```
+
+## 3. Download the Original Model
+
+Model: Liquid AI LFM2.5 350M Q4_K_M.
+
+```powershell
+New-Item -ItemType Directory -Force -Path ".\models" | Out-Null
+
+curl.exe -L --fail -C - --progress-bar "https://huggingface.co/LiquidAI/LFM2.5-350M-GGUF/resolve/main/LFM2.5-350M-Q4_K_M.gguf" -o ".\models\LFM2.5-350M-Q4_K_M.gguf"
+```
+
+| Property     | Value      |
+| ------------ | ---------- |
+| Parameters   | 354.48M    |
+| Quantization | Q4_K_M     |
+| Model size   | 216.41 MiB |
+| Format       | GGUF       |
+
+## 4. Performance Benchmark
+
+```powershell
+.\engines\llama.cpp\llama-bench.exe -m ".\models\LFM2.5-350M-Q4_K_M.gguf" -ngl 99 -fa on -p 512 -n 256 -r 5
+```
+
+### Verified Results
+
+| Test                    | Tokens/s | Standard deviation |
+| ----------------------- | -------: | -----------------: |
+| Prompt processing pp512 |  3109.77 |             957.33 |
+| Text generation tg256   |   377.72 |              49.48 |
+
+The initial generation target of 200 tokens/s was exceeded by 88.86%.
+
+### Potential Engine Optimizations
+
+llama.cpp reported suboptimal performance because the GTX 1660 Ti lacks Tensor Cores.
+
+Suggested compilation parameters:
+
+```text
+-DCMAKE_CUDA_ARCHITECTURES="61-virtual;80-virtual"
+-DGGML_CUDA_FORCE_MMQ=ON
+```
+
+These require a compatible CUDA 12 build.
+
+Future experiments:
+
+- CUDA 12.4.
+- Custom CUDA MMQ compilation.
+- Vulkan backend.
+- Alternative inference engines.
+- Alternative quantizations.
+
+These optimizations have not yet been benchmarked.
+
+## 5. Interactive Chat
+
+```powershell
+.\engines\llama.cpp\llama-cli.exe -m ".\models\LFM2.5-350M-Q4_K_M.gguf" -ngl 99 -fa on -c 2048
+```
+
+Chat commands:
+
+```text
+/clear
+/exit
+```
+
+Observed generation speeds ranged from zero tokens for empty responses to 320.9 tokens/s.
+
+A longer Spanish response achieved 276.1 tokens/s.
+
+### Observed Limitations
+
+- Incorrect elementary arithmetic.
+- Poor multi-step reasoning.
+- Hallucinated factual information.
+- Inconsistent instruction following.
+- Limited structured output capabilities.
+- No filesystem access through the current chat interface.
+- No command execution tools through the current chat interface.
+
+Filesystem access requires an external agent runtime and validated tools. Weight modifications alone cannot provide this capability.
+
+## 6. Automated Evaluation Laboratory
+
+The laboratory uses Python standard-library modules and llama.cpp.
+
+No additional Python packages are required for the current evaluator.
+
+### Smoke Test
+
+```powershell
+py .\wsp_lab\lab.py run --limit 5 --label smoke
+```
+
+Verified results:
+
+| Metric                    |     Result |
+| ------------------------- | ---------: |
+| Tests                     |          5 |
+| Correct                   |          0 |
+| Technical errors          |          0 |
+| Median generation speed   | 171.23 t/s |
+| Weighted generation speed | 282.33 t/s |
+
+### Development Benchmark
+
+```powershell
+py .\wsp_lab\lab.py run --label baseline --split dev
+```
+
+### Holdout Benchmark
+
+```powershell
+py .\wsp_lab\lab.py run --label baseline --split holdout
+```
+
+### Open Latest HTML Report
+
+```powershell
+$latest = Get-ChildItem ".\benchmarks" -Directory | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+
+Start-Process (Join-Path $latest.FullName "report.html")
+```
+
+## 7. Baseline V0 Results
+
+Recorded on December 14, 2026.
+
+| Capability                | Development | Holdout | Combined |
+| ------------------------- | ----------: | ------: | -------: |
+| Mathematics               |        1/30 |    0/12 |     1/42 |
+| Logic                     |       21/30 |    7/12 |    28/42 |
+| Instructions              |        5/20 |     2/8 |     7/28 |
+| Spanish and comprehension |        7/20 |     1/8 |     8/28 |
+| Total                     |      34/100 |   10/40 |   44/140 |
+| Strict accuracy           |         34% |     25% |   31.43% |
+| Relaxed accuracy          |         38% |     30% |   35.71% |
+
+### Performance Metrics
+
+| Metric                    | Development |    Holdout |
+| ------------------------- | ----------: | ---------: |
+| Median generation speed   |  199.54 t/s | 179.71 t/s |
+| Weighted generation speed |  260.81 t/s | 299.41 t/s |
+| Median wall latency       |    92.09 ms |   84.47 ms |
+| Technical errors          |           0 |          0 |
+
+Synthetic benchmarks and short-answer generation measurements are not directly equivalent.
+
+The holdout dataset is publicly accessible. A new independent evaluation dataset should be used after freezing the final experimental model.
+
+## 8. Weight-Space Programming
+
+Experimental objectives:
+
+- Improve intrinsic model capabilities.
+- Modify weights directly.
+- Avoid gradient descent, LoRA and traditional training.
+- Preserve the original checkpoint.
+- Maintain the same architecture and parameter count.
+- Produce reproducible weight modification scripts.
+- Evaluate against unchanged benchmarks.
+- Avoid hardcoded answers and benchmark contamination.
+
+### Experimental Targets
+
+| Metric                     | Baseline V0 |               Target V1 |
+| -------------------------- | ----------: | ----------------------: |
+| Development accuracy       |         34% |                     50% |
+| Holdout accuracy           |         25% |                     40% |
+| Development mathematics    |       3.33% |                     20% |
+| Synthetic generation speed |  377.72 t/s |                200+ t/s |
+| Parameters                 |     354.48M |                 354.48M |
+| Model size                 |  216.41 MiB | Approximately unchanged |
+
+Targets are experimental and are not guaranteed improvements.
+
+Proposed model:
+
+```text
+Duodecim-LFM-350M-WSP-v1.gguf
+```
+
+WSP implementation is currently pending.
+
+### Evaluate Future Model Variants
+
+```powershell
+py .\wsp_lab\lab.py run --label wsp-v1 --model ".\models\Duodecim-LFM-350M-WSP-v1.gguf" --split dev
+```
+
+After freezing the variant:
+
+```powershell
+py .\wsp_lab\lab.py run --label wsp-v1 --model ".\models\Duodecim-LFM-350M-WSP-v1.gguf" --split holdout
+```
+
+## 9. Future Local Agent
+
+Planned capabilities:
+
+- File listing.
+- File reading.
+- File creation.
+- File editing.
+- Mathematical calculation.
+- Local search.
+- Structured tool calling.
+- Authorized command execution.
+- Workspace isolation.
+- Persistent memory.
+
+Agent-assisted performance will be evaluated separately from intrinsic model intelligence.
+
+## 10. Project Structure
+
+```text
+small_llm_test/
+  engines/
+    llama.cpp/
+  models/
+  backups/
+  benchmarks/
+  wsp_lab/
+    lab.py
+    dev.json
+    holdout.json
+    README.md
+  .gitignore
+  LICENSE
+  README.md
+```
+
+Model weights, engine binaries, backups and generated benchmark outputs remain local and are excluded from Git.
+
+## 11. Git Synchronization
+
+Initialize an existing local project directory:
+
+```powershell
+git init
+git remote add origin https://github.com/theduodecim/testing_small_models_with_Weight-Space-Programming.git
+git fetch origin
+git switch -c main --track origin/main
+```
+
+Update an already synchronized repository:
+
+```powershell
+git pull origin main
+```
+
+## 12. Roadmap
+
+- [X] NVIDIA GPU verification
+- [X] llama.cpp CUDA installation
+- [X] Original GGUF download
+- [X] 200+ tokens/s synthetic benchmark
+- [X] Interactive chat
+- [X] GitHub repository
+- [X] Automated evaluation laboratory
+- [X] Original model backup
+- [X] 100 development tests
+- [X] 40 holdout tests
+- [ ] Weight-space architecture analysis
+- [ ] Direct weight modification
+- [ ] Experimental WSP model
+- [ ] Before/after benchmark comparison
+- [ ] Independent generalization evaluation
+- [ ] Local agent with tools
+- [ ] Alternative inference engine benchmarks
+
+## References
+
+- https://github.com/ggml-org/llama.cpp
+- https://huggingface.co/LiquidAI/LFM2.5-350M-GGUF
+- https://huggingface.co/LiquidAI/LFM2.5-350M
+
+## Author
+
+Juan Sebastian Cabrera - DuodecimStudio
+
+Experimental local AI research project.
+'@ | Set-Content -Path ".\README.md" -Encoding UTF8
+
+git add README.md
+git commit -m "docs: document installation, verified benchmarks and WSP roadmap"
+git push origin ma
+
 # Testing Small Models with Weight-Space Programming
 
 Laboratorio de evaluación local para LFM2.5 350M y futuras variantes WSP. No contiene pesos ni motores; reutiliza los archivos locales existentes.
