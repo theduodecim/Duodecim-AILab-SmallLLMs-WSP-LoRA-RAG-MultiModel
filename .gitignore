@@ -1,0 +1,11 @@
+/engines/
+/models/
+/backups/
+/benchmarks/
+*.gguf
+*.safetensors
+*.zip
+__pycache__/
+*.py[cod]
+.venv/
+.env

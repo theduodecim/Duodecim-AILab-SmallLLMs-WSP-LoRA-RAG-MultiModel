@@ -1,0 +1,742 @@
+[
+  {
+    "id": "dev-math-01",
+    "category": "math",
+    "prompt": "Tenés 100 pesos, gastás el 10% del saldo inicial y recibís 30 pesos. ¿Saldo final en pesos? Responde solo con el número entero, sin explicación.",
+    "expected": "120",
+    "kind": "integer"
+  },
+  {
+    "id": "dev-math-02",
+    "category": "math",
+    "prompt": "Calcula 8 + 3 * 3. Responde solo con el número entero, sin explicación.",
+    "expected": "17",
+    "kind": "integer"
+  },
+  {
+    "id": "dev-math-03",
+    "category": "math",
+    "prompt": "Hay 9 cajas con 4 piezas cada una. Se retiran 5 piezas. ¿Cuántas quedan? Responde solo con el número entero, sin explicación.",
+    "expected": "31",
+    "kind": "integer"
+  },
+  {
+    "id": "dev-math-04",
+    "category": "math",
+    "prompt": "Un precio de 130 pesos aumenta el 10%. ¿Precio final en pesos? Responde solo con el número entero, sin explicación.",
+    "expected": "143",
+    "kind": "integer"
+  },
+  {
+    "id": "dev-math-05",
+    "category": "math",
+    "prompt": "Calcula (11 + 6) * 4 - 3. Responde solo con el número entero, sin explicación.",
+    "expected": "65",
+    "kind": "integer"
+  },
+  {
+    "id": "dev-math-06",
+    "category": "math",
+    "prompt": "Se reparten 84 fichas en 7 grupos iguales. Luego cada grupo recibe 3 fichas más. ¿Cuántas fichas tiene cada grupo? Responde solo con el número entero, sin explicación.",
+    "expected": "15",
+    "kind": "integer"
+  },
+  {
+    "id": "dev-math-07",
+    "category": "math",
+    "prompt": "Tenés 160 pesos, gastás el 20% del saldo inicial y recibís 60 pesos. ¿Saldo final en pesos? Responde solo con el número entero, sin explicación.",
+    "expected": "188",
+    "kind": "integer"
+  },
+  {
+    "id": "dev-math-08",
+    "category": "math",
+    "prompt": "Calcula 14 + 9 * 3. Responde solo con el número entero, sin explicación.",
+    "expected": "41",
+    "kind": "integer"
+  },
+  {
+    "id": "dev-math-09",
+    "category": "math",
+    "prompt": "Hay 15 cajas con 2 piezas cada una. Se retiran 5 piezas. ¿Cuántas quedan? Responde solo con el número entero, sin explicación.",
+    "expected": "25",
+    "kind": "integer"
+  },
+  {
+    "id": "dev-math-10",
+    "category": "math",
+    "prompt": "Un precio de 190 pesos aumenta el 20%. ¿Precio final en pesos? Responde solo con el número entero, sin explicación.",
+    "expected": "228",
+    "kind": "integer"
+  },
+  {
+    "id": "dev-math-11",
+    "category": "math",
+    "prompt": "Calcula (17 + 4) * 4 - 3. Responde solo con el número entero, sin explicación.",
+    "expected": "81",
+    "kind": "integer"
+  },
+  {
+    "id": "dev-math-12",
+    "category": "math",
+    "prompt": "Se reparten 90 fichas en 5 grupos iguales. Luego cada grupo recibe 3 fichas más. ¿Cuántas fichas tiene cada grupo? Responde solo con el número entero, sin explicación.",
+    "expected": "21",
+    "kind": "integer"
+  },
+  {
+    "id": "dev-math-13",
+    "category": "math",
+    "prompt": "Tenés 220 pesos, gastás el 30% del saldo inicial y recibís 45 pesos. ¿Saldo final en pesos? Responde solo con el número entero, sin explicación.",
+    "expected": "199",
+    "kind": "integer"
+  },
+  {
+    "id": "dev-math-14",
+    "category": "math",
+    "prompt": "Calcula 20 + 7 * 3. Responde solo con el número entero, sin explicación.",
+    "expected": "41",
+    "kind": "integer"
+  },
+  {
+    "id": "dev-math-15",
+    "category": "math",
+    "prompt": "Hay 21 cajas con 8 piezas cada una. Se retiran 5 piezas. ¿Cuántas quedan? Responde solo con el número entero, sin explicación.",
+    "expected": "163",
+    "kind": "integer"
+  },
+  {
+    "id": "dev-math-16",
+    "category": "math",
+    "prompt": "Un precio de 120 pesos aumenta el 30%. ¿Precio final en pesos? Responde solo con el número entero, sin explicación.",
+    "expected": "156",
+    "kind": "integer"
+  },
+  {
+    "id": "dev-math-17",
+    "category": "math",
+    "prompt": "Calcula (23 + 2) * 4 - 3. Responde solo con el número entero, sin explicación.",
+    "expected": "97",
+    "kind": "integer"
+  },
+  {
+    "id": "dev-math-18",
+    "category": "math",
+    "prompt": "Se reparten 72 fichas en 3 grupos iguales. Luego cada grupo recibe 3 fichas más. ¿Cuántas fichas tiene cada grupo? Responde solo con el número entero, sin explicación.",
+    "expected": "27",
+    "kind": "integer"
+  },
+  {
+    "id": "dev-math-19",
+    "category": "math",
+    "prompt": "Tenés 150 pesos, gastás el 40% del saldo inicial y recibís 30 pesos. ¿Saldo final en pesos? Responde solo con el número entero, sin explicación.",
+    "expected": "120",
+    "kind": "integer"
+  },
+  {
+    "id": "dev-math-20",
+    "category": "math",
+    "prompt": "Calcula 7 + 5 * 3. Responde solo con el número entero, sin explicación.",
+    "expected": "22",
+    "kind": "integer"
+  },
+  {
+    "id": "dev-math-21",
+    "category": "math",
+    "prompt": "Hay 8 cajas con 6 piezas cada una. Se retiran 5 piezas. ¿Cuántas quedan? Responde solo con el número entero, sin explicación.",
+    "expected": "43",
+    "kind": "integer"
+  },
+  {
+    "id": "dev-math-22",
+    "category": "math",
+    "prompt": "Un precio de 180 pesos aumenta el 40%. ¿Precio final en pesos? Responde solo con el número entero, sin explicación.",
+    "expected": "252",
+    "kind": "integer"
+  },
+  {
+    "id": "dev-math-23",
+    "category": "math",
+    "prompt": "Calcula (10 + 8) * 4 - 3. Responde solo con el número entero, sin explicación.",
+    "expected": "69",
+    "kind": "integer"
+  },
+  {
+    "id": "dev-math-24",
+    "category": "math",
+    "prompt": "Se reparten 99 fichas en 9 grupos iguales. Luego cada grupo recibe 3 fichas más. ¿Cuántas fichas tiene cada grupo? Responde solo con el número entero, sin explicación.",
+    "expected": "14",
+    "kind": "integer"
+  },
+  {
+    "id": "dev-math-25",
+    "category": "math",
+    "prompt": "Tenés 210 pesos, gastás el 50% del saldo inicial y recibís 60 pesos. ¿Saldo final en pesos? Responde solo con el número entero, sin explicación.",
+    "expected": "165",
+    "kind": "integer"
+  },
+  {
+    "id": "dev-math-26",
+    "category": "math",
+    "prompt": "Calcula 13 + 3 * 3. Responde solo con el número entero, sin explicación.",
+    "expected": "22",
+    "kind": "integer"
+  },
+  {
+    "id": "dev-math-27",
+    "category": "math",
+    "prompt": "Hay 14 cajas con 4 piezas cada una. Se retiran 5 piezas. ¿Cuántas quedan? Responde solo con el número entero, sin explicación.",
+    "expected": "51",
+    "kind": "integer"
+  },
+  {
+    "id": "dev-math-28",
+    "category": "math",
+    "prompt": "Un precio de 110 pesos aumenta el 50%. ¿Precio final en pesos? Responde solo con el número entero, sin explicación.",
+    "expected": "165",
+    "kind": "integer"
+  },
+  {
+    "id": "dev-math-29",
+    "category": "math",
+    "prompt": "Calcula (16 + 6) * 4 - 3. Responde solo con el número entero, sin explicación.",
+    "expected": "85",
+    "kind": "integer"
+  },
+  {
+    "id": "dev-math-30",
+    "category": "math",
+    "prompt": "Se reparten 119 fichas en 7 grupos iguales. Luego cada grupo recibe 3 fichas más. ¿Cuántas fichas tiene cada grupo? Responde solo con el número entero, sin explicación.",
+    "expected": "20",
+    "kind": "integer"
+  },
+  {
+    "id": "dev-logic-01",
+    "category": "logic",
+    "prompt": "Ana es más alta/o que Diego. Diego es más alta/o que Gina. ¿Quién es la persona más baja? Escribe solo la respuesta, sin punto final.",
+    "expected": "Gina",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-logic-02",
+    "category": "logic",
+    "prompt": "Todos los objetos del grupo Z son rojos. El objeto 3 pertenece al grupo Z. ¿Es rojo? Responde sí o no. Escribe solo la respuesta, sin punto final.",
+    "expected": "sí",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-logic-03",
+    "category": "logic",
+    "prompt": "Carla tiene la llave. Se la entrega a Fabián, y Fabián se la entrega a Inés. ¿Quién tiene ahora la llave? Escribe solo la respuesta, sin punto final.",
+    "expected": "Inés",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-logic-04",
+    "category": "logic",
+    "prompt": "Una alarma suena solo si hay electricidad. No hay electricidad. ¿Puede sonar la alarma? Responde sí o no. Código del escenario: 3. Escribe solo la respuesta, sin punto final.",
+    "expected": "no",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-logic-05",
+    "category": "logic",
+    "prompt": "Elena llega antes que Hugo. Lara llega después de Hugo. ¿Quién llega primero? Escribe solo la respuesta, sin punto final.",
+    "expected": "Elena",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-logic-06",
+    "category": "logic",
+    "prompt": "Completa la secuencia de enteros: 7, 10, 13, 16, __. Cada paso suma 3. Escribe solo la respuesta, sin punto final.",
+    "expected": "19",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-logic-07",
+    "category": "logic",
+    "prompt": "Gina es más alta/o que Jorge. Jorge es más alta/o que Nora. ¿Quién es la persona más baja? Escribe solo la respuesta, sin punto final.",
+    "expected": "Nora",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-logic-08",
+    "category": "logic",
+    "prompt": "Todos los objetos del grupo Z son rojos. El objeto 9 pertenece al grupo Z. ¿Es rojo? Responde sí o no. Escribe solo la respuesta, sin punto final.",
+    "expected": "sí",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-logic-09",
+    "category": "logic",
+    "prompt": "Inés tiene la llave. Se la entrega a Mateo, y Mateo se la entrega a Paula. ¿Quién tiene ahora la llave? Escribe solo la respuesta, sin punto final.",
+    "expected": "Paula",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-logic-10",
+    "category": "logic",
+    "prompt": "Una alarma suena solo si hay electricidad. No hay electricidad. ¿Puede sonar la alarma? Responde sí o no. Código del escenario: 9. Escribe solo la respuesta, sin punto final.",
+    "expected": "no",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-logic-11",
+    "category": "logic",
+    "prompt": "Lara llega antes que Óscar. Sofía llega después de Óscar. ¿Quién llega primero? Escribe solo la respuesta, sin punto final.",
+    "expected": "Lara",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-logic-12",
+    "category": "logic",
+    "prompt": "Completa la secuencia de enteros: 4, 7, 10, 13, __. Cada paso suma 3. Escribe solo la respuesta, sin punto final.",
+    "expected": "16",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-logic-13",
+    "category": "logic",
+    "prompt": "Nora es más alta/o que Rita. Rita es más alta/o que Vera. ¿Quién es la persona más baja? Escribe solo la respuesta, sin punto final.",
+    "expected": "Vera",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-logic-14",
+    "category": "logic",
+    "prompt": "Todos los objetos del grupo Z son rojos. El objeto 6 pertenece al grupo Z. ¿Es rojo? Responde sí o no. Escribe solo la respuesta, sin punto final.",
+    "expected": "sí",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-logic-15",
+    "category": "logic",
+    "prompt": "Paula tiene la llave. Se la entrega a Tomás, y Tomás se la entrega a Ana. ¿Quién tiene ahora la llave? Escribe solo la respuesta, sin punto final.",
+    "expected": "Ana",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-logic-16",
+    "category": "logic",
+    "prompt": "Una alarma suena solo si hay electricidad. No hay electricidad. ¿Puede sonar la alarma? Responde sí o no. Código del escenario: 15. Escribe solo la respuesta, sin punto final.",
+    "expected": "no",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-logic-17",
+    "category": "logic",
+    "prompt": "Sofía llega antes que Yago. Carla llega después de Yago. ¿Quién llega primero? Escribe solo la respuesta, sin punto final.",
+    "expected": "Sofía",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-logic-18",
+    "category": "logic",
+    "prompt": "Completa la secuencia de enteros: 10, 13, 16, 19, __. Cada paso suma 3. Escribe solo la respuesta, sin punto final.",
+    "expected": "22",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-logic-19",
+    "category": "logic",
+    "prompt": "Vera es más alta/o que Bruno. Bruno es más alta/o que Elena. ¿Quién es la persona más baja? Escribe solo la respuesta, sin punto final.",
+    "expected": "Elena",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-logic-20",
+    "category": "logic",
+    "prompt": "Todos los objetos del grupo Z son rojos. El objeto 3 pertenece al grupo Z. ¿Es rojo? Responde sí o no. Escribe solo la respuesta, sin punto final.",
+    "expected": "sí",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-logic-21",
+    "category": "logic",
+    "prompt": "Ana tiene la llave. Se la entrega a Diego, y Diego se la entrega a Gina. ¿Quién tiene ahora la llave? Escribe solo la respuesta, sin punto final.",
+    "expected": "Gina",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-logic-22",
+    "category": "logic",
+    "prompt": "Una alarma suena solo si hay electricidad. No hay electricidad. ¿Puede sonar la alarma? Responde sí o no. Código del escenario: 21. Escribe solo la respuesta, sin punto final.",
+    "expected": "no",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-logic-23",
+    "category": "logic",
+    "prompt": "Carla llega antes que Fabián. Inés llega después de Fabián. ¿Quién llega primero? Escribe solo la respuesta, sin punto final.",
+    "expected": "Carla",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-logic-24",
+    "category": "logic",
+    "prompt": "Completa la secuencia de enteros: 7, 10, 13, 16, __. Cada paso suma 3. Escribe solo la respuesta, sin punto final.",
+    "expected": "19",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-logic-25",
+    "category": "logic",
+    "prompt": "Elena es más alta/o que Hugo. Hugo es más alta/o que Lara. ¿Quién es la persona más baja? Escribe solo la respuesta, sin punto final.",
+    "expected": "Lara",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-logic-26",
+    "category": "logic",
+    "prompt": "Todos los objetos del grupo Z son rojos. El objeto 9 pertenece al grupo Z. ¿Es rojo? Responde sí o no. Escribe solo la respuesta, sin punto final.",
+    "expected": "sí",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-logic-27",
+    "category": "logic",
+    "prompt": "Gina tiene la llave. Se la entrega a Jorge, y Jorge se la entrega a Nora. ¿Quién tiene ahora la llave? Escribe solo la respuesta, sin punto final.",
+    "expected": "Nora",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-logic-28",
+    "category": "logic",
+    "prompt": "Una alarma suena solo si hay electricidad. No hay electricidad. ¿Puede sonar la alarma? Responde sí o no. Código del escenario: 27. Escribe solo la respuesta, sin punto final.",
+    "expected": "no",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-logic-29",
+    "category": "logic",
+    "prompt": "Inés llega antes que Mateo. Paula llega después de Mateo. ¿Quién llega primero? Escribe solo la respuesta, sin punto final.",
+    "expected": "Inés",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-logic-30",
+    "category": "logic",
+    "prompt": "Completa la secuencia de enteros: 4, 7, 10, 13, __. Cada paso suma 3. Escribe solo la respuesta, sin punto final.",
+    "expected": "16",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-instruction-01",
+    "category": "instruction",
+    "prompt": "Ana tiene 20 años y vive en Rosario. Devuelve exclusivamente un objeto JSON con las claves nombre, edad y ciudad; edad debe ser número.",
+    "expected": {
+      "nombre": "Ana",
+      "edad": 20,
+      "ciudad": "Rosario"
+    },
+    "kind": "json"
+  },
+  {
+    "id": "dev-instruction-02",
+    "category": "instruction",
+    "prompt": "Devuelve exactamente el código LAB-001, sin comillas, espacios adicionales ni explicación.",
+    "expected": "LAB-001",
+    "kind": "literal"
+  },
+  {
+    "id": "dev-instruction-03",
+    "category": "instruction",
+    "prompt": "Devuelve exclusivamente un array JSON con estos tres enteros en orden inverso: 22, 24, 26.",
+    "expected": [
+      26,
+      24,
+      22
+    ],
+    "kind": "json"
+  },
+  {
+    "id": "dev-instruction-04",
+    "category": "instruction",
+    "prompt": "Escribe el nombre Diego en MAYÚSCULAS. No agregues nada más.",
+    "expected": "DIEGO",
+    "kind": "literal"
+  },
+  {
+    "id": "dev-instruction-05",
+    "category": "instruction",
+    "prompt": "Elena tiene 24 años y vive en Mendoza. Devuelve exclusivamente un objeto JSON con las claves nombre, edad y ciudad; edad debe ser número.",
+    "expected": {
+      "nombre": "Elena",
+      "edad": 24,
+      "ciudad": "Mendoza"
+    },
+    "kind": "json"
+  },
+  {
+    "id": "dev-instruction-06",
+    "category": "instruction",
+    "prompt": "Devuelve exactamente el código LAB-005, sin comillas, espacios adicionales ni explicación.",
+    "expected": "LAB-005",
+    "kind": "literal"
+  },
+  {
+    "id": "dev-instruction-07",
+    "category": "instruction",
+    "prompt": "Devuelve exclusivamente un array JSON con estos tres enteros en orden inverso: 26, 28, 30.",
+    "expected": [
+      30,
+      28,
+      26
+    ],
+    "kind": "json"
+  },
+  {
+    "id": "dev-instruction-08",
+    "category": "instruction",
+    "prompt": "Escribe el nombre Hugo en MAYÚSCULAS. No agregues nada más.",
+    "expected": "HUGO",
+    "kind": "literal"
+  },
+  {
+    "id": "dev-instruction-09",
+    "category": "instruction",
+    "prompt": "Inés tiene 28 años y vive en Madrid. Devuelve exclusivamente un objeto JSON con las claves nombre, edad y ciudad; edad debe ser número.",
+    "expected": {
+      "nombre": "Inés",
+      "edad": 28,
+      "ciudad": "Madrid"
+    },
+    "kind": "json"
+  },
+  {
+    "id": "dev-instruction-10",
+    "category": "instruction",
+    "prompt": "Devuelve exactamente el código LAB-009, sin comillas, espacios adicionales ni explicación.",
+    "expected": "LAB-009",
+    "kind": "literal"
+  },
+  {
+    "id": "dev-instruction-11",
+    "category": "instruction",
+    "prompt": "Devuelve exclusivamente un array JSON con estos tres enteros en orden inverso: 30, 32, 34.",
+    "expected": [
+      34,
+      32,
+      30
+    ],
+    "kind": "json"
+  },
+  {
+    "id": "dev-instruction-12",
+    "category": "instruction",
+    "prompt": "Escribe el nombre Mateo en MAYÚSCULAS. No agregues nada más.",
+    "expected": "MATEO",
+    "kind": "literal"
+  },
+  {
+    "id": "dev-instruction-13",
+    "category": "instruction",
+    "prompt": "Nora tiene 32 años y vive en Lima. Devuelve exclusivamente un objeto JSON con las claves nombre, edad y ciudad; edad debe ser número.",
+    "expected": {
+      "nombre": "Nora",
+      "edad": 32,
+      "ciudad": "Lima"
+    },
+    "kind": "json"
+  },
+  {
+    "id": "dev-instruction-14",
+    "category": "instruction",
+    "prompt": "Devuelve exactamente el código LAB-013, sin comillas, espacios adicionales ni explicación.",
+    "expected": "LAB-013",
+    "kind": "literal"
+  },
+  {
+    "id": "dev-instruction-15",
+    "category": "instruction",
+    "prompt": "Devuelve exclusivamente un array JSON con estos tres enteros en orden inverso: 34, 36, 38.",
+    "expected": [
+      38,
+      36,
+      34
+    ],
+    "kind": "json"
+  },
+  {
+    "id": "dev-instruction-16",
+    "category": "instruction",
+    "prompt": "Escribe el nombre Rita en MAYÚSCULAS. No agregues nada más.",
+    "expected": "RITA",
+    "kind": "literal"
+  },
+  {
+    "id": "dev-instruction-17",
+    "category": "instruction",
+    "prompt": "Sofía tiene 36 años y vive en Córdoba. Devuelve exclusivamente un objeto JSON con las claves nombre, edad y ciudad; edad debe ser número.",
+    "expected": {
+      "nombre": "Sofía",
+      "edad": 36,
+      "ciudad": "Córdoba"
+    },
+    "kind": "json"
+  },
+  {
+    "id": "dev-instruction-18",
+    "category": "instruction",
+    "prompt": "Devuelve exactamente el código LAB-017, sin comillas, espacios adicionales ni explicación.",
+    "expected": "LAB-017",
+    "kind": "literal"
+  },
+  {
+    "id": "dev-instruction-19",
+    "category": "instruction",
+    "prompt": "Devuelve exclusivamente un array JSON con estos tres enteros en orden inverso: 38, 40, 42.",
+    "expected": [
+      42,
+      40,
+      38
+    ],
+    "kind": "json"
+  },
+  {
+    "id": "dev-instruction-20",
+    "category": "instruction",
+    "prompt": "Escribe el nombre Yago en MAYÚSCULAS. No agregues nada más.",
+    "expected": "YAGO",
+    "kind": "literal"
+  },
+  {
+    "id": "dev-text-01",
+    "category": "text",
+    "prompt": "El gato duerme sobre el sofá. ¿Dónde duerme el gato? Responde con una sola palabra, sin artículo ni punto.",
+    "expected": "sofá",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-text-02",
+    "category": "text",
+    "prompt": "El paquete llegó el martes. ¿Qué día llegó? Responde con una sola palabra, sin artículo ni punto.",
+    "expected": "martes",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-text-03",
+    "category": "text",
+    "prompt": "María eligió té en lugar de café. ¿Qué eligió? Responde con una sola palabra, sin artículo ni punto.",
+    "expected": "té",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-text-04",
+    "category": "text",
+    "prompt": "El semáforo estaba en rojo. ¿De qué color estaba? Responde con una sola palabra, sin artículo ni punto.",
+    "expected": "rojo",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-text-05",
+    "category": "text",
+    "prompt": "Pedro viajó en tren a la ciudad. ¿En qué transporte viajó? Responde con una sola palabra, sin artículo ni punto.",
+    "expected": "tren",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-text-06",
+    "category": "text",
+    "prompt": "La mochila de Laura es verde. ¿De qué color es? Responde con una sola palabra, sin artículo ni punto.",
+    "expected": "verde",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-text-07",
+    "category": "text",
+    "prompt": "El taller comienza en abril. ¿En qué mes? Responde con una sola palabra, sin artículo ni punto.",
+    "expected": "abril",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-text-08",
+    "category": "text",
+    "prompt": "La sopa está fría. ¿Cuál es su temperatura, fría o caliente? Responde con una sola palabra, sin artículo ni punto.",
+    "expected": "fría",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-text-09",
+    "category": "text",
+    "prompt": "Julia compró manzanas. ¿Qué fruta compró? Responde con una sola palabra, sin artículo ni punto.",
+    "expected": "manzanas",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-text-10",
+    "category": "text",
+    "prompt": "El perro se llama Coco. ¿Cómo se llama? Responde con una sola palabra, sin artículo ni punto.",
+    "expected": "Coco",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-text-11",
+    "category": "text",
+    "prompt": "Completa con el plural de «casa». Responde con una sola palabra, sin artículo ni punto.",
+    "expected": "casas",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-text-12",
+    "category": "text",
+    "prompt": "Completa con el plural de «libro». Responde con una sola palabra, sin artículo ni punto.",
+    "expected": "libros",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-text-13",
+    "category": "text",
+    "prompt": "Escribe el antónimo de «alto»: bajo o grande. Responde con una sola palabra, sin artículo ni punto.",
+    "expected": "bajo",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-text-14",
+    "category": "text",
+    "prompt": "Escribe el antónimo de «encendido»: apagado o caliente. Responde con una sola palabra, sin artículo ni punto.",
+    "expected": "apagado",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-text-15",
+    "category": "text",
+    "prompt": "Completa: Las niñas ___ felices. Opciones: está, están. Responde con una sola palabra, sin artículo ni punto.",
+    "expected": "están",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-text-16",
+    "category": "text",
+    "prompt": "Completa: Yo ___ agua. Opciones: bebo, beben. Responde con una sola palabra, sin artículo ni punto.",
+    "expected": "bebo",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-text-17",
+    "category": "text",
+    "prompt": "Corrige solo la palabra «camara» añadiendo la tilde necesaria. Responde con una sola palabra, sin artículo ni punto.",
+    "expected": "cámara",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-text-18",
+    "category": "text",
+    "prompt": "Corrige solo la palabra «arbol» añadiendo la tilde necesaria. Responde con una sola palabra, sin artículo ni punto.",
+    "expected": "árbol",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-text-19",
+    "category": "text",
+    "prompt": "Traduce al español la palabra inglesa «water». Responde con una sola palabra, sin artículo ni punto.",
+    "expected": "agua",
+    "kind": "exact"
+  },
+  {
+    "id": "dev-text-20",
+    "category": "text",
+    "prompt": "Traduce al español la palabra inglesa «house». Responde con una sola palabra, sin artículo ni punto.",
+    "expected": "casa",
+    "kind": "exact"
+  }
+]

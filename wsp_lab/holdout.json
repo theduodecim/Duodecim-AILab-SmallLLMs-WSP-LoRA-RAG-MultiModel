@@ -1,0 +1,298 @@
+[
+  {
+    "id": "holdout-math-01",
+    "category": "math",
+    "prompt": "Una cuenta tiene 190 pesos. Se añaden 35 pesos y después se retira el 20% del saldo inicial. ¿Cuánto queda? Responde solo con el número entero, sin explicación.",
+    "expected": "187",
+    "kind": "integer"
+  },
+  {
+    "id": "holdout-math-02",
+    "category": "math",
+    "prompt": "Calcula 13 + 7 * 3. Responde solo con el número entero, sin explicación.",
+    "expected": "34",
+    "kind": "integer"
+  },
+  {
+    "id": "holdout-math-03",
+    "category": "math",
+    "prompt": "Comprás 14 paquetes de 8 unidades y regalás dos paquetes enteros. ¿Cuántas unidades quedan? Responde solo con el número entero, sin explicación.",
+    "expected": "96",
+    "kind": "integer"
+  },
+  {
+    "id": "holdout-math-04",
+    "category": "math",
+    "prompt": "Un precio de 220 pesos aumenta el 30%. ¿Precio final en pesos? Responde solo con el número entero, sin explicación.",
+    "expected": "286",
+    "kind": "integer"
+  },
+  {
+    "id": "holdout-math-05",
+    "category": "math",
+    "prompt": "Calcula 16 * (2 + 2) - 5. Responde solo con el número entero, sin explicación.",
+    "expected": "59",
+    "kind": "integer"
+  },
+  {
+    "id": "holdout-math-06",
+    "category": "math",
+    "prompt": "Se reparten 51 fichas en 3 grupos iguales. Luego cada grupo recibe 3 fichas más. ¿Cuántas fichas tiene cada grupo? Responde solo con el número entero, sin explicación.",
+    "expected": "20",
+    "kind": "integer"
+  },
+  {
+    "id": "holdout-math-07",
+    "category": "math",
+    "prompt": "Una cuenta tiene 120 pesos. Se añaden 65 pesos y después se retira el 20% del saldo inicial. ¿Cuánto queda? Responde solo con el número entero, sin explicación.",
+    "expected": "161",
+    "kind": "integer"
+  },
+  {
+    "id": "holdout-math-08",
+    "category": "math",
+    "prompt": "Calcula 19 + 5 * 3. Responde solo con el número entero, sin explicación.",
+    "expected": "34",
+    "kind": "integer"
+  },
+  {
+    "id": "holdout-math-09",
+    "category": "math",
+    "prompt": "Comprás 20 paquetes de 6 unidades y regalás dos paquetes enteros. ¿Cuántas unidades quedan? Responde solo con el número entero, sin explicación.",
+    "expected": "108",
+    "kind": "integer"
+  },
+  {
+    "id": "holdout-math-10",
+    "category": "math",
+    "prompt": "Un precio de 150 pesos aumenta el 40%. ¿Precio final en pesos? Responde solo con el número entero, sin explicación.",
+    "expected": "210",
+    "kind": "integer"
+  },
+  {
+    "id": "holdout-math-11",
+    "category": "math",
+    "prompt": "Calcula 22 * (8 + 2) - 5. Responde solo con el número entero, sin explicación.",
+    "expected": "215",
+    "kind": "integer"
+  },
+  {
+    "id": "holdout-math-12",
+    "category": "math",
+    "prompt": "Se reparten 207 fichas en 9 grupos iguales. Luego cada grupo recibe 3 fichas más. ¿Cuántas fichas tiene cada grupo? Responde solo con el número entero, sin explicación.",
+    "expected": "26",
+    "kind": "integer"
+  },
+  {
+    "id": "holdout-logic-01",
+    "category": "logic",
+    "prompt": "Hugo es más alta/o que Lara. Lara es más alta/o que Óscar. ¿Quién es la persona más baja? Escribe solo la respuesta, sin punto final.",
+    "expected": "Óscar",
+    "kind": "exact"
+  },
+  {
+    "id": "holdout-logic-02",
+    "category": "logic",
+    "prompt": "Ningún objeto metálico de la caja 4 es transparente. Una pieza metálica está en esa caja. ¿Es transparente? Responde sí o no. Escribe solo la respuesta, sin punto final.",
+    "expected": "no",
+    "kind": "exact"
+  },
+  {
+    "id": "holdout-logic-03",
+    "category": "logic",
+    "prompt": "Jorge tiene la llave. Se la entrega a Nora, y Nora se la entrega a Rita. ¿Quién tiene ahora la llave? Escribe solo la respuesta, sin punto final.",
+    "expected": "Rita",
+    "kind": "exact"
+  },
+  {
+    "id": "holdout-logic-04",
+    "category": "logic",
+    "prompt": "Si un vehículo está en marcha, su luz está encendida. La luz está apagada. ¿Está en marcha? Responde sí o no. Vehículo 103. Escribe solo la respuesta, sin punto final.",
+    "expected": "no",
+    "kind": "exact"
+  },
+  {
+    "id": "holdout-logic-05",
+    "category": "logic",
+    "prompt": "Mateo llega antes que Paula. Tomás llega después de Paula. ¿Quién llega primero? Escribe solo la respuesta, sin punto final.",
+    "expected": "Mateo",
+    "kind": "exact"
+  },
+  {
+    "id": "holdout-logic-06",
+    "category": "logic",
+    "prompt": "Completa la secuencia de enteros: 8, 11, 14, 17, __. Cada paso suma 3. Escribe solo la respuesta, sin punto final.",
+    "expected": "20",
+    "kind": "exact"
+  },
+  {
+    "id": "holdout-logic-07",
+    "category": "logic",
+    "prompt": "Óscar es más alta/o que Sofía. Sofía es más alta/o que Yago. ¿Quién es la persona más baja? Escribe solo la respuesta, sin punto final.",
+    "expected": "Yago",
+    "kind": "exact"
+  },
+  {
+    "id": "holdout-logic-08",
+    "category": "logic",
+    "prompt": "Ningún objeto metálico de la caja 10 es transparente. Una pieza metálica está en esa caja. ¿Es transparente? Responde sí o no. Escribe solo la respuesta, sin punto final.",
+    "expected": "no",
+    "kind": "exact"
+  },
+  {
+    "id": "holdout-logic-09",
+    "category": "logic",
+    "prompt": "Rita tiene la llave. Se la entrega a Vera, y Vera se la entrega a Bruno. ¿Quién tiene ahora la llave? Escribe solo la respuesta, sin punto final.",
+    "expected": "Bruno",
+    "kind": "exact"
+  },
+  {
+    "id": "holdout-logic-10",
+    "category": "logic",
+    "prompt": "Si un vehículo está en marcha, su luz está encendida. La luz está apagada. ¿Está en marcha? Responde sí o no. Vehículo 109. Escribe solo la respuesta, sin punto final.",
+    "expected": "no",
+    "kind": "exact"
+  },
+  {
+    "id": "holdout-logic-11",
+    "category": "logic",
+    "prompt": "Tomás llega antes que Ana. Diego llega después de Ana. ¿Quién llega primero? Escribe solo la respuesta, sin punto final.",
+    "expected": "Tomás",
+    "kind": "exact"
+  },
+  {
+    "id": "holdout-logic-12",
+    "category": "logic",
+    "prompt": "Completa la secuencia de enteros: 5, 8, 11, 14, __. Cada paso suma 3. Escribe solo la respuesta, sin punto final.",
+    "expected": "17",
+    "kind": "exact"
+  },
+  {
+    "id": "holdout-instruction-01",
+    "category": "instruction",
+    "prompt": "Ana tiene 46 años y vive en Rosario. Devuelve exclusivamente un objeto JSON con las claves nombre, edad y ciudad; edad debe ser número.",
+    "expected": {
+      "nombre": "Ana",
+      "edad": 46,
+      "ciudad": "Rosario"
+    },
+    "kind": "json"
+  },
+  {
+    "id": "holdout-instruction-02",
+    "category": "instruction",
+    "prompt": "Devuelve exactamente el código LAB-101, sin comillas, espacios adicionales ni explicación.",
+    "expected": "LAB-101",
+    "kind": "literal"
+  },
+  {
+    "id": "holdout-instruction-03",
+    "category": "instruction",
+    "prompt": "Devuelve exclusivamente un array JSON con estos tres enteros en orden inverso: 48, 50, 52.",
+    "expected": [
+      52,
+      50,
+      48
+    ],
+    "kind": "json"
+  },
+  {
+    "id": "holdout-instruction-04",
+    "category": "instruction",
+    "prompt": "Escribe el nombre Valentina en MAYÚSCULAS. No agregues nada más.",
+    "expected": "VALENTINA",
+    "kind": "literal"
+  },
+  {
+    "id": "holdout-instruction-05",
+    "category": "instruction",
+    "prompt": "Elena tiene 50 años y vive en Mendoza. Devuelve exclusivamente un objeto JSON con las claves nombre, edad y ciudad; edad debe ser número.",
+    "expected": {
+      "nombre": "Elena",
+      "edad": 50,
+      "ciudad": "Mendoza"
+    },
+    "kind": "json"
+  },
+  {
+    "id": "holdout-instruction-06",
+    "category": "instruction",
+    "prompt": "Devuelve exactamente el código LAB-105, sin comillas, espacios adicionales ni explicación.",
+    "expected": "LAB-105",
+    "kind": "literal"
+  },
+  {
+    "id": "holdout-instruction-07",
+    "category": "instruction",
+    "prompt": "Devuelve exclusivamente un array JSON con estos tres enteros en orden inverso: 52, 54, 56.",
+    "expected": [
+      56,
+      54,
+      52
+    ],
+    "kind": "json"
+  },
+  {
+    "id": "holdout-instruction-08",
+    "category": "instruction",
+    "prompt": "Escribe el nombre Ramiro en MAYÚSCULAS. No agregues nada más.",
+    "expected": "RAMIRO",
+    "kind": "literal"
+  },
+  {
+    "id": "holdout-text-01",
+    "category": "text",
+    "prompt": "La reunión se canceló por lluvia. ¿Por qué se canceló? Responde con una sola palabra, sin artículo ni punto.",
+    "expected": "lluvia",
+    "kind": "exact"
+  },
+  {
+    "id": "holdout-text-02",
+    "category": "text",
+    "prompt": "El avión aterrizó en Lima. ¿En qué ciudad? Responde con una sola palabra, sin artículo ni punto.",
+    "expected": "Lima",
+    "kind": "exact"
+  },
+  {
+    "id": "holdout-text-03",
+    "category": "text",
+    "prompt": "El cuaderno tiene tapas azules. ¿De qué color son? Responde con una sola palabra, sin artículo ni punto.",
+    "expected": "azules",
+    "kind": "exact"
+  },
+  {
+    "id": "holdout-text-04",
+    "category": "text",
+    "prompt": "Completa con el plural de «mesa». Responde con una sola palabra, sin artículo ni punto.",
+    "expected": "mesas",
+    "kind": "exact"
+  },
+  {
+    "id": "holdout-text-05",
+    "category": "text",
+    "prompt": "El antónimo de «abierto» es: cerrado o limpio. Responde con una sola palabra, sin artículo ni punto.",
+    "expected": "cerrado",
+    "kind": "exact"
+  },
+  {
+    "id": "holdout-text-06",
+    "category": "text",
+    "prompt": "Completa: Nosotros ___ temprano. Opciones: llegamos, llega. Responde con una sola palabra, sin artículo ni punto.",
+    "expected": "llegamos",
+    "kind": "exact"
+  },
+  {
+    "id": "holdout-text-07",
+    "category": "text",
+    "prompt": "Corrige solo la palabra «telefono» añadiendo la tilde necesaria. Responde con una sola palabra, sin artículo ni punto.",
+    "expected": "teléfono",
+    "kind": "exact"
+  },
+  {
+    "id": "holdout-text-08",
+    "category": "text",
+    "prompt": "Traduce al español la palabra inglesa «book». Responde con una sola palabra, sin artículo ni punto.",
+    "expected": "libro",
+    "kind": "exact"
+  }
+]
