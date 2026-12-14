@@ -70,7 +70,10 @@ class Runtime:
         action, metrics = self.agent_call(self.port, prompt)
         tool = validate(action)
         if tool in WRITE_TOOLS:
-            self.workspace.path(action["path"], file_only=tool == "create_file")
+            if tool == "create_pdf":
+                self.workspace.pdf_path(action["path"])
+            else:
+                self.workspace.path(action["path"], file_only=tool == "create_file")
             self.pending = {"id": secrets.token_urlsafe(24), "action": action,
                             "expires": time.monotonic() + TTL}
             return {"status": "pending", "id": self.pending["id"], "action": action,

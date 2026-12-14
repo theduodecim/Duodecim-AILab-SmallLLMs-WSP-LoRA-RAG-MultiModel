@@ -7,6 +7,7 @@ import time
 import urllib.request
 
 from safe_tools import FIELDS, Workspace, calculate, execute, validate
+from pdf_engine import STYLES
 
 ROOT = Path(__file__).resolve().parent.parent
 # Each branch has exactly the fields accepted by safe_tools.validate.
@@ -14,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = {"oneOf": [
     {"type": "object",
      "properties": {"tool": {"const": tool},
-                    **{key: {"type": "string"} for key in sorted(fields)}},
+                    **{key: ({"type": "string", "enum": list(STYLES)} if key == "style" else {"type": "string"}) for key in sorted(fields)}},
      "required": ["tool", *sorted(fields)], "additionalProperties": False}
     for tool, fields in FIELDS.items()
 ]}
@@ -23,11 +24,12 @@ Elige exactamente una acción:
 {"tool":"reply","content":"respuesta"}
 {"tool":"create_file","path":"hello.txt","content":"Hola"}
 {"tool":"create_folder","path":"proyecto"}
+{"tool":"create_pdf","path":"guia.pdf","title":"Guía","style":"educativo","content":"# Introducción\\n!key Concepto clave\\n- Ejemplo"}
 {"tool":"read_file","path":"hello.txt"}
 {"tool":"list_files","path":"."}
 {"tool":"calculate","expression":"1+1"}
 Usa rutas relativas. No puedes borrar, editar ni ejecutar archivos.
-Para HTML incluye el código completo en content. No afirmes haber ejecutado acciones.
+Para HTML incluye el código completo en content. Para PDF usa estilo educativo, tecnico o ejecutivo. Content: # sección, ## subtítulo, !key concepto, !tip consejo, !warn aviso, !flow A > B, !metric indicador, - lista, | columna | columna | y filas de tabla, código entre ~~~. No uses HTML para PDF. No afirmes haber ejecutado acciones.
 Si no puedes cumplir, usa reply y dilo. Solo usa las claves del ejemplo correspondiente."""
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
@@ -45,7 +47,7 @@ def strict_load(raw):
 def call_model(port, prompt):
     payload = {"messages": [{"role": "system", "content": SYSTEM},
                             {"role": "user", "content": prompt}],
-               "temperature": 0, "seed": 42, "max_tokens": 768, "stream": False,
+               "temperature": 0, "seed": 42, "max_tokens": 1100, "stream": False,
                "cache_prompt": True,
                "response_format": {"type": "json_schema", "schema": SCHEMA}}
     req = urllib.request.Request(f"http://127.0.0.1:{port}/v1/chat/completions",

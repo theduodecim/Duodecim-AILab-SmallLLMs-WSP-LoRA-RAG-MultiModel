@@ -101,6 +101,23 @@ class Workspace:
             f.write(data)
         return f"Creado: {p.relative_to(self.root)} ({len(data)} bytes)"
 
+    def pdf_path(self, path):
+        p = self.path(path)
+        if p.suffix.lower() != ".pdf":
+            raise ValueError("create_pdf requiere extensión .pdf")
+        return p
+
+    def create_pdf(self, path, title, style, content):
+        from pdf_engine import render_pdf
+        p = self.pdf_path(path)
+        if p.exists():
+            raise FileExistsError("El PDF ya existe; no se sobrescribe")
+        data = render_pdf(title, style, content)
+        p = self.pdf_path(path)  # Recheck after rendering, before exclusive creation.
+        with p.open("xb") as f:
+            f.write(data)
+        return f"PDF creado: {p.relative_to(self.root)} ({len(data)} bytes)"
+
     def create_folder(self, path):
         p = self.path(path)
         p.mkdir(exist_ok=False)
@@ -132,16 +149,17 @@ class Workspace:
                         continue
                     if stat.S_ISDIR(info.st_mode):
                         result.append(item.name + "/")
-                    elif child.suffix.lower() in EXTENSIONS:
+                    elif child.suffix.lower() in EXTENSIONS | {".pdf"}:
                         result.append(item.name)
                 except (ValueError, OSError):
                     continue
         return "\n".join(sorted(result)) or "(vacío)"
 
 FIELDS = {"reply": {"content"}, "create_file": {"path", "content"},
+          "create_pdf": {"path", "title", "style", "content"},
           "create_folder": {"path"}, "read_file": {"path"},
           "list_files": {"path"}, "calculate": {"expression"}}
-WRITE_TOOLS = {"create_file", "create_folder"}
+WRITE_TOOLS = {"create_file", "create_folder", "create_pdf"}
 
 def validate(action):
     if type(action) is not dict or type(action.get("tool")) is not str:
@@ -151,13 +169,19 @@ def validate(action):
         raise ValueError("Herramienta o argumentos no permitidos")
     if any(type(v) is not str or len(v.encode("utf-8")) > MAX_BYTES for v in action.values()):
         raise ValueError("Argumentos inválidos")
+    if tool == "create_pdf":
+        from pdf_engine import validate_spec
+        validate_spec(action["title"], action["style"], action["content"])
     return tool
 
 def execute(workspace, action, *, approve=None):
     tool = validate(action)
     args = {k: v for k, v in action.items() if k != "tool"}
     if tool in WRITE_TOOLS:
-        workspace.path(args["path"], file_only=tool == "create_file")
+        if tool == "create_pdf":
+            workspace.pdf_path(args["path"])
+        else:
+            workspace.path(args["path"], file_only=tool == "create_file")
         if approve is None or not approve(action):
             return "Cancelado: no se escribió nada."
     if tool == "reply":

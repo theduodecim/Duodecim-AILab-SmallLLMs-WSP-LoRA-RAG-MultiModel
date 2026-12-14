@@ -50,7 +50,7 @@ async function send(){
     const d = await request("/api/message", {mode, prompt});
     if(d.status === "pending"){
       pending = d.id;
-      $("target").textContent = d.action.tool + ": " + d.action.path;
+      $("target").textContent = d.action.tool + ": " + d.action.path + (d.action.tool === "create_pdf" ? " · " + d.action.title + " · estilo " + d.action.style : "");
       $("preview").textContent = d.action.content ?? "(Carpeta nueva)";
       $("pending").hidden = false;
       add("Acción propuesta. Todavía no se creó nada.", "assistant", d.metrics);

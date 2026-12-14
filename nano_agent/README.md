@@ -60,3 +60,23 @@ Generation metrics are reported from llama-server when available, with wall late
 ## Tool schema correction
 
 Each action now has its own exact JSON schema branch (oneOf), with all necessary fields required and unrelated fields prohibited. The Python allowlist is unchanged. Invalid model output is shown as a bounded escaped diagnostic rather than executed. There are no extra inference calls or automatic retries. Run the tests and then try Agent mode with a simple file request. Real tool selection and throughput still need local measurement.
+
+
+## Document Engine v1 — PDF
+
+Design profiles: educativo (blue teaching summary), tecnico (warm technical guide), ejecutivo (navy/sky, print-friendly). See DESIGN.md for evidence and limitations.
+
+Install the optional PDF dependency explicitly:
+
+    py -m pip install -r .\nano_agent\requirements-pdf.txt
+    py -m unittest discover -s nano_agent -v
+
+Generate three deterministic design samples (not LLM tests; no GPU needed):
+
+    py .\nano_agent\pdf_demo.py
+
+Restart only web.py after updating, keep llama-server running. In Agent mode try:
+
+    Crea un PDF educativo llamado ia.pdf titulado Introducción a la IA, con dos secciones, un concepto clave, una tabla de dos columnas y un consejo.
+
+Confirm the preview. The PDF is in agent_workspace. If a model output is invalid, no file is created. The model's facts and formatting may still be wrong. All content is escaped; no external resources. Existing PDFs cannot be overwritten. Creation uses one inference and CPU rendering; 200 tok/s is a target, not a verified PDF-mode benchmark. This initial version is for short documents, not arbitrary-length reports.

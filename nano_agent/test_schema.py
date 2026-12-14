@@ -14,7 +14,7 @@ class SchemaTests(unittest.TestCase):
             self.assertEqual(set(branch["required"]), expected)
             self.assertEqual(set(branch["properties"]), expected)
             self.assertFalse(branch["additionalProperties"])
-            validate({"tool": tool, **{key: "demo" for key in FIELDS[tool]}})
+            validate({"tool": tool, **{key: ("educativo" if key == "style" else "demo") for key in FIELDS[tool]}})
 
     @patch("agent.OPENER.open")
     def test_single_request_and_schema(self, op):
