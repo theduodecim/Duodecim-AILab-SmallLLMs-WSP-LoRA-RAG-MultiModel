@@ -9,10 +9,15 @@ import urllib.request
 from safe_tools import FIELDS, Workspace, calculate, execute, validate
 
 ROOT = Path(__file__).resolve().parent.parent
-SCHEMA = {"type": "object", "properties": {
-    "tool": {"type": "string", "enum": list(FIELDS)},
-    "path": {"type": "string"}, "content": {"type": "string"},
-    "expression": {"type": "string"}}, "required": ["tool"], "additionalProperties": False}
+# Each branch has exactly the fields accepted by safe_tools.validate.
+# A flat schema previously permitted missing or irrelevant arguments.
+SCHEMA = {"oneOf": [
+    {"type": "object",
+     "properties": {"tool": {"const": tool},
+                    **{key: {"type": "string"} for key in sorted(fields)}},
+     "required": ["tool", *sorted(fields)], "additionalProperties": False}
+    for tool, fields in FIELDS.items()
+]}
 SYSTEM = """Eres un asistente local. Devuelve SOLO un objeto JSON sin markdown.
 Elige exactamente una acción:
 {"tool":"reply","content":"respuesta"}
@@ -52,8 +57,12 @@ def call_model(port, prompt):
     choice = data["choices"][0]
     if choice.get("finish_reason") != "stop":
         raise ValueError("Respuesta incompleta; no se ejecuta ninguna herramienta")
-    action = strict_load(choice["message"]["content"])
-    validate(action)
+    raw = choice["message"]["content"]
+    try:
+        action = strict_load(raw)
+        validate(action)
+    except (ValueError, TypeError) as exc:
+        raise ValueError(f"{exc}. JSON del modelo (no ejecutado): {ascii(str(raw)[:350])}") from exc
     timings = data.get("timings") or {}
     metrics = {"tps": timings.get("predicted_per_second"),
                "tokens": timings.get("predicted_n", data.get("usage", {}).get("completion_tokens")),
