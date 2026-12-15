@@ -349,6 +349,14 @@ git pull origin main
 
 ## 12. Roadmap
 
+**[Session 4 results](SESSION4.md)** · [LoRA dashboard](lora_lab/index.html) · [Protocol](lora_lab/SESSION4_PROTOCOL.md) · [Prompt](prompts/SESSION4.md)
+
+Both CUDA controls reproduced all 136 prior responses. V10 remains the reference. The 384 training examples and 48 internal validation examples are frozen. DNS resolution blocked the native checkpoint and PyTorch before the first optimizer step. No adapter or LoRA GGUF was produced.
+
+**[Session 3 results](SESSION3.md)** · [Evolution dashboard](wsp_lab/s3/index.html) · [Measurements](wsp_lab/s3/ranking.csv) · [Roadmap](ROADMAP.md) · [Protocol](wsp_lab/SESSION3_PROTOCOL.md) · [Prompt](prompts/SESSION3.md)
+
+V10 remains the reference after nine experiments (V13–V21). Matched HTTP controls scored 34/100 for V0 and 42/100 for V10. V14 and V19 reached 43/100 but lost coverage on the 36 additional tasks. V18 tied V10 at 46.30% coverage and both scored 1/24 strict on new post-freeze tasks. V10 achieved 425.68 ± 2.93 tok/s in synthetic tg256. Sustained throughput on correct long answers remains unverified. The separate chunking test is excluded from weight comparisons.
+
 - [X] NVIDIA GPU verification
 - [X] llama.cpp CUDA installation
 - [X] Original GGUF download

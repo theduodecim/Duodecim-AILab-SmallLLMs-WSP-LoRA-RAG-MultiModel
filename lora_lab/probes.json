@@ -1,0 +1,360 @@
+[
+  {
+    "id": "P01",
+    "group": "comprensión",
+    "prompt": "En la taquilla, el abono cubría el tren pero excluía el ferry. El viaje combinaba ambas rutas. ¿Qué transporte requería un pago aparte? Respondé únicamente con la palabra o el número pedido.",
+    "expected": [
+      "ferry"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "P02",
+    "group": "comprensión",
+    "prompt": "Rita dejó la carpeta porque se había roto la correa de la bicicleta. Reparó esta última en casa. ¿Qué vehículo arregló? Respondé únicamente con la palabra o el número pedido.",
+    "expected": [
+      "bicicleta"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "P03",
+    "group": "comprensión",
+    "prompt": "La feria estaba prevista en la plaza. Si llovía, se trasladaría al hangar. Llovió toda la tarde y se aplicó el plan acordado. ¿En qué lugar ocurrió la feria? Respondé únicamente con la palabra o el número pedido.",
+    "expected": [
+      "hangar"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "P04",
+    "group": "comprensión",
+    "prompt": "La revista dejó de salir en papel, pero su edición digital continuó. ¿Cuál edición seguía publicándose? Respondé únicamente con la palabra o el número pedido.",
+    "expected": [
+      "digital"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "P05",
+    "group": "retención",
+    "prompt": "Mistral viaja desde Greda y reservó la pista de arcilla para entrenar los jueves. El club Duna11 viaja desde Laguna31 y usa césped los martes. El club Duna12 viaja desde Laguna32 y usa césped los martes. El club Duna13 viaja desde Laguna33 y usa césped los martes. El club Duna14 viaja desde Laguna34 y usa césped los martes. El club Duna15 viaja desde Laguna35 y usa césped los martes. El club Duna16 viaja desde Laguna36 y usa césped los martes. El club Duna17 viaja desde Laguna37 y usa césped los martes. El club Duna18 viaja desde Laguna38 y usa césped los martes. El club Duna19 viaja desde Laguna39 y usa césped los martes. El club Duna20 viaja desde Laguna40 y usa césped los martes. El club Duna21 viaja desde Laguna41 y usa césped los martes. El club Duna22 viaja desde Laguna42 y usa césped los martes. El club Duna23 viaja desde Laguna43 y usa césped los martes. El club Duna24 viaja desde Laguna44 y usa césped los martes. El club Duna25 viaja desde Laguna45 y usa césped los martes. El club Duna26 viaja desde Laguna46 y usa césped los martes. El club Duna27 viaja desde Laguna47 y usa césped los martes. El club Duna28 viaja desde Laguna48 y usa césped los martes. El club Duna29 viaja desde Laguna49 y usa césped los martes. El club Duna30 viaja desde Laguna50 y usa césped los martes. El club Duna31 viaja desde Laguna51 y usa césped los martes. El club Duna32 viaja desde Laguna52 y usa césped los martes. El club Duna33 viaja desde Laguna53 y usa césped los martes. El club Duna34 viaja desde Laguna54 y usa césped los martes. El club Duna35 viaja desde Laguna55 y usa césped los martes. El club Duna36 viaja desde Laguna56 y usa césped los martes. El club Duna37 viaja desde Laguna57 y usa césped los martes. El club Duna38 viaja desde Laguna58 y usa césped los martes. El club Duna39 viaja desde Laguna59 y usa césped los martes. El club Duna40 viaja desde Laguna60 y usa césped los martes. El club Duna41 viaja desde Laguna61 y usa césped los martes. El club Duna42 viaja desde Laguna62 y usa césped los martes. El club Duna43 viaja desde Laguna63 y usa césped los martes. El club Duna44 viaja desde Laguna64 y usa césped los martes. El club Duna45 viaja desde Laguna65 y usa césped los martes. El club Duna46 viaja desde Laguna66 y usa césped los martes. El club Duna47 viaja desde Laguna67 y usa césped los martes. ¿Qué club reservó la pista de arcilla? Respondé únicamente con la palabra o el número pedido.",
+    "expected": [
+      "Mistral"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "P06",
+    "group": "retención",
+    "prompt": "El club Duna11 viaja desde Laguna31 y usa césped los martes. El club Duna12 viaja desde Laguna32 y usa césped los martes. El club Duna13 viaja desde Laguna33 y usa césped los martes. El club Duna14 viaja desde Laguna34 y usa césped los martes. El club Duna15 viaja desde Laguna35 y usa césped los martes. El club Duna16 viaja desde Laguna36 y usa césped los martes. El club Duna17 viaja desde Laguna37 y usa césped los martes. Mistral viaja desde Greda y reservó la pista de arcilla para entrenar los jueves. El club Duna18 viaja desde Laguna38 y usa césped los martes. El club Duna19 viaja desde Laguna39 y usa césped los martes. El club Duna20 viaja desde Laguna40 y usa césped los martes. El club Duna21 viaja desde Laguna41 y usa césped los martes. El club Duna22 viaja desde Laguna42 y usa césped los martes. El club Duna23 viaja desde Laguna43 y usa césped los martes. El club Duna24 viaja desde Laguna44 y usa césped los martes. El club Duna25 viaja desde Laguna45 y usa césped los martes. El club Duna26 viaja desde Laguna46 y usa césped los martes. El club Duna27 viaja desde Laguna47 y usa césped los martes. El club Duna28 viaja desde Laguna48 y usa césped los martes. El club Duna29 viaja desde Laguna49 y usa césped los martes. El club Duna30 viaja desde Laguna50 y usa césped los martes. El club Duna31 viaja desde Laguna51 y usa césped los martes. El club Duna32 viaja desde Laguna52 y usa césped los martes. El club Duna33 viaja desde Laguna53 y usa césped los martes. El club Duna34 viaja desde Laguna54 y usa césped los martes. El club Duna35 viaja desde Laguna55 y usa césped los martes. El club Duna36 viaja desde Laguna56 y usa césped los martes. El club Duna37 viaja desde Laguna57 y usa césped los martes. El club Duna38 viaja desde Laguna58 y usa césped los martes. El club Duna39 viaja desde Laguna59 y usa césped los martes. El club Duna40 viaja desde Laguna60 y usa césped los martes. El club Duna41 viaja desde Laguna61 y usa césped los martes. El club Duna42 viaja desde Laguna62 y usa césped los martes. El club Duna43 viaja desde Laguna63 y usa césped los martes. El club Duna44 viaja desde Laguna64 y usa césped los martes. El club Duna45 viaja desde Laguna65 y usa césped los martes. El club Duna46 viaja desde Laguna66 y usa césped los martes. El club Duna47 viaja desde Laguna67 y usa césped los martes. ¿Qué pista usa el club Mistral? Respondé únicamente con la palabra o el número pedido.",
+    "expected": [
+      "arcilla"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "P07",
+    "group": "retención",
+    "prompt": "El club Duna11 viaja desde Laguna31 y usa césped los martes. El club Duna12 viaja desde Laguna32 y usa césped los martes. El club Duna13 viaja desde Laguna33 y usa césped los martes. El club Duna14 viaja desde Laguna34 y usa césped los martes. El club Duna15 viaja desde Laguna35 y usa césped los martes. El club Duna16 viaja desde Laguna36 y usa césped los martes. El club Duna17 viaja desde Laguna37 y usa césped los martes. El club Duna18 viaja desde Laguna38 y usa césped los martes. El club Duna19 viaja desde Laguna39 y usa césped los martes. El club Duna20 viaja desde Laguna40 y usa césped los martes. El club Duna21 viaja desde Laguna41 y usa césped los martes. El club Duna22 viaja desde Laguna42 y usa césped los martes. El club Duna23 viaja desde Laguna43 y usa césped los martes. El club Duna24 viaja desde Laguna44 y usa césped los martes. El club Duna25 viaja desde Laguna45 y usa césped los martes. El club Duna26 viaja desde Laguna46 y usa césped los martes. El club Duna27 viaja desde Laguna47 y usa césped los martes. El club Duna28 viaja desde Laguna48 y usa césped los martes. El club Duna29 viaja desde Laguna49 y usa césped los martes. Mistral viaja desde Greda y reservó la pista de arcilla para entrenar los jueves. El club Duna30 viaja desde Laguna50 y usa césped los martes. El club Duna31 viaja desde Laguna51 y usa césped los martes. El club Duna32 viaja desde Laguna52 y usa césped los martes. El club Duna33 viaja desde Laguna53 y usa césped los martes. El club Duna34 viaja desde Laguna54 y usa césped los martes. El club Duna35 viaja desde Laguna55 y usa césped los martes. El club Duna36 viaja desde Laguna56 y usa césped los martes. El club Duna37 viaja desde Laguna57 y usa césped los martes. El club Duna38 viaja desde Laguna58 y usa césped los martes. El club Duna39 viaja desde Laguna59 y usa césped los martes. El club Duna40 viaja desde Laguna60 y usa césped los martes. El club Duna41 viaja desde Laguna61 y usa césped los martes. El club Duna42 viaja desde Laguna62 y usa césped los martes. El club Duna43 viaja desde Laguna63 y usa césped los martes. El club Duna44 viaja desde Laguna64 y usa césped los martes. El club Duna45 viaja desde Laguna65 y usa césped los martes. El club Duna46 viaja desde Laguna66 y usa césped los martes. El club Duna47 viaja desde Laguna67 y usa césped los martes. ¿Qué día se entrena en arcilla? Respondé únicamente con la palabra o el número pedido.",
+    "expected": [
+      "jueves"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "P08",
+    "group": "retención",
+    "prompt": "El club Duna11 viaja desde Laguna31 y usa césped los martes. El club Duna12 viaja desde Laguna32 y usa césped los martes. El club Duna13 viaja desde Laguna33 y usa césped los martes. El club Duna14 viaja desde Laguna34 y usa césped los martes. El club Duna15 viaja desde Laguna35 y usa césped los martes. El club Duna16 viaja desde Laguna36 y usa césped los martes. El club Duna17 viaja desde Laguna37 y usa césped los martes. El club Duna18 viaja desde Laguna38 y usa césped los martes. El club Duna19 viaja desde Laguna39 y usa césped los martes. El club Duna20 viaja desde Laguna40 y usa césped los martes. El club Duna21 viaja desde Laguna41 y usa césped los martes. El club Duna22 viaja desde Laguna42 y usa césped los martes. El club Duna23 viaja desde Laguna43 y usa césped los martes. El club Duna24 viaja desde Laguna44 y usa césped los martes. El club Duna25 viaja desde Laguna45 y usa césped los martes. El club Duna26 viaja desde Laguna46 y usa césped los martes. El club Duna27 viaja desde Laguna47 y usa césped los martes. El club Duna28 viaja desde Laguna48 y usa césped los martes. El club Duna29 viaja desde Laguna49 y usa césped los martes. El club Duna30 viaja desde Laguna50 y usa césped los martes. El club Duna31 viaja desde Laguna51 y usa césped los martes. El club Duna32 viaja desde Laguna52 y usa césped los martes. El club Duna33 viaja desde Laguna53 y usa césped los martes. El club Duna34 viaja desde Laguna54 y usa césped los martes. El club Duna35 viaja desde Laguna55 y usa césped los martes. El club Duna36 viaja desde Laguna56 y usa césped los martes. El club Duna37 viaja desde Laguna57 y usa césped los martes. El club Duna38 viaja desde Laguna58 y usa césped los martes. El club Duna39 viaja desde Laguna59 y usa césped los martes. El club Duna40 viaja desde Laguna60 y usa césped los martes. El club Duna41 viaja desde Laguna61 y usa césped los martes. El club Duna42 viaja desde Laguna62 y usa césped los martes. El club Duna43 viaja desde Laguna63 y usa césped los martes. El club Duna44 viaja desde Laguna64 y usa césped los martes. El club Duna45 viaja desde Laguna65 y usa césped los martes. El club Duna46 viaja desde Laguna66 y usa césped los martes. El club Duna47 viaja desde Laguna67 y usa césped los martes. Mistral viaja desde Greda y reservó la pista de arcilla para entrenar los jueves. ¿Qué club viaja desde Greda? Respondé únicamente con la palabra o el número pedido.",
+    "expected": [
+      "Mistral"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "P09",
+    "group": "restricciones",
+    "prompt": "Cartel del festival. Orden original de actos Sol, Bruma, Tiza, Luz, Cobre. Cancelaron Bruma y Luz. Los restantes salen del último al primero. Escribí solo los nombres en orden de salida, separados por comas.",
+    "expected": [
+      "Cobre",
+      "Tiza",
+      "Sol"
+    ],
+    "fmt": "csv"
+  },
+  {
+    "id": "P10",
+    "group": "restricciones",
+    "prompt": "Tres rótulos, en orden de lectura, son AMARILLO, VERDE, AZUL. Ignorá el del centro, poné el más corto arriba y pasá ambos a minúsculas. Dos líneas sin símbolos.",
+    "expected": [
+      "azul",
+      "amarillo"
+    ],
+    "fmt": "lines"
+  },
+  {
+    "id": "P11",
+    "group": "restricciones",
+    "prompt": "Artículos con peso en gramos. Mapa 6, sobre 8, guía 13, cinta 5, sello 4. Conservá solo los de menos de 8 gramos y descartá la cinta. Escribí una viñeta Markdown con guion por nombre, en orden alfabético y en minúsculas. Nada más.",
+    "expected": [
+      "mapa",
+      "sello"
+    ],
+    "fmt": "md"
+  },
+  {
+    "id": "P12",
+    "group": "restricciones",
+    "prompt": "Emití exclusivamente un objeto JSON. Los modelos de serie A fueron descontinuados. El más barato del resto gana. A9 cuesta 3, V2 cuesta 8 y C8 cuesta 6. Incluí solo modelo como texto y costo como número.",
+    "expected": {
+      "modelo": "C8",
+      "costo": 6
+    },
+    "fmt": "json"
+  },
+  {
+    "id": "P13",
+    "group": "lógica",
+    "prompt": "De estos tres recipientes uno solo está vacío. El rojo y el azul tienen líquido. ¿Qué color tiene el vacío si el tercero es negro? Respondé únicamente con la palabra o el número pedido.",
+    "expected": [
+      "negro"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "P14",
+    "group": "lógica",
+    "prompt": "Un vale solo puede canjearse si tiene sello. Este vale no tiene sello. ¿Es posible canjearlo? Elegí sí o no. Respondé únicamente con la palabra o el número pedido.",
+    "expected": [
+      "no"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "P15",
+    "group": "lógica",
+    "prompt": "Se conserva una sola foto por turno. Ya hay una de la mañana y otra de la noche. Mara cubre el turno que falta entre mañana, tarde y noche. ¿Cuál es? Respondé únicamente con la palabra o el número pedido.",
+    "expected": [
+      "tarde"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "P16",
+    "group": "lógica",
+    "prompt": "Todas las naves de la serie C tienen radar. La nave Delta pertenece a la serie C. ¿Qué equipo tiene con certeza? Respondé únicamente con la palabra o el número pedido.",
+    "expected": [
+      "radar"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "P17",
+    "group": "cantidades",
+    "prompt": "Una obra empieza a las 17 y dura 135 minutos. ¿A qué hora termina, en minutos desde las 17 si se agrega un intervalo de 12 minutos a esa duración? Respondé únicamente con la palabra o el número pedido.",
+    "expected": [
+      "147"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "P18",
+    "group": "cantidades",
+    "prompt": "Anotá 42 en el casillero ámbar. Copiá su mitad en índigo y después borrá ámbar. ¿Qué número queda en índigo? Respondé únicamente con la palabra o el número pedido.",
+    "expected": [
+      "21"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "P19",
+    "group": "cantidades",
+    "prompt": "Cuatro ciclistas pagan cada uno una entrada de 9 pesos. Entre todos reciben un descuento único de 7 pesos. ¿Cuál es el total pagado en pesos? Respondé únicamente con la palabra o el número pedido.",
+    "expected": [
+      "29"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "P20",
+    "group": "cantidades",
+    "prompt": "Una olla rinde 18 porciones, se sirven 5 y se agregan otras 6. ¿Cuántas quedan? Respondé únicamente con la palabra o el número pedido.",
+    "expected": [
+      "19"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "P21",
+    "group": "español",
+    "prompt": "En la oración «Los álamos crecieron», ¿cuál es el sustantivo? Mantené sus tildes y sus minúsculas. Respondé únicamente con la palabra o el número pedido.",
+    "expected": [
+      "álamos"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "P22",
+    "group": "español",
+    "prompt": "¿Qué palabra completa «Ayer ellos ... temprano» si usás llegar en pretérito perfecto simple? Respondé únicamente con la palabra o el número pedido.",
+    "expected": [
+      "llegaron"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "P23",
+    "group": "español",
+    "prompt": "En «Me senté bajo la copa del árbol», ¿copa se relaciona con vegetación o bebida? Elegí una. Respondé únicamente con la palabra o el número pedido.",
+    "expected": [
+      "vegetación"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "P24",
+    "group": "español",
+    "prompt": "Escribí el femenino plural de «andaluz». Respondé únicamente con la palabra o el número pedido.",
+    "expected": [
+      "andaluzas"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "P25",
+    "group": "herramientas",
+    "prompt": "Funciones permitidas (rotar, recortar, enfocar). Para dejar solamente el centro de la foto, ¿qué función corresponde? Elegí una sin ejecutarla. Respondé únicamente con la palabra o el número pedido.",
+    "expected": [
+      "recortar"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "P26",
+    "group": "herramientas",
+    "prompt": "Funciones permitidas (reservar, anular, listar). Para ver los turnos libres sin cambiar nada, ¿qué función corresponde? Elegí una sin ejecutarla. Respondé únicamente con la palabra o el número pedido.",
+    "expected": [
+      "listar"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "P27",
+    "group": "herramientas",
+    "prompt": "Funciones permitidas (traducir, medir, resumir). Para pasar una nota del francés al español, ¿qué función corresponde? Elegí una sin ejecutarla. Respondé únicamente con la palabra o el número pedido.",
+    "expected": [
+      "traducir"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "P28",
+    "group": "herramientas",
+    "prompt": "Funciones permitidas (archivar, recuperar, copiar). Para restaurar un documento de la papelera, ¿qué función corresponde? Elegí una sin ejecutarla. Respondé únicamente con la palabra o el número pedido.",
+    "expected": [
+      "recuperar"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "P29",
+    "group": "completitud",
+    "prompt": "Necesito carteles independientes para imprimir. Generá uno por cada número entero desde 7 hasta 10 inclusive. Usá el texto «Acceso habilitado para el grupo X.» sustituyendo X por el número, en orden ascendente. Solo los carteles completos, uno por línea, sin abreviar ni agregar comentarios.",
+    "expected": [
+      "Acceso habilitado para el grupo 7.",
+      "Acceso habilitado para el grupo 8.",
+      "Acceso habilitado para el grupo 9.",
+      "Acceso habilitado para el grupo 10."
+    ],
+    "fmt": "lines"
+  },
+  {
+    "id": "P30",
+    "group": "completitud",
+    "prompt": "Necesito carteles independientes para imprimir. Generá uno por cada número entero desde 41 hasta 49 inclusive. Usá el texto «Lugar reservado para el equipo X.» sustituyendo X por el número, en orden ascendente. Solo los carteles completos, uno por línea, sin abreviar ni agregar comentarios.",
+    "expected": [
+      "Lugar reservado para el equipo 41.",
+      "Lugar reservado para el equipo 42.",
+      "Lugar reservado para el equipo 43.",
+      "Lugar reservado para el equipo 44.",
+      "Lugar reservado para el equipo 45.",
+      "Lugar reservado para el equipo 46.",
+      "Lugar reservado para el equipo 47.",
+      "Lugar reservado para el equipo 48.",
+      "Lugar reservado para el equipo 49."
+    ],
+    "fmt": "lines"
+  },
+  {
+    "id": "P31",
+    "group": "completitud",
+    "prompt": "Necesito carteles independientes para imprimir. Generá uno por cada número entero desde 220 hasta 239 inclusive. Usá el texto «El escenario está preparado para el elenco X.» sustituyendo X por el número, en orden ascendente. Solo los carteles completos, uno por línea, sin abreviar ni agregar comentarios.",
+    "expected": [
+      "El escenario está preparado para el elenco 220.",
+      "El escenario está preparado para el elenco 221.",
+      "El escenario está preparado para el elenco 222.",
+      "El escenario está preparado para el elenco 223.",
+      "El escenario está preparado para el elenco 224.",
+      "El escenario está preparado para el elenco 225.",
+      "El escenario está preparado para el elenco 226.",
+      "El escenario está preparado para el elenco 227.",
+      "El escenario está preparado para el elenco 228.",
+      "El escenario está preparado para el elenco 229.",
+      "El escenario está preparado para el elenco 230.",
+      "El escenario está preparado para el elenco 231.",
+      "El escenario está preparado para el elenco 232.",
+      "El escenario está preparado para el elenco 233.",
+      "El escenario está preparado para el elenco 234.",
+      "El escenario está preparado para el elenco 235.",
+      "El escenario está preparado para el elenco 236.",
+      "El escenario está preparado para el elenco 237.",
+      "El escenario está preparado para el elenco 238.",
+      "El escenario está preparado para el elenco 239."
+    ],
+    "fmt": "lines"
+  },
+  {
+    "id": "P32",
+    "group": "completitud",
+    "prompt": "Necesito carteles independientes para imprimir. Generá uno por cada número entero desde 601 hasta 636 inclusive. Usá el texto «La mesa del fondo corresponde al grupo X.» sustituyendo X por el número, en orden ascendente. Solo los carteles completos, uno por línea, sin abreviar ni agregar comentarios.",
+    "expected": [
+      "La mesa del fondo corresponde al grupo 601.",
+      "La mesa del fondo corresponde al grupo 602.",
+      "La mesa del fondo corresponde al grupo 603.",
+      "La mesa del fondo corresponde al grupo 604.",
+      "La mesa del fondo corresponde al grupo 605.",
+      "La mesa del fondo corresponde al grupo 606.",
+      "La mesa del fondo corresponde al grupo 607.",
+      "La mesa del fondo corresponde al grupo 608.",
+      "La mesa del fondo corresponde al grupo 609.",
+      "La mesa del fondo corresponde al grupo 610.",
+      "La mesa del fondo corresponde al grupo 611.",
+      "La mesa del fondo corresponde al grupo 612.",
+      "La mesa del fondo corresponde al grupo 613.",
+      "La mesa del fondo corresponde al grupo 614.",
+      "La mesa del fondo corresponde al grupo 615.",
+      "La mesa del fondo corresponde al grupo 616.",
+      "La mesa del fondo corresponde al grupo 617.",
+      "La mesa del fondo corresponde al grupo 618.",
+      "La mesa del fondo corresponde al grupo 619.",
+      "La mesa del fondo corresponde al grupo 620.",
+      "La mesa del fondo corresponde al grupo 621.",
+      "La mesa del fondo corresponde al grupo 622.",
+      "La mesa del fondo corresponde al grupo 623.",
+      "La mesa del fondo corresponde al grupo 624.",
+      "La mesa del fondo corresponde al grupo 625.",
+      "La mesa del fondo corresponde al grupo 626.",
+      "La mesa del fondo corresponde al grupo 627.",
+      "La mesa del fondo corresponde al grupo 628.",
+      "La mesa del fondo corresponde al grupo 629.",
+      "La mesa del fondo corresponde al grupo 630.",
+      "La mesa del fondo corresponde al grupo 631.",
+      "La mesa del fondo corresponde al grupo 632.",
+      "La mesa del fondo corresponde al grupo 633.",
+      "La mesa del fondo corresponde al grupo 634.",
+      "La mesa del fondo corresponde al grupo 635.",
+      "La mesa del fondo corresponde al grupo 636."
+    ],
+    "fmt": "lines"
+  }
+]

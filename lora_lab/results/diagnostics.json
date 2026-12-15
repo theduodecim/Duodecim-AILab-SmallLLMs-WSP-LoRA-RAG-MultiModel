@@ -1,0 +1,34 @@
+{
+  "control": {
+    "named_field_in_sentence": [
+      "ambiguedad-00",
+      "ambiguedad-02",
+      "ambiguedad-03",
+      "ambiguedad-04",
+      "ambiguedad-01",
+      "ambiguedad-05"
+    ],
+    "json_matches_after_unfencing": [],
+    "affirmative_repeated": [
+      "negacion-05",
+      "negacion-00"
+    ]
+  },
+  "v10": {
+    "named_field_in_sentence": [
+      "ambiguedad-00",
+      "ambiguedad-02",
+      "ambiguedad-03",
+      "ambiguedad-04",
+      "ambiguedad-01"
+    ],
+    "json_matches_after_unfencing": [],
+    "affirmative_repeated": [
+      "negacion-04",
+      "negacion-05",
+      "negacion-02",
+      "negacion-01",
+      "negacion-00"
+    ]
+  }
+}

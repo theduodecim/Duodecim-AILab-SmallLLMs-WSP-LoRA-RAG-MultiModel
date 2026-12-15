@@ -1,0 +1,280 @@
+[
+  {
+    "id": "F01",
+    "group": "retención",
+    "prompt": "Parte radial. Último reporte válido del faro: bruma. La antena de la isla reporta viento. La boya sur no tiene batería. ¿Qué reportó el faro? Una palabra.",
+    "expected": [
+      "bruma"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "F02",
+    "group": "retención",
+    "prompt": "En el diccionario de la expedición, azul significa cruzar, ámbar significa esperar y blanco significa volver. La radio acaba de decir «ámbar». Contestá con el infinitivo que corresponde.",
+    "expected": [
+      "esperar"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "F03",
+    "group": "retención",
+    "prompt": "Bitácora del tren. Salió del andén 6 a las 9. En la segunda parada se incorporó la revisora Mara. Un pasajero dejó un violín cerca del vagón 5. El viaje terminó a las 11. ¿Qué instrumento quedó en el tren? Respondé sin artículo.",
+    "expected": [
+      "violín"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "F04",
+    "group": "retención",
+    "prompt": "Minuto 0: continúa el ensayo de sonidos con la pista 3.\nMinuto 1: continúa el ensayo de sonidos con la pista 4.\nMinuto 2: continúa el ensayo de sonidos con la pista 5.\nMinuto 3: continúa el ensayo de sonidos con la pista 6.\nMinuto 4: continúa el ensayo de sonidos con la pista 7.\nMinuto 5: continúa el ensayo de sonidos con la pista 8.\nMinuto 6: continúa el ensayo de sonidos con la pista 9.\nMinuto 7: continúa el ensayo de sonidos con la pista 10.\nMinuto 8: continúa el ensayo de sonidos con la pista 11.\nMinuto 9: continúa el ensayo de sonidos con la pista 12.\nMinuto 10: continúa el ensayo de sonidos con la pista 13.\nMinuto 11: continúa el ensayo de sonidos con la pista 14.\nMinuto 12: continúa el ensayo de sonidos con la pista 15.\nMinuto 13: continúa el ensayo de sonidos con la pista 16.\nMinuto 14: continúa el ensayo de sonidos con la pista 17.\nMinuto 15: continúa el ensayo de sonidos con la pista 18.\nEl micrófono reservado para grabar el coro se llama Junco.\nMinuto 16: continúa el ensayo de sonidos con la pista 19.\nMinuto 17: continúa el ensayo de sonidos con la pista 20.\nMinuto 18: continúa el ensayo de sonidos con la pista 21.\nMinuto 19: continúa el ensayo de sonidos con la pista 22.\nMinuto 20: continúa el ensayo de sonidos con la pista 23.\nMinuto 21: continúa el ensayo de sonidos con la pista 24.\nMinuto 22: continúa el ensayo de sonidos con la pista 25.\nMinuto 23: continúa el ensayo de sonidos con la pista 26.\nMinuto 24: continúa el ensayo de sonidos con la pista 27.\nMinuto 25: continúa el ensayo de sonidos con la pista 28.\nMinuto 26: continúa el ensayo de sonidos con la pista 29.\nMinuto 27: continúa el ensayo de sonidos con la pista 30.\nMinuto 28: continúa el ensayo de sonidos con la pista 31.\nMinuto 29: continúa el ensayo de sonidos con la pista 32.\nMinuto 30: continúa el ensayo de sonidos con la pista 33.\nMinuto 31: continúa el ensayo de sonidos con la pista 34.\nMinuto 32: continúa el ensayo de sonidos con la pista 35.\nMinuto 33: continúa el ensayo de sonidos con la pista 36.\nMinuto 34: continúa el ensayo de sonidos con la pista 37.\nMinuto 35: continúa el ensayo de sonidos con la pista 38.\nMinuto 36: continúa el ensayo de sonidos con la pista 39.\nMinuto 37: continúa el ensayo de sonidos con la pista 40.\nMinuto 38: continúa el ensayo de sonidos con la pista 41.\nMinuto 39: continúa el ensayo de sonidos con la pista 42.\nEl micrófono reservado para grabar el bajo se llama Fresno.\nMinuto 40: continúa el ensayo de sonidos con la pista 43.\nMinuto 41: continúa el ensayo de sonidos con la pista 44.\nMinuto 42: continúa el ensayo de sonidos con la pista 45.\nMinuto 43: continúa el ensayo de sonidos con la pista 46.\nMinuto 44: continúa el ensayo de sonidos con la pista 47.\nEntregá los nombres de los micrófonos en el orden bajo, coro. Separalos con una coma y nada más.",
+    "expected": [
+      "Fresno",
+      "Junco"
+    ],
+    "fmt": "csv"
+  },
+  {
+    "id": "F05",
+    "group": "variables",
+    "prompt": "En una tanda se llenan 4 envases de 3 litros. Tras servir 5 litros en total, ¿cuántos litros quedan? Escribí solo la cifra.",
+    "expected": [
+      "7"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "F06",
+    "group": "variables",
+    "prompt": "Se asigna a = 5. Luego b = a + 6. Al final se reemplaza a por 40. ¿Qué valor conserva b? Solo el número.",
+    "expected": [
+      "11"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "F07",
+    "group": "variables",
+    "prompt": "Un reloj digital avanza 35 minutos a partir de las 10:50. Devolvé únicamente los dos dígitos de minutos que se ven al final.",
+    "expected": [
+      "25"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "F08",
+    "group": "variables",
+    "prompt": "Partí de 36, dividí por seis, sumá cuatro y triplicá ese resultado. Entregá una sola cifra o número, sin pasos.",
+    "expected": [
+      "30"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "F09",
+    "group": "relaciones",
+    "prompt": "En el plano, la farmacia queda al norte del cine. ¿En qué dirección está el cine respecto de la farmacia? Una palabra en minúscula.",
+    "expected": [
+      "sur"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "F10",
+    "group": "relaciones",
+    "prompt": "En un equipo hay una sola médica. Quien cura a los pacientes es la hermana de Luis, y Luis solo tiene una hermana, Mica. Escribí solo el nombre de la médica.",
+    "expected": [
+      "Mica"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "F11",
+    "group": "relaciones",
+    "prompt": "Todos los robots de la serie K tienen ruedas. R7 carece de ruedas. ¿Puede ser de la serie K? Escribí sí o no, en minúscula.",
+    "expected": [
+      "no"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "F12",
+    "group": "relaciones",
+    "prompt": "La contraseña es la palabra que funciona como verbo en «Las palomas vuelan alto». Devolvé solo esa palabra sin modificarla.",
+    "expected": [
+      "vuelan"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "F13",
+    "group": "restricciones",
+    "prompt": "Escribí los días hábiles que están estrictamente entre lunes y jueves, en minúsculas y separados por coma. No incluyas los extremos.",
+    "expected": [
+      "martes",
+      "miércoles"
+    ],
+    "fmt": "csv"
+  },
+  {
+    "id": "F14",
+    "group": "restricciones",
+    "prompt": "Usá la palabra CABLE. Escribí solo la letra inicial y la final, en minúsculas y separadas por coma.",
+    "expected": [
+      "c",
+      "e"
+    ],
+    "fmt": "csv"
+  },
+  {
+    "id": "F15",
+    "group": "restricciones",
+    "prompt": "Ruta: casa / puente / bosque / río. Volvé desde el río, sin nombrar el lugar de salida. Indicá las paradas del regreso separadas por coma.",
+    "expected": [
+      "bosque",
+      "puente",
+      "casa"
+    ],
+    "fmt": "csv"
+  },
+  {
+    "id": "F16",
+    "group": "restricciones",
+    "prompt": "Extraé únicamente las extensiones diferentes de mapa.svg, foto.jpg y logo.svg. Sin puntos, en el orden de primera aparición. Separá por coma.",
+    "expected": [
+      "svg",
+      "jpg"
+    ],
+    "fmt": "csv"
+  },
+  {
+    "id": "F17",
+    "group": "síntesis",
+    "prompt": "Minuta de votación: cuatro personas a favor, dos en contra, ninguna abstención. Registrá el escrutinio en JSON, sin comentarios, con tres enteros en las claves si, no, abstenciones.",
+    "expected": {
+      "si": 4,
+      "no": 2,
+      "abstenciones": 0
+    },
+    "fmt": "json"
+  },
+  {
+    "id": "F18",
+    "group": "síntesis",
+    "prompt": "Convertí «FARO/rojo/03» en un objeto JSON sin Markdown. Las claves, en el orden de los componentes, son señal, tono y serie. Todo debe quedar como texto, incluido el cero inicial.",
+    "expected": {
+      "señal": "FARO",
+      "tono": "rojo",
+      "serie": "03"
+    },
+    "fmt": "json"
+  },
+  {
+    "id": "F19",
+    "group": "síntesis",
+    "prompt": "El mensaje de Jo dice «Voy en bici». El de Leo dice «Llego a pie». Devolvé solo un mapa JSON de cada nombre al modo de viaje expresado como bici o pie.",
+    "expected": {
+      "Jo": "bici",
+      "Leo": "pie"
+    },
+    "fmt": "json"
+  },
+  {
+    "id": "F20",
+    "group": "síntesis",
+    "prompt": "Control de calidad: lámpara encendida, ventilador apagado. Codificá el estado de cada artefacto en JSON con claves luz y aire. Encendido es true. No uses texto alrededor.",
+    "expected": {
+      "luz": true,
+      "aire": false
+    },
+    "fmt": "json"
+  },
+  {
+    "id": "F21",
+    "group": "completitud",
+    "prompt": "Del uno al ocho, escribí los números en letras y minúsculas, uno por línea. Usá una lista Markdown con guion y espacio, sin título.",
+    "expected": [
+      "uno",
+      "dos",
+      "tres",
+      "cuatro",
+      "cinco",
+      "seis",
+      "siete",
+      "ocho"
+    ],
+    "fmt": "md"
+  },
+  {
+    "id": "F22",
+    "group": "completitud",
+    "prompt": "Convertí este índice en una lista de viñetas Markdown con guion y espacio: Apertura / Desarrollo / Pausa / Cierre. Una viñeta por elemento. No incluyas nada más.",
+    "expected": [
+      "Apertura",
+      "Desarrollo",
+      "Pausa",
+      "Cierre"
+    ],
+    "fmt": "md"
+  },
+  {
+    "id": "F23",
+    "group": "completitud",
+    "prompt": "Prepará una columna de turnos. Para cada hora entera desde las 08:00 hasta las 19:00 inclusive, escribí una línea en formato HH:00. Sin título ni viñetas.",
+    "expected": [
+      "08:00",
+      "09:00",
+      "10:00",
+      "11:00",
+      "12:00",
+      "13:00",
+      "14:00",
+      "15:00",
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00"
+    ],
+    "fmt": "lines"
+  },
+  {
+    "id": "F24",
+    "group": "completitud",
+    "prompt": "Expandí el aviso «Se habilita la sala N para la actividad de lectura.» para cada sala desde 101 hasta 130 inclusive. Sustituí N por el número. Escribí las treinta oraciones completas en orden ascendente, una por línea, sin título ni viñetas.",
+    "expected": [
+      "Se habilita la sala 101 para la actividad de lectura.",
+      "Se habilita la sala 102 para la actividad de lectura.",
+      "Se habilita la sala 103 para la actividad de lectura.",
+      "Se habilita la sala 104 para la actividad de lectura.",
+      "Se habilita la sala 105 para la actividad de lectura.",
+      "Se habilita la sala 106 para la actividad de lectura.",
+      "Se habilita la sala 107 para la actividad de lectura.",
+      "Se habilita la sala 108 para la actividad de lectura.",
+      "Se habilita la sala 109 para la actividad de lectura.",
+      "Se habilita la sala 110 para la actividad de lectura.",
+      "Se habilita la sala 111 para la actividad de lectura.",
+      "Se habilita la sala 112 para la actividad de lectura.",
+      "Se habilita la sala 113 para la actividad de lectura.",
+      "Se habilita la sala 114 para la actividad de lectura.",
+      "Se habilita la sala 115 para la actividad de lectura.",
+      "Se habilita la sala 116 para la actividad de lectura.",
+      "Se habilita la sala 117 para la actividad de lectura.",
+      "Se habilita la sala 118 para la actividad de lectura.",
+      "Se habilita la sala 119 para la actividad de lectura.",
+      "Se habilita la sala 120 para la actividad de lectura.",
+      "Se habilita la sala 121 para la actividad de lectura.",
+      "Se habilita la sala 122 para la actividad de lectura.",
+      "Se habilita la sala 123 para la actividad de lectura.",
+      "Se habilita la sala 124 para la actividad de lectura.",
+      "Se habilita la sala 125 para la actividad de lectura.",
+      "Se habilita la sala 126 para la actividad de lectura.",
+      "Se habilita la sala 127 para la actividad de lectura.",
+      "Se habilita la sala 128 para la actividad de lectura.",
+      "Se habilita la sala 129 para la actividad de lectura.",
+      "Se habilita la sala 130 para la actividad de lectura."
+    ],
+    "fmt": "lines"
+  }
+]

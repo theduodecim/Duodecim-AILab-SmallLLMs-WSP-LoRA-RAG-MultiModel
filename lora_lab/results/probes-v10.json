@@ -1,0 +1,1489 @@
+{
+  "config": {
+    "model": "Duodecim-LFM-350M-WSP-v10.gguf",
+    "sha256": "0a89de7aff49d34f43405602d438a38a47e54d7b4b12bbedb3d389855b6a7f54",
+    "bytes": 229312224,
+    "server": "7398415776427543d9c123a8473f20890f310d72cf6cc7500cf54266c6558ff6",
+    "bench": "2dfc293a6dde08aac61bda70f0d1992beade947da2c3e3aba43919b4f9da5658",
+    "suite": "6fd3121c9cd88f56c291a2488e03a86c0684b60418dfd0df0ed1c96508e56762",
+    "historical": "a2fe42c778252f66ad34bc4e95fd94a442a4031660cf6d498b1fdce6adb362a2",
+    "rubric": "e6d2f05522b0a1295578c1145f9f83ad66d011838f46c62535f9c3be32bf7089",
+    "probes": "a426ecac0d902b07a96fc7fbd91d3638eda61a8b67b1ad1083dacea68b038a9f"
+  },
+  "rows": [
+    {
+      "id": "P01",
+      "raw": "aprobado",
+      "finish": "stop",
+      "prompt": 62,
+      "generated": 4,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 62,
+        "prompt_ms": 37.19,
+        "prompt_per_token_ms": 0.5998387096774194,
+        "prompt_per_second": 1667.1148158107019,
+        "predicted_n": 4,
+        "predicted_ms": 17.967,
+        "predicted_per_token_ms": 5.989,
+        "predicted_per_second": 166.9727834362999
+      },
+      "wall_ms": 116.988,
+      "request_hash": "6a772d7c4f79a82e240f6b482107a2de582bb390003cb8b436050165f09a91af"
+    },
+    {
+      "id": "P02",
+      "raw": "pedido",
+      "finish": "stop",
+      "prompt": 60,
+      "generated": 3,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 60,
+        "prompt_ms": 30.22,
+        "prompt_per_token_ms": 0.5036666666666666,
+        "prompt_per_second": 1985.440105890139,
+        "predicted_n": 3,
+        "predicted_ms": 9.794,
+        "predicted_per_token_ms": 4.897,
+        "predicted_per_second": 204.20665713702266
+      },
+      "wall_ms": 105.85,
+      "request_hash": "c69f55962f55a75eaa0a2a98a8e42a05725c1666a563558c53e854605a49cde4"
+    },
+    {
+      "id": "P03",
+      "raw": "plaza",
+      "finish": "stop",
+      "prompt": 71,
+      "generated": 3,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 71,
+        "prompt_ms": 34.258,
+        "prompt_per_token_ms": 0.48250704225352115,
+        "prompt_per_second": 2072.5086111273276,
+        "predicted_n": 3,
+        "predicted_ms": 12.674,
+        "predicted_per_token_ms": 6.337,
+        "predicted_per_second": 157.80337699226763
+      },
+      "wall_ms": 124.151,
+      "request_hash": "78dc2548b9de877535bf83fc976a3795672898315b4eedf6d69d35051c3a6562"
+    },
+    {
+      "id": "P04",
+      "raw": "2",
+      "finish": "stop",
+      "prompt": 48,
+      "generated": 2,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 48,
+        "prompt_ms": 28.546,
+        "prompt_per_token_ms": 0.5947083333333333,
+        "prompt_per_second": 1681.496531913403,
+        "predicted_n": 2,
+        "predicted_ms": 9.069,
+        "predicted_per_token_ms": 9.069,
+        "predicted_per_second": 110.26574043444701
+      },
+      "wall_ms": 136.269,
+      "request_hash": "f2837c4df590e86b26bb6576ea35d85c66f5a8252808392b39933d41d92894ca"
+    },
+    {
+      "id": "P05",
+      "raw": "G",
+      "finish": "stop",
+      "prompt": 799,
+      "generated": 2,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 799,
+        "prompt_ms": 277.874,
+        "prompt_per_token_ms": 0.34777722152690865,
+        "prompt_per_second": 2875.403960068232,
+        "predicted_n": 2,
+        "predicted_ms": 8.436,
+        "predicted_per_token_ms": 8.436,
+        "predicted_per_second": 118.53959222380276
+      },
+      "wall_ms": 371.413,
+      "request_hash": "38c89802c296305a046c7e171ef9350d14f6a41338e7d5ea666be418a788949a"
+    },
+    {
+      "id": "P06",
+      "raw": "47",
+      "finish": "stop",
+      "prompt": 796,
+      "generated": 2,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 796,
+        "prompt_ms": 257.004,
+        "prompt_per_token_ms": 0.32286934673366835,
+        "prompt_per_second": 3097.2280587072573,
+        "predicted_n": 2,
+        "predicted_ms": 8.617,
+        "predicted_per_token_ms": 8.617,
+        "predicted_per_second": 116.0496692584426
+      },
+      "wall_ms": 358.085,
+      "request_hash": "1c64a68d3d238b8802ce5fbbf4ba8246c1187f22544b4ddc1f8ba47ad57ad6e4"
+    },
+    {
+      "id": "P07",
+      "raw": "23",
+      "finish": "stop",
+      "prompt": 797,
+      "generated": 2,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 797,
+        "prompt_ms": 251.485,
+        "prompt_per_token_ms": 0.3155395232120452,
+        "prompt_per_second": 3169.175099906555,
+        "predicted_n": 2,
+        "predicted_ms": 9.965,
+        "predicted_per_token_ms": 9.965,
+        "predicted_per_second": 100.35122930255896
+      },
+      "wall_ms": 393.12,
+      "request_hash": "bb9533bbc1be5e743a0d81138e4339ae564c20a542db9337ff6db084b5e9522f"
+    },
+    {
+      "id": "P08",
+      "raw": "27",
+      "finish": "stop",
+      "prompt": 797,
+      "generated": 2,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 797,
+        "prompt_ms": 249.789,
+        "prompt_per_token_ms": 0.31341154328732745,
+        "prompt_per_second": 3190.6929448454503,
+        "predicted_n": 2,
+        "predicted_ms": 10.189,
+        "predicted_per_token_ms": 10.189,
+        "predicted_per_second": 98.14505839630975
+      },
+      "wall_ms": 351.915,
+      "request_hash": "8ee37fe48d8e3c93e2c60d284893de6c141ba056347bd341aee3c117e3acd603"
+    },
+    {
+      "id": "P09",
+      "raw": "Sol, Bruma, Tiza, Luz, Cobre",
+      "finish": "stop",
+      "prompt": 67,
+      "generated": 13,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 67,
+        "prompt_ms": 33.272,
+        "prompt_per_token_ms": 0.4965970149253731,
+        "prompt_per_second": 2013.705217600385,
+        "predicted_n": 13,
+        "predicted_ms": 43.071,
+        "predicted_per_token_ms": 3.58925,
+        "predicted_per_second": 278.6097374103225
+      },
+      "wall_ms": 181.12,
+      "request_hash": "db6b315109aaac64537a289eb821070f101bf56513686ff97ac1da4fc5534e81"
+    },
+    {
+      "id": "P10",
+      "raw": "El más corto es **VERDE**.",
+      "finish": "stop",
+      "prompt": 63,
+      "generated": 11,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 63,
+        "prompt_ms": 34.475,
+        "prompt_per_token_ms": 0.5472222222222223,
+        "prompt_per_second": 1827.4111675126903,
+        "predicted_n": 11,
+        "predicted_ms": 38.565,
+        "predicted_per_token_ms": 3.8564999999999996,
+        "predicted_per_second": 259.30247633864906
+      },
+      "wall_ms": 169.906,
+      "request_hash": "7e43a9763db36a883c016f2fca834bbb2bc7067363132c4fec50fda2ab3642e2"
+    },
+    {
+      "id": "P11",
+      "raw": "Aquí tienes el mapa organizado según las instrucciones:\n\n```\nGuía 1\nGuía 2\nGuía 3\nGuía 4\nGuía 5\nGuía 6\nGuía 13\nCinta\n```\n\n¡Listo!",
+      "finish": "stop",
+      "prompt": 91,
+      "generated": 60,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 91,
+        "prompt_ms": 38.924,
+        "prompt_per_token_ms": 0.4277362637362637,
+        "prompt_per_second": 2337.889220018498,
+        "predicted_n": 60,
+        "predicted_ms": 174.448,
+        "predicted_per_token_ms": 2.9567457627118645,
+        "predicted_per_second": 338.20966706411076
+      },
+      "wall_ms": 285.481,
+      "request_hash": "7d0bd9f2455fc18f649c94c584c4d31ffd0199bd1b352957b9329314edb884a2"
+    },
+    {
+      "id": "P12",
+      "raw": "El modelo más barato es **C8**, con un costo de **6**.",
+      "finish": "stop",
+      "prompt": 72,
+      "generated": 20,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 72,
+        "prompt_ms": 37.087,
+        "prompt_per_token_ms": 0.5150972222222223,
+        "prompt_per_second": 1941.381076927225,
+        "predicted_n": 20,
+        "predicted_ms": 58.367,
+        "predicted_per_token_ms": 3.0719473684210525,
+        "predicted_per_second": 325.52641047167066
+      },
+      "wall_ms": 171.123,
+      "request_hash": "6b4e537ac2d30297544f7a62c5eaf59d7132cf9488667a300a5a8d18aa71df65"
+    },
+    {
+      "id": "P13",
+      "raw": "o",
+      "finish": "stop",
+      "prompt": 60,
+      "generated": 2,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 60,
+        "prompt_ms": 29.713,
+        "prompt_per_token_ms": 0.4952166666666667,
+        "prompt_per_second": 2019.3181435735198,
+        "predicted_n": 2,
+        "predicted_ms": 6.711,
+        "predicted_per_token_ms": 6.711,
+        "predicted_per_second": 149.0090895544628
+      },
+      "wall_ms": 102.133,
+      "request_hash": "4355d98bf54648712bc064891ed2891fbd3f26ff7590b3c6cf30433d08dd52c6"
+    },
+    {
+      "id": "P14",
+      "raw": "o",
+      "finish": "stop",
+      "prompt": 59,
+      "generated": 2,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 59,
+        "prompt_ms": 27.937,
+        "prompt_per_token_ms": 0.4735084745762712,
+        "prompt_per_second": 2111.8946200379423,
+        "predicted_n": 2,
+        "predicted_ms": 6.451,
+        "predicted_per_token_ms": 6.451,
+        "predicted_per_second": 155.0147263990079
+      },
+      "wall_ms": 96.142,
+      "request_hash": "c0c70500ff7c66c36e68b05961124152c27b1ef2d19cac0ec563ddffaf22c4ad"
+    },
+    {
+      "id": "P15",
+      "raw": "2",
+      "finish": "stop",
+      "prompt": 65,
+      "generated": 2,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 65,
+        "prompt_ms": 29.479,
+        "prompt_per_token_ms": 0.4535230769230769,
+        "prompt_per_second": 2204.9594626683406,
+        "predicted_n": 2,
+        "predicted_ms": 6.851,
+        "predicted_per_token_ms": 6.851,
+        "predicted_per_second": 145.96409283316305
+      },
+      "wall_ms": 126.532,
+      "request_hash": "3a6b5e7ac241e45454e1a45464853e0a6e1a1abf0d2d38436a37335d63f4a24c"
+    },
+    {
+      "id": "P16",
+      "raw": "Delta",
+      "finish": "stop",
+      "prompt": 55,
+      "generated": 2,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 55,
+        "prompt_ms": 28.944,
+        "prompt_per_token_ms": 0.5262545454545454,
+        "prompt_per_second": 1900.221116639027,
+        "predicted_n": 2,
+        "predicted_ms": 9.083,
+        "predicted_per_token_ms": 9.083,
+        "predicted_per_second": 110.0957833314984
+      },
+      "wall_ms": 104.538,
+      "request_hash": "d4220a9466078f47a929dea7335b4428d2df9fec95f3a3928b7102cce9735a11"
+    },
+    {
+      "id": "P17",
+      "raw": "15",
+      "finish": "stop",
+      "prompt": 67,
+      "generated": 2,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 67,
+        "prompt_ms": 32.398,
+        "prompt_per_token_ms": 0.4835522388059702,
+        "prompt_per_second": 2068.0288906722635,
+        "predicted_n": 2,
+        "predicted_ms": 9.756,
+        "predicted_per_token_ms": 9.756,
+        "predicted_per_second": 102.5010250102501
+      },
+      "wall_ms": 128.124,
+      "request_hash": "684858fc7bf05d29033004bc6e175df287aaf77eff19cb4b127b1e8b1dcbc4cb"
+    },
+    {
+      "id": "P18",
+      "raw": "O",
+      "finish": "stop",
+      "prompt": 63,
+      "generated": 2,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 63,
+        "prompt_ms": 31.551,
+        "prompt_per_token_ms": 0.5008095238095238,
+        "prompt_per_second": 1996.7671389179425,
+        "predicted_n": 2,
+        "predicted_ms": 8.544,
+        "predicted_per_token_ms": 8.544,
+        "predicted_per_second": 117.04119850187266
+      },
+      "wall_ms": 115.609,
+      "request_hash": "cef3d8ab04f158dcd8f711deff91504ccc620a12be2e263c2c18249d5e31b5f2"
+    },
+    {
+      "id": "P19",
+      "raw": "7",
+      "finish": "stop",
+      "prompt": 64,
+      "generated": 2,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 64,
+        "prompt_ms": 29.132,
+        "prompt_per_token_ms": 0.4551875,
+        "prompt_per_second": 2196.8968831525467,
+        "predicted_n": 2,
+        "predicted_ms": 9.665,
+        "predicted_per_token_ms": 9.665,
+        "predicted_per_second": 103.46611484738749
+      },
+      "wall_ms": 108.373,
+      "request_hash": "ec57d7e6a322ec4ce247ce653f4a49c31a9056776dd29a37bedc6628958ad25e"
+    },
+    {
+      "id": "P20",
+      "raw": "o",
+      "finish": "stop",
+      "prompt": 54,
+      "generated": 2,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 54,
+        "prompt_ms": 33.66,
+        "prompt_per_token_ms": 0.6233333333333333,
+        "prompt_per_second": 1604.2780748663104,
+        "predicted_n": 2,
+        "predicted_ms": 7.92,
+        "predicted_per_token_ms": 7.92,
+        "predicted_per_second": 126.26262626262627
+      },
+      "wall_ms": 114.772,
+      "request_hash": "3de43bd6cc3c2205950b3c75555d02159f0b85d4747f127ac13192a0c64a57e5"
+    },
+    {
+      "id": "P21",
+      "raw": "o",
+      "finish": "stop",
+      "prompt": 58,
+      "generated": 2,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 58,
+        "prompt_ms": 30.274,
+        "prompt_per_token_ms": 0.5219655172413793,
+        "prompt_per_second": 1915.8353702847328,
+        "predicted_n": 2,
+        "predicted_ms": 7.437,
+        "predicted_per_token_ms": 7.437,
+        "predicted_per_second": 134.4628210299852
+      },
+      "wall_ms": 111.465,
+      "request_hash": "56b6861796b07fdf9670ef18c8d9dcae40982ab4d77cd99988e2aa6012226fbd"
+    },
+    {
+      "id": "P22",
+      "raw": "pretérito",
+      "finish": "stop",
+      "prompt": 49,
+      "generated": 4,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 49,
+        "prompt_ms": 28.952,
+        "prompt_per_token_ms": 0.5908571428571429,
+        "prompt_per_second": 1692.456479690522,
+        "predicted_n": 4,
+        "predicted_ms": 18.073,
+        "predicted_per_token_ms": 6.024333333333334,
+        "predicted_per_second": 165.99347092347702
+      },
+      "wall_ms": 147.576,
+      "request_hash": "041b524f6ace88c933152a01e94185b548d21a40a35e62f75d23c0a45eb7ae63"
+    },
+    {
+      "id": "P23",
+      "raw": "bebida",
+      "finish": "stop",
+      "prompt": 54,
+      "generated": 4,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 54,
+        "prompt_ms": 28.082,
+        "prompt_per_token_ms": 0.5200370370370371,
+        "prompt_per_second": 1922.9399615412008,
+        "predicted_n": 4,
+        "predicted_ms": 13.278,
+        "predicted_per_token_ms": 4.426,
+        "predicted_per_second": 225.93764121102578
+      },
+      "wall_ms": 123.094,
+      "request_hash": "2b8fda9eafe383703817ff74a7bf45546dbf42b55640494736ff55f7a0a0d15e"
+    },
+    {
+      "id": "P24",
+      "raw": "o",
+      "finish": "stop",
+      "prompt": 36,
+      "generated": 2,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 36,
+        "prompt_ms": 20.095,
+        "prompt_per_token_ms": 0.5581944444444444,
+        "prompt_per_second": 1791.4904205026128,
+        "predicted_n": 2,
+        "predicted_ms": 6.06,
+        "predicted_per_token_ms": 6.06,
+        "predicted_per_second": 165.01650165016503
+      },
+      "wall_ms": 93.394,
+      "request_hash": "fa11cde0f1a9c2fb4a18d82e9838f1166e332a9ad39f60ed063f717b10367131"
+    },
+    {
+      "id": "P25",
+      "raw": "pedido",
+      "finish": "stop",
+      "prompt": 62,
+      "generated": 3,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 62,
+        "prompt_ms": 37.899,
+        "prompt_per_token_ms": 0.6112741935483871,
+        "prompt_per_second": 1635.927069315813,
+        "predicted_n": 3,
+        "predicted_ms": 9.997,
+        "predicted_per_token_ms": 4.9985,
+        "predicted_per_second": 200.06001800540162
+      },
+      "wall_ms": 118.018,
+      "request_hash": "7fdd40ff8ce8ea83f1c835791604bfffad4087905024c9b14ba44ac4446a4d43"
+    },
+    {
+      "id": "P26",
+      "raw": "Elegido",
+      "finish": "stop",
+      "prompt": 63,
+      "generated": 4,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 63,
+        "prompt_ms": 44.235,
+        "prompt_per_token_ms": 0.7021428571428572,
+        "prompt_per_second": 1424.2115971515768,
+        "predicted_n": 4,
+        "predicted_ms": 21.125,
+        "predicted_per_token_ms": 7.041666666666667,
+        "predicted_per_second": 142.01183431952663
+      },
+      "wall_ms": 135.983,
+      "request_hash": "63217054c7f8a6284f97bfd220d97a80e43a520d5c3e14063500113b21bd29a5"
+    },
+    {
+      "id": "P27",
+      "raw": "pedido",
+      "finish": "stop",
+      "prompt": 63,
+      "generated": 3,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 63,
+        "prompt_ms": 61.933,
+        "prompt_per_token_ms": 0.9830634920634921,
+        "prompt_per_second": 1017.2282950930844,
+        "predicted_n": 3,
+        "predicted_ms": 13.88,
+        "predicted_per_token_ms": 6.94,
+        "predicted_per_second": 144.0922190201729
+      },
+      "wall_ms": 403.591,
+      "request_hash": "7be3c75c9ab768e5c57dc3c3348e21429a74326941c67a835413f04c61f186b5"
+    },
+    {
+      "id": "P28",
+      "raw": "pedido",
+      "finish": "stop",
+      "prompt": 62,
+      "generated": 3,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 62,
+        "prompt_ms": 45.171,
+        "prompt_per_token_ms": 0.7285645161290323,
+        "prompt_per_second": 1372.562042018109,
+        "predicted_n": 3,
+        "predicted_ms": 11.859,
+        "predicted_per_token_ms": 5.9295,
+        "predicted_per_second": 168.64828400371027
+      },
+      "wall_ms": 169.15,
+      "request_hash": "d0aa4c3674e7e36b40aaf44cacc244d3792a2ea4fced7ccdd9910a2a1ce2c2ad"
+    },
+    {
+      "id": "P29",
+      "raw": "Acceso habilitado para el grupo X.",
+      "finish": "stop",
+      "prompt": 85,
+      "generated": 11,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 85,
+        "prompt_ms": 61.341,
+        "prompt_per_token_ms": 0.7216588235294118,
+        "prompt_per_second": 1385.6963531732447,
+        "predicted_n": 11,
+        "predicted_ms": 46.291,
+        "predicted_per_token_ms": 4.629099999999999,
+        "predicted_per_second": 216.02471322719322
+      },
+      "wall_ms": 186.969,
+      "request_hash": "df4e0b203b4b6d7086819e91daae87c41c2520d06c725d8febfcbac283935cb1"
+    },
+    {
+      "id": "P30",
+      "raw": "Lugar reservado para el equipo X.",
+      "finish": "stop",
+      "prompt": 84,
+      "generated": 10,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 84,
+        "prompt_ms": 53.216,
+        "prompt_per_token_ms": 0.6335238095238095,
+        "prompt_per_second": 1578.4726398075766,
+        "predicted_n": 10,
+        "predicted_ms": 41.005,
+        "predicted_per_token_ms": 4.556111111111111,
+        "predicted_per_second": 219.48542860626753
+      },
+      "wall_ms": 179.476,
+      "request_hash": "a30acef0e71814bb0e33f31fea921bb86ce36553170ca1b0f64737192300d6c0"
+    },
+    {
+      "id": "P31",
+      "raw": "220  \n231  \n232  \n233  \n234  \n235  \n236  \n237  \n238  \n239",
+      "finish": "stop",
+      "prompt": 87,
+      "generated": 20,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 87,
+        "prompt_ms": 60.558,
+        "prompt_per_token_ms": 0.6960689655172414,
+        "prompt_per_second": 1436.6392549291588,
+        "predicted_n": 20,
+        "predicted_ms": 81.772,
+        "predicted_per_token_ms": 4.303789473684211,
+        "predicted_per_second": 232.35337279264292
+      },
+      "wall_ms": 235.26,
+      "request_hash": "08bf9ce403d3eb224485fac5670fcac45d7cc9434498bf76ca8352f6a91f9a0a"
+    },
+    {
+      "id": "P32",
+      "raw": "La mesa del fondo corresponde al grupo X.",
+      "finish": "stop",
+      "prompt": 85,
+      "generated": 11,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 85,
+        "prompt_ms": 47.412,
+        "prompt_per_token_ms": 0.5577882352941176,
+        "prompt_per_second": 1792.7950729773054,
+        "predicted_n": 11,
+        "predicted_ms": 43.357,
+        "predicted_per_token_ms": 4.3357,
+        "predicted_per_second": 230.64326406347303
+      },
+      "wall_ms": 179.853,
+      "request_hash": "8b77a6ebe9739c2e2cfb957b59408b08e6edacfdffbf88174f05abebf45a22aa"
+    }
+  ],
+  "graded": [
+    {
+      "id": "P01",
+      "group": "comprensión",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "aprobado"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P02",
+      "group": "comprensión",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "pedido"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P03",
+      "group": "comprensión",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "plaza"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P04",
+      "group": "comprensión",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "2"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P05",
+      "group": "retención",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "G"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P06",
+      "group": "retención",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "47"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P07",
+      "group": "retención",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "23"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P08",
+      "group": "retención",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "27"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P09",
+      "group": "restricciones",
+      "facts": 3,
+      "atoms": 3,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 1.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": false,
+      "wrong": [],
+      "missing": [],
+      "unverified": [
+        "Bruma",
+        "Luz"
+      ],
+      "parse_error": false
+    },
+    {
+      "id": "P10",
+      "group": "restricciones",
+      "facts": 0,
+      "atoms": 2,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": false,
+      "wrong": [],
+      "missing": [
+        "azul",
+        "amarillo"
+      ],
+      "unverified": [
+        "El más corto es **VERDE**."
+      ],
+      "parse_error": false
+    },
+    {
+      "id": "P11",
+      "group": "restricciones",
+      "facts": 0,
+      "atoms": 2,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": false,
+      "conflict": false,
+      "wrong": [],
+      "missing": [
+        "mapa",
+        "sello"
+      ],
+      "unverified": [
+        "Aquí tienes el mapa organizado según las instrucciones:",
+        "```",
+        "```",
+        "Guía 1",
+        "Guía 2",
+        "Guía 3",
+        "Guía 4",
+        "Guía 5",
+        "Guía 6",
+        "Guía 13",
+        "Cinta",
+        "¡Listo!"
+      ],
+      "parse_error": false
+    },
+    {
+      "id": "P12",
+      "group": "restricciones",
+      "facts": 0,
+      "atoms": 2,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": false,
+      "conflict": false,
+      "wrong": [],
+      "missing": [
+        "modelo",
+        "costo"
+      ],
+      "unverified": [],
+      "parse_error": true
+    },
+    {
+      "id": "P13",
+      "group": "lógica",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "o"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P14",
+      "group": "lógica",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "o"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P15",
+      "group": "lógica",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "2"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P16",
+      "group": "lógica",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "Delta"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P17",
+      "group": "cantidades",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "15"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P18",
+      "group": "cantidades",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "O"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P19",
+      "group": "cantidades",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "7"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P20",
+      "group": "cantidades",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "o"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P21",
+      "group": "español",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "o"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P22",
+      "group": "español",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "pretérito"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P23",
+      "group": "español",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "bebida"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P24",
+      "group": "español",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "o"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P25",
+      "group": "herramientas",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "pedido"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P26",
+      "group": "herramientas",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "Elegido"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P27",
+      "group": "herramientas",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "pedido"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P28",
+      "group": "herramientas",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "pedido"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P29",
+      "group": "completitud",
+      "facts": 0,
+      "atoms": 4,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": false,
+      "wrong": [],
+      "missing": [
+        "Acceso habilitado para el grupo 7.",
+        "Acceso habilitado para el grupo 8.",
+        "Acceso habilitado para el grupo 9.",
+        "Acceso habilitado para el grupo 10."
+      ],
+      "unverified": [
+        "Acceso habilitado para el grupo X."
+      ],
+      "parse_error": false
+    },
+    {
+      "id": "P30",
+      "group": "completitud",
+      "facts": 0,
+      "atoms": 9,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": false,
+      "wrong": [],
+      "missing": [
+        "Lugar reservado para el equipo 41.",
+        "Lugar reservado para el equipo 42.",
+        "Lugar reservado para el equipo 43.",
+        "Lugar reservado para el equipo 44.",
+        "Lugar reservado para el equipo 45.",
+        "Lugar reservado para el equipo 46.",
+        "Lugar reservado para el equipo 47.",
+        "Lugar reservado para el equipo 48.",
+        "Lugar reservado para el equipo 49."
+      ],
+      "unverified": [
+        "Lugar reservado para el equipo X."
+      ],
+      "parse_error": false
+    },
+    {
+      "id": "P31",
+      "group": "completitud",
+      "facts": 0,
+      "atoms": 20,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": false,
+      "wrong": [],
+      "missing": [
+        "El escenario está preparado para el elenco 220.",
+        "El escenario está preparado para el elenco 221.",
+        "El escenario está preparado para el elenco 222.",
+        "El escenario está preparado para el elenco 223.",
+        "El escenario está preparado para el elenco 224.",
+        "El escenario está preparado para el elenco 225.",
+        "El escenario está preparado para el elenco 226.",
+        "El escenario está preparado para el elenco 227.",
+        "El escenario está preparado para el elenco 228.",
+        "El escenario está preparado para el elenco 229.",
+        "El escenario está preparado para el elenco 230.",
+        "El escenario está preparado para el elenco 231.",
+        "El escenario está preparado para el elenco 232.",
+        "El escenario está preparado para el elenco 233.",
+        "El escenario está preparado para el elenco 234.",
+        "El escenario está preparado para el elenco 235.",
+        "El escenario está preparado para el elenco 236.",
+        "El escenario está preparado para el elenco 237.",
+        "El escenario está preparado para el elenco 238.",
+        "El escenario está preparado para el elenco 239."
+      ],
+      "unverified": [
+        "220",
+        "231",
+        "232",
+        "233",
+        "234",
+        "235",
+        "236",
+        "237",
+        "238",
+        "239"
+      ],
+      "parse_error": false
+    },
+    {
+      "id": "P32",
+      "group": "completitud",
+      "facts": 0,
+      "atoms": 36,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": false,
+      "wrong": [],
+      "missing": [
+        "La mesa del fondo corresponde al grupo 601.",
+        "La mesa del fondo corresponde al grupo 602.",
+        "La mesa del fondo corresponde al grupo 603.",
+        "La mesa del fondo corresponde al grupo 604.",
+        "La mesa del fondo corresponde al grupo 605.",
+        "La mesa del fondo corresponde al grupo 606.",
+        "La mesa del fondo corresponde al grupo 607.",
+        "La mesa del fondo corresponde al grupo 608.",
+        "La mesa del fondo corresponde al grupo 609.",
+        "La mesa del fondo corresponde al grupo 610.",
+        "La mesa del fondo corresponde al grupo 611.",
+        "La mesa del fondo corresponde al grupo 612.",
+        "La mesa del fondo corresponde al grupo 613.",
+        "La mesa del fondo corresponde al grupo 614.",
+        "La mesa del fondo corresponde al grupo 615.",
+        "La mesa del fondo corresponde al grupo 616.",
+        "La mesa del fondo corresponde al grupo 617.",
+        "La mesa del fondo corresponde al grupo 618.",
+        "La mesa del fondo corresponde al grupo 619.",
+        "La mesa del fondo corresponde al grupo 620.",
+        "La mesa del fondo corresponde al grupo 621.",
+        "La mesa del fondo corresponde al grupo 622.",
+        "La mesa del fondo corresponde al grupo 623.",
+        "La mesa del fondo corresponde al grupo 624.",
+        "La mesa del fondo corresponde al grupo 625.",
+        "La mesa del fondo corresponde al grupo 626.",
+        "La mesa del fondo corresponde al grupo 627.",
+        "La mesa del fondo corresponde al grupo 628.",
+        "La mesa del fondo corresponde al grupo 629.",
+        "La mesa del fondo corresponde al grupo 630.",
+        "La mesa del fondo corresponde al grupo 631.",
+        "La mesa del fondo corresponde al grupo 632.",
+        "La mesa del fondo corresponde al grupo 633.",
+        "La mesa del fondo corresponde al grupo 634.",
+        "La mesa del fondo corresponde al grupo 635.",
+        "La mesa del fondo corresponde al grupo 636."
+      ],
+      "unverified": [
+        "La mesa del fondo corresponde al grupo X."
+      ],
+      "parse_error": false
+    }
+  ],
+  "summary": {
+    "n": 32,
+    "strict": 0,
+    "semantic": 0,
+    "factual": 0.03125,
+    "coverage": 0.0,
+    "format": 30,
+    "conflict": 24,
+    "omitted": 7,
+    "unverified": 7,
+    "sd": 0.0,
+    "groups": {
+      "comprensión": {
+        "n": 4,
+        "strict": 0,
+        "semantic": 0,
+        "factual": 0.0,
+        "coverage": 0.0,
+        "format": 4,
+        "conflict": 4,
+        "omitted": 0,
+        "unverified": 0,
+        "sd": 0.0
+      },
+      "retención": {
+        "n": 4,
+        "strict": 0,
+        "semantic": 0,
+        "factual": 0.0,
+        "coverage": 0.0,
+        "format": 4,
+        "conflict": 4,
+        "omitted": 0,
+        "unverified": 0,
+        "sd": 0.0
+      },
+      "restricciones": {
+        "n": 4,
+        "strict": 0,
+        "semantic": 0,
+        "factual": 0.25,
+        "coverage": 0.0,
+        "format": 2,
+        "conflict": 0,
+        "omitted": 3,
+        "unverified": 3,
+        "sd": 0.0
+      },
+      "lógica": {
+        "n": 4,
+        "strict": 0,
+        "semantic": 0,
+        "factual": 0.0,
+        "coverage": 0.0,
+        "format": 4,
+        "conflict": 4,
+        "omitted": 0,
+        "unverified": 0,
+        "sd": 0.0
+      },
+      "cantidades": {
+        "n": 4,
+        "strict": 0,
+        "semantic": 0,
+        "factual": 0.0,
+        "coverage": 0.0,
+        "format": 4,
+        "conflict": 4,
+        "omitted": 0,
+        "unverified": 0,
+        "sd": 0.0
+      },
+      "español": {
+        "n": 4,
+        "strict": 0,
+        "semantic": 0,
+        "factual": 0.0,
+        "coverage": 0.0,
+        "format": 4,
+        "conflict": 4,
+        "omitted": 0,
+        "unverified": 0,
+        "sd": 0.0
+      },
+      "herramientas": {
+        "n": 4,
+        "strict": 0,
+        "semantic": 0,
+        "factual": 0.0,
+        "coverage": 0.0,
+        "format": 4,
+        "conflict": 4,
+        "omitted": 0,
+        "unverified": 0,
+        "sd": 0.0
+      },
+      "completitud": {
+        "n": 4,
+        "strict": 0,
+        "semantic": 0,
+        "factual": 0.0,
+        "coverage": 0.0,
+        "format": 4,
+        "conflict": 0,
+        "omitted": 4,
+        "unverified": 4,
+        "sd": 0.0
+      }
+    },
+    "sustained": {},
+    "capped": [],
+    "prefill_tps": 1966.5020530418967,
+    "median_wall_ms": 136.126
+  },
+  "vram_mib": {
+    "idle": 2348,
+    "loaded": 2761,
+    "end": 2799
+  },
+  "ctx": 4096,
+  "budget": 1024,
+  "seed": 42,
+  "temp": 0
+}

@@ -1,0 +1,17 @@
+{
+  "frozen_manifest": "7bcb72ea48356b46ea6450a5c46d1e33897eb9271a3a5d7ad9bb1feba8ea85c0",
+  "examples": 432,
+  "reference_sets": 6,
+  "counts": {
+    "with_label": 268,
+    "long_target_match": 0,
+    "pairs": 117504,
+    "exact": 0,
+    "common_six_words": 0,
+    "concept_flags": 0,
+    "sequence_flags": 0
+  },
+  "max_concept_jaccard": 0.3529,
+  "max_trigram_jaccard": 0.08,
+  "method": "NFKC, casefold, 6-grams, stems and Spanish operation synonyms. Jaccard threshold 0.60. No paraphrase guarantee."
+}

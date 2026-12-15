@@ -1,0 +1,6 @@
+# Preserve the Windows bytes used in SHA-256 checks for frozen inputs.
+*.json text eol=crlf
+score.py text eol=crlf
+plan.py -text whitespace=cr-at-eol
+evaluate.py -text whitespace=cr-at-eol
+runtime.py -text whitespace=cr-at-eol

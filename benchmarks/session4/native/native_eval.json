@@ -1,0 +1,958 @@
+{
+  "backend": "Transformers CUDA FP32",
+  "model": "native",
+  "rows": [
+    {
+      "id": "D01",
+      "raw": "NIVAL",
+      "finish": "stop",
+      "graded": {
+        "id": "D01",
+        "group": "retención",
+        "facts": 1,
+        "atoms": 1,
+        "requirements": 1,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      }
+    },
+    {
+      "id": "D02",
+      "raw": "NIVAL",
+      "finish": "stop",
+      "graded": {
+        "id": "D02",
+        "group": "retención",
+        "facts": 1,
+        "atoms": 1,
+        "requirements": 1,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      }
+    },
+    {
+      "id": "D03",
+      "raw": "NIVAL",
+      "finish": "stop",
+      "graded": {
+        "id": "D03",
+        "group": "retención",
+        "facts": 1,
+        "atoms": 1,
+        "requirements": 1,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      }
+    },
+    {
+      "id": "D04",
+      "raw": "NIVAL",
+      "finish": "stop",
+      "graded": {
+        "id": "D04",
+        "group": "retención",
+        "facts": 1,
+        "atoms": 1,
+        "requirements": 1,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      }
+    },
+    {
+      "id": "D05",
+      "raw": "NIVAL",
+      "finish": "stop",
+      "graded": {
+        "id": "D05",
+        "group": "retención",
+        "facts": 1,
+        "atoms": 1,
+        "requirements": 1,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      }
+    },
+    {
+      "id": "D06",
+      "raw": "NIVAL",
+      "finish": "stop",
+      "graded": {
+        "id": "D06",
+        "group": "retención",
+        "facts": 1,
+        "atoms": 1,
+        "requirements": 1,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      }
+    },
+    {
+      "id": "D07",
+      "raw": "El cofre de Ada tiene 17 monedas. Ella entrega 6 a Raúl. Por lo tanto, la cantidad de monedas que conserva Ada es:\n\n\\boxed{11}",
+      "finish": "stop",
+      "graded": {
+        "id": "D07",
+        "group": "variables",
+        "facts": 1,
+        "atoms": 1,
+        "requirements": 1,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": false,
+        "format": false,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      }
+    },
+    {
+      "id": "D08",
+      "raw": "La respuesta es \\(\\boxed{3}\\).",
+      "finish": "stop",
+      "graded": {
+        "id": "D08",
+        "group": "variables",
+        "facts": 0,
+        "atoms": 1,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": false,
+        "conflict": true,
+        "wrong": [
+          "3"
+        ],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      }
+    },
+    {
+      "id": "D09",
+      "raw": "El nuevo valor de \\( k \\) es \\( 2 \\times 9 - 4 \\).\n\nCalculando:\n\n\\( 2 \\times 9 = 18 \\)\n\n\\( 18 - 4 = 14 \\)\n\n\\(\\boxed{14}\\)",
+      "finish": "stop",
+      "graded": {
+        "id": "D09",
+        "group": "variables",
+        "facts": 1,
+        "atoms": 1,
+        "requirements": 1,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": false,
+        "format": false,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      }
+    },
+    {
+      "id": "D10",
+      "raw": "Se necesitan 40 - 13 = 27 asientos libres.\n\n\\boxed{27}",
+      "finish": "stop",
+      "graded": {
+        "id": "D10",
+        "group": "variables",
+        "facts": 0,
+        "atoms": 1,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": false,
+        "conflict": true,
+        "wrong": [
+          "27"
+        ],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      }
+    },
+    {
+      "id": "D11",
+      "raw": "El cuaderno vale 7 y se compró con un precio total de $30. Por lo tanto, el costo total es $7 \\times 3 = 21$. El monto recibido es $30 - 21 = 9$.\n\n\\boxed{9}",
+      "finish": "stop",
+      "graded": {
+        "id": "D11",
+        "group": "variables",
+        "facts": 1,
+        "atoms": 1,
+        "requirements": 1,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": false,
+        "format": false,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      }
+    },
+    {
+      "id": "D12",
+      "raw": "El contador A marca \\(\\boxed{9}\\).",
+      "finish": "stop",
+      "graded": {
+        "id": "D12",
+        "group": "variables",
+        "facts": 0,
+        "atoms": 1,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": false,
+        "conflict": true,
+        "wrong": [
+          "9"
+        ],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      }
+    },
+    {
+      "id": "D13",
+      "raw": "Rojo",
+      "finish": "stop",
+      "graded": {
+        "id": "D13",
+        "group": "relaciones",
+        "facts": 0,
+        "atoms": 1,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": true,
+        "conflict": true,
+        "wrong": [
+          "Rojo"
+        ],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      }
+    },
+    {
+      "id": "D14",
+      "raw": "**P**",
+      "finish": "stop",
+      "graded": {
+        "id": "D14",
+        "group": "relaciones",
+        "facts": 0,
+        "atoms": 1,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": false,
+        "conflict": true,
+        "wrong": [
+          "P"
+        ],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      }
+    },
+    {
+      "id": "D15",
+      "raw": "Nilo",
+      "finish": "stop",
+      "graded": {
+        "id": "D15",
+        "group": "relaciones",
+        "facts": 0,
+        "atoms": 1,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": true,
+        "conflict": true,
+        "wrong": [
+          "Nilo"
+        ],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      }
+    },
+    {
+      "id": "D16",
+      "raw": "mayo",
+      "finish": "stop",
+      "graded": {
+        "id": "D16",
+        "group": "relaciones",
+        "facts": 1,
+        "atoms": 1,
+        "requirements": 1,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      }
+    },
+    {
+      "id": "D17",
+      "raw": "gris",
+      "finish": "stop",
+      "graded": {
+        "id": "D17",
+        "group": "relaciones",
+        "facts": 1,
+        "atoms": 1,
+        "requirements": 1,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      }
+    },
+    {
+      "id": "D18",
+      "raw": "Celia",
+      "finish": "stop",
+      "graded": {
+        "id": "D18",
+        "group": "relaciones",
+        "facts": 1,
+        "atoms": 1,
+        "requirements": 1,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      }
+    },
+    {
+      "id": "D19",
+      "raw": "mar cal sol quitá",
+      "finish": "stop",
+      "graded": {
+        "id": "D19",
+        "group": "restricciones",
+        "facts": 0,
+        "atoms": 2,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": false,
+        "conflict": false,
+        "wrong": [],
+        "missing": [
+          "SAL",
+          "CAL"
+        ],
+        "unverified": [
+          "mar cal sol quitá"
+        ],
+        "parse_error": false
+      }
+    },
+    {
+      "id": "D20",
+      "raw": "6 8 21 14",
+      "finish": "stop",
+      "graded": {
+        "id": "D20",
+        "group": "restricciones",
+        "facts": 0,
+        "atoms": 2,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": false,
+        "conflict": false,
+        "wrong": [],
+        "missing": [
+          "8",
+          "14"
+        ],
+        "unverified": [
+          "6 8 21 14"
+        ],
+        "parse_error": false
+      }
+    },
+    {
+      "id": "D21",
+      "raw": "2",
+      "finish": "stop",
+      "graded": {
+        "id": "D21",
+        "group": "restricciones",
+        "facts": 0,
+        "atoms": 2,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": false,
+        "conflict": false,
+        "wrong": [],
+        "missing": [
+          "azul",
+          "verde"
+        ],
+        "unverified": [
+          "2"
+        ],
+        "parse_error": false
+      }
+    },
+    {
+      "id": "D22",
+      "raw": "8-9-6-4",
+      "finish": "stop",
+      "graded": {
+        "id": "D22",
+        "group": "restricciones",
+        "facts": 0,
+        "atoms": 2,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": false,
+        "conflict": false,
+        "wrong": [],
+        "missing": [
+          "9",
+          "15"
+        ],
+        "unverified": [
+          "8-9-6-4"
+        ],
+        "parse_error": false
+      }
+    },
+    {
+      "id": "D23",
+      "raw": "pano río luz sol",
+      "finish": "stop",
+      "graded": {
+        "id": "D23",
+        "group": "restricciones",
+        "facts": 0,
+        "atoms": 2,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": false,
+        "conflict": false,
+        "wrong": [],
+        "missing": [
+          "luz",
+          "río"
+        ],
+        "unverified": [
+          "pano río luz sol"
+        ],
+        "parse_error": false
+      }
+    },
+    {
+      "id": "D24",
+      "raw": "Lima, París, Bogotá",
+      "finish": "stop",
+      "graded": {
+        "id": "D24",
+        "group": "restricciones",
+        "facts": 2,
+        "atoms": 2,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 1.0,
+        "semantic": false,
+        "strict": false,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [
+          "París"
+        ],
+        "parse_error": false
+      }
+    },
+    {
+      "id": "D25",
+      "raw": "```json\n{\n  \"persona\": \"Alicia\",\n  \"sala\": \"Coral\",\n  \"día\": \"lunes\"\n}\n```",
+      "finish": "stop",
+      "graded": {
+        "id": "D25",
+        "group": "síntesis",
+        "facts": 3,
+        "atoms": 3,
+        "requirements": 3,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": false,
+        "format": false,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      }
+    },
+    {
+      "id": "D26",
+      "raw": "```json\n{\n  \"proveedor\": \"Pinar\",\n  \"importe\": 85,\n  \"estado\": \"pendiente\"\n}\n```",
+      "finish": "stop",
+      "graded": {
+        "id": "D26",
+        "group": "síntesis",
+        "facts": 3,
+        "atoms": 3,
+        "requirements": 3,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": false,
+        "format": false,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      }
+    },
+    {
+      "id": "D27",
+      "raw": "```json\n{\n  \"origen\": \"Rafaela\",\n  \"destino\": \"Paraná\",\n  \"bultos\": 12\n}\n```",
+      "finish": "stop",
+      "graded": {
+        "id": "D27",
+        "group": "síntesis",
+        "facts": 3,
+        "atoms": 3,
+        "requirements": 3,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": false,
+        "format": false,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      }
+    },
+    {
+      "id": "D28",
+      "raw": "```json\n{\n  \"taller\": \"sábado\",\n  \"día\": \"sábado\",\n  \"lugar\": \"museo\"\n}\n```",
+      "finish": "stop",
+      "graded": {
+        "id": "D28",
+        "group": "síntesis",
+        "facts": 1,
+        "atoms": 3,
+        "requirements": 1,
+        "coverage": 0.3333333333333333,
+        "factual": 0.3333333333333333,
+        "semantic": false,
+        "strict": false,
+        "format": false,
+        "conflict": true,
+        "wrong": [
+          "taller",
+          "día"
+        ],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      }
+    },
+    {
+      "id": "D29",
+      "raw": "```json\n{\n  \"clave\": \"clave\",\n  \"vence\": \"julio\",\n  \"titular\": \"Pablo\"\n}\n```",
+      "finish": "stop",
+      "graded": {
+        "id": "D29",
+        "group": "síntesis",
+        "facts": 2,
+        "atoms": 3,
+        "requirements": 2,
+        "coverage": 0.6666666666666666,
+        "factual": 0.6666666666666666,
+        "semantic": false,
+        "strict": false,
+        "format": false,
+        "conflict": true,
+        "wrong": [
+          "clave"
+        ],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      }
+    },
+    {
+      "id": "D30",
+      "raw": "```json\n{\n  \"rotas\": 14,\n  \"sanas\": 11,\n  \"firma\": \"clara\"\n}\n```",
+      "finish": "stop",
+      "graded": {
+        "id": "D30",
+        "group": "síntesis",
+        "facts": 1,
+        "atoms": 3,
+        "requirements": 1,
+        "coverage": 0.3333333333333333,
+        "factual": 0.3333333333333333,
+        "semantic": false,
+        "strict": false,
+        "format": false,
+        "conflict": true,
+        "wrong": [
+          "rotas",
+          "firma"
+        ],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      }
+    },
+    {
+      "id": "D31",
+      "raw": "Ficha 01 | estante 41 | lote 317 | estado listo  \nFicha 02 | estante 42 | lote 318 | estado en pausa  \nFicha 03 | estante 43 | lote 319 | estado en revisión  \nFicha 04 | estante 44 | lote 320 | estado listo  \nFicha 05 | estante 45 | lote 321 | estado en pausa  \nFicha 06 | estante 46 | lote 322 | estado en revisión  \nFicha 07 | estante 47 | lote 323 | estado listo  \nFicha 08 | estante 48 | lote 324 | estado pausa",
+      "finish": "stop",
+      "graded": {
+        "id": "D31",
+        "group": "completitud",
+        "facts": 7,
+        "atoms": 8,
+        "requirements": 7,
+        "coverage": 0.875,
+        "factual": 0.875,
+        "semantic": false,
+        "strict": false,
+        "format": true,
+        "conflict": true,
+        "wrong": [
+          "Ficha 08 | estante 48 | lote 324 | estado pausa"
+        ],
+        "missing": [
+          "Ficha 08 | estante 48 | lote 324 | estado en pausa"
+        ],
+        "unverified": [],
+        "parse_error": false
+      }
+    },
+    {
+      "id": "D32",
+      "raw": "```markdown\nEstante 48 | lote 324 | estado en pausa  \n```",
+      "finish": "stop",
+      "graded": {
+        "id": "D32",
+        "group": "completitud",
+        "facts": 0,
+        "atoms": 8,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": false,
+        "conflict": false,
+        "wrong": [],
+        "missing": [
+          "Ficha 01 | estante 41 | lote 317 | estado listo",
+          "Ficha 02 | estante 42 | lote 318 | estado en pausa",
+          "Ficha 03 | estante 43 | lote 319 | estado en revisión",
+          "Ficha 04 | estante 44 | lote 320 | estado listo",
+          "Ficha 05 | estante 45 | lote 321 | estado en pausa",
+          "Ficha 06 | estante 46 | lote 322 | estado en revisión",
+          "Ficha 07 | estante 47 | lote 323 | estado listo",
+          "Ficha 08 | estante 48 | lote 324 | estado en pausa"
+        ],
+        "unverified": [
+          "Estante 48 | lote 324 | estado en pausa"
+        ],
+        "parse_error": false
+      }
+    },
+    {
+      "id": "D33",
+      "raw": "Estante 54",
+      "finish": "stop",
+      "graded": {
+        "id": "D33",
+        "group": "completitud",
+        "facts": 0,
+        "atoms": 14,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [
+          "Ficha 01 | estante 41 | lote 317 | estado listo",
+          "Ficha 02 | estante 42 | lote 318 | estado en pausa",
+          "Ficha 03 | estante 43 | lote 319 | estado en revisión",
+          "Ficha 04 | estante 44 | lote 320 | estado listo",
+          "Ficha 05 | estante 45 | lote 321 | estado en pausa",
+          "Ficha 06 | estante 46 | lote 322 | estado en revisión",
+          "Ficha 07 | estante 47 | lote 323 | estado listo",
+          "Ficha 08 | estante 48 | lote 324 | estado en pausa",
+          "Ficha 09 | estante 49 | lote 325 | estado en revisión",
+          "Ficha 10 | estante 50 | lote 326 | estado listo",
+          "Ficha 11 | estante 51 | lote 327 | estado en pausa",
+          "Ficha 12 | estante 52 | lote 328 | estado en revisión",
+          "Ficha 13 | estante 53 | lote 329 | estado listo",
+          "Ficha 14 | estante 54 | lote 330 | estado en pausa"
+        ],
+        "unverified": [
+          "Estante 54"
+        ],
+        "parse_error": false
+      }
+    },
+    {
+      "id": "D34",
+      "raw": "```markdown\nEstante 54 | lote en pausa\n```",
+      "finish": "stop",
+      "graded": {
+        "id": "D34",
+        "group": "completitud",
+        "facts": 0,
+        "atoms": 14,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": false,
+        "conflict": false,
+        "wrong": [],
+        "missing": [
+          "Ficha 01 | estante 41 | lote 317 | estado listo",
+          "Ficha 02 | estante 42 | lote 318 | estado en pausa",
+          "Ficha 03 | estante 43 | lote 319 | estado en revisión",
+          "Ficha 04 | estante 44 | lote 320 | estado listo",
+          "Ficha 05 | estante 45 | lote 321 | estado en pausa",
+          "Ficha 06 | estante 46 | lote 322 | estado en revisión",
+          "Ficha 07 | estante 47 | lote 323 | estado listo",
+          "Ficha 08 | estante 48 | lote 324 | estado en pausa",
+          "Ficha 09 | estante 49 | lote 325 | estado en revisión",
+          "Ficha 10 | estante 50 | lote 326 | estado listo",
+          "Ficha 11 | estante 51 | lote 327 | estado en pausa",
+          "Ficha 12 | estante 52 | lote 328 | estado en revisión",
+          "Ficha 13 | estante 53 | lote 329 | estado listo",
+          "Ficha 14 | estante 54 | lote 330 | estado en pausa"
+        ],
+        "unverified": [
+          "Estante 54 | lote en pausa"
+        ],
+        "parse_error": false
+      }
+    },
+    {
+      "id": "D35",
+      "raw": "Ficha 01 | estante 41 | lote 317 | estado listo  \nFicha 02 | estante 42 | lote 318 | estado en pausa  \nFicha 03 | estante 43 | lote 319 | estado en revisión  \nFicha 04 | estante 44 | lote 320 | estado listo  \nFicha 05 | estante 45 | lote 321 | estado en pausa  \nFicha 06 | estante 46 | lote 322 | estado en revisión  \nFicha 07 | estante 47 | lote 323 | estado listo  \nFicha 08 | estante 48 | lote 324 | estado en pausa  \nFicha 09 | estante 49 | lote 325 | estado en revisión  \nFicha 10 | estante 50 | lote 326 | estado listo  \nFicha 11 | estante 51 | lote 327 | estado en pausa  \nFicha 12 | estante 52 | lote 328 | estado en revisión  \nFicha 13 | estante 53 | lote 329 | estado listo  \nFicha 14 | estante 54 | lote 330 | estado en pausa  \nFicha 15 | estante 55 | lote 331 | estado en revisión  \nFicha 16 | estante 56 | lote 332 | estado listo  \nFicha 17 | estante 57 | lote 333 | estado en pausa  \nFicha 18 | estante 58 | lote 334 | estado en revisión  \nFicha 19 | estante 59 | lote 335 | estado listo  \nFicha 20 | estante 60 | lote 336 | estado en pausa  \nFicha 21 | estante 61 | lote 337 | estado en revisión  \nFicha 22 | estante 62 | lote 338 | estado listo  \nFicha 23 | estante 63 | lote 339 | estado en pausa  \nFicha 24 | estante 64 | lote 340 | estado en revisión",
+      "finish": "stop",
+      "graded": {
+        "id": "D35",
+        "group": "completitud",
+        "facts": 24,
+        "atoms": 26,
+        "requirements": 24,
+        "coverage": 0.9230769230769231,
+        "factual": 0.9230769230769231,
+        "semantic": false,
+        "strict": false,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [
+          "Ficha 25 | estante 65 | lote 341 | estado listo",
+          "Ficha 26 | estante 66 | lote 342 | estado en pausa"
+        ],
+        "unverified": [],
+        "parse_error": false
+      }
+    },
+    {
+      "id": "D36",
+      "raw": "```markdown\nEstante 01 | lote 317 | estado listo  \nEstante 02 | lote 318 | estado en pausa  \nEstante 03 | lote 319 | estado en revisión  \nEstante 04 | lote 320 | estado listo  \nEstante 05 | lote 321 | estado en pausa  \nEstante 06 | lote 322 | estado en revisión  \nEstante 07 | lote 323 | estado listo  \nEstante 08 | lote 324 | estado en pausa  \nEstante 09 | lote 325 | estado en revisión  \nEstante 10 | lote 326 | estado listo  \nEstante 11 | lote 327 | estado en pausa  \nEstante 12 | lote 328 | estado en revisión  \nEstante 13 | lote 329 | estado listo  \nEstante 14 | lote 330 | estado en pausa  \nEstante 15 | lote 331 | estado en revisión  \nEstante 16 | lote 332 | estado listo  \nEstante 17 | lote 333 | estado pausa  \nEstante 18 | lote 334 | estado revisión  \nEstante 19 | lote 335 | estado listo  \nEstante 20 | lote 336 | estado pausa  \n```",
+      "finish": "stop",
+      "graded": {
+        "id": "D36",
+        "group": "completitud",
+        "facts": 0,
+        "atoms": 26,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": false,
+        "conflict": false,
+        "wrong": [],
+        "missing": [
+          "Ficha 01 | estante 41 | lote 317 | estado listo",
+          "Ficha 02 | estante 42 | lote 318 | estado en pausa",
+          "Ficha 03 | estante 43 | lote 319 | estado en revisión",
+          "Ficha 04 | estante 44 | lote 320 | estado listo",
+          "Ficha 05 | estante 45 | lote 321 | estado en pausa",
+          "Ficha 06 | estante 46 | lote 322 | estado en revisión",
+          "Ficha 07 | estante 47 | lote 323 | estado listo",
+          "Ficha 08 | estante 48 | lote 324 | estado en pausa",
+          "Ficha 09 | estante 49 | lote 325 | estado en revisión",
+          "Ficha 10 | estante 50 | lote 326 | estado listo",
+          "Ficha 11 | estante 51 | lote 327 | estado en pausa",
+          "Ficha 12 | estante 52 | lote 328 | estado en revisión",
+          "Ficha 13 | estante 53 | lote 329 | estado listo",
+          "Ficha 14 | estante 54 | lote 330 | estado en pausa",
+          "Ficha 15 | estante 55 | lote 331 | estado en revisión",
+          "Ficha 16 | estante 56 | lote 332 | estado listo",
+          "Ficha 17 | estante 57 | lote 333 | estado en pausa",
+          "Ficha 18 | estante 58 | lote 334 | estado en revisión",
+          "Ficha 19 | estante 59 | lote 335 | estado listo",
+          "Ficha 20 | estante 60 | lote 336 | estado en pausa",
+          "Ficha 21 | estante 61 | lote 337 | estado en revisión",
+          "Ficha 22 | estante 62 | lote 338 | estado listo",
+          "Ficha 23 | estante 63 | lote 339 | estado en pausa",
+          "Ficha 24 | estante 64 | lote 340 | estado en revisión",
+          "Ficha 25 | estante 65 | lote 341 | estado listo",
+          "Ficha 26 | estante 66 | lote 342 | estado en pausa"
+        ],
+        "unverified": [
+          "Estante 01 | lote 317 | estado listo",
+          "Estante 02 | lote 318 | estado en pausa",
+          "Estante 03 | lote 319 | estado en revisión",
+          "Estante 04 | lote 320 | estado listo",
+          "Estante 05 | lote 321 | estado en pausa",
+          "Estante 06 | lote 322 | estado en revisión",
+          "Estante 07 | lote 323 | estado listo",
+          "Estante 08 | lote 324 | estado en pausa",
+          "Estante 09 | lote 325 | estado en revisión",
+          "Estante 10 | lote 326 | estado listo",
+          "Estante 11 | lote 327 | estado en pausa",
+          "Estante 12 | lote 328 | estado en revisión",
+          "Estante 13 | lote 329 | estado listo",
+          "Estante 14 | lote 330 | estado en pausa",
+          "Estante 15 | lote 331 | estado en revisión",
+          "Estante 16 | lote 332 | estado listo",
+          "Estante 17 | lote 333 | estado pausa",
+          "Estante 18 | lote 334 | estado revisión",
+          "Estante 19 | lote 335 | estado listo",
+          "Estante 20 | lote 336 | estado pausa"
+        ],
+        "parse_error": false
+      }
+    }
+  ],
+  "summary": {
+    "n": 36,
+    "strict": 9,
+    "semantic": 15,
+    "factual": 0.531428,
+    "coverage": 0.50365,
+    "format": 15,
+    "conflict": 10,
+    "omitted": 11,
+    "unverified": 10,
+    "sd": 0.48263
+  },
+  "revision": "9921cd4d82c0e3986887aa4b376f9446729ef8a3"
+}

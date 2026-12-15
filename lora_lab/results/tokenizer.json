@@ -1,0 +1,2621 @@
+{
+  "mode": "V0 GGUF, add_special=false, assistant continuation + EOT",
+  "eos": 7,
+  "manifest": "7bcb72ea48356b46ea6450a5c46d1e33897eb9271a3a5d7ad9bb1feba8ea85c0",
+  "stats": {
+    "train": {
+      "n": 384,
+      "longest": 510,
+      "median": 76.0,
+      "min_target": 4,
+      "max_target": 364,
+      "sum_target": 11933,
+      "target_ge256": 10,
+      "over512": 0
+    },
+    "valid": {
+      "n": 48,
+      "longest": 154,
+      "median": 50.0,
+      "min_target": 4,
+      "max_target": 104,
+      "sum_target": 847,
+      "target_ge256": 0,
+      "over512": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "asientos-06",
+      "prefix": 45,
+      "target": 4,
+      "total": 49
+    },
+    {
+      "id": "credencial-01",
+      "prefix": 48,
+      "target": 6,
+      "total": 54
+    },
+    {
+      "id": "umbral-03",
+      "prefix": 77,
+      "target": 12,
+      "total": 89
+    },
+    {
+      "id": "exclusion-15",
+      "prefix": 57,
+      "target": 5,
+      "total": 62
+    },
+    {
+      "id": "primeras-02",
+      "prefix": 69,
+      "target": 12,
+      "total": 81
+    },
+    {
+      "id": "primeras-12",
+      "prefix": 66,
+      "target": 12,
+      "total": 78
+    },
+    {
+      "id": "estilo-06",
+      "prefix": 54,
+      "target": 13,
+      "total": 67
+    },
+    {
+      "id": "catalogo-02",
+      "prefix": 127,
+      "target": 232,
+      "total": 359
+    },
+    {
+      "id": "rotacion-07",
+      "prefix": 85,
+      "target": 48,
+      "total": 133
+    },
+    {
+      "id": "exclusion-11",
+      "prefix": 55,
+      "target": 5,
+      "total": 60
+    },
+    {
+      "id": "embalaje-13",
+      "prefix": 65,
+      "target": 15,
+      "total": 80
+    },
+    {
+      "id": "estilo-01",
+      "prefix": 53,
+      "target": 13,
+      "total": 66
+    },
+    {
+      "id": "columnas-06",
+      "prefix": 69,
+      "target": 17,
+      "total": 86
+    },
+    {
+      "id": "columnas-08",
+      "prefix": 68,
+      "target": 18,
+      "total": 86
+    },
+    {
+      "id": "ausencia-12",
+      "prefix": 64,
+      "target": 10,
+      "total": 74
+    },
+    {
+      "id": "concordancia-06",
+      "prefix": 38,
+      "target": 8,
+      "total": 46
+    },
+    {
+      "id": "pronombres-07",
+      "prefix": 48,
+      "target": 11,
+      "total": 59
+    },
+    {
+      "id": "deshacer-07",
+      "prefix": 49,
+      "target": 4,
+      "total": 53
+    },
+    {
+      "id": "asientos-04",
+      "prefix": 45,
+      "target": 4,
+      "total": 49
+    },
+    {
+      "id": "intercambio-09",
+      "prefix": 65,
+      "target": 11,
+      "total": 76
+    },
+    {
+      "id": "rectificacion-10",
+      "prefix": 63,
+      "target": 14,
+      "total": 77
+    },
+    {
+      "id": "exclusion-10",
+      "prefix": 55,
+      "target": 5,
+      "total": 60
+    },
+    {
+      "id": "taller-00",
+      "prefix": 83,
+      "target": 5,
+      "total": 88
+    },
+    {
+      "id": "implicacion-04",
+      "prefix": 61,
+      "target": 17,
+      "total": 78
+    },
+    {
+      "id": "perimetro-01",
+      "prefix": 57,
+      "target": 18,
+      "total": 75
+    },
+    {
+      "id": "reparto-09",
+      "prefix": 113,
+      "target": 155,
+      "total": 268
+    },
+    {
+      "id": "ausencia-09",
+      "prefix": 63,
+      "target": 8,
+      "total": 71
+    },
+    {
+      "id": "primeras-05",
+      "prefix": 65,
+      "target": 11,
+      "total": 76
+    },
+    {
+      "id": "rectificacion-13",
+      "prefix": 63,
+      "target": 14,
+      "total": 77
+    },
+    {
+      "id": "pronombres-02",
+      "prefix": 49,
+      "target": 10,
+      "total": 59
+    },
+    {
+      "id": "concordancia-05",
+      "prefix": 38,
+      "target": 9,
+      "total": 47
+    },
+    {
+      "id": "cesion-10",
+      "prefix": 53,
+      "target": 14,
+      "total": 67
+    },
+    {
+      "id": "umbral-11",
+      "prefix": 76,
+      "target": 12,
+      "total": 88
+    },
+    {
+      "id": "etiqueta-10",
+      "prefix": 196,
+      "target": 7,
+      "total": 203
+    },
+    {
+      "id": "decision-10",
+      "prefix": 57,
+      "target": 12,
+      "total": 69
+    },
+    {
+      "id": "perimetro-12",
+      "prefix": 57,
+      "target": 18,
+      "total": 75
+    },
+    {
+      "id": "ausencia-00",
+      "prefix": 64,
+      "target": 10,
+      "total": 74
+    },
+    {
+      "id": "exclusion-02",
+      "prefix": 57,
+      "target": 5,
+      "total": 62
+    },
+    {
+      "id": "intercambio-06",
+      "prefix": 65,
+      "target": 11,
+      "total": 76
+    },
+    {
+      "id": "minuta-14",
+      "prefix": 121,
+      "target": 30,
+      "total": 151
+    },
+    {
+      "id": "concordancia-12",
+      "prefix": 38,
+      "target": 8,
+      "total": 46
+    },
+    {
+      "id": "taller-09",
+      "prefix": 80,
+      "target": 5,
+      "total": 85
+    },
+    {
+      "id": "asientos-02",
+      "prefix": 45,
+      "target": 4,
+      "total": 49
+    },
+    {
+      "id": "intercambio-07",
+      "prefix": 65,
+      "target": 11,
+      "total": 76
+    },
+    {
+      "id": "umbral-12",
+      "prefix": 77,
+      "target": 12,
+      "total": 89
+    },
+    {
+      "id": "taller-11",
+      "prefix": 81,
+      "target": 5,
+      "total": 86
+    },
+    {
+      "id": "credencial-11",
+      "prefix": 48,
+      "target": 6,
+      "total": 54
+    },
+    {
+      "id": "exclusion-05",
+      "prefix": 53,
+      "target": 5,
+      "total": 58
+    },
+    {
+      "id": "deshacer-13",
+      "prefix": 49,
+      "target": 4,
+      "total": 53
+    },
+    {
+      "id": "pronombres-05",
+      "prefix": 49,
+      "target": 12,
+      "total": 61
+    },
+    {
+      "id": "embalaje-02",
+      "prefix": 65,
+      "target": 15,
+      "total": 80
+    },
+    {
+      "id": "estilo-15",
+      "prefix": 54,
+      "target": 13,
+      "total": 67
+    },
+    {
+      "id": "credencial-14",
+      "prefix": 47,
+      "target": 6,
+      "total": 53
+    },
+    {
+      "id": "primeras-13",
+      "prefix": 67,
+      "target": 10,
+      "total": 77
+    },
+    {
+      "id": "ausencia-10",
+      "prefix": 64,
+      "target": 10,
+      "total": 74
+    },
+    {
+      "id": "perimetro-08",
+      "prefix": 57,
+      "target": 18,
+      "total": 75
+    },
+    {
+      "id": "asientos-07",
+      "prefix": 45,
+      "target": 4,
+      "total": 49
+    },
+    {
+      "id": "cesion-14",
+      "prefix": 55,
+      "target": 16,
+      "total": 71
+    },
+    {
+      "id": "implicacion-15",
+      "prefix": 65,
+      "target": 13,
+      "total": 78
+    },
+    {
+      "id": "umbral-07",
+      "prefix": 79,
+      "target": 13,
+      "total": 92
+    },
+    {
+      "id": "rotacion-03",
+      "prefix": 86,
+      "target": 51,
+      "total": 137
+    },
+    {
+      "id": "rotacion-09",
+      "prefix": 89,
+      "target": 56,
+      "total": 145
+    },
+    {
+      "id": "umbral-04",
+      "prefix": 77,
+      "target": 12,
+      "total": 89
+    },
+    {
+      "id": "pronombres-04",
+      "prefix": 47,
+      "target": 10,
+      "total": 57
+    },
+    {
+      "id": "perimetro-07",
+      "prefix": 57,
+      "target": 18,
+      "total": 75
+    },
+    {
+      "id": "perimetro-06",
+      "prefix": 57,
+      "target": 18,
+      "total": 75
+    },
+    {
+      "id": "minuta-00",
+      "prefix": 120,
+      "target": 30,
+      "total": 150
+    },
+    {
+      "id": "cesion-08",
+      "prefix": 53,
+      "target": 15,
+      "total": 68
+    },
+    {
+      "id": "concordancia-01",
+      "prefix": 38,
+      "target": 9,
+      "total": 47
+    },
+    {
+      "id": "implicacion-09",
+      "prefix": 65,
+      "target": 13,
+      "total": 78
+    },
+    {
+      "id": "rotacion-12",
+      "prefix": 85,
+      "target": 48,
+      "total": 133
+    },
+    {
+      "id": "primeras-06",
+      "prefix": 67,
+      "target": 11,
+      "total": 78
+    },
+    {
+      "id": "umbral-15",
+      "prefix": 77,
+      "target": 12,
+      "total": 89
+    },
+    {
+      "id": "credencial-02",
+      "prefix": 47,
+      "target": 6,
+      "total": 53
+    },
+    {
+      "id": "deshacer-11",
+      "prefix": 49,
+      "target": 4,
+      "total": 53
+    },
+    {
+      "id": "rectificacion-00",
+      "prefix": 62,
+      "target": 14,
+      "total": 76
+    },
+    {
+      "id": "implicacion-08",
+      "prefix": 61,
+      "target": 17,
+      "total": 78
+    },
+    {
+      "id": "rectificacion-15",
+      "prefix": 64,
+      "target": 14,
+      "total": 78
+    },
+    {
+      "id": "cesion-04",
+      "prefix": 53,
+      "target": 14,
+      "total": 67
+    },
+    {
+      "id": "catalogo-11",
+      "prefix": 123,
+      "target": 229,
+      "total": 352
+    },
+    {
+      "id": "rectificacion-02",
+      "prefix": 64,
+      "target": 14,
+      "total": 78
+    },
+    {
+      "id": "minuta-12",
+      "prefix": 120,
+      "target": 30,
+      "total": 150
+    },
+    {
+      "id": "deshacer-03",
+      "prefix": 49,
+      "target": 4,
+      "total": 53
+    },
+    {
+      "id": "rectificacion-09",
+      "prefix": 61,
+      "target": 14,
+      "total": 75
+    },
+    {
+      "id": "embalaje-12",
+      "prefix": 65,
+      "target": 15,
+      "total": 80
+    },
+    {
+      "id": "embalaje-05",
+      "prefix": 65,
+      "target": 15,
+      "total": 80
+    },
+    {
+      "id": "reparto-13",
+      "prefix": 134,
+      "target": 224,
+      "total": 358
+    },
+    {
+      "id": "primeras-09",
+      "prefix": 68,
+      "target": 11,
+      "total": 79
+    },
+    {
+      "id": "cesion-12",
+      "prefix": 52,
+      "target": 16,
+      "total": 68
+    },
+    {
+      "id": "concordancia-09",
+      "prefix": 39,
+      "target": 9,
+      "total": 48
+    },
+    {
+      "id": "etiqueta-14",
+      "prefix": 172,
+      "target": 7,
+      "total": 179
+    },
+    {
+      "id": "minuta-03",
+      "prefix": 121,
+      "target": 31,
+      "total": 152
+    },
+    {
+      "id": "minuta-10",
+      "prefix": 121,
+      "target": 31,
+      "total": 152
+    },
+    {
+      "id": "ausencia-04",
+      "prefix": 64,
+      "target": 10,
+      "total": 74
+    },
+    {
+      "id": "deshacer-10",
+      "prefix": 49,
+      "target": 4,
+      "total": 53
+    },
+    {
+      "id": "concordancia-11",
+      "prefix": 38,
+      "target": 9,
+      "total": 47
+    },
+    {
+      "id": "estilo-11",
+      "prefix": 53,
+      "target": 12,
+      "total": 65
+    },
+    {
+      "id": "embalaje-04",
+      "prefix": 65,
+      "target": 15,
+      "total": 80
+    },
+    {
+      "id": "etiqueta-13",
+      "prefix": 154,
+      "target": 7,
+      "total": 161
+    },
+    {
+      "id": "estilo-03",
+      "prefix": 54,
+      "target": 13,
+      "total": 67
+    },
+    {
+      "id": "columnas-09",
+      "prefix": 68,
+      "target": 18,
+      "total": 86
+    },
+    {
+      "id": "credencial-05",
+      "prefix": 48,
+      "target": 6,
+      "total": 54
+    },
+    {
+      "id": "decision-06",
+      "prefix": 55,
+      "target": 12,
+      "total": 67
+    },
+    {
+      "id": "pronombres-10",
+      "prefix": 48,
+      "target": 10,
+      "total": 58
+    },
+    {
+      "id": "cesion-01",
+      "prefix": 52,
+      "target": 14,
+      "total": 66
+    },
+    {
+      "id": "perimetro-11",
+      "prefix": 57,
+      "target": 18,
+      "total": 75
+    },
+    {
+      "id": "perimetro-14",
+      "prefix": 57,
+      "target": 18,
+      "total": 75
+    },
+    {
+      "id": "perimetro-10",
+      "prefix": 57,
+      "target": 18,
+      "total": 75
+    },
+    {
+      "id": "intercambio-08",
+      "prefix": 65,
+      "target": 11,
+      "total": 76
+    },
+    {
+      "id": "implicacion-14",
+      "prefix": 61,
+      "target": 17,
+      "total": 78
+    },
+    {
+      "id": "columnas-04",
+      "prefix": 69,
+      "target": 17,
+      "total": 86
+    },
+    {
+      "id": "exclusion-01",
+      "prefix": 53,
+      "target": 5,
+      "total": 58
+    },
+    {
+      "id": "pronombres-03",
+      "prefix": 48,
+      "target": 10,
+      "total": 58
+    },
+    {
+      "id": "deshacer-05",
+      "prefix": 49,
+      "target": 4,
+      "total": 53
+    },
+    {
+      "id": "decision-04",
+      "prefix": 57,
+      "target": 12,
+      "total": 69
+    },
+    {
+      "id": "decision-00",
+      "prefix": 54,
+      "target": 12,
+      "total": 66
+    },
+    {
+      "id": "embalaje-10",
+      "prefix": 65,
+      "target": 15,
+      "total": 80
+    },
+    {
+      "id": "reparto-11",
+      "prefix": 123,
+      "target": 189,
+      "total": 312
+    },
+    {
+      "id": "rotacion-15",
+      "prefix": 79,
+      "target": 36,
+      "total": 115
+    },
+    {
+      "id": "etiqueta-15",
+      "prefix": 181,
+      "target": 7,
+      "total": 188
+    },
+    {
+      "id": "intercambio-13",
+      "prefix": 65,
+      "target": 11,
+      "total": 76
+    },
+    {
+      "id": "minuta-08",
+      "prefix": 119,
+      "target": 30,
+      "total": 149
+    },
+    {
+      "id": "perimetro-15",
+      "prefix": 57,
+      "target": 18,
+      "total": 75
+    },
+    {
+      "id": "rotacion-00",
+      "prefix": 77,
+      "target": 32,
+      "total": 109
+    },
+    {
+      "id": "embalaje-08",
+      "prefix": 65,
+      "target": 15,
+      "total": 80
+    },
+    {
+      "id": "taller-08",
+      "prefix": 81,
+      "target": 5,
+      "total": 86
+    },
+    {
+      "id": "ausencia-13",
+      "prefix": 63,
+      "target": 8,
+      "total": 71
+    },
+    {
+      "id": "decision-07",
+      "prefix": 54,
+      "target": 11,
+      "total": 65
+    },
+    {
+      "id": "intercambio-03",
+      "prefix": 65,
+      "target": 11,
+      "total": 76
+    },
+    {
+      "id": "catalogo-15",
+      "prefix": 139,
+      "target": 307,
+      "total": 446
+    },
+    {
+      "id": "columnas-01",
+      "prefix": 68,
+      "target": 17,
+      "total": 85
+    },
+    {
+      "id": "catalogo-12",
+      "prefix": 128,
+      "target": 236,
+      "total": 364
+    },
+    {
+      "id": "concordancia-00",
+      "prefix": 38,
+      "target": 10,
+      "total": 48
+    },
+    {
+      "id": "columnas-03",
+      "prefix": 69,
+      "target": 17,
+      "total": 86
+    },
+    {
+      "id": "asientos-14",
+      "prefix": 45,
+      "target": 4,
+      "total": 49
+    },
+    {
+      "id": "reparto-03",
+      "prefix": 123,
+      "target": 189,
+      "total": 312
+    },
+    {
+      "id": "deshacer-04",
+      "prefix": 49,
+      "target": 4,
+      "total": 53
+    },
+    {
+      "id": "rectificacion-14",
+      "prefix": 63,
+      "target": 15,
+      "total": 78
+    },
+    {
+      "id": "rotacion-14",
+      "prefix": 89,
+      "target": 59,
+      "total": 148
+    },
+    {
+      "id": "deshacer-15",
+      "prefix": 49,
+      "target": 4,
+      "total": 53
+    },
+    {
+      "id": "asientos-05",
+      "prefix": 45,
+      "target": 4,
+      "total": 49
+    },
+    {
+      "id": "perimetro-04",
+      "prefix": 57,
+      "target": 18,
+      "total": 75
+    },
+    {
+      "id": "deshacer-14",
+      "prefix": 49,
+      "target": 4,
+      "total": 53
+    },
+    {
+      "id": "implicacion-02",
+      "prefix": 61,
+      "target": 17,
+      "total": 78
+    },
+    {
+      "id": "concordancia-03",
+      "prefix": 39,
+      "target": 10,
+      "total": 49
+    },
+    {
+      "id": "estilo-13",
+      "prefix": 54,
+      "target": 13,
+      "total": 67
+    },
+    {
+      "id": "minuta-13",
+      "prefix": 121,
+      "target": 32,
+      "total": 153
+    },
+    {
+      "id": "taller-15",
+      "prefix": 82,
+      "target": 5,
+      "total": 87
+    },
+    {
+      "id": "implicacion-06",
+      "prefix": 61,
+      "target": 17,
+      "total": 78
+    },
+    {
+      "id": "reparto-10",
+      "prefix": 119,
+      "target": 173,
+      "total": 292
+    },
+    {
+      "id": "concordancia-13",
+      "prefix": 38,
+      "target": 9,
+      "total": 47
+    },
+    {
+      "id": "umbral-08",
+      "prefix": 78,
+      "target": 11,
+      "total": 89
+    },
+    {
+      "id": "exclusion-07",
+      "prefix": 55,
+      "target": 5,
+      "total": 60
+    },
+    {
+      "id": "pronombres-01",
+      "prefix": 48,
+      "target": 10,
+      "total": 58
+    },
+    {
+      "id": "rotacion-10",
+      "prefix": 77,
+      "target": 31,
+      "total": 108
+    },
+    {
+      "id": "decision-05",
+      "prefix": 55,
+      "target": 12,
+      "total": 67
+    },
+    {
+      "id": "ausencia-02",
+      "prefix": 64,
+      "target": 10,
+      "total": 74
+    },
+    {
+      "id": "reparto-12",
+      "prefix": 129,
+      "target": 207,
+      "total": 336
+    },
+    {
+      "id": "embalaje-06",
+      "prefix": 65,
+      "target": 15,
+      "total": 80
+    },
+    {
+      "id": "columnas-02",
+      "prefix": 70,
+      "target": 18,
+      "total": 88
+    },
+    {
+      "id": "embalaje-09",
+      "prefix": 65,
+      "target": 15,
+      "total": 80
+    },
+    {
+      "id": "exclusion-08",
+      "prefix": 53,
+      "target": 5,
+      "total": 58
+    },
+    {
+      "id": "intercambio-12",
+      "prefix": 65,
+      "target": 11,
+      "total": 76
+    },
+    {
+      "id": "minuta-04",
+      "prefix": 120,
+      "target": 30,
+      "total": 150
+    },
+    {
+      "id": "reparto-08",
+      "prefix": 108,
+      "target": 138,
+      "total": 246
+    },
+    {
+      "id": "catalogo-08",
+      "prefix": 146,
+      "target": 364,
+      "total": 510
+    },
+    {
+      "id": "reparto-02",
+      "prefix": 119,
+      "target": 173,
+      "total": 292
+    },
+    {
+      "id": "primeras-11",
+      "prefix": 64,
+      "target": 11,
+      "total": 75
+    },
+    {
+      "id": "intercambio-11",
+      "prefix": 65,
+      "target": 11,
+      "total": 76
+    },
+    {
+      "id": "cesion-15",
+      "prefix": 53,
+      "target": 14,
+      "total": 67
+    },
+    {
+      "id": "implicacion-05",
+      "prefix": 65,
+      "target": 13,
+      "total": 78
+    },
+    {
+      "id": "reparto-05",
+      "prefix": 133,
+      "target": 223,
+      "total": 356
+    },
+    {
+      "id": "estilo-10",
+      "prefix": 54,
+      "target": 13,
+      "total": 67
+    },
+    {
+      "id": "pronombres-12",
+      "prefix": 48,
+      "target": 10,
+      "total": 58
+    },
+    {
+      "id": "columnas-10",
+      "prefix": 69,
+      "target": 17,
+      "total": 86
+    },
+    {
+      "id": "columnas-13",
+      "prefix": 68,
+      "target": 17,
+      "total": 85
+    },
+    {
+      "id": "exclusion-03",
+      "prefix": 55,
+      "target": 5,
+      "total": 60
+    },
+    {
+      "id": "credencial-08",
+      "prefix": 47,
+      "target": 6,
+      "total": 53
+    },
+    {
+      "id": "catalogo-07",
+      "prefix": 143,
+      "target": 343,
+      "total": 486
+    },
+    {
+      "id": "embalaje-03",
+      "prefix": 65,
+      "target": 15,
+      "total": 80
+    },
+    {
+      "id": "umbral-05",
+      "prefix": 76,
+      "target": 12,
+      "total": 88
+    },
+    {
+      "id": "rectificacion-07",
+      "prefix": 63,
+      "target": 15,
+      "total": 78
+    },
+    {
+      "id": "implicacion-01",
+      "prefix": 65,
+      "target": 13,
+      "total": 78
+    },
+    {
+      "id": "ausencia-15",
+      "prefix": 63,
+      "target": 8,
+      "total": 71
+    },
+    {
+      "id": "intercambio-15",
+      "prefix": 65,
+      "target": 11,
+      "total": 76
+    },
+    {
+      "id": "minuta-02",
+      "prefix": 122,
+      "target": 31,
+      "total": 153
+    },
+    {
+      "id": "deshacer-00",
+      "prefix": 49,
+      "target": 4,
+      "total": 53
+    },
+    {
+      "id": "reparto-15",
+      "prefix": 143,
+      "target": 257,
+      "total": 400
+    },
+    {
+      "id": "reparto-01",
+      "prefix": 111,
+      "target": 153,
+      "total": 264
+    },
+    {
+      "id": "pronombres-08",
+      "prefix": 47,
+      "target": 11,
+      "total": 58
+    },
+    {
+      "id": "umbral-09",
+      "prefix": 78,
+      "target": 12,
+      "total": 90
+    },
+    {
+      "id": "perimetro-05",
+      "prefix": 57,
+      "target": 18,
+      "total": 75
+    },
+    {
+      "id": "estilo-04",
+      "prefix": 53,
+      "target": 12,
+      "total": 65
+    },
+    {
+      "id": "intercambio-02",
+      "prefix": 65,
+      "target": 11,
+      "total": 76
+    },
+    {
+      "id": "embalaje-00",
+      "prefix": 65,
+      "target": 15,
+      "total": 80
+    },
+    {
+      "id": "intercambio-00",
+      "prefix": 65,
+      "target": 11,
+      "total": 76
+    },
+    {
+      "id": "rotacion-06",
+      "prefix": 81,
+      "target": 38,
+      "total": 119
+    },
+    {
+      "id": "ausencia-08",
+      "prefix": 64,
+      "target": 10,
+      "total": 74
+    },
+    {
+      "id": "embalaje-11",
+      "prefix": 65,
+      "target": 15,
+      "total": 80
+    },
+    {
+      "id": "decision-11",
+      "prefix": 54,
+      "target": 11,
+      "total": 65
+    },
+    {
+      "id": "decision-03",
+      "prefix": 53,
+      "target": 11,
+      "total": 64
+    },
+    {
+      "id": "minuta-15",
+      "prefix": 122,
+      "target": 32,
+      "total": 154
+    },
+    {
+      "id": "perimetro-03",
+      "prefix": 57,
+      "target": 18,
+      "total": 75
+    },
+    {
+      "id": "exclusion-12",
+      "prefix": 53,
+      "target": 5,
+      "total": 58
+    },
+    {
+      "id": "taller-14",
+      "prefix": 82,
+      "target": 5,
+      "total": 87
+    },
+    {
+      "id": "catalogo-00",
+      "prefix": 123,
+      "target": 192,
+      "total": 315
+    },
+    {
+      "id": "minuta-05",
+      "prefix": 120,
+      "target": 31,
+      "total": 151
+    },
+    {
+      "id": "catalogo-13",
+      "prefix": 135,
+      "target": 272,
+      "total": 407
+    },
+    {
+      "id": "columnas-00",
+      "prefix": 69,
+      "target": 19,
+      "total": 88
+    },
+    {
+      "id": "concordancia-08",
+      "prefix": 38,
+      "target": 9,
+      "total": 47
+    },
+    {
+      "id": "taller-05",
+      "prefix": 82,
+      "target": 5,
+      "total": 87
+    },
+    {
+      "id": "taller-01",
+      "prefix": 78,
+      "target": 5,
+      "total": 83
+    },
+    {
+      "id": "primeras-07",
+      "prefix": 72,
+      "target": 11,
+      "total": 83
+    },
+    {
+      "id": "concordancia-10",
+      "prefix": 39,
+      "target": 10,
+      "total": 49
+    },
+    {
+      "id": "credencial-09",
+      "prefix": 48,
+      "target": 6,
+      "total": 54
+    },
+    {
+      "id": "perimetro-02",
+      "prefix": 57,
+      "target": 18,
+      "total": 75
+    },
+    {
+      "id": "perimetro-09",
+      "prefix": 57,
+      "target": 18,
+      "total": 75
+    },
+    {
+      "id": "intercambio-01",
+      "prefix": 65,
+      "target": 11,
+      "total": 76
+    },
+    {
+      "id": "etiqueta-00",
+      "prefix": 140,
+      "target": 7,
+      "total": 147
+    },
+    {
+      "id": "taller-10",
+      "prefix": 79,
+      "target": 5,
+      "total": 84
+    },
+    {
+      "id": "minuta-11",
+      "prefix": 120,
+      "target": 30,
+      "total": 150
+    },
+    {
+      "id": "etiqueta-12",
+      "prefix": 139,
+      "target": 7,
+      "total": 146
+    },
+    {
+      "id": "intercambio-05",
+      "prefix": 65,
+      "target": 11,
+      "total": 76
+    },
+    {
+      "id": "etiqueta-11",
+      "prefix": 210,
+      "target": 7,
+      "total": 217
+    },
+    {
+      "id": "rotacion-11",
+      "prefix": 81,
+      "target": 39,
+      "total": 120
+    },
+    {
+      "id": "asientos-08",
+      "prefix": 45,
+      "target": 4,
+      "total": 49
+    },
+    {
+      "id": "columnas-07",
+      "prefix": 69,
+      "target": 18,
+      "total": 87
+    },
+    {
+      "id": "estilo-12",
+      "prefix": 53,
+      "target": 13,
+      "total": 66
+    },
+    {
+      "id": "estilo-02",
+      "prefix": 55,
+      "target": 14,
+      "total": 69
+    },
+    {
+      "id": "cesion-09",
+      "prefix": 51,
+      "target": 15,
+      "total": 66
+    },
+    {
+      "id": "minuta-01",
+      "prefix": 120,
+      "target": 30,
+      "total": 150
+    },
+    {
+      "id": "primeras-01",
+      "prefix": 67,
+      "target": 13,
+      "total": 80
+    },
+    {
+      "id": "exclusion-14",
+      "prefix": 53,
+      "target": 5,
+      "total": 58
+    },
+    {
+      "id": "asientos-01",
+      "prefix": 45,
+      "target": 4,
+      "total": 49
+    },
+    {
+      "id": "asientos-00",
+      "prefix": 45,
+      "target": 4,
+      "total": 49
+    },
+    {
+      "id": "rotacion-04",
+      "prefix": 89,
+      "target": 58,
+      "total": 147
+    },
+    {
+      "id": "primeras-00",
+      "prefix": 65,
+      "target": 11,
+      "total": 76
+    },
+    {
+      "id": "pronombres-15",
+      "prefix": 48,
+      "target": 10,
+      "total": 58
+    },
+    {
+      "id": "rectificacion-01",
+      "prefix": 62,
+      "target": 14,
+      "total": 76
+    },
+    {
+      "id": "catalogo-03",
+      "prefix": 128,
+      "target": 250,
+      "total": 378
+    },
+    {
+      "id": "etiqueta-03",
+      "prefix": 184,
+      "target": 7,
+      "total": 191
+    },
+    {
+      "id": "taller-12",
+      "prefix": 80,
+      "target": 5,
+      "total": 85
+    },
+    {
+      "id": "pronombres-00",
+      "prefix": 47,
+      "target": 10,
+      "total": 57
+    },
+    {
+      "id": "minuta-06",
+      "prefix": 121,
+      "target": 31,
+      "total": 152
+    },
+    {
+      "id": "decision-09",
+      "prefix": 55,
+      "target": 12,
+      "total": 67
+    },
+    {
+      "id": "concordancia-15",
+      "prefix": 38,
+      "target": 9,
+      "total": 47
+    },
+    {
+      "id": "asientos-11",
+      "prefix": 45,
+      "target": 4,
+      "total": 49
+    },
+    {
+      "id": "intercambio-04",
+      "prefix": 65,
+      "target": 11,
+      "total": 76
+    },
+    {
+      "id": "credencial-06",
+      "prefix": 47,
+      "target": 6,
+      "total": 53
+    },
+    {
+      "id": "primeras-15",
+      "prefix": 66,
+      "target": 11,
+      "total": 77
+    },
+    {
+      "id": "rotacion-08",
+      "prefix": 85,
+      "target": 48,
+      "total": 133
+    },
+    {
+      "id": "primeras-04",
+      "prefix": 66,
+      "target": 11,
+      "total": 77
+    },
+    {
+      "id": "etiqueta-09",
+      "prefix": 181,
+      "target": 7,
+      "total": 188
+    },
+    {
+      "id": "credencial-13",
+      "prefix": 48,
+      "target": 6,
+      "total": 54
+    },
+    {
+      "id": "reparto-07",
+      "prefix": 142,
+      "target": 256,
+      "total": 398
+    },
+    {
+      "id": "rectificacion-11",
+      "prefix": 62,
+      "target": 14,
+      "total": 76
+    },
+    {
+      "id": "deshacer-12",
+      "prefix": 49,
+      "target": 4,
+      "total": 53
+    },
+    {
+      "id": "pronombres-13",
+      "prefix": 48,
+      "target": 10,
+      "total": 58
+    },
+    {
+      "id": "pronombres-06",
+      "prefix": 48,
+      "target": 10,
+      "total": 58
+    },
+    {
+      "id": "decision-12",
+      "prefix": 54,
+      "target": 12,
+      "total": 66
+    },
+    {
+      "id": "rotacion-13",
+      "prefix": 86,
+      "target": 50,
+      "total": 136
+    },
+    {
+      "id": "perimetro-13",
+      "prefix": 57,
+      "target": 18,
+      "total": 75
+    },
+    {
+      "id": "etiqueta-05",
+      "prefix": 210,
+      "target": 7,
+      "total": 217
+    },
+    {
+      "id": "concordancia-14",
+      "prefix": 38,
+      "target": 9,
+      "total": 47
+    },
+    {
+      "id": "asientos-03",
+      "prefix": 45,
+      "target": 4,
+      "total": 49
+    },
+    {
+      "id": "deshacer-09",
+      "prefix": 49,
+      "target": 4,
+      "total": 53
+    },
+    {
+      "id": "deshacer-02",
+      "prefix": 49,
+      "target": 4,
+      "total": 53
+    },
+    {
+      "id": "primeras-03",
+      "prefix": 66,
+      "target": 13,
+      "total": 79
+    },
+    {
+      "id": "estilo-07",
+      "prefix": 54,
+      "target": 12,
+      "total": 66
+    },
+    {
+      "id": "asientos-10",
+      "prefix": 45,
+      "target": 4,
+      "total": 49
+    },
+    {
+      "id": "etiqueta-04",
+      "prefix": 198,
+      "target": 7,
+      "total": 205
+    },
+    {
+      "id": "minuta-09",
+      "prefix": 119,
+      "target": 30,
+      "total": 149
+    },
+    {
+      "id": "estilo-09",
+      "prefix": 52,
+      "target": 11,
+      "total": 63
+    },
+    {
+      "id": "taller-03",
+      "prefix": 79,
+      "target": 5,
+      "total": 84
+    },
+    {
+      "id": "catalogo-10",
+      "prefix": 125,
+      "target": 214,
+      "total": 339
+    },
+    {
+      "id": "cesion-13",
+      "prefix": 51,
+      "target": 14,
+      "total": 65
+    },
+    {
+      "id": "exclusion-04",
+      "prefix": 55,
+      "target": 5,
+      "total": 60
+    },
+    {
+      "id": "catalogo-09",
+      "prefix": 121,
+      "target": 193,
+      "total": 314
+    },
+    {
+      "id": "reparto-14",
+      "prefix": 136,
+      "target": 238,
+      "total": 374
+    },
+    {
+      "id": "cesion-02",
+      "prefix": 55,
+      "target": 15,
+      "total": 70
+    },
+    {
+      "id": "cesion-00",
+      "prefix": 53,
+      "target": 16,
+      "total": 69
+    },
+    {
+      "id": "taller-06",
+      "prefix": 81,
+      "target": 5,
+      "total": 86
+    },
+    {
+      "id": "credencial-10",
+      "prefix": 47,
+      "target": 6,
+      "total": 53
+    },
+    {
+      "id": "etiqueta-06",
+      "prefix": 140,
+      "target": 7,
+      "total": 147
+    },
+    {
+      "id": "credencial-07",
+      "prefix": 48,
+      "target": 6,
+      "total": 54
+    },
+    {
+      "id": "rectificacion-06",
+      "prefix": 63,
+      "target": 14,
+      "total": 77
+    },
+    {
+      "id": "taller-07",
+      "prefix": 81,
+      "target": 5,
+      "total": 86
+    },
+    {
+      "id": "umbral-02",
+      "prefix": 78,
+      "target": 12,
+      "total": 90
+    },
+    {
+      "id": "reparto-06",
+      "prefix": 137,
+      "target": 239,
+      "total": 376
+    },
+    {
+      "id": "estilo-00",
+      "prefix": 53,
+      "target": 12,
+      "total": 65
+    },
+    {
+      "id": "concordancia-04",
+      "prefix": 38,
+      "target": 9,
+      "total": 47
+    },
+    {
+      "id": "columnas-11",
+      "prefix": 69,
+      "target": 17,
+      "total": 86
+    },
+    {
+      "id": "decision-15",
+      "prefix": 58,
+      "target": 11,
+      "total": 69
+    },
+    {
+      "id": "embalaje-15",
+      "prefix": 65,
+      "target": 15,
+      "total": 80
+    },
+    {
+      "id": "primeras-10",
+      "prefix": 72,
+      "target": 11,
+      "total": 83
+    },
+    {
+      "id": "columnas-12",
+      "prefix": 68,
+      "target": 19,
+      "total": 87
+    },
+    {
+      "id": "cesion-11",
+      "prefix": 53,
+      "target": 14,
+      "total": 67
+    },
+    {
+      "id": "umbral-06",
+      "prefix": 77,
+      "target": 12,
+      "total": 89
+    },
+    {
+      "id": "embalaje-01",
+      "prefix": 65,
+      "target": 15,
+      "total": 80
+    },
+    {
+      "id": "asientos-15",
+      "prefix": 45,
+      "target": 4,
+      "total": 49
+    },
+    {
+      "id": "implicacion-11",
+      "prefix": 65,
+      "target": 13,
+      "total": 78
+    },
+    {
+      "id": "credencial-00",
+      "prefix": 47,
+      "target": 6,
+      "total": 53
+    },
+    {
+      "id": "taller-04",
+      "prefix": 79,
+      "target": 5,
+      "total": 84
+    },
+    {
+      "id": "ausencia-05",
+      "prefix": 63,
+      "target": 8,
+      "total": 71
+    },
+    {
+      "id": "estilo-08",
+      "prefix": 53,
+      "target": 11,
+      "total": 64
+    },
+    {
+      "id": "implicacion-07",
+      "prefix": 65,
+      "target": 13,
+      "total": 78
+    },
+    {
+      "id": "concordancia-07",
+      "prefix": 38,
+      "target": 9,
+      "total": 47
+    },
+    {
+      "id": "exclusion-13",
+      "prefix": 53,
+      "target": 5,
+      "total": 58
+    },
+    {
+      "id": "asientos-12",
+      "prefix": 45,
+      "target": 4,
+      "total": 49
+    },
+    {
+      "id": "etiqueta-02",
+      "prefix": 169,
+      "target": 7,
+      "total": 176
+    },
+    {
+      "id": "minuta-07",
+      "prefix": 121,
+      "target": 32,
+      "total": 153
+    },
+    {
+      "id": "umbral-14",
+      "prefix": 79,
+      "target": 11,
+      "total": 90
+    },
+    {
+      "id": "ausencia-14",
+      "prefix": 64,
+      "target": 10,
+      "total": 74
+    },
+    {
+      "id": "columnas-05",
+      "prefix": 68,
+      "target": 20,
+      "total": 88
+    },
+    {
+      "id": "embalaje-07",
+      "prefix": 65,
+      "target": 15,
+      "total": 80
+    },
+    {
+      "id": "rectificacion-03",
+      "prefix": 63,
+      "target": 14,
+      "total": 77
+    },
+    {
+      "id": "deshacer-06",
+      "prefix": 49,
+      "target": 4,
+      "total": 53
+    },
+    {
+      "id": "rectificacion-05",
+      "prefix": 62,
+      "target": 16,
+      "total": 78
+    },
+    {
+      "id": "ausencia-11",
+      "prefix": 63,
+      "target": 8,
+      "total": 71
+    },
+    {
+      "id": "embalaje-14",
+      "prefix": 65,
+      "target": 15,
+      "total": 80
+    },
+    {
+      "id": "rotacion-01",
+      "prefix": 79,
+      "target": 37,
+      "total": 116
+    },
+    {
+      "id": "cesion-07",
+      "prefix": 53,
+      "target": 15,
+      "total": 68
+    },
+    {
+      "id": "concordancia-02",
+      "prefix": 38,
+      "target": 9,
+      "total": 47
+    },
+    {
+      "id": "umbral-01",
+      "prefix": 77,
+      "target": 13,
+      "total": 90
+    },
+    {
+      "id": "cesion-06",
+      "prefix": 53,
+      "target": 14,
+      "total": 67
+    },
+    {
+      "id": "rectificacion-04",
+      "prefix": 62,
+      "target": 14,
+      "total": 76
+    },
+    {
+      "id": "rotacion-05",
+      "prefix": 79,
+      "target": 34,
+      "total": 113
+    },
+    {
+      "id": "decision-02",
+      "prefix": 53,
+      "target": 12,
+      "total": 65
+    },
+    {
+      "id": "estilo-14",
+      "prefix": 55,
+      "target": 15,
+      "total": 70
+    },
+    {
+      "id": "catalogo-01",
+      "prefix": 123,
+      "target": 202,
+      "total": 325
+    },
+    {
+      "id": "ausencia-01",
+      "prefix": 63,
+      "target": 8,
+      "total": 71
+    },
+    {
+      "id": "deshacer-08",
+      "prefix": 49,
+      "target": 4,
+      "total": 53
+    },
+    {
+      "id": "catalogo-14",
+      "prefix": 133,
+      "target": 274,
+      "total": 407
+    },
+    {
+      "id": "rotacion-02",
+      "prefix": 83,
+      "target": 45,
+      "total": 128
+    },
+    {
+      "id": "perimetro-00",
+      "prefix": 57,
+      "target": 18,
+      "total": 75
+    },
+    {
+      "id": "decision-08",
+      "prefix": 56,
+      "target": 12,
+      "total": 68
+    },
+    {
+      "id": "intercambio-14",
+      "prefix": 65,
+      "target": 11,
+      "total": 76
+    },
+    {
+      "id": "credencial-12",
+      "prefix": 47,
+      "target": 6,
+      "total": 53
+    },
+    {
+      "id": "credencial-15",
+      "prefix": 48,
+      "target": 6,
+      "total": 54
+    },
+    {
+      "id": "exclusion-00",
+      "prefix": 55,
+      "target": 5,
+      "total": 60
+    },
+    {
+      "id": "implicacion-03",
+      "prefix": 65,
+      "target": 13,
+      "total": 78
+    },
+    {
+      "id": "catalogo-06",
+      "prefix": 138,
+      "target": 306,
+      "total": 444
+    },
+    {
+      "id": "rectificacion-08",
+      "prefix": 61,
+      "target": 15,
+      "total": 76
+    },
+    {
+      "id": "intercambio-10",
+      "prefix": 65,
+      "target": 11,
+      "total": 76
+    },
+    {
+      "id": "pronombres-11",
+      "prefix": 47,
+      "target": 10,
+      "total": 57
+    },
+    {
+      "id": "estilo-05",
+      "prefix": 53,
+      "target": 12,
+      "total": 65
+    },
+    {
+      "id": "rectificacion-12",
+      "prefix": 62,
+      "target": 14,
+      "total": 76
+    },
+    {
+      "id": "exclusion-06",
+      "prefix": 55,
+      "target": 5,
+      "total": 60
+    },
+    {
+      "id": "ausencia-06",
+      "prefix": 64,
+      "target": 10,
+      "total": 74
+    },
+    {
+      "id": "etiqueta-07",
+      "prefix": 157,
+      "target": 7,
+      "total": 164
+    },
+    {
+      "id": "catalogo-04",
+      "prefix": 132,
+      "target": 269,
+      "total": 401
+    },
+    {
+      "id": "catalogo-05",
+      "prefix": 135,
+      "target": 288,
+      "total": 423
+    },
+    {
+      "id": "primeras-08",
+      "prefix": 69,
+      "target": 11,
+      "total": 80
+    },
+    {
+      "id": "ausencia-03",
+      "prefix": 63,
+      "target": 8,
+      "total": 71
+    },
+    {
+      "id": "asientos-13",
+      "prefix": 45,
+      "target": 4,
+      "total": 49
+    },
+    {
+      "id": "primeras-14",
+      "prefix": 73,
+      "target": 11,
+      "total": 84
+    },
+    {
+      "id": "decision-01",
+      "prefix": 57,
+      "target": 12,
+      "total": 69
+    },
+    {
+      "id": "umbral-00",
+      "prefix": 77,
+      "target": 12,
+      "total": 89
+    },
+    {
+      "id": "credencial-03",
+      "prefix": 48,
+      "target": 6,
+      "total": 54
+    },
+    {
+      "id": "asientos-09",
+      "prefix": 45,
+      "target": 4,
+      "total": 49
+    },
+    {
+      "id": "columnas-15",
+      "prefix": 70,
+      "target": 17,
+      "total": 87
+    },
+    {
+      "id": "reparto-04",
+      "prefix": 125,
+      "target": 203,
+      "total": 328
+    },
+    {
+      "id": "decision-14",
+      "prefix": 56,
+      "target": 12,
+      "total": 68
+    },
+    {
+      "id": "credencial-04",
+      "prefix": 47,
+      "target": 6,
+      "total": 53
+    },
+    {
+      "id": "implicacion-10",
+      "prefix": 61,
+      "target": 17,
+      "total": 78
+    },
+    {
+      "id": "deshacer-01",
+      "prefix": 49,
+      "target": 4,
+      "total": 53
+    },
+    {
+      "id": "reparto-00",
+      "prefix": 108,
+      "target": 138,
+      "total": 246
+    },
+    {
+      "id": "etiqueta-08",
+      "prefix": 167,
+      "target": 7,
+      "total": 174
+    },
+    {
+      "id": "implicacion-13",
+      "prefix": 65,
+      "target": 13,
+      "total": 78
+    },
+    {
+      "id": "umbral-10",
+      "prefix": 79,
+      "target": 11,
+      "total": 90
+    },
+    {
+      "id": "ausencia-07",
+      "prefix": 63,
+      "target": 8,
+      "total": 71
+    },
+    {
+      "id": "taller-13",
+      "prefix": 78,
+      "target": 5,
+      "total": 83
+    },
+    {
+      "id": "implicacion-00",
+      "prefix": 61,
+      "target": 17,
+      "total": 78
+    },
+    {
+      "id": "cesion-03",
+      "prefix": 53,
+      "target": 14,
+      "total": 67
+    },
+    {
+      "id": "taller-02",
+      "prefix": 80,
+      "target": 5,
+      "total": 85
+    },
+    {
+      "id": "decision-13",
+      "prefix": 55,
+      "target": 12,
+      "total": 67
+    },
+    {
+      "id": "columnas-14",
+      "prefix": 68,
+      "target": 19,
+      "total": 87
+    },
+    {
+      "id": "pronombres-09",
+      "prefix": 46,
+      "target": 10,
+      "total": 56
+    },
+    {
+      "id": "exclusion-09",
+      "prefix": 53,
+      "target": 5,
+      "total": 58
+    },
+    {
+      "id": "implicacion-12",
+      "prefix": 61,
+      "target": 17,
+      "total": 78
+    },
+    {
+      "id": "etiqueta-01",
+      "prefix": 154,
+      "target": 7,
+      "total": 161
+    },
+    {
+      "id": "cesion-05",
+      "prefix": 53,
+      "target": 17,
+      "total": 70
+    },
+    {
+      "id": "pronombres-14",
+      "prefix": 51,
+      "target": 11,
+      "total": 62
+    },
+    {
+      "id": "umbral-13",
+      "prefix": 77,
+      "target": 11,
+      "total": 88
+    },
+    {
+      "id": "llaves-02",
+      "prefix": 67,
+      "target": 13,
+      "total": 80
+    },
+    {
+      "id": "paridad-03",
+      "prefix": 44,
+      "target": 6,
+      "total": 50
+    },
+    {
+      "id": "prestamo-04",
+      "prefix": 44,
+      "target": 5,
+      "total": 49
+    },
+    {
+      "id": "reloj-00",
+      "prefix": 35,
+      "target": 6,
+      "total": 41
+    },
+    {
+      "id": "espejo-04",
+      "prefix": 46,
+      "target": 4,
+      "total": 50
+    },
+    {
+      "id": "espejo-02",
+      "prefix": 46,
+      "target": 4,
+      "total": 50
+    },
+    {
+      "id": "acrostico-00",
+      "prefix": 50,
+      "target": 74,
+      "total": 124
+    },
+    {
+      "id": "reloj-01",
+      "prefix": 35,
+      "target": 6,
+      "total": 41
+    },
+    {
+      "id": "negacion-04",
+      "prefix": 36,
+      "target": 10,
+      "total": 46
+    },
+    {
+      "id": "llaves-03",
+      "prefix": 67,
+      "target": 13,
+      "total": 80
+    },
+    {
+      "id": "prestamo-02",
+      "prefix": 47,
+      "target": 6,
+      "total": 53
+    },
+    {
+      "id": "acrostico-02",
+      "prefix": 50,
+      "target": 86,
+      "total": 136
+    },
+    {
+      "id": "prestamo-01",
+      "prefix": 45,
+      "target": 5,
+      "total": 50
+    },
+    {
+      "id": "llaves-04",
+      "prefix": 67,
+      "target": 13,
+      "total": 80
+    },
+    {
+      "id": "paridad-01",
+      "prefix": 44,
+      "target": 6,
+      "total": 50
+    },
+    {
+      "id": "ambiguedad-00",
+      "prefix": 43,
+      "target": 7,
+      "total": 50
+    },
+    {
+      "id": "espejo-05",
+      "prefix": 46,
+      "target": 4,
+      "total": 50
+    },
+    {
+      "id": "negacion-05",
+      "prefix": 39,
+      "target": 13,
+      "total": 52
+    },
+    {
+      "id": "ambiguedad-02",
+      "prefix": 44,
+      "target": 7,
+      "total": 51
+    },
+    {
+      "id": "acrostico-01",
+      "prefix": 50,
+      "target": 80,
+      "total": 130
+    },
+    {
+      "id": "paridad-00",
+      "prefix": 44,
+      "target": 6,
+      "total": 50
+    },
+    {
+      "id": "acrostico-04",
+      "prefix": 50,
+      "target": 98,
+      "total": 148
+    },
+    {
+      "id": "ambiguedad-03",
+      "prefix": 44,
+      "target": 7,
+      "total": 51
+    },
+    {
+      "id": "espejo-00",
+      "prefix": 46,
+      "target": 4,
+      "total": 50
+    },
+    {
+      "id": "negacion-03",
+      "prefix": 37,
+      "target": 11,
+      "total": 48
+    },
+    {
+      "id": "prestamo-05",
+      "prefix": 45,
+      "target": 6,
+      "total": 51
+    },
+    {
+      "id": "paridad-02",
+      "prefix": 44,
+      "target": 5,
+      "total": 49
+    },
+    {
+      "id": "paridad-05",
+      "prefix": 44,
+      "target": 5,
+      "total": 49
+    },
+    {
+      "id": "llaves-01",
+      "prefix": 67,
+      "target": 13,
+      "total": 80
+    },
+    {
+      "id": "prestamo-00",
+      "prefix": 44,
+      "target": 7,
+      "total": 51
+    },
+    {
+      "id": "ambiguedad-04",
+      "prefix": 43,
+      "target": 7,
+      "total": 50
+    },
+    {
+      "id": "acrostico-05",
+      "prefix": 50,
+      "target": 104,
+      "total": 154
+    },
+    {
+      "id": "reloj-05",
+      "prefix": 35,
+      "target": 6,
+      "total": 41
+    },
+    {
+      "id": "negacion-02",
+      "prefix": 37,
+      "target": 11,
+      "total": 48
+    },
+    {
+      "id": "acrostico-03",
+      "prefix": 50,
+      "target": 92,
+      "total": 142
+    },
+    {
+      "id": "reloj-03",
+      "prefix": 35,
+      "target": 6,
+      "total": 41
+    },
+    {
+      "id": "reloj-04",
+      "prefix": 35,
+      "target": 6,
+      "total": 41
+    },
+    {
+      "id": "espejo-01",
+      "prefix": 46,
+      "target": 4,
+      "total": 50
+    },
+    {
+      "id": "ambiguedad-01",
+      "prefix": 44,
+      "target": 7,
+      "total": 51
+    },
+    {
+      "id": "paridad-04",
+      "prefix": 44,
+      "target": 5,
+      "total": 49
+    },
+    {
+      "id": "espejo-03",
+      "prefix": 46,
+      "target": 4,
+      "total": 50
+    },
+    {
+      "id": "reloj-02",
+      "prefix": 35,
+      "target": 6,
+      "total": 41
+    },
+    {
+      "id": "ambiguedad-05",
+      "prefix": 44,
+      "target": 7,
+      "total": 51
+    },
+    {
+      "id": "llaves-05",
+      "prefix": 67,
+      "target": 13,
+      "total": 80
+    },
+    {
+      "id": "prestamo-03",
+      "prefix": 45,
+      "target": 5,
+      "total": 50
+    },
+    {
+      "id": "negacion-01",
+      "prefix": 37,
+      "target": 11,
+      "total": 48
+    },
+    {
+      "id": "llaves-00",
+      "prefix": 67,
+      "target": 13,
+      "total": 80
+    },
+    {
+      "id": "negacion-00",
+      "prefix": 36,
+      "target": 10,
+      "total": 46
+    }
+  ]
+}

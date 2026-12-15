@@ -1,0 +1,45 @@
+{
+  "hashes": {
+    "LFM2.5-350M-Q4_K_M.gguf": "7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4",
+    "Duodecim-LFM-350M-WSP-v1.gguf": "458163267366d64e9adbc09c7cdf53b17bbc146b52c2ef117c4cdc04b6c5bde9",
+    "Duodecim-LFM-350M-WSP-v2.gguf": "c64c777c871d54b91ff652b3baaed066c5f7d1dfd485af0405727f0d511b24fa",
+    "Duodecim-LFM-350M-WSP-v3.gguf": "caf4b2f813ded88ef609b733a99154ed59a2588863d16b323b9b423fa5461fce",
+    "Duodecim-LFM-350M-WSP-v4.gguf": "8c69f2c63ba65ab066fadd6da5ad519884b0469fedfb3c9926713986d3e29d7f",
+    "Duodecim-LFM-350M-WSP-v5.gguf": "4200edceb5ce4a33c15d6f7f415960de3244b93ab023733d8eada287cb69288f",
+    "Duodecim-LFM-350M-WSP-v6.gguf": "239d3bd568c4db6fc77ca855a6aa5f973b93a841027cfd2e5985ac6f93cdb72a",
+    "Duodecim-LFM-350M-WSP-v7.gguf": "e49c4e6a8a8216456806795f0a4cb11b4c5fc81717d1c1071e861eb82547a201",
+    "Duodecim-LFM-350M-WSP-v8.gguf": "ddf0c440e026bfd9e859089d4a12fbbdb77fbbea7e1a3ac5c753f2d429121eac",
+    "Duodecim-LFM-350M-WSP-v9.gguf": "2a64f23486a6b030e98acca8e7bffe8d089671d8aee255fb1b4fdb2cfdc9223f",
+    "Duodecim-LFM-350M-WSP-v10.gguf": "0a89de7aff49d34f43405602d438a38a47e54d7b4b12bbedb3d389855b6a7f54",
+    "Duodecim-LFM-350M-WSP-v11.gguf": "f928874ced57138c80746828433a3bb5349355a98f83bff51c22beb130a4c2d6",
+    "Duodecim-LFM-350M-WSP-v12.gguf": "4f2f7fcf18df224a73d29c61109267f190ddbf27730e0ddcde08b48da40f4656",
+    "Duodecim-LFM-350M-WSP-v13.gguf": "fb651ccdcd6c10af03592fde6dd977261528bee4e6bf3bcd11c5218951a886e9",
+    "Duodecim-LFM-350M-WSP-v14.gguf": "9b8662aebde9ed1fba8ff161c373f1a8dee40f0efe08bbd4263188b2be47d0d6",
+    "Duodecim-LFM-350M-WSP-v15.gguf": "8ea151abb3edb918bbc70adc9c00b140e0c5dd6081745ae54ba84d8bd98a163a",
+    "Duodecim-LFM-350M-WSP-v16.gguf": "2610dad9451f348651d055ec9699d010d2decacf426eeaa1a34631708a9045b3",
+    "Duodecim-LFM-350M-WSP-v17.gguf": "ef586aa84a15d88b564935fc52fdede6d91899dbb50145e976787caa6306c6c2",
+    "Duodecim-LFM-350M-WSP-v18.gguf": "98ec28c4f0ff523e288f0accaff94ad071977125903c7e610907860be46121f0",
+    "Duodecim-LFM-350M-WSP-v19.gguf": "8bfec4884c45773ed6e47a0f3e2ab828a4a85c7a714b4798f227ddd121600169",
+    "Duodecim-LFM-350M-WSP-v20.gguf": "49899db20c4ebe16f948bfae3155d51d70333fcd8df4af1fcf81bcd10f62c0f7",
+    "Duodecim-LFM-350M-WSP-v21.gguf": "4318783a841d3b5878876af29bce6f80d34c43a13f9efaad48f79332628c7826"
+  },
+  "bundles": {
+    "wsp-local.bundle": "04cf572bdce48220770bc89292fe3ee5b655253bb93166077a57b78c69cc4a5c",
+    "wsp-session2.bundle": "4b7161664cbc95d0f450346e1ee1b172e8a1566f434d20da183d841d0cfd3fc9",
+    "wsp-session3.bundle": "d0bacaa83ea0ac14388fac514d77d8cd41398ffb2fd66b16c3312ca93d7d4051"
+  },
+  "replication": {
+    "control": {
+      "same_historical_scores": 100,
+      "same_historical_text": 100,
+      "same_s3_scores": 36,
+      "same_s3_text": 36
+    },
+    "v10": {
+      "same_historical_scores": 100,
+      "same_historical_text": 100,
+      "same_s3_scores": 36,
+      "same_s3_text": 36
+    }
+  }
+}

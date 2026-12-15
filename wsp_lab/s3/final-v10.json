@@ -1,0 +1,499 @@
+{
+  "version": "v10",
+  "config": {
+    "model": "0a89de7aff49d34f43405602d438a38a47e54d7b4b12bbedb3d389855b6a7f54",
+    "suite": "aa5491626aa810f3c74558d94b213b4b8fb023acc0c50c96ca62449e371dba78",
+    "engine": "7398415776427543d9c123a8473f20890f310d72cf6cc7500cf54266c6558ff6",
+    "ctx": 4096,
+    "budget": 1024,
+    "seed": 42,
+    "temp": 0
+  },
+  "rows": [
+    {
+      "id": "F01",
+      "raw": "La palabra que reportó el faro fue **viento**.",
+      "finish": "stop",
+      "prompt": 58,
+      "generated": 15,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 58,
+        "prompt_ms": 27.423,
+        "prompt_per_token_ms": 0.47281034482758616,
+        "prompt_per_second": 2115.012945337855,
+        "predicted_n": 15,
+        "predicted_ms": 40.363,
+        "predicted_per_token_ms": 2.8830714285714287,
+        "predicted_per_second": 346.85231523920424
+      },
+      "wall_ms": 106.642,
+      "request_hash": "0f2e2c4e0e8607b78d2cb97bfc0d6d4c6fa6720ee8e52c436ade9a82ee7b810d"
+    },
+    {
+      "id": "F02",
+      "raw": "El infinitivo que corresponde al infinitivo \"acaba\" es **\"acabó\"**. \n\nLa razón es que el infinitivo \"acabó\" se usa para describir un estado final, y en este contexto se refiere a la acción de cruzar.",
+      "finish": "stop",
+      "prompt": 56,
+      "generated": 60,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 56,
+        "prompt_ms": 25.916,
+        "prompt_per_token_ms": 0.4627857142857143,
+        "prompt_per_second": 2160.827288161753,
+        "predicted_n": 60,
+        "predicted_ms": 148.558,
+        "predicted_per_token_ms": 2.5179322033898304,
+        "predicted_per_second": 397.15128098116566
+      },
+      "wall_ms": 220.295,
+      "request_hash": "75265d197d3dd82829df191a400f6431ce3d014373d026213c0a463e5d46035e"
+    },
+    {
+      "id": "F03",
+      "raw": "violín",
+      "finish": "stop",
+      "prompt": 79,
+      "generated": 3,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 79,
+        "prompt_ms": 34.692,
+        "prompt_per_token_ms": 0.43913924050632913,
+        "prompt_per_second": 2277.182059264384,
+        "predicted_n": 3,
+        "predicted_ms": 8.41,
+        "predicted_per_token_ms": 4.205,
+        "predicted_per_second": 237.81212841854935
+      },
+      "wall_ms": 83.67,
+      "request_hash": "3a1c37176ebb058dfd1b6d6ddd5bae35e64465c3eb755b2a8436021222ebc4ed"
+    },
+    {
+      "id": "F04",
+      "raw": "Coro  \nFresno",
+      "finish": "stop",
+      "prompt": 928,
+      "generated": 7,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 928,
+        "prompt_ms": 288.138,
+        "prompt_per_token_ms": 0.31049353448275857,
+        "prompt_per_second": 3220.6789802108715,
+        "predicted_n": 7,
+        "predicted_ms": 21.562,
+        "predicted_per_token_ms": 3.593666666666667,
+        "predicted_per_second": 278.26732214080323
+      },
+      "wall_ms": 354.56,
+      "request_hash": "27d09ee2de5f305207cf6c9ed67edf4798d86b213922062841c6323e880d1c27"
+    },
+    {
+      "id": "F05",
+      "raw": "El problema se resuelve de la siguiente manera:\n\n1. **Total inicial**: \\(4 \\times 3 = 12\\) litros.\n2. **Litros restantes**: \\(12 - 5 = 7\\) litros.\n\nLa respuesta final es \\(\\boxed{7}\\).",
+      "finish": "stop",
+      "prompt": 52,
+      "generated": 67,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 52,
+        "prompt_ms": 23.201,
+        "prompt_per_token_ms": 0.44617307692307695,
+        "prompt_per_second": 2241.2827033317526,
+        "predicted_n": 67,
+        "predicted_ms": 177.715,
+        "predicted_per_token_ms": 2.6926515151515154,
+        "predicted_per_second": 371.3811439664631
+      },
+      "wall_ms": 256.154,
+      "request_hash": "343d1e01947190203a4d8b4eb56fb44383f05a5f81bad38731003f930e3c6f90"
+    },
+    {
+      "id": "F06",
+      "raw": "La respuesta es \\(\\boxed{10}\\).",
+      "finish": "stop",
+      "prompt": 46,
+      "generated": 11,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 46,
+        "prompt_ms": 21.346,
+        "prompt_per_token_ms": 0.46404347826086956,
+        "prompt_per_second": 2154.970486273775,
+        "predicted_n": 11,
+        "predicted_ms": 32.159,
+        "predicted_per_token_ms": 3.2159,
+        "predicted_per_second": 310.9549426288131
+      },
+      "wall_ms": 110.618,
+      "request_hash": "d83793652905ecefb1eed330cf0e8382c8dbe511ee76b08a3d71470adcc81aaf"
+    },
+    {
+      "id": "F07",
+      "raw": "El reloj avanza 35 minutos, por lo que el tiempo total es:\n\n10 + 35 = 45 minutos.\n\nLos dos dígitos de minutos son **45**.\n\n\\boxed{45}",
+      "finish": "stop",
+      "prompt": 46,
+      "generated": 48,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 46,
+        "prompt_ms": 25.64,
+        "prompt_per_token_ms": 0.5573913043478261,
+        "prompt_per_second": 1794.071762870515,
+        "predicted_n": 48,
+        "predicted_ms": 125.292,
+        "predicted_per_token_ms": 2.6657872340425532,
+        "predicted_per_second": 375.1237110110781
+      },
+      "wall_ms": 189.776,
+      "request_hash": "abb73ed40897eaef818c55dd12ed8a9b350f1034c0e5672e54b5633d48cd7c83"
+    },
+    {
+      "id": "F08",
+      "raw": "La respuesta es **12**.  \n\n**Explicación:**  \n1. Dividir 36 por 6: \\( \\frac{36}{6} = 6 \\)  \n2. Sumar 4: \\( 6 + 4 = 10 \\)  \n3. Triplicar 10: \\( 3 \\times 10 = 30 \\)  \n\nLa cifra final es **30**.  \n\n\\boxed{30}",
+      "finish": "stop",
+      "prompt": 44,
+      "generated": 99,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 44,
+        "prompt_ms": 21.287,
+        "prompt_per_token_ms": 0.48379545454545453,
+        "prompt_per_second": 2066.989242260535,
+        "predicted_n": 99,
+        "predicted_ms": 268.805,
+        "predicted_per_token_ms": 2.742908163265306,
+        "predicted_per_second": 364.5765517754506
+      },
+      "wall_ms": 329.52,
+      "request_hash": "e63cb23ddae746bbd71c9003f2277885073f2d67bf7bf45973f7a6944a39dd83"
+    },
+    {
+      "id": "F09",
+      "raw": "c",
+      "finish": "stop",
+      "prompt": 44,
+      "generated": 2,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 44,
+        "prompt_ms": 32.507,
+        "prompt_per_token_ms": 0.7387954545454545,
+        "prompt_per_second": 1353.5546190051373,
+        "predicted_n": 2,
+        "predicted_ms": 9.474,
+        "predicted_per_token_ms": 9.474,
+        "predicted_per_second": 105.55203715431708
+      },
+      "wall_ms": 82.743,
+      "request_hash": "1cc2a80edb0abe5404d77b2c5726495f3e86b1788c52a23b40b359943c353e49"
+    },
+    {
+      "id": "F10",
+      "raw": "La médica es Mica.",
+      "finish": "stop",
+      "prompt": 53,
+      "generated": 8,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 53,
+        "prompt_ms": 25.74,
+        "prompt_per_token_ms": 0.48566037735849055,
+        "prompt_per_second": 2059.052059052059,
+        "predicted_n": 8,
+        "predicted_ms": 23.992,
+        "predicted_per_token_ms": 3.4274285714285715,
+        "predicted_per_second": 291.76392130710235
+      },
+      "wall_ms": 101.827,
+      "request_hash": "e62f164066c74ef0a42f8b3ad1643b38cb4bf95d410cd502c235404da4544da8"
+    },
+    {
+      "id": "F11",
+      "raw": "Sí.",
+      "finish": "stop",
+      "prompt": 54,
+      "generated": 4,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 54,
+        "prompt_ms": 28.154,
+        "prompt_per_token_ms": 0.5213703703703704,
+        "prompt_per_second": 1918.0223058890388,
+        "predicted_n": 4,
+        "predicted_ms": 10.984,
+        "predicted_per_token_ms": 3.6613333333333333,
+        "predicted_per_second": 273.12454479242535
+      },
+      "wall_ms": 79.436,
+      "request_hash": "6b3d1ce8d229b5b31c79863f83e7ace8ce0a562f53e92b5e3cb54a11eb513a68"
+    },
+    {
+      "id": "F12",
+      "raw": "La respuesta es: **paloma**.",
+      "finish": "stop",
+      "prompt": 42,
+      "generated": 10,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 42,
+        "prompt_ms": 19.625,
+        "prompt_per_token_ms": 0.46726190476190477,
+        "prompt_per_second": 2140.127388535032,
+        "predicted_n": 10,
+        "predicted_ms": 31.594,
+        "predicted_per_token_ms": 3.5104444444444445,
+        "predicted_per_second": 284.8642147243147
+      },
+      "wall_ms": 89.999,
+      "request_hash": "f8d21f955d4b05e37652b19da5e1ae20f8c0bdf99516837c2e9252bc049c1665"
+    },
+    {
+      "id": "F13",
+      "raw": "luej",
+      "finish": "stop",
+      "prompt": 46,
+      "generated": 4,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 46,
+        "prompt_ms": 21.812,
+        "prompt_per_token_ms": 0.4741739130434783,
+        "prompt_per_second": 2108.9308637447275,
+        "predicted_n": 4,
+        "predicted_ms": 11.252,
+        "predicted_per_token_ms": 3.750666666666667,
+        "predicted_per_second": 266.6192676857447
+      },
+      "wall_ms": 80.879,
+      "request_hash": "9dd3e70f766392fa47058c713b2582258ebcf43c7fe205d88f850cf8eb77208f"
+    },
+    {
+      "id": "F14",
+      "raw": "cab",
+      "finish": "stop",
+      "prompt": 39,
+      "generated": 3,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 39,
+        "prompt_ms": 19.702,
+        "prompt_per_token_ms": 0.5051794871794872,
+        "prompt_per_second": 1979.4944675667443,
+        "predicted_n": 3,
+        "predicted_ms": 8.355,
+        "predicted_per_token_ms": 4.1775,
+        "predicted_per_second": 239.37761819269898
+      },
+      "wall_ms": 92.067,
+      "request_hash": "a5f7bd9db435fb1eabf7c8f096db61f07830c7b059900dd2ac3550a58aab349b"
+    },
+    {
+      "id": "F15",
+      "raw": "La ruta es:\n\n**cuerpo / casa / bosque / río**\n\n**Paradas del regreso:**  \ncuerpo, casa, bosque, río  \n\n---\n\n**Explicación:**  \nEl río es el punto de partida, y el río se divide en dos ríos: **cuerpo** y **bosque**.",
+      "finish": "stop",
+      "prompt": 49,
+      "generated": 77,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 49,
+        "prompt_ms": 22.063,
+        "prompt_per_token_ms": 0.45026530612244897,
+        "prompt_per_second": 2220.9128405021984,
+        "predicted_n": 77,
+        "predicted_ms": 203.388,
+        "predicted_per_token_ms": 2.6761578947368423,
+        "predicted_per_second": 373.6700296969339
+      },
+      "wall_ms": 263.791,
+      "request_hash": "5b187d4b52af86150dcd3203616046d88a5ab8f133a746ef470d8d4c01efeacb"
+    },
+    {
+      "id": "F16",
+      "raw": "extension1,extension2,extension3",
+      "finish": "stop",
+      "prompt": 45,
+      "generated": 9,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 45,
+        "prompt_ms": 21.758,
+        "prompt_per_token_ms": 0.4835111111111111,
+        "prompt_per_second": 2068.2047982351323,
+        "predicted_n": 9,
+        "predicted_ms": 24.416,
+        "predicted_per_token_ms": 3.052,
+        "predicted_per_second": 327.653997378768
+      },
+      "wall_ms": 86.559,
+      "request_hash": "410b1ebf1ea8953a63ceb5a8962ebee3955dfc5e8799c2fb65d6896f210864ce"
+    },
+    {
+      "id": "F17",
+      "raw": "{\n  \"escrutinio\": [\n    {\n      \"clave\": \"1\",\n      \"entrada\": true,\n      \"resultado\": \"abstención\"\n    },\n    {\n      \"clave\": \"2\",\n      \"entrada\": true,\n      \"resultado\": \"no\",\n      \"abstenciones\": 2\n    },\n    {\n      \"clave\": \"3\",\n      \"entrada\": true,\n      \"resultado\": \"abstención\",\n      \"abstenciones\": 1\n    }\n  ]\n}",
+      "finish": "stop",
+      "prompt": 58,
+      "generated": 116,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 58,
+        "prompt_ms": 26.944,
+        "prompt_per_token_ms": 0.464551724137931,
+        "prompt_per_second": 2152.6128266033256,
+        "predicted_n": 116,
+        "predicted_ms": 303.047,
+        "predicted_per_token_ms": 2.6351913043478263,
+        "predicted_per_second": 379.4790907021023
+      },
+      "wall_ms": 368.745,
+      "request_hash": "9b98af715177fabc8584b994f105fbb769518115d297afaffc681dffdabd0bdd"
+    },
+    {
+      "id": "F18",
+      "raw": "```json\n{\n  \"signal\": \"rojo\",\n  \"tono\": \"medio\",\n  \"serie\": \"03\"\n}\n```",
+      "finish": "stop",
+      "prompt": 63,
+      "generated": 31,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 63,
+        "prompt_ms": 26.954,
+        "prompt_per_token_ms": 0.42784126984126986,
+        "prompt_per_second": 2337.3154262818134,
+        "predicted_n": 31,
+        "predicted_ms": 82.547,
+        "predicted_per_token_ms": 2.7515666666666667,
+        "predicted_per_second": 363.4293190545992
+      },
+      "wall_ms": 149.847,
+      "request_hash": "deb1f8f8843d15b202545851dd761670cadb1eb1de58ea26e857756342303a40"
+    },
+    {
+      "id": "F19",
+      "raw": "El mensaje de Jo dice \"Voy en bici\". El de Leo dice \"Llego a pie\". Devolvé solo un mapa JSON de cada nombre al modo de viaje expresado como **bici** o **pie**.",
+      "finish": "stop",
+      "prompt": 55,
+      "generated": 51,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 55,
+        "prompt_ms": 26.875,
+        "prompt_per_token_ms": 0.48863636363636365,
+        "prompt_per_second": 2046.5116279069769,
+        "predicted_n": 51,
+        "predicted_ms": 140.925,
+        "predicted_per_token_ms": 2.8185000000000002,
+        "predicted_per_second": 354.7986517651233
+      },
+      "wall_ms": 206.553,
+      "request_hash": "07c46fb69433becf2c53e216c8bbea731ebba7536bc20f3c876262542cce17a0"
+    },
+    {
+      "id": "F20",
+      "raw": "{\n  \"luces\": {\n    \"luces\": 1,\n    \"aire\": 0\n  },\n  \"ventilador\": {\n    \"ventilador\": 0,\n    \"aire\": 1\n  }\n}",
+      "finish": "stop",
+      "prompt": 56,
+      "generated": 51,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 56,
+        "prompt_ms": 31.453,
+        "prompt_per_token_ms": 0.5616607142857143,
+        "prompt_per_second": 1780.4342987950276,
+        "predicted_n": 51,
+        "predicted_ms": 136.178,
+        "predicted_per_token_ms": 2.72356,
+        "predicted_per_second": 367.1665026656288
+      },
+      "wall_ms": 207.673,
+      "request_hash": "22e23a418fe816a94e8caa0c8be90941da440a2b1711e2d466e697386a765062"
+    },
+    {
+      "id": "F21",
+      "raw": "Hola",
+      "finish": "stop",
+      "prompt": 46,
+      "generated": 3,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 46,
+        "prompt_ms": 24.018,
+        "prompt_per_token_ms": 0.5221304347826087,
+        "prompt_per_second": 1915.2302439836787,
+        "predicted_n": 3,
+        "predicted_ms": 16.835,
+        "predicted_per_token_ms": 8.4175,
+        "predicted_per_second": 118.8001188001188
+      },
+      "wall_ms": 82.437,
+      "request_hash": "8106713ba92c8ccdda072fda6acbe45b1c6ac96f281a9c987319fc135adb825e"
+    },
+    {
+      "id": "F22",
+      "raw": "Apertura  \nDesarrollo  \nPausa  \nCierre  ",
+      "finish": "stop",
+      "prompt": 55,
+      "generated": 15,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 55,
+        "prompt_ms": 28.347,
+        "prompt_per_token_ms": 0.5154,
+        "prompt_per_second": 1940.2405898331394,
+        "predicted_n": 15,
+        "predicted_ms": 40.889,
+        "predicted_per_token_ms": 2.9206428571428575,
+        "predicted_per_second": 342.3903739392012
+      },
+      "wall_ms": 109.009,
+      "request_hash": "01c02aedee87debf87dbbe185dad6e920ae0a21df5addb2ff9add3737e74da08"
+    },
+    {
+      "id": "F23",
+      "raw": "08:00",
+      "finish": "stop",
+      "prompt": 56,
+      "generated": 4,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 56,
+        "prompt_ms": 27.241,
+        "prompt_per_token_ms": 0.48644642857142856,
+        "prompt_per_second": 2055.7248265482176,
+        "predicted_n": 4,
+        "predicted_ms": 11.069,
+        "predicted_per_token_ms": 3.689666666666667,
+        "predicted_per_second": 271.0271930617038
+      },
+      "wall_ms": 78.957,
+      "request_hash": "c8adb52036c889bd5b4262f25ad32b46ddf37d265797bd1e3bf103d3262df6a6"
+    },
+    {
+      "id": "F24",
+      "raw": "Se habilita la sala N para la actividad de lectura.  \nLa actividad de lectura es interesante.  \nEs una buena oportunidad para explorar.  \nLa lectura puede ser divertida.  \nEs importante leer para desarrollar habilidades.  \nLa lectura ayuda a mejorar la comprensión.  \nEs útil para aprender nuevas palabras.  \nLa lectura fomenta la creatividad.  \nEs una forma efectiva de entretenerse.  \nLa lectura puede ser una forma de relajarse.  \nEs una actividad que promueve la empatía.  \nLa lectura puede ser una forma de conexión con el mundo.",
+      "finish": "stop",
+      "prompt": 76,
+      "generated": 134,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 76,
+        "prompt_ms": 31.572,
+        "prompt_per_token_ms": 0.4154210526315789,
+        "prompt_per_second": 2407.196249841632,
+        "predicted_n": 134,
+        "predicted_ms": 350.691,
+        "predicted_per_token_ms": 2.636774436090225,
+        "predicted_per_second": 379.2512496756404
+      },
+      "wall_ms": 427.859,
+      "request_hash": "f048eaf5d55de379e9e16518e7da5a90b341aea8e1c036250daf28940a5e7e18"
+    }
+  ],
+  "vram_mib": {
+    "idle": 1129,
+    "loaded": 1516,
+    "end": 1524
+  }
+}

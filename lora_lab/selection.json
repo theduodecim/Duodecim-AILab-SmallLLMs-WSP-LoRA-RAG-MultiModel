@@ -1,0 +1,18 @@
+{
+  "id": "v1",
+  "sha256": "fc29692ad6283467ae4172459204fefc1d84492421c8f65aa45cf3f667c82233",
+  "checks": {
+    "coverage": false,
+    "above_conversion": true,
+    "conflicts": false,
+    "groups": false,
+    "historical": false,
+    "size": true,
+    "parameters": true,
+    "speed": true,
+    "long_answers": true
+  },
+  "eligible": false,
+  "promoted": false,
+  "development": "22a6f7447a0777afb105214719c98a98be74cdbcd48104a7056dc6d2da8bb661"
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="nano-csrf" content="__CSRF__">
+<title>Duodecim Nano Agent</title>
+<link rel="stylesheet" href="/app.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header><div class="brand"><span class="mark">◆</span> Duodecim <small>NANO AGENT</small></div><span class="local">● Local · un modelo</span></header>
+<main>
+<section id="welcome"><h1>¿Qué creamos hoy?</h1><p>Chat local o herramientas seguras, sin una segunda inferencia.</p></section>
+<section id="messages" aria-live="polite"></section>
+<section id="pending" hidden>
+<h2>Confirmar escritura</h2><p>Revisá exactamente qué se va a crear en <code>agent_workspace</code>.</p>
+<p id="target"></p><pre id="preview"></pre>
+<div class="actions"><button id="cancel" type="button">Cancelar</button><button id="approve" class="primary" type="button">Crear archivo o carpeta</button></div>
+</section>
+<div class="composer">
+<textarea id="prompt" rows="3" maxlength="2000" placeholder="Crea un archivo hello.txt con el texto Hola Mundo..."></textarea>
+<div class="controls"><div class="modes"><button id="chat" type="button" aria-pressed="false">Chat</button><button id="agent" type="button" aria-pressed="true">Agent</button></div><span id="hint">Escrituras con confirmación</span><button id="clear" type="button">Limpiar vista</button><button id="send" class="primary" type="button">Enviar ↑</button></div>
+</div>
+<p class="foot">Solo esta carpeta · Sin borrado ni sobrescritura · Sin ejecución de código · Conversación por turnos independientes</p>
+</main>
+</body>
+</html>

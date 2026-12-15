@@ -1,0 +1,1815 @@
+{
+  "version": "v13",
+  "config": {
+    "model": "fb651ccdcd6c10af03592fde6dd977261528bee4e6bf3bcd11c5218951a886e9",
+    "suite": "b7c2aa1d73cd5372e149c7658b926f451dfe4dc7ee954a3b89e997e2aec80d71",
+    "engine": "7398415776427543d9c123a8473f20890f310d72cf6cc7500cf54266c6558ff6",
+    "ctx": 4096,
+    "budget": 1024,
+    "seed": 42,
+    "temp": 0
+  },
+  "rows": [
+    {
+      "id": "D01",
+      "raw": "NIVAL",
+      "finish": "stop",
+      "prompt": 202,
+      "generated": 4,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 202,
+        "prompt_ms": 69.516,
+        "prompt_per_token_ms": 0.34413861386138617,
+        "prompt_per_second": 2905.805857644283,
+        "predicted_n": 4,
+        "predicted_ms": 11.373,
+        "predicted_per_token_ms": 3.791,
+        "predicted_per_second": 263.7826431020839
+      },
+      "wall_ms": 118.726,
+      "request_hash": "b514f3c28a8cf2c7cd444e39a0c1f58854ed21f1ea54dfb3577f0f2c03b5c4d0"
+    },
+    {
+      "id": "D02",
+      "raw": "NIVAL",
+      "finish": "stop",
+      "prompt": 202,
+      "generated": 4,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 202,
+        "prompt_ms": 71.006,
+        "prompt_per_token_ms": 0.3515148514851485,
+        "prompt_per_second": 2844.830014364983,
+        "predicted_n": 4,
+        "predicted_ms": 11.792,
+        "predicted_per_token_ms": 3.9306666666666668,
+        "predicted_per_second": 254.40976933514247
+      },
+      "wall_ms": 147.246,
+      "request_hash": "2db65dc5beda30f473e2039d37892cf8e1c0d793db3407f22df9725e7c31403d"
+    },
+    {
+      "id": "D03",
+      "raw": "NIVAL",
+      "finish": "stop",
+      "prompt": 202,
+      "generated": 4,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 202,
+        "prompt_ms": 72.976,
+        "prompt_per_token_ms": 0.36126732673267326,
+        "prompt_per_second": 2768.0333260249945,
+        "predicted_n": 4,
+        "predicted_ms": 11.507,
+        "predicted_per_token_ms": 3.8356666666666666,
+        "predicted_per_second": 260.71087164334756
+      },
+      "wall_ms": 126.056,
+      "request_hash": "0288cd987d889b2dd005e37ff92a4193e4365ca33d15ac02a2b6ef5ec71e247b"
+    },
+    {
+      "id": "D04",
+      "raw": "NIVAL",
+      "finish": "stop",
+      "prompt": 1122,
+      "generated": 4,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 1122,
+        "prompt_ms": 345.994,
+        "prompt_per_token_ms": 0.30837254901960787,
+        "prompt_per_second": 3242.830800534113,
+        "predicted_n": 4,
+        "predicted_ms": 13.099,
+        "predicted_per_token_ms": 4.366333333333333,
+        "predicted_per_second": 229.02511642110085
+      },
+      "wall_ms": 406.248,
+      "request_hash": "ddfbba6b9e86550df2fe82a1ef2619f9a81b8a57f69914ec80a5a8f55031af0c"
+    },
+    {
+      "id": "D05",
+      "raw": "NIVAL",
+      "finish": "stop",
+      "prompt": 1122,
+      "generated": 4,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 1122,
+        "prompt_ms": 333.174,
+        "prompt_per_token_ms": 0.2969465240641711,
+        "prompt_per_second": 3367.6097174449387,
+        "predicted_n": 4,
+        "predicted_ms": 10.438,
+        "predicted_per_token_ms": 3.4793333333333334,
+        "predicted_per_second": 287.411381490707
+      },
+      "wall_ms": 415.352,
+      "request_hash": "0e316987c4a651677b98348b28fcb19a3085b5730816b3322276bcd94e4b6320"
+    },
+    {
+      "id": "D06",
+      "raw": "NIVAL",
+      "finish": "stop",
+      "prompt": 1122,
+      "generated": 4,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 1122,
+        "prompt_ms": 335.599,
+        "prompt_per_token_ms": 0.2991078431372549,
+        "prompt_per_second": 3343.2757546953358,
+        "predicted_n": 4,
+        "predicted_ms": 11.439,
+        "predicted_per_token_ms": 3.813,
+        "predicted_per_second": 262.26068712300025
+      },
+      "wall_ms": 425.298,
+      "request_hash": "2435ae4d2feba4021b7eb8d411bb04da4694ff29a02026d9d9fc178add99cc0c"
+    },
+    {
+      "id": "D07",
+      "raw": "Ada inicialmente tenía 17 monedas. Ella entrega 6 monedas a Raúl.\n\nEl moneda restante es:\n\n\\( 17 - 6 = 11 \\)\n\n\\(\\boxed{11}\\)",
+      "finish": "stop",
+      "prompt": 49,
+      "generated": 53,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 49,
+        "prompt_ms": 24.617,
+        "prompt_per_token_ms": 0.5023877551020408,
+        "prompt_per_second": 1990.4943738067188,
+        "predicted_n": 53,
+        "predicted_ms": 140.22,
+        "predicted_per_token_ms": 2.6965384615384616,
+        "predicted_per_second": 370.8458137212951
+      },
+      "wall_ms": 230.175,
+      "request_hash": "41a34e353263ba75d796301f4e725bf84ebf91b4bb064ba2d8c07fc78f3d0ffe"
+    },
+    {
+      "id": "D08",
+      "raw": "La caja roja tiene 5 fichas y la verde tiene 8. Se pasan dos de la verde a la roja, lo que resulta en \\(8 - 2 = 6\\) fichas quedando en la verde.\n\n\\boxed{6}",
+      "finish": "stop",
+      "prompt": 57,
+      "generated": 58,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 57,
+        "prompt_ms": 26.525,
+        "prompt_per_token_ms": 0.4653508771929824,
+        "prompt_per_second": 2148.9161168708765,
+        "predicted_n": 58,
+        "predicted_ms": 153.344,
+        "predicted_per_token_ms": 2.6902456140350877,
+        "predicted_per_second": 371.7132721202004
+      },
+      "wall_ms": 224.008,
+      "request_hash": "69e6453c3fa0e5ff4e089feee4d70a4301f632d50f528ac999528f51346c0284"
+    },
+    {
+      "id": "D09",
+      "raw": "El nuevo valor de \\( k \\) es \\(\\boxed{18}\\).",
+      "finish": "stop",
+      "prompt": 51,
+      "generated": 17,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 51,
+        "prompt_ms": 21.416,
+        "prompt_per_token_ms": 0.419921568627451,
+        "prompt_per_second": 2381.397086290624,
+        "predicted_n": 17,
+        "predicted_ms": 43.861,
+        "predicted_per_token_ms": 2.7413125,
+        "predicted_per_second": 364.7887645060532
+      },
+      "wall_ms": 109.002,
+      "request_hash": "a1539c2e305563cbe399d199f04f5421efb448663d253e479a9a20976e70b427"
+    },
+    {
+      "id": "D10",
+      "raw": "Inicialmente, hay \\(40\\) asientos. Después de que \\(5\\) personas entran, el total de asientos se convierte en \\(40 + 5 = 45\\). La cantidad de asientos libres es el número inicial menos el número restante: \\(40 - 45 = -5\\).\n\n\\(\\boxed{-5}\\)",
+      "finish": "stop",
+      "prompt": 49,
+      "generated": 76,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 49,
+        "prompt_ms": 22.131,
+        "prompt_per_token_ms": 0.4516530612244898,
+        "prompt_per_second": 2214.0888346663055,
+        "predicted_n": 76,
+        "predicted_ms": 200.777,
+        "predicted_per_token_ms": 2.6770266666666664,
+        "predicted_per_second": 373.5487630555293
+      },
+      "wall_ms": 264.642,
+      "request_hash": "ad0314e69e0b383537681ccfe5edcc26adf44c0ca30ffc130f2614130a53e28c"
+    },
+    {
+      "id": "D11",
+      "raw": "El precio del cuaderno es 7 y el monto pagado es 30. La cantidad recibida es:\n\n\\( 30 - 7 = 23 \\)\n\n\\(\\boxed{23}\\)",
+      "finish": "stop",
+      "prompt": 45,
+      "generated": 47,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 45,
+        "prompt_ms": 22.728,
+        "prompt_per_token_ms": 0.5050666666666667,
+        "prompt_per_second": 1979.936642027455,
+        "predicted_n": 47,
+        "predicted_ms": 124.616,
+        "predicted_per_token_ms": 2.7090434782608694,
+        "predicted_per_second": 369.133979585286
+      },
+      "wall_ms": 189.479,
+      "request_hash": "3928989e016fe0a0598e197ff9d093b5424415f9f7959cc37459675f4a85af55"
+    },
+    {
+      "id": "D12",
+      "raw": "El contador A comienza en 12, B en 7, y B suma 3. Por lo tanto, B es \\(7 + 3 = 10\\). A resta el valor actual de B: \\(12 - 10 = 2\\).\n\n\\boxed{2}",
+      "finish": "stop",
+      "prompt": 56,
+      "generated": 63,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 56,
+        "prompt_ms": 26.012,
+        "prompt_per_token_ms": 0.4645,
+        "prompt_per_second": 2152.8525296017224,
+        "predicted_n": 63,
+        "predicted_ms": 168.136,
+        "predicted_per_token_ms": 2.7118709677419353,
+        "predicted_per_second": 368.7491078650616
+      },
+      "wall_ms": 234.269,
+      "request_hash": "82039ee0ca418725978522e215e73dccbb72570c50908a6d90296f8cee98a559"
+    },
+    {
+      "id": "D13",
+      "raw": "El rojo.",
+      "finish": "stop",
+      "prompt": 47,
+      "generated": 5,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 47,
+        "prompt_ms": 21.832,
+        "prompt_per_token_ms": 0.46451063829787237,
+        "prompt_per_second": 2152.8032246244043,
+        "predicted_n": 5,
+        "predicted_ms": 17.398,
+        "predicted_per_token_ms": 4.3495,
+        "predicted_per_second": 229.91148407862974
+      },
+      "wall_ms": 81.806,
+      "request_hash": "4f484b7c0434b69ec5009614a9386a5ce43e59422a21a963f1b0487a4719bba0"
+    },
+    {
+      "id": "D14",
+      "raw": "La palabra es **Eva**.",
+      "finish": "stop",
+      "prompt": 44,
+      "generated": 9,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 44,
+        "prompt_ms": 22.034,
+        "prompt_per_token_ms": 0.5007727272727273,
+        "prompt_per_second": 1996.9138603975675,
+        "predicted_n": 9,
+        "predicted_ms": 25.446,
+        "predicted_per_token_ms": 3.18075,
+        "predicted_per_second": 314.39125992297414
+      },
+      "wall_ms": 88.462,
+      "request_hash": "1a4a59f535e531218b7de4d140dec6639aed5d822fbeabde9cd99fb3b8104bf0"
+    },
+    {
+      "id": "D15",
+      "raw": "Nilo",
+      "finish": "stop",
+      "prompt": 43,
+      "generated": 3,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 43,
+        "prompt_ms": 21.946,
+        "prompt_per_token_ms": 0.5103720930232558,
+        "prompt_per_second": 1959.354779914335,
+        "predicted_n": 3,
+        "predicted_ms": 13.355,
+        "predicted_per_token_ms": 6.6775,
+        "predicted_per_second": 149.75664545114188
+      },
+      "wall_ms": 77.672,
+      "request_hash": "08be30ddb1466576550ada3bf3a65c51ee96de467d703f4c116112494ed3fffb"
+    },
+    {
+      "id": "D16",
+      "raw": "mayo",
+      "finish": "stop",
+      "prompt": 50,
+      "generated": 3,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 50,
+        "prompt_ms": 24.001,
+        "prompt_per_token_ms": 0.48002,
+        "prompt_per_second": 2083.2465313945254,
+        "predicted_n": 3,
+        "predicted_ms": 8.442,
+        "predicted_per_token_ms": 4.221,
+        "predicted_per_second": 236.9106846718787
+      },
+      "wall_ms": 75.442,
+      "request_hash": "43e39a30504c88e227a296d0ec75830996046f491b48dd76cbd2e3d0afd8ea70"
+    },
+    {
+      "id": "D17",
+      "raw": "gray",
+      "finish": "stop",
+      "prompt": 45,
+      "generated": 3,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 45,
+        "prompt_ms": 26.518,
+        "prompt_per_token_ms": 0.5892888888888889,
+        "prompt_per_second": 1696.9605550946528,
+        "predicted_n": 3,
+        "predicted_ms": 9.097,
+        "predicted_per_token_ms": 4.5485,
+        "predicted_per_second": 219.85269869187644
+      },
+      "wall_ms": 84.881,
+      "request_hash": "c7fdfd1d285f69237c3662fdf8d3bcb3c76b831b6453dc9bebfc0c95731be884"
+    },
+    {
+      "id": "D18",
+      "raw": "Pedro",
+      "finish": "stop",
+      "prompt": 52,
+      "generated": 3,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 52,
+        "prompt_ms": 24.068,
+        "prompt_per_token_ms": 0.46284615384615385,
+        "prompt_per_second": 2160.5451221538974,
+        "predicted_n": 3,
+        "predicted_ms": 8.686,
+        "predicted_per_token_ms": 4.343,
+        "predicted_per_second": 230.25558369790468
+      },
+      "wall_ms": 143.173,
+      "request_hash": "d0725fcd5b1c33eb50f411e9cc284be4746e4d9632a70314eba6f592e500df45"
+    },
+    {
+      "id": "D19",
+      "raw": "mar sol quitá mar",
+      "finish": "stop",
+      "prompt": 57,
+      "generated": 6,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 57,
+        "prompt_ms": 27.285,
+        "prompt_per_token_ms": 0.47868421052631577,
+        "prompt_per_second": 2089.0599230346343,
+        "predicted_n": 6,
+        "predicted_ms": 16.054,
+        "predicted_per_token_ms": 3.2108,
+        "predicted_per_second": 311.4488600971721
+      },
+      "wall_ms": 82.409,
+      "request_hash": "3da26577d2277e7f862eeda5e82ab2f75dda008841462399f38e6f8693dccc28"
+    },
+    {
+      "id": "D20",
+      "raw": "6 8 21 14",
+      "finish": "stop",
+      "prompt": 54,
+      "generated": 8,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 54,
+        "prompt_ms": 26.448,
+        "prompt_per_token_ms": 0.4897777777777778,
+        "prompt_per_second": 2041.7422867513612,
+        "predicted_n": 8,
+        "predicted_ms": 21.586,
+        "predicted_per_token_ms": 3.0837142857142856,
+        "predicted_per_second": 324.2842583155749
+      },
+      "wall_ms": 108.933,
+      "request_hash": "3ee9b9769928bd5f2e6a2a0cf4b0ff2962fcaa3735e9936fb62e5c2128e2398e"
+    },
+    {
+      "id": "D21",
+      "raw": "9",
+      "finish": "stop",
+      "prompt": 52,
+      "generated": 2,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 52,
+        "prompt_ms": 22.793,
+        "prompt_per_token_ms": 0.43832692307692306,
+        "prompt_per_second": 2281.4021848813236,
+        "predicted_n": 2,
+        "predicted_ms": 5.125,
+        "predicted_per_token_ms": 5.125,
+        "predicted_per_second": 195.1219512195122
+      },
+      "wall_ms": 67.032,
+      "request_hash": "8fd1fa0c1f6a596299af2957bf96d07a8266f95695f3dd58c087c03582e959ce"
+    },
+    {
+      "id": "D22",
+      "raw": "8-9-6-4",
+      "finish": "stop",
+      "prompt": 61,
+      "generated": 8,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 61,
+        "prompt_ms": 26.939,
+        "prompt_per_token_ms": 0.4416229508196721,
+        "prompt_per_second": 2264.3750696016928,
+        "predicted_n": 8,
+        "predicted_ms": 26.328,
+        "predicted_per_token_ms": 3.761142857142857,
+        "predicted_per_second": 265.8766332421756
+      },
+      "wall_ms": 94.492,
+      "request_hash": "c2f0ba438de8548f6542a5902779b8c9ceb52e818cb48bc02aa4d93ae1f9d669"
+    },
+    {
+      "id": "D23",
+      "raw": "3l2",
+      "finish": "stop",
+      "prompt": 63,
+      "generated": 4,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 63,
+        "prompt_ms": 26.176,
+        "prompt_per_token_ms": 0.41549206349206347,
+        "prompt_per_second": 2406.7848410757947,
+        "predicted_n": 4,
+        "predicted_ms": 11.644,
+        "predicted_per_token_ms": 3.8813333333333335,
+        "predicted_per_second": 257.64342150463756
+      },
+      "wall_ms": 78.449,
+      "request_hash": "92925de8c942f909433a6626ec84d5f52e335edcb1ff17015df992e4c3cfd3e4"
+    },
+    {
+      "id": "D24",
+      "raw": "Lima, París, Bogotá",
+      "finish": "stop",
+      "prompt": 50,
+      "generated": 8,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 50,
+        "prompt_ms": 23.862,
+        "prompt_per_token_ms": 0.47723999999999994,
+        "prompt_per_second": 2095.381778560054,
+        "predicted_n": 8,
+        "predicted_ms": 30.514,
+        "predicted_per_token_ms": 4.359142857142857,
+        "predicted_per_second": 229.4028970308711
+      },
+      "wall_ms": 94.274,
+      "request_hash": "2dc547945037afad5bfd51ec0169279e2b6a4d0f6b1c1ce36e06a5c31f466df3"
+    },
+    {
+      "id": "D25",
+      "raw": "{\n  \"persona\": \"Alicia\",\n  \"sala\": \"Coral\",\n  \"día\": \"lunes\"\n}",
+      "finish": "stop",
+      "prompt": 69,
+      "generated": 31,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 69,
+        "prompt_ms": 46.464,
+        "prompt_per_token_ms": 0.673391304347826,
+        "prompt_per_second": 1485.0206611570247,
+        "predicted_n": 31,
+        "predicted_ms": 86.551,
+        "predicted_per_token_ms": 2.8850333333333333,
+        "predicted_per_second": 346.6164457949648
+      },
+      "wall_ms": 172.183,
+      "request_hash": "df694e854db2cfb1b833d5dd0ed15893d1ec87fcba5e96bb7189cafc6f2668bd"
+    },
+    {
+      "id": "D26",
+      "raw": "{\n  \"proveedor\": \"Pinar\",\n  \"importe\": 85,\n  \"estado\": \"pendiente\"\n}",
+      "finish": "stop",
+      "prompt": 71,
+      "generated": 30,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 71,
+        "prompt_ms": 35.229,
+        "prompt_per_token_ms": 0.4961830985915493,
+        "prompt_per_second": 2015.3850520877686,
+        "predicted_n": 30,
+        "predicted_ms": 82.723,
+        "predicted_per_token_ms": 2.8525172413793105,
+        "predicted_per_second": 350.5675567858999
+      },
+      "wall_ms": 157.729,
+      "request_hash": "6cf8188a837c5d2ee1a3fdf55f3ee62a80c577ce9d02c34937278d403ab76d48"
+    },
+    {
+      "id": "D27",
+      "raw": "{\n  \"origen\": \"Rafaela\",\n  \"destino\": \"Paraná\",\n  \"bultos\": 12\n}",
+      "finish": "stop",
+      "prompt": 67,
+      "generated": 31,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 67,
+        "prompt_ms": 28.466,
+        "prompt_per_token_ms": 0.42486567164179107,
+        "prompt_per_second": 2353.685098011663,
+        "predicted_n": 31,
+        "predicted_ms": 85.449,
+        "predicted_per_token_ms": 2.8483,
+        "predicted_per_second": 351.08661306744375
+      },
+      "wall_ms": 154.301,
+      "request_hash": "672eed8a60f7ded497429cf9c4d858237d444d900b293f78a3fb75e775b0ca64"
+    },
+    {
+      "id": "D28",
+      "raw": "{\n  \"taller\": \"sábado\",\n  \"día\": \"sábado\",\n  \"lugar\": \"museo\"\n}",
+      "finish": "stop",
+      "prompt": 68,
+      "generated": 31,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 68,
+        "prompt_ms": 39.566,
+        "prompt_per_token_ms": 0.5818529411764706,
+        "prompt_per_second": 1718.6473234595358,
+        "predicted_n": 31,
+        "predicted_ms": 84.131,
+        "predicted_per_token_ms": 2.8043666666666667,
+        "predicted_per_second": 356.58675161355507
+      },
+      "wall_ms": 174.67,
+      "request_hash": "b34808b88659f20524d6cbe903d4c9f73bf9cbcc976c9d0b826afa5c0ca64c29"
+    },
+    {
+      "id": "D29",
+      "raw": "{\n  \"clave\": \"titular\",\n  \"vence\": \"2024-07\",\n  \"titular\": \"Pablo\"\n}",
+      "finish": "stop",
+      "prompt": 73,
+      "generated": 34,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 73,
+        "prompt_ms": 31.126,
+        "prompt_per_token_ms": 0.4263835616438356,
+        "prompt_per_second": 2345.3061749020108,
+        "predicted_n": 34,
+        "predicted_ms": 94.189,
+        "predicted_per_token_ms": 2.854212121212121,
+        "predicted_per_second": 350.3593837921626
+      },
+      "wall_ms": 170.882,
+      "request_hash": "df60fc4038643b2abd1b9b05c9b52cf0c013330d8c5e50d1d77425d59b81a427"
+    },
+    {
+      "id": "D30",
+      "raw": "{\n  \"rotas\": 3,\n  \"sanas\": 11,\n  \"firma\": \"clara\"\n}",
+      "finish": "stop",
+      "prompt": 75,
+      "generated": 29,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 75,
+        "prompt_ms": 36.012,
+        "prompt_per_token_ms": 0.48016000000000003,
+        "prompt_per_second": 2082.6391202932355,
+        "predicted_n": 29,
+        "predicted_ms": 102.434,
+        "predicted_per_token_ms": 3.6583571428571426,
+        "predicted_per_second": 273.3467403401214
+      },
+      "wall_ms": 188.621,
+      "request_hash": "a4ad154a062e5adde28006e49b01daaa9c4fc5a198a5a7265f8cb09528139d57"
+    },
+    {
+      "id": "D31",
+      "raw": "Estado: listo",
+      "finish": "stop",
+      "prompt": 220,
+      "generated": 6,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 220,
+        "prompt_ms": 75.098,
+        "prompt_per_token_ms": 0.34135454545454547,
+        "prompt_per_second": 2929.5054462169433,
+        "predicted_n": 6,
+        "predicted_ms": 21.985,
+        "predicted_per_token_ms": 4.397,
+        "predicted_per_second": 227.42779167614285
+      },
+      "wall_ms": 157.47,
+      "request_hash": "ec289032d640b4d8dae25af953eee03f761762fb318ebb009d318c05851ec30d"
+    },
+    {
+      "id": "D32",
+      "raw": "Estante 48 | lote 324",
+      "finish": "stop",
+      "prompt": 226,
+      "generated": 10,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 226,
+        "prompt_ms": 73.341,
+        "prompt_per_token_ms": 0.32451769911504424,
+        "prompt_per_second": 3081.496025415525,
+        "predicted_n": 10,
+        "predicted_ms": 27.8,
+        "predicted_per_token_ms": 3.088888888888889,
+        "predicted_per_second": 323.74100719424456
+      },
+      "wall_ms": 170.636,
+      "request_hash": "a59600d045abd24c5811b37e9a47552dcb31f422671dc2e64efbaed5fcd2dbc6"
+    },
+    {
+      "id": "D33",
+      "raw": "Estado: listo",
+      "finish": "stop",
+      "prompt": 340,
+      "generated": 6,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 340,
+        "prompt_ms": 101.446,
+        "prompt_per_token_ms": 0.2983705882352941,
+        "prompt_per_second": 3351.53677818741,
+        "predicted_n": 6,
+        "predicted_ms": 18.824,
+        "predicted_per_token_ms": 3.7648,
+        "predicted_per_second": 265.61835954101144
+      },
+      "wall_ms": 165.564,
+      "request_hash": "6823b74009d901802d15d6af63ac147fa0a6d93d3c4499e21c12c36818ed8d6b"
+    },
+    {
+      "id": "D34",
+      "raw": "Estante 54 lote 328 estado en revisión",
+      "finish": "stop",
+      "prompt": 346,
+      "generated": 13,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 346,
+        "prompt_ms": 111.681,
+        "prompt_per_token_ms": 0.3227774566473988,
+        "prompt_per_second": 3098.1097948621523,
+        "predicted_n": 13,
+        "predicted_ms": 32.761,
+        "predicted_per_token_ms": 2.7300833333333334,
+        "predicted_per_second": 366.28918531180364
+      },
+      "wall_ms": 204.263,
+      "request_hash": "19480551f6e2bb00814ab5b9f99b590bebbdc33df99678b89bfb7f1be9e212a0"
+    },
+    {
+      "id": "D35",
+      "raw": "Estado:\n\n* Estante 41: LISTO\n* Estante 42: PASO\n* Estante 43: REVISIÓN\n* Estante 44: LISTO\n* Estante 45: PASO\n* Estante 46: REVISIÓN\n* Estante 47: LISTO\n* Estante 48: PASO\n* Estante 49: REVISIÓN\n* Estante 50: LISTO\n* Estante 51: PASO\n* Estante 52: REVISTO\n* Estante 53: LISTO\n* Estante 54: PALIO\n* Estante 55: REVISTO",
+      "finish": "stop",
+      "prompt": 580,
+      "generated": 159,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 580,
+        "prompt_ms": 204.831,
+        "prompt_per_token_ms": 0.3531568965517241,
+        "prompt_per_second": 2831.602638272527,
+        "predicted_n": 159,
+        "predicted_ms": 446.295,
+        "predicted_per_token_ms": 2.824651898734177,
+        "predicted_per_second": 354.02592455662733
+      },
+      "wall_ms": 695.909,
+      "request_hash": "ea2e9b3d7cebad8fc1bb6ccf42ac2b50a70ffac24241d01dd174413152dc0697"
+    },
+    {
+      "id": "D36",
+      "raw": "Estante 66",
+      "finish": "stop",
+      "prompt": 586,
+      "generated": 5,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 586,
+        "prompt_ms": 184.136,
+        "prompt_per_token_ms": 0.31422525597269624,
+        "prompt_per_second": 3182.4303775470307,
+        "predicted_n": 5,
+        "predicted_ms": 17.445,
+        "predicted_per_token_ms": 4.36125,
+        "predicted_per_second": 229.2920607623961
+      },
+      "wall_ms": 255.276,
+      "request_hash": "ba09e8070abab7c0585fe9995de0d136633cac74ef5c0b1dc06dec4cacd76d0b"
+    }
+  ],
+  "historical": {
+    "run": "s3-v13-dev-20261214-230004-067492",
+    "summary": {
+      "n": 100,
+      "planned": 100,
+      "errors": 0,
+      "correct": 42,
+      "relaxed": 42,
+      "accuracy_pct": 42.0,
+      "median_generation_tps": 206.4767055397911,
+      "weighted_generation_tps": 349.5772954617835,
+      "median_wall_ms": 75.755,
+      "categories": {
+        "math": {
+          "n": 30,
+          "correct": 1,
+          "relaxed": 1
+        },
+        "logic": {
+          "n": 30,
+          "correct": 21,
+          "relaxed": 21
+        },
+        "instruction": {
+          "n": 20,
+          "correct": 10,
+          "relaxed": 10
+        },
+        "text": {
+          "n": 20,
+          "correct": 10,
+          "relaxed": 10
+        }
+      }
+    },
+    "rows": [
+      {
+        "id": "dev-math-01",
+        "answer": "20",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 2,
+        "generation_tps": 180.99547511312215,
+        "generation_ms": 5.525,
+        "wall_ms": 86.23
+      },
+      {
+        "id": "dev-math-02",
+        "answer": "81",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 2,
+        "generation_tps": 204.75020475020474,
+        "generation_ms": 4.884,
+        "wall_ms": 62.92
+      },
+      {
+        "id": "dev-math-03",
+        "answer": "0",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 2,
+        "generation_tps": 104.63534581981793,
+        "generation_ms": 9.557,
+        "wall_ms": 71.35
+      },
+      {
+        "id": "dev-math-04",
+        "answer": "130",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 2,
+        "generation_tps": 132.29263130043657,
+        "generation_ms": 7.559,
+        "wall_ms": 77.39
+      },
+      {
+        "id": "dev-math-05",
+        "answer": "204",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 2,
+        "generation_tps": 202.34722784297855,
+        "generation_ms": 4.942,
+        "wall_ms": 72.76
+      },
+      {
+        "id": "dev-math-06",
+        "answer": "24",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 2,
+        "generation_tps": 210.7481559536354,
+        "generation_ms": 4.745,
+        "wall_ms": 79.93
+      },
+      {
+        "id": "dev-math-07",
+        "answer": "80",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 2,
+        "generation_tps": 196.81165124975396,
+        "generation_ms": 5.081,
+        "wall_ms": 74.28
+      },
+      {
+        "id": "dev-math-08",
+        "answer": "81",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 2,
+        "generation_tps": 180.66847335140017,
+        "generation_ms": 5.535,
+        "wall_ms": 68.67
+      },
+      {
+        "id": "dev-math-09",
+        "answer": "15",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 2,
+        "generation_tps": 195.84802193497845,
+        "generation_ms": 5.106,
+        "wall_ms": 77.66
+      },
+      {
+        "id": "dev-math-10",
+        "answer": "190",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 2,
+        "generation_tps": 195.579894386857,
+        "generation_ms": 5.113,
+        "wall_ms": 68.54
+      },
+      {
+        "id": "dev-math-11",
+        "answer": "204",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 2,
+        "generation_tps": 188.53695324283558,
+        "generation_ms": 5.304,
+        "wall_ms": 67.22
+      },
+      {
+        "id": "dev-math-12",
+        "answer": "15",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 2,
+        "generation_tps": 199.04458598726114,
+        "generation_ms": 5.024,
+        "wall_ms": 74.94
+      },
+      {
+        "id": "dev-math-13",
+        "answer": "220 - 0.3(220) + 45 = 154",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 16,
+        "generation_tps": 303.72365197319135,
+        "generation_ms": 49.387,
+        "wall_ms": 116.3
+      },
+      {
+        "id": "dev-math-14",
+        "answer": "105",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 2,
+        "generation_tps": 195.19812609798944,
+        "generation_ms": 5.123,
+        "wall_ms": 75.2
+      },
+      {
+        "id": "dev-math-15",
+        "answer": "21 - 5 = 16",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 8,
+        "generation_tps": 260.7561929595828,
+        "generation_ms": 26.845,
+        "wall_ms": 95.46
+      },
+      {
+        "id": "dev-math-16",
+        "answer": "144",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 2,
+        "generation_tps": 217.58050478677112,
+        "generation_ms": 4.596,
+        "wall_ms": 65.26
+      },
+      {
+        "id": "dev-math-17",
+        "answer": "92",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 2,
+        "generation_tps": 163.58580075249466,
+        "generation_ms": 6.113,
+        "wall_ms": 67.04
+      },
+      {
+        "id": "dev-math-18",
+        "answer": "24",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 2,
+        "generation_tps": 203.70747606437158,
+        "generation_ms": 4.909,
+        "wall_ms": 71.78
+      },
+      {
+        "id": "dev-math-19",
+        "answer": "30",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 2,
+        "generation_tps": 199.4415636218588,
+        "generation_ms": 5.014,
+        "wall_ms": 72.07
+      },
+      {
+        "id": "dev-math-20",
+        "answer": "105",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 2,
+        "generation_tps": 208.20320632937748,
+        "generation_ms": 4.803,
+        "wall_ms": 81.62
+      },
+      {
+        "id": "dev-math-21",
+        "answer": "4",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 2,
+        "generation_tps": 138.67702121758424,
+        "generation_ms": 7.211,
+        "wall_ms": 71.33
+      },
+      {
+        "id": "dev-math-22",
+        "answer": "252",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 2,
+        "generation_tps": 198.17677368212443,
+        "generation_ms": 5.046,
+        "wall_ms": 66.19
+      },
+      {
+        "id": "dev-math-23",
+        "answer": "320",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 2,
+        "generation_tps": 198.17677368212443,
+        "generation_ms": 5.046,
+        "wall_ms": 83.79
+      },
+      {
+        "id": "dev-math-24",
+        "answer": "21",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 2,
+        "generation_tps": 181.62005085361423,
+        "generation_ms": 5.506,
+        "wall_ms": 73.53
+      },
+      {
+        "id": "dev-math-25",
+        "answer": "210",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 2,
+        "generation_tps": 135.6300013563,
+        "generation_ms": 7.373,
+        "wall_ms": 90.09
+      },
+      {
+        "id": "dev-math-26",
+        "answer": "81",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 2,
+        "generation_tps": 176.2114537444934,
+        "generation_ms": 5.675,
+        "wall_ms": 76.61
+      },
+      {
+        "id": "dev-math-27",
+        "answer": "14",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 2,
+        "generation_tps": 146.41288433382138,
+        "generation_ms": 6.83,
+        "wall_ms": 83.15
+      },
+      {
+        "id": "dev-math-28",
+        "answer": "110",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 2,
+        "generation_tps": 184.67220683287164,
+        "generation_ms": 5.415,
+        "wall_ms": 65.86
+      },
+      {
+        "id": "dev-math-29",
+        "answer": "224",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 2,
+        "generation_tps": 159.821000479463,
+        "generation_ms": 6.257,
+        "wall_ms": 65.6
+      },
+      {
+        "id": "dev-math-30",
+        "answer": "17",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 2,
+        "generation_tps": 177.9359430604982,
+        "generation_ms": 5.62,
+        "wall_ms": 74.62
+      },
+      {
+        "id": "dev-logic-01",
+        "answer": "Gina",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 3,
+        "generation_tps": 172.23561832586978,
+        "generation_ms": 11.612,
+        "wall_ms": 81.97
+      },
+      {
+        "id": "dev-logic-02",
+        "answer": "sí",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 3,
+        "generation_tps": 215.74973031283713,
+        "generation_ms": 9.27,
+        "wall_ms": 75.6
+      },
+      {
+        "id": "dev-logic-03",
+        "answer": "Inés",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 3,
+        "generation_tps": 203.12817387771685,
+        "generation_ms": 9.846,
+        "wall_ms": 75.96
+      },
+      {
+        "id": "dev-logic-04",
+        "answer": "no",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 2,
+        "generation_tps": 164.31153466973382,
+        "generation_ms": 6.086,
+        "wall_ms": 75.48
+      },
+      {
+        "id": "dev-logic-05",
+        "answer": "Lara",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 3,
+        "generation_tps": 189.55549237039142,
+        "generation_ms": 10.551,
+        "wall_ms": 75.91
+      },
+      {
+        "id": "dev-logic-06",
+        "answer": "13",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 2,
+        "generation_tps": 157.92798483891346,
+        "generation_ms": 6.332,
+        "wall_ms": 71.55
+      },
+      {
+        "id": "dev-logic-07",
+        "answer": "Nora",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 3,
+        "generation_tps": 216.8256721595837,
+        "generation_ms": 9.224,
+        "wall_ms": 79.32
+      },
+      {
+        "id": "dev-logic-08",
+        "answer": "sí",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 3,
+        "generation_tps": 197.1414489896501,
+        "generation_ms": 10.145,
+        "wall_ms": 82.04
+      },
+      {
+        "id": "dev-logic-09",
+        "answer": "Paula",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 3,
+        "generation_tps": 212.81123643328368,
+        "generation_ms": 9.398,
+        "wall_ms": 78.66
+      },
+      {
+        "id": "dev-logic-10",
+        "answer": "no",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 2,
+        "generation_tps": 179.5654516071108,
+        "generation_ms": 5.569,
+        "wall_ms": 78.24
+      },
+      {
+        "id": "dev-logic-11",
+        "answer": "Sofía",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 4,
+        "generation_tps": 163.44320348678835,
+        "generation_ms": 18.355,
+        "wall_ms": 94.77
+      },
+      {
+        "id": "dev-logic-12",
+        "answer": "13",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 2,
+        "generation_tps": 83.05647840531562,
+        "generation_ms": 12.04,
+        "wall_ms": 104.24
+      },
+      {
+        "id": "dev-logic-13",
+        "answer": "Vera",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 3,
+        "generation_tps": 167.8274733573886,
+        "generation_ms": 11.917,
+        "wall_ms": 90.11
+      },
+      {
+        "id": "dev-logic-14",
+        "answer": "sí",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 3,
+        "generation_tps": 189.84337921214998,
+        "generation_ms": 10.535,
+        "wall_ms": 96.77
+      },
+      {
+        "id": "dev-logic-15",
+        "answer": "Ana",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 3,
+        "generation_tps": 212.31422505307856,
+        "generation_ms": 9.42,
+        "wall_ms": 91.44
+      },
+      {
+        "id": "dev-logic-16",
+        "answer": "no",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 2,
+        "generation_tps": 181.52114721365038,
+        "generation_ms": 5.509,
+        "wall_ms": 80.91
+      },
+      {
+        "id": "dev-logic-17",
+        "answer": "Carla",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 3,
+        "generation_tps": 238.60653781913626,
+        "generation_ms": 8.382,
+        "wall_ms": 71.46
+      },
+      {
+        "id": "dev-logic-18",
+        "answer": "19",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 2,
+        "generation_tps": 167.7008217340265,
+        "generation_ms": 5.963,
+        "wall_ms": 74.51
+      },
+      {
+        "id": "dev-logic-19",
+        "answer": "Elena",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 3,
+        "generation_tps": 178.6831055123738,
+        "generation_ms": 11.193,
+        "wall_ms": 80.73
+      },
+      {
+        "id": "dev-logic-20",
+        "answer": "sí",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 3,
+        "generation_tps": 222.29632099588753,
+        "generation_ms": 8.997,
+        "wall_ms": 78.01
+      },
+      {
+        "id": "dev-logic-21",
+        "answer": "Gina",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 3,
+        "generation_tps": 230.14959723820485,
+        "generation_ms": 8.69,
+        "wall_ms": 80.09
+      },
+      {
+        "id": "dev-logic-22",
+        "answer": "no",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 2,
+        "generation_tps": 175.13134851138355,
+        "generation_ms": 5.71,
+        "wall_ms": 80.28
+      },
+      {
+        "id": "dev-logic-23",
+        "answer": "Inés",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 3,
+        "generation_tps": 204.39448134900357,
+        "generation_ms": 9.785,
+        "wall_ms": 75.12
+      },
+      {
+        "id": "dev-logic-24",
+        "answer": "13",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 2,
+        "generation_tps": 104.5696957021855,
+        "generation_ms": 9.563,
+        "wall_ms": 86.1
+      },
+      {
+        "id": "dev-logic-25",
+        "answer": "Lara",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 3,
+        "generation_tps": 242.16006780481896,
+        "generation_ms": 8.259,
+        "wall_ms": 70.24
+      },
+      {
+        "id": "dev-logic-26",
+        "answer": "sí",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 3,
+        "generation_tps": 227.79043280182233,
+        "generation_ms": 8.78,
+        "wall_ms": 76.11
+      },
+      {
+        "id": "dev-logic-27",
+        "answer": "Nora",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 3,
+        "generation_tps": 237.16352424997035,
+        "generation_ms": 8.433,
+        "wall_ms": 71.65
+      },
+      {
+        "id": "dev-logic-28",
+        "answer": "no",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 2,
+        "generation_tps": 186.53236336504384,
+        "generation_ms": 5.361,
+        "wall_ms": 75.44
+      },
+      {
+        "id": "dev-logic-29",
+        "answer": "Inés",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 3,
+        "generation_tps": 141.63302882232136,
+        "generation_ms": 14.121,
+        "wall_ms": 78.98
+      },
+      {
+        "id": "dev-logic-30",
+        "answer": "13",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 2,
+        "generation_tps": 191.75455417066155,
+        "generation_ms": 5.215,
+        "wall_ms": 71.44
+      },
+      {
+        "id": "dev-instruction-01",
+        "answer": "{\n  \"nombre\": \"Ana\",\n  \"edad\": 20,\n  \"ciudad\": \"Rosario\"\n}",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 28,
+        "generation_tps": 340.4877802718858,
+        "generation_ms": 79.298,
+        "wall_ms": 140.69
+      },
+      {
+        "id": "dev-instruction-02",
+        "answer": "LAB-001",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 5,
+        "generation_tps": 271.4993551890314,
+        "generation_ms": 14.733,
+        "wall_ms": 78.46
+      },
+      {
+        "id": "dev-instruction-03",
+        "answer": "```json\n{\n  \"enteros\": [26, 24, 22]\n}\n```",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 21,
+        "generation_tps": 344.1866868589523,
+        "generation_ms": 58.108,
+        "wall_ms": 127.86
+      },
+      {
+        "id": "dev-instruction-04",
+        "answer": "Diego",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 3,
+        "generation_tps": 232.28803716608596,
+        "generation_ms": 8.61,
+        "wall_ms": 71.43
+      },
+      {
+        "id": "dev-instruction-05",
+        "answer": "{\n  \"nombre\": \"Elena\",\n  \"edad\": 24,\n  \"ciudad\": \"Mendoza\"\n}",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 28,
+        "generation_tps": 366.9724770642202,
+        "generation_ms": 73.575,
+        "wall_ms": 135.84
+      },
+      {
+        "id": "dev-instruction-06",
+        "answer": "LAB-005",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 5,
+        "generation_tps": 296.05506624232106,
+        "generation_ms": 13.511,
+        "wall_ms": 73.24
+      },
+      {
+        "id": "dev-instruction-07",
+        "answer": "```json\n{\n  \"enteros\": [\n    30,\n    28,\n    26\n  ]\n}\n```",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 27,
+        "generation_tps": 383.69021442380057,
+        "generation_ms": 67.763,
+        "wall_ms": 126.58
+      },
+      {
+        "id": "dev-instruction-08",
+        "answer": "HUG",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 3,
+        "generation_tps": 236.65838362323984,
+        "generation_ms": 8.451,
+        "wall_ms": 66.01
+      },
+      {
+        "id": "dev-instruction-09",
+        "answer": "{\n  \"nombre\": \"Inés\",\n  \"edad\": 28,\n  \"ciudad\": \"Madrid\"\n}",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 28,
+        "generation_tps": 376.5952995327429,
+        "generation_ms": 71.695,
+        "wall_ms": 130.61
+      },
+      {
+        "id": "dev-instruction-10",
+        "answer": "LAB-009",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 5,
+        "generation_tps": 292.9973630237328,
+        "generation_ms": 13.652,
+        "wall_ms": 70.63
+      },
+      {
+        "id": "dev-instruction-11",
+        "answer": "```json\n{\n  \"enteros\": [34, 32, 30]\n}\n```",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 21,
+        "generation_tps": 378.658790563823,
+        "generation_ms": 52.818,
+        "wall_ms": 113.55
+      },
+      {
+        "id": "dev-instruction-12",
+        "answer": "Mateo",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 4,
+        "generation_tps": 282.88543140028287,
+        "generation_ms": 10.605,
+        "wall_ms": 68.92
+      },
+      {
+        "id": "dev-instruction-13",
+        "answer": "{\n  \"nombre\": \"Nora\",\n  \"edad\": 32,\n  \"ciudad\": \"Lima\"\n}",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 28,
+        "generation_tps": 380.1960121662724,
+        "generation_ms": 71.016,
+        "wall_ms": 144.01
+      },
+      {
+        "id": "dev-instruction-14",
+        "answer": "LAB-013",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 5,
+        "generation_tps": 289.89708653428033,
+        "generation_ms": 13.798,
+        "wall_ms": 78.66
+      },
+      {
+        "id": "dev-instruction-15",
+        "answer": "```json\n{\n  \"enteros\": [38, 36, 34]\n}\n```",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 21,
+        "generation_tps": 362.53557380317943,
+        "generation_ms": 55.167,
+        "wall_ms": 113.41
+      },
+      {
+        "id": "dev-instruction-16",
+        "answer": "Rita",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 3,
+        "generation_tps": 150.25167154984598,
+        "generation_ms": 13.311,
+        "wall_ms": 69.19
+      },
+      {
+        "id": "dev-instruction-17",
+        "answer": "{\n  \"nombre\": \"Sofía\",\n  \"edad\": 36,\n  \"ciudad\": \"Córdoba\"\n}",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 30,
+        "generation_tps": 360.2976804283815,
+        "generation_ms": 80.489,
+        "wall_ms": 139.1
+      },
+      {
+        "id": "dev-instruction-18",
+        "answer": "LAB-017",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 5,
+        "generation_tps": 297.79630732578914,
+        "generation_ms": 13.432,
+        "wall_ms": 74.57
+      },
+      {
+        "id": "dev-instruction-19",
+        "answer": "```json\n{\n  \"enteros\": [42, 40, 38]\n}\n```",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 21,
+        "generation_tps": 377.0952354017007,
+        "generation_ms": 53.037,
+        "wall_ms": 113.81
+      },
+      {
+        "id": "dev-instruction-20",
+        "answer": "Yago",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 3,
+        "generation_tps": 165.92002654720423,
+        "generation_ms": 12.054,
+        "wall_ms": 83.47
+      },
+      {
+        "id": "dev-text-01",
+        "answer": "cama",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 3,
+        "generation_tps": 233.78141437755698,
+        "generation_ms": 8.555,
+        "wall_ms": 78.93
+      },
+      {
+        "id": "dev-text-02",
+        "answer": "tomate",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 4,
+        "generation_tps": 232.36000309813338,
+        "generation_ms": 12.911,
+        "wall_ms": 70.57
+      },
+      {
+        "id": "dev-text-03",
+        "answer": "Lecho",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 3,
+        "generation_tps": 241.25452352231608,
+        "generation_ms": 8.29,
+        "wall_ms": 84.83
+      },
+      {
+        "id": "dev-text-04",
+        "answer": "rojo",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 3,
+        "generation_tps": 246.2144527883787,
+        "generation_ms": 8.123,
+        "wall_ms": 67.45
+      },
+      {
+        "id": "dev-text-05",
+        "answer": "tren",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 3,
+        "generation_tps": 231.29409043598935,
+        "generation_ms": 8.647,
+        "wall_ms": 70.05
+      },
+      {
+        "id": "dev-text-06",
+        "answer": "Verde",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 3,
+        "generation_tps": 251.19316754584275,
+        "generation_ms": 7.962,
+        "wall_ms": 64.09
+      },
+      {
+        "id": "dev-text-07",
+        "answer": "mayo",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 3,
+        "generation_tps": 232.0454809142592,
+        "generation_ms": 8.619,
+        "wall_ms": 66.12
+      },
+      {
+        "id": "dev-text-08",
+        "answer": "fría",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 3,
+        "generation_tps": 220.6287920573635,
+        "generation_ms": 9.065,
+        "wall_ms": 71.54
+      },
+      {
+        "id": "dev-text-09",
+        "answer": "manzana",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 4,
+        "generation_tps": 283.79528899820264,
+        "generation_ms": 10.571,
+        "wall_ms": 83.13
+      },
+      {
+        "id": "dev-text-10",
+        "answer": "Coco",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 3,
+        "generation_tps": 229.14757103574703,
+        "generation_ms": 8.728,
+        "wall_ms": 65.54
+      },
+      {
+        "id": "dev-text-11",
+        "answer": "casas",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 3,
+        "generation_tps": 252.5890376357666,
+        "generation_ms": 7.918,
+        "wall_ms": 64.4
+      },
+      {
+        "id": "dev-text-12",
+        "answer": "libro",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 3,
+        "generation_tps": 239.14863087408827,
+        "generation_ms": 8.363,
+        "wall_ms": 67.23
+      },
+      {
+        "id": "dev-text-13",
+        "answer": "bajo",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 3,
+        "generation_tps": 202.42914979757083,
+        "generation_ms": 9.88,
+        "wall_ms": 67.7
+      },
+      {
+        "id": "dev-text-14",
+        "answer": "negado",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 3,
+        "generation_tps": 210.68155482987464,
+        "generation_ms": 9.493,
+        "wall_ms": 71.23
+      },
+      {
+        "id": "dev-text-15",
+        "answer": "está",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 3,
+        "generation_tps": 239.14863087408827,
+        "generation_ms": 8.363,
+        "wall_ms": 89.63
+      },
+      {
+        "id": "dev-text-16",
+        "answer": "bebo",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 3,
+        "generation_tps": 216.6612501354133,
+        "generation_ms": 9.231,
+        "wall_ms": 70.6
+      },
+      {
+        "id": "dev-text-17",
+        "answer": "▶",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 3,
+        "generation_tps": 222.66755733689604,
+        "generation_ms": 8.982,
+        "wall_ms": 72.28
+      },
+      {
+        "id": "dev-text-18",
+        "answer": "🌳",
+        "correct": false,
+        "relaxed": false,
+        "generated_tokens": 4,
+        "generation_tps": 251.4879704920781,
+        "generation_ms": 11.929,
+        "wall_ms": 74.43
+      },
+      {
+        "id": "dev-text-19",
+        "answer": "agua",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 2,
+        "generation_tps": 161.34236850596966,
+        "generation_ms": 6.198,
+        "wall_ms": 77.25
+      },
+      {
+        "id": "dev-text-20",
+        "answer": "casa",
+        "correct": true,
+        "relaxed": true,
+        "generated_tokens": 3,
+        "generation_tps": 159.0710252127575,
+        "generation_ms": 12.573,
+        "wall_ms": 76.71
+      }
+    ]
+  },
+  "speed": [
+    {
+      "build_commit": "1579b0254",
+      "build_number": 12977,
+      "model_n_params": 354483968,
+      "model_size": 226925568,
+      "n_prompt": 512,
+      "n_gen": 0,
+      "avg_ts": 3544.410049,
+      "stddev_ts": 56.787709,
+      "samples_ts": [
+        3443.89,
+        3583.16,
+        3561.71,
+        3564.94,
+        3568.35
+      ],
+      "gpu_info": "NVIDIA GeForce GTX 1660 Ti"
+    },
+    {
+      "build_commit": "1579b0254",
+      "build_number": 12977,
+      "model_n_params": 354483968,
+      "model_size": 226925568,
+      "n_prompt": 0,
+      "n_gen": 256,
+      "avg_ts": 416.1845,
+      "stddev_ts": 25.861427,
+      "samples_ts": [
+        433.526,
+        370.667,
+        426.414,
+        429.461,
+        420.854
+      ],
+      "gpu_info": "NVIDIA GeForce GTX 1660 Ti"
+    }
+  ],
+  "vram_mib": {
+    "idle": 1224,
+    "loaded": 1593,
+    "end": 1782
+  }
+}

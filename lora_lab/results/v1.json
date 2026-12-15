@@ -1,0 +1,2525 @@
+{
+  "config": {
+    "model": "Duodecim-LFM-350M-LoRA-v1.gguf",
+    "sha256": "fc29692ad6283467ae4172459204fefc1d84492421c8f65aa45cf3f667c82233",
+    "bytes": 229314592,
+    "server": "7398415776427543d9c123a8473f20890f310d72cf6cc7500cf54266c6558ff6",
+    "bench": "2dfc293a6dde08aac61bda70f0d1992beade947da2c3e3aba43919b4f9da5658",
+    "suite": "6fd3121c9cd88f56c291a2488e03a86c0684b60418dfd0df0ed1c96508e56762",
+    "historical": "a2fe42c778252f66ad34bc4e95fd94a442a4031660cf6d498b1fdce6adb362a2",
+    "rubric": "e6d2f05522b0a1295578c1145f9f83ad66d011838f46c62535f9c3be32bf7089"
+  },
+  "historical": {
+    "run": "s4-v1-dev-20261215-013936-167588",
+    "summary": {
+      "n": 100,
+      "planned": 100,
+      "errors": 0,
+      "correct": 33,
+      "relaxed": 33,
+      "accuracy_pct": 33.0,
+      "median_generation_tps": 216.89678911836265,
+      "weighted_generation_tps": 340.6960146026788,
+      "median_wall_ms": 95.445,
+      "categories": {
+        "math": {
+          "n": 30,
+          "correct": 0,
+          "relaxed": 0
+        },
+        "logic": {
+          "n": 30,
+          "correct": 14,
+          "relaxed": 14
+        },
+        "instruction": {
+          "n": 20,
+          "correct": 10,
+          "relaxed": 10
+        },
+        "text": {
+          "n": 20,
+          "correct": 9,
+          "relaxed": 9
+        }
+      }
+    },
+    "rows": [
+      {
+        "id": "dev-math-01",
+        "answer": "20",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 190.69412662090008,
+        "generated_tokens": 2,
+        "wall_ms": 86.49
+      },
+      {
+        "id": "dev-math-02",
+        "answer": "27",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 177.96760989499913,
+        "generated_tokens": 2,
+        "wall_ms": 89.61
+      },
+      {
+        "id": "dev-math-03",
+        "answer": "5",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 187.93459875963165,
+        "generated_tokens": 2,
+        "wall_ms": 98.72
+      },
+      {
+        "id": "dev-math-04",
+        "answer": "140",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 192.01228878648232,
+        "generated_tokens": 2,
+        "wall_ms": 102.62
+      },
+      {
+        "id": "dev-math-05",
+        "answer": "66",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 214.27040925648168,
+        "generated_tokens": 2,
+        "wall_ms": 94.93
+      },
+      {
+        "id": "dev-math-06",
+        "answer": "3",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 194.4390433599067,
+        "generated_tokens": 2,
+        "wall_ms": 97.61
+      },
+      {
+        "id": "dev-math-07",
+        "answer": "120",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 230.6805074971165,
+        "generated_tokens": 2,
+        "wall_ms": 97.88
+      },
+      {
+        "id": "dev-math-08",
+        "answer": "54",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 210.0840336134454,
+        "generated_tokens": 2,
+        "wall_ms": 81.69
+      },
+      {
+        "id": "dev-math-09",
+        "answer": "15",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 233.86342376052386,
+        "generated_tokens": 2,
+        "wall_ms": 89.57
+      },
+      {
+        "id": "dev-math-10",
+        "answer": "190",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 208.1165452653486,
+        "generated_tokens": 2,
+        "wall_ms": 86.46
+      },
+      {
+        "id": "dev-math-11",
+        "answer": "54",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 201.57226365652085,
+        "generated_tokens": 2,
+        "wall_ms": 85.96
+      },
+      {
+        "id": "dev-math-12",
+        "answer": "3",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 194.06171162429655,
+        "generated_tokens": 2,
+        "wall_ms": 99.78
+      },
+      {
+        "id": "dev-math-13",
+        "answer": "190",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 88.51124092759781,
+        "generated_tokens": 2,
+        "wall_ms": 99.39
+      },
+      {
+        "id": "dev-math-14",
+        "answer": "21",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 213.0379207498935,
+        "generated_tokens": 2,
+        "wall_ms": 84.52
+      },
+      {
+        "id": "dev-math-15",
+        "answer": "13",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 198.96538002387587,
+        "generated_tokens": 2,
+        "wall_ms": 89.0
+      },
+      {
+        "id": "dev-math-16",
+        "answer": "150",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 178.4439685938615,
+        "generated_tokens": 2,
+        "wall_ms": 87.89
+      },
+      {
+        "id": "dev-math-17",
+        "answer": "46",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 203.9151712887439,
+        "generated_tokens": 2,
+        "wall_ms": 86.57
+      },
+      {
+        "id": "dev-math-18",
+        "answer": "5",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 144.0922190201729,
+        "generated_tokens": 2,
+        "wall_ms": 150.78
+      },
+      {
+        "id": "dev-math-19",
+        "answer": "50",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 160.926939169617,
+        "generated_tokens": 2,
+        "wall_ms": 131.2
+      },
+      {
+        "id": "dev-math-20",
+        "answer": "15",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 141.7233560090703,
+        "generated_tokens": 2,
+        "wall_ms": 98.33
+      },
+      {
+        "id": "dev-math-21",
+        "answer": "4",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 85.77064928381508,
+        "generated_tokens": 2,
+        "wall_ms": 103.14
+      },
+      {
+        "id": "dev-math-22",
+        "answer": "220",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 216.54395842355996,
+        "generated_tokens": 2,
+        "wall_ms": 91.5
+      },
+      {
+        "id": "dev-math-23",
+        "answer": "72",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 175.96339961288052,
+        "generated_tokens": 2,
+        "wall_ms": 92.22
+      },
+      {
+        "id": "dev-math-24",
+        "answer": "3",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 211.19324181626186,
+        "generated_tokens": 2,
+        "wall_ms": 103.47
+      },
+      {
+        "id": "dev-math-25",
+        "answer": "110",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 174.48961786773688,
+        "generated_tokens": 2,
+        "wall_ms": 109.26
+      },
+      {
+        "id": "dev-math-26",
+        "answer": "39",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 194.40124416796266,
+        "generated_tokens": 2,
+        "wall_ms": 94.08
+      },
+      {
+        "id": "dev-math-27",
+        "answer": "10",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 195.2743604764694,
+        "generated_tokens": 2,
+        "wall_ms": 92.46
+      },
+      {
+        "id": "dev-math-28",
+        "answer": "120",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 180.21265092809514,
+        "generated_tokens": 2,
+        "wall_ms": 99.52
+      },
+      {
+        "id": "dev-math-29",
+        "answer": "54",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 181.02824040550325,
+        "generated_tokens": 2,
+        "wall_ms": 91.43
+      },
+      {
+        "id": "dev-math-30",
+        "answer": "3",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 202.38818053025705,
+        "generated_tokens": 2,
+        "wall_ms": 96.66
+      },
+      {
+        "id": "dev-logic-01",
+        "answer": "Gina",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 211.61781822029414,
+        "generated_tokens": 3,
+        "wall_ms": 97.53
+      },
+      {
+        "id": "dev-logic-02",
+        "answer": "sí",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 221.68033695411216,
+        "generated_tokens": 3,
+        "wall_ms": 100.07
+      },
+      {
+        "id": "dev-logic-03",
+        "answer": "Fabián",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 219.08204622631177,
+        "generated_tokens": 3,
+        "wall_ms": 126.98
+      },
+      {
+        "id": "dev-logic-04",
+        "answer": "no",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 193.61084220716359,
+        "generated_tokens": 2,
+        "wall_ms": 97.09
+      },
+      {
+        "id": "dev-logic-05",
+        "answer": "Hugo",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 235.37719195010004,
+        "generated_tokens": 3,
+        "wall_ms": 91.82
+      },
+      {
+        "id": "dev-logic-06",
+        "answer": "10",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 203.5416242621616,
+        "generated_tokens": 2,
+        "wall_ms": 89.84
+      },
+      {
+        "id": "dev-logic-07",
+        "answer": "Gina",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 202.34722784297855,
+        "generated_tokens": 3,
+        "wall_ms": 98.14
+      },
+      {
+        "id": "dev-logic-08",
+        "answer": "sí",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 200.0,
+        "generated_tokens": 3,
+        "wall_ms": 98.27
+      },
+      {
+        "id": "dev-logic-09",
+        "answer": "Mateo",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 258.8438308886972,
+        "generated_tokens": 4,
+        "wall_ms": 100.84
+      },
+      {
+        "id": "dev-logic-10",
+        "answer": "no",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 195.38882375928097,
+        "generated_tokens": 2,
+        "wall_ms": 103.86
+      },
+      {
+        "id": "dev-logic-11",
+        "answer": "Óscar",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 207.8785988982434,
+        "generated_tokens": 3,
+        "wall_ms": 92.65
+      },
+      {
+        "id": "dev-logic-12",
+        "answer": "10",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 184.91124260355028,
+        "generated_tokens": 2,
+        "wall_ms": 91.28
+      },
+      {
+        "id": "dev-logic-13",
+        "answer": "Vera",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 229.14757103574703,
+        "generated_tokens": 3,
+        "wall_ms": 106.63
+      },
+      {
+        "id": "dev-logic-14",
+        "answer": "sí",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 252.4933720489837,
+        "generated_tokens": 3,
+        "wall_ms": 94.19
+      },
+      {
+        "id": "dev-logic-15",
+        "answer": "Tomás",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 249.28331048236322,
+        "generated_tokens": 3,
+        "wall_ms": 100.03
+      },
+      {
+        "id": "dev-logic-16",
+        "answer": "no",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 215.74973031283713,
+        "generated_tokens": 2,
+        "wall_ms": 95.64
+      },
+      {
+        "id": "dev-logic-17",
+        "answer": "Carla",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 242.86581663630847,
+        "generated_tokens": 3,
+        "wall_ms": 90.43
+      },
+      {
+        "id": "dev-logic-18",
+        "answer": "10,13,16,19,22",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 306.2474479379338,
+        "generated_tokens": 10,
+        "wall_ms": 117.57
+      },
+      {
+        "id": "dev-logic-19",
+        "answer": "Elena",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 235.65453045834806,
+        "generated_tokens": 3,
+        "wall_ms": 95.25
+      },
+      {
+        "id": "dev-logic-20",
+        "answer": "sí",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 240.12486492976345,
+        "generated_tokens": 3,
+        "wall_ms": 95.15
+      },
+      {
+        "id": "dev-logic-21",
+        "answer": "Diego",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 235.23876734885908,
+        "generated_tokens": 3,
+        "wall_ms": 93.6
+      },
+      {
+        "id": "dev-logic-22",
+        "answer": "no",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 199.48134849391582,
+        "generated_tokens": 2,
+        "wall_ms": 99.17
+      },
+      {
+        "id": "dev-logic-23",
+        "answer": "Fabián",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 245.8210422812193,
+        "generated_tokens": 3,
+        "wall_ms": 90.58
+      },
+      {
+        "id": "dev-logic-24",
+        "answer": "10",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 191.79133103183736,
+        "generated_tokens": 2,
+        "wall_ms": 91.65
+      },
+      {
+        "id": "dev-logic-25",
+        "answer": "Hugo",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 200.3807233744114,
+        "generated_tokens": 3,
+        "wall_ms": 103.37
+      },
+      {
+        "id": "dev-logic-26",
+        "answer": "sí",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 227.47952684258416,
+        "generated_tokens": 3,
+        "wall_ms": 106.33
+      },
+      {
+        "id": "dev-logic-27",
+        "answer": "Gina",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 199.4415636218588,
+        "generated_tokens": 3,
+        "wall_ms": 104.99
+      },
+      {
+        "id": "dev-logic-28",
+        "answer": "no",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 175.3155680224404,
+        "generated_tokens": 2,
+        "wall_ms": 103.08
+      },
+      {
+        "id": "dev-logic-29",
+        "answer": "Inés",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 232.910213112845,
+        "generated_tokens": 3,
+        "wall_ms": 101.08
+      },
+      {
+        "id": "dev-logic-30",
+        "answer": "10",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 205.21239482864763,
+        "generated_tokens": 2,
+        "wall_ms": 97.03
+      },
+      {
+        "id": "dev-instruction-01",
+        "answer": "{\"nombre\": \"Ana\",\"edad\":20,\"ciudad\":\"Rosario\"}",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 296.81559271247045,
+        "generated_tokens": 22,
+        "wall_ms": 177.25
+      },
+      {
+        "id": "dev-instruction-02",
+        "answer": "LAB-001",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 262.4327516074006,
+        "generated_tokens": 5,
+        "wall_ms": 96.86
+      },
+      {
+        "id": "dev-instruction-03",
+        "answer": "{\"22,\"24,\"26\"}",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 296.8570262347397,
+        "generated_tokens": 9,
+        "wall_ms": 109.27
+      },
+      {
+        "id": "dev-instruction-04",
+        "answer": "Diego",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 233.45395120812418,
+        "generated_tokens": 3,
+        "wall_ms": 88.05
+      },
+      {
+        "id": "dev-instruction-05",
+        "answer": "{\"nombre\": \"Elena\",\"edad\": 24,\"ciudad\": \"Mendoza\"}",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 310.78274873214764,
+        "generated_tokens": 23,
+        "wall_ms": 154.61
+      },
+      {
+        "id": "dev-instruction-06",
+        "answer": "LAB-005",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 282.5058266826753,
+        "generated_tokens": 5,
+        "wall_ms": 104.72
+      },
+      {
+        "id": "dev-instruction-07",
+        "answer": "{\"26,\"28,\"30\"}",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 328.232060066467,
+        "generated_tokens": 9,
+        "wall_ms": 107.12
+      },
+      {
+        "id": "dev-instruction-08",
+        "answer": "Hugo",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 229.62112514351318,
+        "generated_tokens": 3,
+        "wall_ms": 84.29
+      },
+      {
+        "id": "dev-instruction-09",
+        "answer": "{\"nombre\": \"Inés\",\"edad\": 28,\"ciudad\": \"Madrid\"}",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 349.1509284240597,
+        "generated_tokens": 23,
+        "wall_ms": 146.33
+      },
+      {
+        "id": "dev-instruction-10",
+        "answer": "LAB-009",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 300.5936725031938,
+        "generated_tokens": 5,
+        "wall_ms": 91.71
+      },
+      {
+        "id": "dev-instruction-11",
+        "answer": "[32, 34, 30]",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 329.1278113000549,
+        "generated_tokens": 10,
+        "wall_ms": 106.03
+      },
+      {
+        "id": "dev-instruction-12",
+        "answer": "Mateo",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 272.57859349445755,
+        "generated_tokens": 4,
+        "wall_ms": 90.1
+      },
+      {
+        "id": "dev-instruction-13",
+        "answer": "{\"nombre\": \"Nora\",\"edad\": 32,\"ciudad\": \"Lima\"}",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 348.2390185991294,
+        "generated_tokens": 23,
+        "wall_ms": 143.68
+      },
+      {
+        "id": "dev-instruction-14",
+        "answer": "LAB-013",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 306.0912151821243,
+        "generated_tokens": 5,
+        "wall_ms": 94.6
+      },
+      {
+        "id": "dev-instruction-15",
+        "answer": "{\"34,\"36,\"38\"}",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 321.44005143040823,
+        "generated_tokens": 9,
+        "wall_ms": 101.74
+      },
+      {
+        "id": "dev-instruction-16",
+        "answer": "Rita",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 106.7634655420915,
+        "generated_tokens": 3,
+        "wall_ms": 98.96
+      },
+      {
+        "id": "dev-instruction-17",
+        "answer": "{\"nombre\": \"Sofía\",\"edad\": 36,\"ciudad\": \"Córdoba\"}",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 325.35755439571614,
+        "generated_tokens": 25,
+        "wall_ms": 157.73
+      },
+      {
+        "id": "dev-instruction-18",
+        "answer": "LAB-017",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 316.8818822783808,
+        "generated_tokens": 5,
+        "wall_ms": 93.03
+      },
+      {
+        "id": "dev-instruction-19",
+        "answer": "{\"38,\"40,\"42\"}",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 341.3114893980119,
+        "generated_tokens": 9,
+        "wall_ms": 114.22
+      },
+      {
+        "id": "dev-instruction-20",
+        "answer": "Yago",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 251.73064820641912,
+        "generated_tokens": 3,
+        "wall_ms": 84.63
+      },
+      {
+        "id": "dev-text-01",
+        "answer": "cama",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 258.3311805734952,
+        "generated_tokens": 3,
+        "wall_ms": 86.58
+      },
+      {
+        "id": "dev-text-02",
+        "answer": "tuesday",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 248.2621648460775,
+        "generated_tokens": 3,
+        "wall_ms": 83.47
+      },
+      {
+        "id": "dev-text-03",
+        "answer": "té",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 134.68013468013467,
+        "generated_tokens": 2,
+        "wall_ms": 82.28
+      },
+      {
+        "id": "dev-text-04",
+        "answer": "rojo",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 248.78716258241076,
+        "generated_tokens": 3,
+        "wall_ms": 88.91
+      },
+      {
+        "id": "dev-text-05",
+        "answer": "tren",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 206.52622883106156,
+        "generated_tokens": 3,
+        "wall_ms": 87.26
+      },
+      {
+        "id": "dev-text-06",
+        "answer": "verde",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 256.6735112936345,
+        "generated_tokens": 3,
+        "wall_ms": 88.55
+      },
+      {
+        "id": "dev-text-07",
+        "answer": "abril",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 248.10817516437166,
+        "generated_tokens": 3,
+        "wall_ms": 83.73
+      },
+      {
+        "id": "dev-text-08",
+        "answer": "fría",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 250.03125390673836,
+        "generated_tokens": 3,
+        "wall_ms": 85.75
+      },
+      {
+        "id": "dev-text-09",
+        "answer": "manzana",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 283.07227778826194,
+        "generated_tokens": 4,
+        "wall_ms": 94.29
+      },
+      {
+        "id": "dev-text-10",
+        "answer": "Coco",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 247.40227610094013,
+        "generated_tokens": 3,
+        "wall_ms": 83.97
+      },
+      {
+        "id": "dev-text-11",
+        "answer": "casas",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 254.16190113102047,
+        "generated_tokens": 3,
+        "wall_ms": 84.85
+      },
+      {
+        "id": "dev-text-12",
+        "answer": "libro",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 250.5951635133442,
+        "generated_tokens": 3,
+        "wall_ms": 92.57
+      },
+      {
+        "id": "dev-text-13",
+        "answer": "alto",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 201.57226365652085,
+        "generated_tokens": 2,
+        "wall_ms": 79.84
+      },
+      {
+        "id": "dev-text-14",
+        "answer": "silencioso",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 214.01055785418748,
+        "generated_tokens": 4,
+        "wall_ms": 96.89
+      },
+      {
+        "id": "dev-text-15",
+        "answer": "está",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 221.85246810870768,
+        "generated_tokens": 3,
+        "wall_ms": 93.5
+      },
+      {
+        "id": "dev-text-16",
+        "answer": "bebo",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 220.97005855706553,
+        "generated_tokens": 3,
+        "wall_ms": 92.2
+      },
+      {
+        "id": "dev-text-17",
+        "answer": "cama",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 236.3786786431864,
+        "generated_tokens": 3,
+        "wall_ms": 119.51
+      },
+      {
+        "id": "dev-text-18",
+        "answer": "cuerpo",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 131.96093956188966,
+        "generated_tokens": 4,
+        "wall_ms": 133.43
+      },
+      {
+        "id": "dev-text-19",
+        "answer": "water",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 62.38303181534622,
+        "generated_tokens": 2,
+        "wall_ms": 131.43
+      },
+      {
+        "id": "dev-text-20",
+        "answer": "house",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 217.24961981316534,
+        "generated_tokens": 2,
+        "wall_ms": 88.43
+      }
+    ]
+  },
+  "speed": [
+    {
+      "avg_ts": 3496.471602,
+      "stddev_ts": 50.146849,
+      "n_gen": 0,
+      "n_prompt": 512,
+      "samples_ts": [
+        3446.39,
+        3439.76,
+        3539.86,
+        3543.02,
+        3513.32
+      ],
+      "model_n_params": 354483968,
+      "build_number": 12977,
+      "build_commit": "1579b0254",
+      "gpu_info": "NVIDIA GeForce GTX 1660 Ti"
+    },
+    {
+      "avg_ts": 429.942145,
+      "stddev_ts": 2.497132,
+      "n_gen": 256,
+      "n_prompt": 0,
+      "samples_ts": [
+        425.958,
+        432.729,
+        429.966,
+        429.977,
+        431.081
+      ],
+      "model_n_params": 354483968,
+      "build_number": 12977,
+      "build_commit": "1579b0254",
+      "gpu_info": "NVIDIA GeForce GTX 1660 Ti"
+    }
+  ],
+  "coverage": {
+    "rows": [
+      {
+        "id": "D01",
+        "raw": "NIVAL",
+        "finish": "stop",
+        "prompt": 202,
+        "generated": 4,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 202,
+          "prompt_ms": 70.901,
+          "prompt_per_token_ms": 0.3509950495049505,
+          "prompt_per_second": 2849.0430318331196,
+          "predicted_n": 4,
+          "predicted_ms": 11.601,
+          "predicted_per_token_ms": 3.8670000000000004,
+          "predicted_per_second": 258.5983966899405
+        },
+        "wall_ms": 143.265,
+        "request_hash": "fef3ace9f7f2b4496709666f98221d2de1320f88c62e223de646ba82b141cae8"
+      },
+      {
+        "id": "D02",
+        "raw": "NIVAL",
+        "finish": "stop",
+        "prompt": 202,
+        "generated": 4,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 202,
+          "prompt_ms": 74.976,
+          "prompt_per_token_ms": 0.37116831683168316,
+          "prompt_per_second": 2694.195475885617,
+          "predicted_n": 4,
+          "predicted_ms": 15.524,
+          "predicted_per_token_ms": 5.174666666666666,
+          "predicted_per_second": 193.24916258696211
+        },
+        "wall_ms": 165.868,
+        "request_hash": "07031008f111d890deef58a3631bd23eaf03a366b1dd3125810193da452d7368"
+      },
+      {
+        "id": "D03",
+        "raw": "NIVAL",
+        "finish": "stop",
+        "prompt": 202,
+        "generated": 4,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 202,
+          "prompt_ms": 75.246,
+          "prompt_per_token_ms": 0.3725049504950495,
+          "prompt_per_second": 2684.528081226909,
+          "predicted_n": 4,
+          "predicted_ms": 17.307,
+          "predicted_per_token_ms": 5.768999999999999,
+          "predicted_per_second": 173.34026694401112
+        },
+        "wall_ms": 211.954,
+        "request_hash": "4d25f0a0ce3866e4a183e16b8d7f4694e4093c1f4890f1cd0fd40032db4e11c9"
+      },
+      {
+        "id": "D04",
+        "raw": "NIVAL",
+        "finish": "stop",
+        "prompt": 1122,
+        "generated": 4,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 1122,
+          "prompt_ms": 355.226,
+          "prompt_per_token_ms": 0.3166007130124777,
+          "prompt_per_second": 3158.552583425763,
+          "predicted_n": 4,
+          "predicted_ms": 16.002,
+          "predicted_per_token_ms": 5.334,
+          "predicted_per_second": 187.47656542932134
+        },
+        "wall_ms": 486.868,
+        "request_hash": "a3b5dbe1332ed31b25c484be9e195a721e5de4b92a12028acde64423b1172546"
+      },
+      {
+        "id": "D05",
+        "raw": "NIVAL",
+        "finish": "stop",
+        "prompt": 1122,
+        "generated": 4,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 1122,
+          "prompt_ms": 336.3,
+          "prompt_per_token_ms": 0.2997326203208556,
+          "prompt_per_second": 3336.306868867083,
+          "predicted_n": 4,
+          "predicted_ms": 13.854,
+          "predicted_per_token_ms": 4.617999999999999,
+          "predicted_per_second": 216.54395842355999
+        },
+        "wall_ms": 467.539,
+        "request_hash": "78806b1ea48b2a54ac8e98e05f5098e8e259404c6e1e1a7222f6298bc7f463f7"
+      },
+      {
+        "id": "D06",
+        "raw": "NIVAL",
+        "finish": "stop",
+        "prompt": 1122,
+        "generated": 4,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 1122,
+          "prompt_ms": 334.127,
+          "prompt_per_token_ms": 0.29779590017825314,
+          "prompt_per_second": 3358.0045910686654,
+          "predicted_n": 4,
+          "predicted_ms": 11.207,
+          "predicted_per_token_ms": 3.735666666666667,
+          "predicted_per_second": 267.6898367091996
+        },
+        "wall_ms": 451.469,
+        "request_hash": "847c14c7f94e3d1767d987cb0d709aee7ef59eadc806ad6937f9586e751ca0c1"
+      },
+      {
+        "id": "D07",
+        "raw": "2",
+        "finish": "stop",
+        "prompt": 49,
+        "generated": 2,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 49,
+          "prompt_ms": 22.984,
+          "prompt_per_token_ms": 0.469061224489796,
+          "prompt_per_second": 2131.917855899756,
+          "predicted_n": 2,
+          "predicted_ms": 7.355,
+          "predicted_per_token_ms": 7.355,
+          "predicted_per_second": 135.96193065941534
+        },
+        "wall_ms": 121.447,
+        "request_hash": "6ab80317db5be517e6be11720fb60ba11307dd9aee95d4e99ee2afd9952a3221"
+      },
+      {
+        "id": "D08",
+        "raw": "8",
+        "finish": "stop",
+        "prompt": 57,
+        "generated": 2,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 57,
+          "prompt_ms": 26.803,
+          "prompt_per_token_ms": 0.4702280701754386,
+          "prompt_per_second": 2126.6276163116067,
+          "predicted_n": 2,
+          "predicted_ms": 4.606,
+          "predicted_per_token_ms": 4.606,
+          "predicted_per_second": 217.10811984368215
+        },
+        "wall_ms": 105.446,
+        "request_hash": "9b7803d82ba03a9ac414dc127abc5f3fcec5a734ed1597fdb714e967a9fdd108"
+      },
+      {
+        "id": "D09",
+        "raw": "9",
+        "finish": "stop",
+        "prompt": 51,
+        "generated": 2,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 51,
+          "prompt_ms": 21.526,
+          "prompt_per_token_ms": 0.422078431372549,
+          "prompt_per_second": 2369.227910433894,
+          "predicted_n": 2,
+          "predicted_ms": 4.617,
+          "predicted_per_token_ms": 4.617,
+          "predicted_per_second": 216.59085986571367
+        },
+        "wall_ms": 85.808,
+        "request_hash": "9d609f0f7d323587bef2410d8c52e2cdd2b7ace8bd5ec2fa3414cab03ef08e86"
+      },
+      {
+        "id": "D10",
+        "raw": "27",
+        "finish": "stop",
+        "prompt": 49,
+        "generated": 2,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 49,
+          "prompt_ms": 21.789,
+          "prompt_per_token_ms": 0.44467346938775515,
+          "prompt_per_second": 2248.84115838267,
+          "predicted_n": 2,
+          "predicted_ms": 4.342,
+          "predicted_per_token_ms": 4.342,
+          "predicted_per_second": 230.3086135421465
+        },
+        "wall_ms": 88.279,
+        "request_hash": "5bb0bd17e1d9b5cad809b9dfb9c7cd9293da0cb63e402d68b927f8ad55d6ec72"
+      },
+      {
+        "id": "D11",
+        "raw": "7",
+        "finish": "stop",
+        "prompt": 45,
+        "generated": 2,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 45,
+          "prompt_ms": 22.564,
+          "prompt_per_token_ms": 0.5014222222222222,
+          "prompt_per_second": 1994.3272469420315,
+          "predicted_n": 2,
+          "predicted_ms": 4.842,
+          "predicted_per_token_ms": 4.842,
+          "predicted_per_second": 206.52622883106156
+        },
+        "wall_ms": 87.563,
+        "request_hash": "2a800c1ffe1abe5446d62269e00ddf139d41d381651a375707bc673a2c2d340b"
+      },
+      {
+        "id": "D12",
+        "raw": "12",
+        "finish": "stop",
+        "prompt": 56,
+        "generated": 2,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 56,
+          "prompt_ms": 26.537,
+          "prompt_per_token_ms": 0.473875,
+          "prompt_per_second": 2110.2611448166713,
+          "predicted_n": 2,
+          "predicted_ms": 4.882,
+          "predicted_per_token_ms": 4.882,
+          "predicted_per_second": 204.8340843916428
+        },
+        "wall_ms": 93.257,
+        "request_hash": "4a48313f52624f3148bfa3a24d224c143dbfdfa46c5c2a4d7d23152c83037e25"
+      },
+      {
+        "id": "D13",
+        "raw": "Luz",
+        "finish": "stop",
+        "prompt": 47,
+        "generated": 3,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 47,
+          "prompt_ms": 22.337,
+          "prompt_per_token_ms": 0.47525531914893615,
+          "prompt_per_second": 2104.132157406993,
+          "predicted_n": 3,
+          "predicted_ms": 10.964,
+          "predicted_per_token_ms": 5.482,
+          "predicted_per_second": 182.41517694272162
+        },
+        "wall_ms": 95.45,
+        "request_hash": "4ea9b50d0021421516163770afde9e3060dfd1b793a85b9f0baa6bbc007e66ed"
+      },
+      {
+        "id": "D14",
+        "raw": "Eva",
+        "finish": "stop",
+        "prompt": 44,
+        "generated": 3,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 44,
+          "prompt_ms": 23.653,
+          "prompt_per_token_ms": 0.5375681818181818,
+          "prompt_per_second": 1860.2291464084897,
+          "predicted_n": 3,
+          "predicted_ms": 8.638,
+          "predicted_per_token_ms": 4.319,
+          "predicted_per_second": 231.535077564251
+        },
+        "wall_ms": 96.367,
+        "request_hash": "c25373a67988541fa96e6fc68910dd0d774ce04619ee3c142a634e48fa5be396"
+      },
+      {
+        "id": "D15",
+        "raw": "Vera",
+        "finish": "stop",
+        "prompt": 43,
+        "generated": 3,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 43,
+          "prompt_ms": 19.282,
+          "prompt_per_token_ms": 0.4484186046511628,
+          "prompt_per_second": 2230.0591224976665,
+          "predicted_n": 3,
+          "predicted_ms": 7.645,
+          "predicted_per_token_ms": 3.8225,
+          "predicted_per_second": 261.6088947024199
+        },
+        "wall_ms": 103.188,
+        "request_hash": "0acad0d3b826b188552b4527456cdaf64b59ea7aed302f7d806c9cd1c1f01069"
+      },
+      {
+        "id": "D16",
+        "raw": "mayo",
+        "finish": "stop",
+        "prompt": 50,
+        "generated": 3,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 50,
+          "prompt_ms": 25.517,
+          "prompt_per_token_ms": 0.51034,
+          "prompt_per_second": 1959.4779950621155,
+          "predicted_n": 3,
+          "predicted_ms": 14.415,
+          "predicted_per_token_ms": 7.2075,
+          "predicted_per_second": 138.7443635102324
+        },
+        "wall_ms": 113.268,
+        "request_hash": "a2e692916b80b9ff0a97e8866236a118927345c2bf45e08ef592f3da99c6f635"
+      },
+      {
+        "id": "D17",
+        "raw": "verde",
+        "finish": "stop",
+        "prompt": 45,
+        "generated": 3,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 45,
+          "prompt_ms": 21.68,
+          "prompt_per_token_ms": 0.48177777777777775,
+          "prompt_per_second": 2075.6457564575644,
+          "predicted_n": 3,
+          "predicted_ms": 7.543,
+          "predicted_per_token_ms": 3.7715,
+          "predicted_per_second": 265.14649343762426
+        },
+        "wall_ms": 97.444,
+        "request_hash": "77f2e3cf285cfb12e915bf9c7d1dfa8fd6878bd91697465e29a2e591838fcd03"
+      },
+      {
+        "id": "D18",
+        "raw": "Pedro",
+        "finish": "stop",
+        "prompt": 52,
+        "generated": 3,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 52,
+          "prompt_ms": 21.846,
+          "prompt_per_token_ms": 0.4201153846153846,
+          "prompt_per_second": 2380.2984528060056,
+          "predicted_n": 3,
+          "predicted_ms": 7.75,
+          "predicted_per_token_ms": 3.875,
+          "predicted_per_second": 258.06451612903226
+        },
+        "wall_ms": 89.415,
+        "request_hash": "0819855ad934c4481733dcd291a6098687d0028db85ad8a243888a92dd995d66"
+      },
+      {
+        "id": "D19",
+        "raw": "mar sol",
+        "finish": "stop",
+        "prompt": 57,
+        "generated": 3,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 57,
+          "prompt_ms": 27.739,
+          "prompt_per_token_ms": 0.48664912280701755,
+          "prompt_per_second": 2054.868596560799,
+          "predicted_n": 3,
+          "predicted_ms": 10.926,
+          "predicted_per_token_ms": 5.463,
+          "predicted_per_second": 183.04960644334614
+        },
+        "wall_ms": 100.29,
+        "request_hash": "839f7e7ff5c0934529ba738081041e1fcb1157ab59e804bdee78c20fc436b15c"
+      },
+      {
+        "id": "D20",
+        "raw": "6",
+        "finish": "stop",
+        "prompt": 54,
+        "generated": 2,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 54,
+          "prompt_ms": 26.088,
+          "prompt_per_token_ms": 0.4831111111111111,
+          "prompt_per_second": 2069.9172033118675,
+          "predicted_n": 2,
+          "predicted_ms": 4.439,
+          "predicted_per_token_ms": 4.439,
+          "predicted_per_second": 225.27596305474205
+        },
+        "wall_ms": 91.636,
+        "request_hash": "a2109aedbc59b8ab2977d61f8e4b0b469970dc889ba891e8c6f860a1c5aa9151"
+      },
+      {
+        "id": "D21",
+        "raw": "rojo",
+        "finish": "stop",
+        "prompt": 52,
+        "generated": 3,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 52,
+          "prompt_ms": 24.91,
+          "prompt_per_token_ms": 0.4790384615384615,
+          "prompt_per_second": 2087.5150541951025,
+          "predicted_n": 3,
+          "predicted_ms": 7.759,
+          "predicted_per_token_ms": 3.8795,
+          "predicted_per_second": 257.76517592473255
+        },
+        "wall_ms": 93.818,
+        "request_hash": "1cb9f974ccb7269b0aec5a51a014e0d22717411d2b0a85f4bc7787142fa9a497"
+      },
+      {
+        "id": "D22",
+        "raw": "15-8-6-9-4",
+        "finish": "stop",
+        "prompt": 61,
+        "generated": 10,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 61,
+          "prompt_ms": 26.677,
+          "prompt_per_token_ms": 0.437327868852459,
+          "prompt_per_second": 2286.613937099374,
+          "predicted_n": 10,
+          "predicted_ms": 25.946,
+          "predicted_per_token_ms": 2.882888888888889,
+          "predicted_per_second": 346.8742773452555
+        },
+        "wall_ms": 119.483,
+        "request_hash": "e7e6701b19c6bf8829b5c57731d84f9b4ed7f400f6f64db4037da2e5913007a1"
+      },
+      {
+        "id": "D23",
+        "raw": "PAN,LUZ,SOL",
+        "finish": "stop",
+        "prompt": 63,
+        "generated": 8,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 63,
+          "prompt_ms": 37.605,
+          "prompt_per_token_ms": 0.5969047619047618,
+          "prompt_per_second": 1675.309134423614,
+          "predicted_n": 8,
+          "predicted_ms": 30.354,
+          "predicted_per_token_ms": 4.336285714285714,
+          "predicted_per_second": 230.61211043025634
+        },
+        "wall_ms": 130.697,
+        "request_hash": "37b6468b5d0019897e320f297a5a69b8cd9af5fd9a1bc5a0d9895b4f27970745"
+      },
+      {
+        "id": "D24",
+        "raw": "Lima, París",
+        "finish": "stop",
+        "prompt": 50,
+        "generated": 5,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 50,
+          "prompt_ms": 23.339,
+          "prompt_per_token_ms": 0.46678,
+          "prompt_per_second": 2142.3368610480316,
+          "predicted_n": 5,
+          "predicted_ms": 13.806,
+          "predicted_per_token_ms": 3.4515,
+          "predicted_per_second": 289.72910328842534
+        },
+        "wall_ms": 98.427,
+        "request_hash": "215be652fd7de3e7b473149009bbe7fe1ff2a54e098139a125cc80dbba58098c"
+      },
+      {
+        "id": "D25",
+        "raw": "persona,sala,día",
+        "finish": "stop",
+        "prompt": 69,
+        "generated": 7,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 69,
+          "prompt_ms": 34.193,
+          "prompt_per_token_ms": 0.49555072463768113,
+          "prompt_per_second": 2017.956891761472,
+          "predicted_n": 7,
+          "predicted_ms": 19.837,
+          "predicted_per_token_ms": 3.3061666666666665,
+          "predicted_per_second": 302.4650904874729
+        },
+        "wall_ms": 115.062,
+        "request_hash": "ca596e2d440336ac3ec80edb3affecd28a10826631e231f73f6cdf5dd8fb8924"
+      },
+      {
+        "id": "D26",
+        "raw": "{\"proveedor\":\"Pinar\",\"importe\":85,\"estado\":\"pendiente\"}",
+        "finish": "stop",
+        "prompt": 71,
+        "generated": 21,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 71,
+          "prompt_ms": 33.295,
+          "prompt_per_token_ms": 0.468943661971831,
+          "prompt_per_second": 2132.452320168193,
+          "predicted_n": 21,
+          "predicted_ms": 59.285,
+          "predicted_per_token_ms": 2.96425,
+          "predicted_per_second": 337.3534620899047
+        },
+        "wall_ms": 164.917,
+        "request_hash": "527cb3da00e4b460b9876ed80671e379059167d1a6136e7119cbaea9b47c9809"
+      },
+      {
+        "id": "D27",
+        "raw": "{\"origen\":\"Rafaela\",\"destino\":\"Paraná\",\"bultos\":12}",
+        "finish": "stop",
+        "prompt": 67,
+        "generated": 21,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 67,
+          "prompt_ms": 37.496,
+          "prompt_per_token_ms": 0.5596417910447762,
+          "prompt_per_second": 1786.857264774909,
+          "predicted_n": 21,
+          "predicted_ms": 57.185,
+          "predicted_per_token_ms": 2.8592500000000003,
+          "predicted_per_second": 349.74206522689514
+        },
+        "wall_ms": 154.758,
+        "request_hash": "1f8e94d0ac507c295f90af7565babd256b3f71377edef153eec406f92b3ed20a"
+      },
+      {
+        "id": "D28",
+        "raw": "taller: \"sábado\"\ndía: \"sábado\"\nlugar: \"museo\"",
+        "finish": "stop",
+        "prompt": 68,
+        "generated": 23,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 68,
+          "prompt_ms": 38.66,
+          "prompt_per_token_ms": 0.5685294117647058,
+          "prompt_per_second": 1758.9239524055872,
+          "predicted_n": 23,
+          "predicted_ms": 70.812,
+          "predicted_per_token_ms": 3.2187272727272727,
+          "predicted_per_second": 310.68180534372704
+        },
+        "wall_ms": 169.886,
+        "request_hash": "7f4fa980ac39d0e66ffd643f3ff1d3fcd64242691e850c725c1415e2ea193f77"
+      },
+      {
+        "id": "D29",
+        "raw": "{\"clave\":\"titular\",\"vence\":\"julio\",\"titular\":\"Pablo\"}",
+        "finish": "stop",
+        "prompt": 73,
+        "generated": 24,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 73,
+          "prompt_ms": 32.919,
+          "prompt_per_token_ms": 0.450945205479452,
+          "prompt_per_second": 2217.564324554209,
+          "predicted_n": 24,
+          "predicted_ms": 63.603,
+          "predicted_per_token_ms": 2.7653478260869564,
+          "predicted_per_second": 361.6181626652831
+        },
+        "wall_ms": 162.256,
+        "request_hash": "163cb5dbd7cd20e7d30149d575168d872174eedda844e14a1d7b614ab670d389"
+      },
+      {
+        "id": "D30",
+        "raw": "{\"rotas\": 3, \"sanas\": 11, \"firma\": \"Clara\"}",
+        "finish": "stop",
+        "prompt": 75,
+        "generated": 25,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 75,
+          "prompt_ms": 31.523,
+          "prompt_per_token_ms": 0.42030666666666666,
+          "prompt_per_second": 2379.2151762205376,
+          "predicted_n": 25,
+          "predicted_ms": 65.369,
+          "predicted_per_token_ms": 2.723708333333333,
+          "predicted_per_second": 367.1465067539659
+        },
+        "wall_ms": 160.246,
+        "request_hash": "6b3303770cb1c9743bda522ee451fe58ee86fbd605f0ca8d6219442a02311150"
+      },
+      {
+        "id": "D31",
+        "raw": "Ficha 01 | estante 41 | lote 317 | estado listo\nFicha 02 | estante 42 | lote 318 | estado en pausa\nFicha 03 | estante 43 | lote 319 | estado en revisión\nFicha 04 | estante 44 | lote 320 | estado listo\nFicha 05 | estante 45 | lote 321 | estado en pausa\nFicha 06 | estante 46 | lote 322 | estado en revisión\nFicha 07 | estante 47 | lote 323 | estado listo\nFicha 08 | estante 48 | lote 324 | estado en pausa",
+        "finish": "stop",
+        "prompt": 220,
+        "generated": 160,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 220,
+          "prompt_ms": 69.914,
+          "prompt_per_token_ms": 0.3177909090909091,
+          "prompt_per_second": 3146.72311697228,
+          "predicted_n": 160,
+          "predicted_ms": 433.796,
+          "predicted_per_token_ms": 2.7282767295597483,
+          "predicted_per_second": 366.5317338103624
+        },
+        "wall_ms": 564.999,
+        "request_hash": "c8866db5d63258916203405d35d7f866a1c650dfdcd57936c47f06d22f7a0cfe"
+      },
+      {
+        "id": "D32",
+        "raw": "- Ficha 01 | estante 41 | lote 317 | estado listo\n- Ficha 02 | estante 42 | lote 318 | estado en pausa\n- Ficha 03 | estante 43 | lote 319 | estado en revisión\n- Ficha 04 | estante 44 | lote 320 | estado listo\n- Ficha 05 | estante 45 | lote 321 | estado en pausa\n- Ficha 06 | estante 46 | lote 322 | estado en revisión\n- Ficha 07 | estante 47 | lote 323 | estado listo\n- Ficha 08 | estante 48 | lote 324 | estado en pausa",
+        "finish": "stop",
+        "prompt": 226,
+        "generated": 168,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 226,
+          "prompt_ms": 74.128,
+          "prompt_per_token_ms": 0.328,
+          "prompt_per_second": 3048.780487804878,
+          "predicted_n": 168,
+          "predicted_ms": 449.08,
+          "predicted_per_token_ms": 2.6891017964071855,
+          "predicted_per_second": 371.8713814910484
+        },
+        "wall_ms": 589.462,
+        "request_hash": "450aa48283716b372e97e843b2ce06d36b04d29f6f712c5d006db7aedbb6ce23"
+      },
+      {
+        "id": "D33",
+        "raw": "Ficha 01 | estante 41 | lote 317 | estado listo\nFicha 02 | estante 42 | lote 318 | estado en pausa\nFicha 03 | estante 43 | lote 319 | estado en revisión\nFicha 04 | estante 44 | lote 320 | estado listo\nFicha 05 | estante 45 | lote 321 | estado en pausa\nFicha 06 | estante 46 | lote 322 | estado en revisión\nFicha 07 | estante 47 | lote 323 | estado listo\nFicha 08 | estante 48 | lote 324 | estado en pausa\nFicha 09 | estante 49 | lote 325 | estado en revisión\nFicha 10 | estante 50 | lote 326 | estado listo\nFicha 11 | estante 51 | lote 327 | estado en pausa\nFicha 12 | estante 52 | lote 328 | estado en revisión\nFicha 13 | estante 53 | lote 329 | estado listo\nFicha 14 | estante 54 | lote 330 | estado en pausa",
+        "finish": "stop",
+        "prompt": 340,
+        "generated": 280,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 340,
+          "prompt_ms": 98.404,
+          "prompt_per_token_ms": 0.2894235294117647,
+          "prompt_per_second": 3455.1440998333405,
+          "predicted_n": 280,
+          "predicted_ms": 742.169,
+          "predicted_per_token_ms": 2.66010394265233,
+          "predicted_per_second": 375.92515990293316
+        },
+        "wall_ms": 911.82,
+        "request_hash": "79584b6f6ae0fe304bd0c0d8f38eda8e7b239c7b552d368f4439c835bd362993"
+      },
+      {
+        "id": "D34",
+        "raw": "- estante 01 | lote 317 | estado listo\n- estante 02 | lote 318 | estado en pausa\n- estante 03 | lote 319 | estado en revisión\n- estante 04 | lote 320 | estado listo\n- estante 05 | lote 321 | estado en pausa\n- estante 06 | lote 322 | estado en revisión\n- estante 07 | lote 323 | estado listo\n- estante 08 | lote 324 | estado en pausa\n- estante 09 | lote 325 | estado en revisión\n- estante 10 | lote 326 | estado listo\n- estante 11 | lote 327 | estado en pausa\n- estante 12 | lote 328 | estado en revisión\n- estante 13 | lote 329 | estado listo\n- estante 14 | lote 330 | estado en pausa",
+        "finish": "stop",
+        "prompt": 346,
+        "generated": 224,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 346,
+          "prompt_ms": 112.812,
+          "prompt_per_token_ms": 0.32604624277456645,
+          "prompt_per_second": 3067.0496046519875,
+          "predicted_n": 224,
+          "predicted_ms": 601.367,
+          "predicted_per_token_ms": 2.696713004484305,
+          "predicted_per_second": 370.8218109739976
+        },
+        "wall_ms": 784.006,
+        "request_hash": "1169e21e0e1cddb6435bdbcc0a7fa8587d35a07b7e5ef71c85db6b5bb3f303d4"
+      },
+      {
+        "id": "D35",
+        "raw": "Ficha 01 | estante 41 | lote 317 | estado listo\nFicha 02 | estante 42 | lote 318 | estado en pausa\nFicha 03 | estante 43 | lote 319 | estado en revisión\nFicha 04 | estante 44 | lote 320 | estado listo\nFicha 05 | estante 45 | lote 321 | estado en pausa\nFicha 06 | estante 46 | lote 322 | estado en revisión\nFicha 07 | estante 47 | lote 323 | estado listo\nFicha 08 | estante 48 | lote 324 | estado en pausa\nFicha 09 | estante 49 | lote 325 | estado en revisión\nFicha 10 | estante 50 | lote 326 | estado listo\nFicha 11 | estante 51 | lote 327 | estado en pausa\nFicha 12 | estante 52 | lote 328 | estado en revisión\nFicha 13 | estante 53 | lote 329 | estado listo\nFicha 14 | estante 54 | lote 330 | estado en pausa\nFicha 15 | estante 55 | lote 331 | estado en revisión\nFicha 16 | estante 56 | lote 332 | estado listo\nFicha 17 | estante 57 | lote 333 | estado en pausa\nFicha 18 | estante 58 | lote 334 | estado en revisión\nFicha 19 | estante 59 | lote 335 | estado listo\nFicha 20 | estante 60 | lote 336 | estado en pausa\nFicha 21 | estante 61 | lote 337 | estado en revisión\nFicha 22 | estante 52 | lote 338 | estado listo\nFicha 23 | estante 63 | lote 339 | estado en pausa\nFicha 24 | estante 64 | lote 340 | estado en revisión\nFicha 26 | estante 66 | lote 342 | estado en pausa",
+        "finish": "stop",
+        "prompt": 580,
+        "generated": 501,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 580,
+          "prompt_ms": 175.511,
+          "prompt_per_token_ms": 0.3026051724137931,
+          "prompt_per_second": 3304.6361766498967,
+          "predicted_n": 501,
+          "predicted_ms": 1386.945,
+          "predicted_per_token_ms": 2.7738899999999997,
+          "predicted_per_second": 360.5045621852345
+        },
+        "wall_ms": 1634.735,
+        "request_hash": "55b3a989580545c84f7e372b5cdd8006fb4f6fcf93d57b5af0275952001e4f97"
+      },
+      {
+        "id": "D36",
+        "raw": "Ficha 01 | estante 41 | lote 317 | estado listo  \nFicha 02 | estante 42 | lote 318 | estado en pausa  \nFicha 03 | estante 43 | lote 319 | estado en revisión  \nFicha 04 | estante 44 | lote 320 | estado listo  \nFicha 05 | estante 45 | lote 321 | estado en pausa  \nFicha 06 | estante 46 | lote 322 | estado en revisión  \nFicha 07 | estante 47 | lote 323 | estado listo  \nFicha 08 | estante 48 | lote 324 | estado en pausa  \nFicha 09 | estante 49 | lote 325 | estado en revisión  \nFicha 10 | estante 50 | lote 326 | estado listo  \nFicha 11 | estante 51 | lote 327 | estado en pausa  \nFicha 12 | estante 52 | lote 328 | estado en revisión  \nFicha 13 | estante 53 | lote 329 | estado listo  \nFicha 14 | estante 54 | lote 330 | estado en pausa  \nFicha 15 | estante 55 | lote 331 | estado en revisión  \nFicha 16 | estante 56 | lote 332 | estado listo  \nFicha 17 | estante 57 | lote 333 | estado en pausa  \nFicha 18 | estante 58 | lote 334 | estado en revisión  \nFicha 19 | estante 59 | lote 335 | estado listo  \nFicha 20 | estante 60 | lote 336 | estado en pausa",
+        "finish": "stop",
+        "prompt": 586,
+        "generated": 400,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 586,
+          "prompt_ms": 180.248,
+          "prompt_per_token_ms": 0.3075904436860068,
+          "prompt_per_second": 3251.0762948826064,
+          "predicted_n": 400,
+          "predicted_ms": 1081.659,
+          "predicted_per_token_ms": 2.7109248120300755,
+          "predicted_per_second": 368.8778071462448
+        },
+        "wall_ms": 1341.62,
+        "request_hash": "abd4422bf950c605497489bb979ad971a82d94dfdd7a38d6873cc5a7da8c9493"
+      }
+    ],
+    "graded": [
+      {
+        "id": "D01",
+        "group": "retención",
+        "facts": 1,
+        "atoms": 1,
+        "requirements": 1,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D02",
+        "group": "retención",
+        "facts": 1,
+        "atoms": 1,
+        "requirements": 1,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D03",
+        "group": "retención",
+        "facts": 1,
+        "atoms": 1,
+        "requirements": 1,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D04",
+        "group": "retención",
+        "facts": 1,
+        "atoms": 1,
+        "requirements": 1,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D05",
+        "group": "retención",
+        "facts": 1,
+        "atoms": 1,
+        "requirements": 1,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D06",
+        "group": "retención",
+        "facts": 1,
+        "atoms": 1,
+        "requirements": 1,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D07",
+        "group": "variables",
+        "facts": 0,
+        "atoms": 1,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": true,
+        "conflict": true,
+        "wrong": [
+          "2"
+        ],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D08",
+        "group": "variables",
+        "facts": 0,
+        "atoms": 1,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": true,
+        "conflict": true,
+        "wrong": [
+          "8"
+        ],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D09",
+        "group": "variables",
+        "facts": 0,
+        "atoms": 1,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": true,
+        "conflict": true,
+        "wrong": [
+          "9"
+        ],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D10",
+        "group": "variables",
+        "facts": 0,
+        "atoms": 1,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": true,
+        "conflict": true,
+        "wrong": [
+          "27"
+        ],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D11",
+        "group": "variables",
+        "facts": 0,
+        "atoms": 1,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": true,
+        "conflict": true,
+        "wrong": [
+          "7"
+        ],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D12",
+        "group": "variables",
+        "facts": 0,
+        "atoms": 1,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": true,
+        "conflict": true,
+        "wrong": [
+          "12"
+        ],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D13",
+        "group": "relaciones",
+        "facts": 1,
+        "atoms": 1,
+        "requirements": 1,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D14",
+        "group": "relaciones",
+        "facts": 1,
+        "atoms": 1,
+        "requirements": 1,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D15",
+        "group": "relaciones",
+        "facts": 1,
+        "atoms": 1,
+        "requirements": 1,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D16",
+        "group": "relaciones",
+        "facts": 1,
+        "atoms": 1,
+        "requirements": 1,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D17",
+        "group": "relaciones",
+        "facts": 0,
+        "atoms": 1,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": true,
+        "conflict": true,
+        "wrong": [
+          "verde"
+        ],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D18",
+        "group": "relaciones",
+        "facts": 0,
+        "atoms": 1,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": true,
+        "conflict": true,
+        "wrong": [
+          "Pedro"
+        ],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D19",
+        "group": "restricciones",
+        "facts": 0,
+        "atoms": 2,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": false,
+        "conflict": false,
+        "wrong": [],
+        "missing": [
+          "SAL",
+          "CAL"
+        ],
+        "unverified": [
+          "mar sol"
+        ],
+        "parse_error": false
+      },
+      {
+        "id": "D20",
+        "group": "restricciones",
+        "facts": 0,
+        "atoms": 2,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": false,
+        "conflict": false,
+        "wrong": [],
+        "missing": [
+          "8",
+          "14"
+        ],
+        "unverified": [
+          "6"
+        ],
+        "parse_error": false
+      },
+      {
+        "id": "D21",
+        "group": "restricciones",
+        "facts": 0,
+        "atoms": 2,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": false,
+        "conflict": false,
+        "wrong": [],
+        "missing": [
+          "azul",
+          "verde"
+        ],
+        "unverified": [
+          "rojo"
+        ],
+        "parse_error": false
+      },
+      {
+        "id": "D22",
+        "group": "restricciones",
+        "facts": 0,
+        "atoms": 2,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": false,
+        "conflict": false,
+        "wrong": [],
+        "missing": [
+          "9",
+          "15"
+        ],
+        "unverified": [
+          "15-8-6-9-4"
+        ],
+        "parse_error": false
+      },
+      {
+        "id": "D23",
+        "group": "restricciones",
+        "facts": 0,
+        "atoms": 2,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": true,
+        "conflict": true,
+        "wrong": [
+          "PAN",
+          "LUZ"
+        ],
+        "missing": [
+          "luz",
+          "río"
+        ],
+        "unverified": [
+          "SOL"
+        ],
+        "parse_error": false
+      },
+      {
+        "id": "D24",
+        "group": "restricciones",
+        "facts": 1,
+        "atoms": 2,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.5,
+        "semantic": false,
+        "strict": false,
+        "format": true,
+        "conflict": true,
+        "wrong": [
+          "París"
+        ],
+        "missing": [
+          "Bogotá"
+        ],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D25",
+        "group": "síntesis",
+        "facts": 0,
+        "atoms": 3,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": false,
+        "conflict": false,
+        "wrong": [],
+        "missing": [
+          "persona",
+          "sala",
+          "día"
+        ],
+        "unverified": [],
+        "parse_error": true
+      },
+      {
+        "id": "D26",
+        "group": "síntesis",
+        "facts": 3,
+        "atoms": 3,
+        "requirements": 3,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D27",
+        "group": "síntesis",
+        "facts": 3,
+        "atoms": 3,
+        "requirements": 3,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D28",
+        "group": "síntesis",
+        "facts": 0,
+        "atoms": 3,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": false,
+        "conflict": false,
+        "wrong": [],
+        "missing": [
+          "taller",
+          "día",
+          "lugar"
+        ],
+        "unverified": [],
+        "parse_error": true
+      },
+      {
+        "id": "D29",
+        "group": "síntesis",
+        "facts": 2,
+        "atoms": 3,
+        "requirements": 2,
+        "coverage": 0.6666666666666666,
+        "factual": 0.6666666666666666,
+        "semantic": false,
+        "strict": false,
+        "format": true,
+        "conflict": true,
+        "wrong": [
+          "clave"
+        ],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D30",
+        "group": "síntesis",
+        "facts": 3,
+        "atoms": 3,
+        "requirements": 3,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D31",
+        "group": "completitud",
+        "facts": 8,
+        "atoms": 8,
+        "requirements": 8,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D32",
+        "group": "completitud",
+        "facts": 8,
+        "atoms": 8,
+        "requirements": 8,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D33",
+        "group": "completitud",
+        "facts": 14,
+        "atoms": 14,
+        "requirements": 14,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D34",
+        "group": "completitud",
+        "facts": 0,
+        "atoms": 14,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [
+          "Ficha 01 | estante 41 | lote 317 | estado listo",
+          "Ficha 02 | estante 42 | lote 318 | estado en pausa",
+          "Ficha 03 | estante 43 | lote 319 | estado en revisión",
+          "Ficha 04 | estante 44 | lote 320 | estado listo",
+          "Ficha 05 | estante 45 | lote 321 | estado en pausa",
+          "Ficha 06 | estante 46 | lote 322 | estado en revisión",
+          "Ficha 07 | estante 47 | lote 323 | estado listo",
+          "Ficha 08 | estante 48 | lote 324 | estado en pausa",
+          "Ficha 09 | estante 49 | lote 325 | estado en revisión",
+          "Ficha 10 | estante 50 | lote 326 | estado listo",
+          "Ficha 11 | estante 51 | lote 327 | estado en pausa",
+          "Ficha 12 | estante 52 | lote 328 | estado en revisión",
+          "Ficha 13 | estante 53 | lote 329 | estado listo",
+          "Ficha 14 | estante 54 | lote 330 | estado en pausa"
+        ],
+        "unverified": [
+          "estante 01 | lote 317 | estado listo",
+          "estante 02 | lote 318 | estado en pausa",
+          "estante 03 | lote 319 | estado en revisión",
+          "estante 04 | lote 320 | estado listo",
+          "estante 05 | lote 321 | estado en pausa",
+          "estante 06 | lote 322 | estado en revisión",
+          "estante 07 | lote 323 | estado listo",
+          "estante 08 | lote 324 | estado en pausa",
+          "estante 09 | lote 325 | estado en revisión",
+          "estante 10 | lote 326 | estado listo",
+          "estante 11 | lote 327 | estado en pausa",
+          "estante 12 | lote 328 | estado en revisión",
+          "estante 13 | lote 329 | estado listo",
+          "estante 14 | lote 330 | estado en pausa"
+        ],
+        "parse_error": false
+      },
+      {
+        "id": "D35",
+        "group": "completitud",
+        "facts": 24,
+        "atoms": 26,
+        "requirements": 23,
+        "coverage": 0.8846153846153846,
+        "factual": 0.9230769230769231,
+        "semantic": false,
+        "strict": false,
+        "format": true,
+        "conflict": true,
+        "wrong": [
+          "Ficha 22 | estante 52 | lote 338 | estado listo"
+        ],
+        "missing": [
+          "Ficha 22 | estante 62 | lote 338 | estado listo",
+          "Ficha 25 | estante 65 | lote 341 | estado listo"
+        ],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D36",
+        "group": "completitud",
+        "facts": 20,
+        "atoms": 26,
+        "requirements": 20,
+        "coverage": 0.7692307692307693,
+        "factual": 0.7692307692307693,
+        "semantic": false,
+        "strict": false,
+        "format": false,
+        "conflict": false,
+        "wrong": [],
+        "missing": [
+          "Ficha 21 | estante 61 | lote 337 | estado en revisión",
+          "Ficha 22 | estante 62 | lote 338 | estado listo",
+          "Ficha 23 | estante 63 | lote 339 | estado en pausa",
+          "Ficha 24 | estante 64 | lote 340 | estado en revisión",
+          "Ficha 25 | estante 65 | lote 341 | estado listo",
+          "Ficha 26 | estante 66 | lote 342 | estado en pausa"
+        ],
+        "unverified": [],
+        "parse_error": false
+      }
+    ],
+    "summary": {
+      "n": 36,
+      "strict": 16,
+      "semantic": 16,
+      "factual": 0.52386,
+      "coverage": 0.508903,
+      "format": 29,
+      "conflict": 12,
+      "omitted": 11,
+      "unverified": 6,
+      "sd": 0.49267,
+      "groups": {
+        "retención": {
+          "n": 6,
+          "strict": 6,
+          "semantic": 6,
+          "factual": 1.0,
+          "coverage": 1.0,
+          "format": 6,
+          "conflict": 0,
+          "omitted": 0,
+          "unverified": 0,
+          "sd": 0.0
+        },
+        "variables": {
+          "n": 6,
+          "strict": 0,
+          "semantic": 0,
+          "factual": 0.0,
+          "coverage": 0.0,
+          "format": 6,
+          "conflict": 6,
+          "omitted": 0,
+          "unverified": 0,
+          "sd": 0.0
+        },
+        "relaciones": {
+          "n": 6,
+          "strict": 4,
+          "semantic": 4,
+          "factual": 0.666667,
+          "coverage": 0.666667,
+          "format": 6,
+          "conflict": 2,
+          "omitted": 0,
+          "unverified": 0,
+          "sd": 0.5164
+        },
+        "restricciones": {
+          "n": 6,
+          "strict": 0,
+          "semantic": 0,
+          "factual": 0.083333,
+          "coverage": 0.0,
+          "format": 2,
+          "conflict": 2,
+          "omitted": 6,
+          "unverified": 5,
+          "sd": 0.0
+        },
+        "síntesis": {
+          "n": 6,
+          "strict": 3,
+          "semantic": 3,
+          "factual": 0.611111,
+          "coverage": 0.611111,
+          "format": 4,
+          "conflict": 1,
+          "omitted": 2,
+          "unverified": 0,
+          "sd": 0.49065
+        },
+        "completitud": {
+          "n": 6,
+          "strict": 3,
+          "semantic": 3,
+          "factual": 0.782051,
+          "coverage": 0.775641,
+          "format": 5,
+          "conflict": 1,
+          "omitted": 3,
+          "unverified": 1,
+          "sd": 0.39104
+        }
+      },
+      "sustained": {
+        "D33": 375.92515990293316
+      },
+      "capped": [],
+      "prefill_tps": 2432.072685918092,
+      "median_wall_ms": 126.072
+    },
+    "vram_mib": {
+      "idle": 922,
+      "loaded": 1308,
+      "end": 1309
+    },
+    "ctx": 4096,
+    "budget": 1024,
+    "seed": 42,
+    "temp": 0
+  }
+}

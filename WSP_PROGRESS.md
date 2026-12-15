@@ -167,3 +167,17 @@ Ejecutar `py wsp_lab/experiment.py vN` para retomar una receta registrada en `ws
 Selección congelada en frozen.json. Sin ajustes posteriores.
 
 Validación separada en validation-results.json. Véase SESSION2.md para la interpretación.
+
+## Sesión 3 · 14 de diciembre de 2026
+
+Se conserva **V10**. Nueve intervenciones independientes sobre V10, de V13 a V21, quedaron por debajo de los criterios de promoción. Ningún par habilitó la combinación prevista. El [registro de cada intervención](wsp_lab/s3/PROGRESS.md) incluye hipótesis, pesos, hashes y respuestas. El [panel](wsp_lab/s3/index.html) separa esta serie por HTTP del historial anterior por CLI.
+
+V0 obtuvo 34/100 y V10 42/100 en el control contemporáneo. V18 igualó el 46,30 % de cobertura de V10 en desarrollo. Congelada en a5e92b9 solo para contraste, empató de nuevo en 1/24 estricto con ambos controles. No hubo ajustes posteriores. Las 24 consignas finales quedan como evidencia conocida.
+
+El [informe](SESSION3.md) detalla la terminación anticipada con JSON válido, la prueba de fragmentación, las limitaciones y los comandos de auditoría. Rama independiente research/session3-retention sobre 424da0e. El bundle de la sesión queda en benchmarks/wsp-session3.bundle. Próximo paso pendiente de revisión del propietario. Conservar V10 y revisar las omisiones antes de autorizar otra línea de investigación.
+
+## Sesión 4 · 14 de diciembre de 2026
+
+Se recuperó 0bcbbce y se integró c58d0c0 en research/session4-lora. Los dos controles reprodujeron las 136 respuestas de la sesión 3. V10 conserva 42/100, 46,30 % de cobertura y 403,61 tok/s en tg256. Se verificaron 22 modelos y 432 pares sintéticos de 32 familias. El corpus está congelado en d0c8bb9.
+
+La resolución DNS bloqueó el checkpoint nativo y PyTorch. Cero pasos LoRA. Conservar V10. El [informe](SESSION4.md) describe la reanudación con lora_lab/resume.ps1 y el [panel](lora_lab/index.html) mantiene los controles separados. El historial se preserva en benchmarks/wsp-session4.bundle.

@@ -1,0 +1,27 @@
+# Protocolo ejecutado · sesión 3
+
+## Integridad
+
+La rama de investigación parte del árbol de main 424da0e. Se recuperó el checkpoint b36751c del bundle local y se contrastó con el checkpoint publicado 29afada. El único archivo adicional en este último fue el lanzador BAT. Las pruebas de integridad verifican el tamaño de cada GGUF, su SHA-256 y la reversión en memoria de los intervalos declarados frente a V0. Se usa el mismo motor local de las sesiones anteriores. Los servidores se abren en loopback, con una única ranura, y se cierran antes de iniciar otro trabajo de GPU.
+
+Cada intervención hereda V10 y cambia solamente la operación indicada en [preregistered.json](preregistered.json). Las dosis se refieren al tensor de V0, incluso al recuperar las consultas sin atenuación en V17. En cada manifiesto se registra el total de coeficientes efectivos diferentes de V0, además de los tensores modificados frente al padre. Un multiplicador de bloque cuantizado puede afectar a varios pesos. No hay reentrenamiento, conversión ni recuantización global.
+
+## Comparabilidad
+
+- Histórica. El programa lab.py se ejecuta sin cambios con el split dev. Se conservan sus 100 casos y las categorías originales. El servidor usa contexto 2048, máximo 256 tokens, Jinja incorporada, semilla 42, temperatura cero, Flash Attention y 99 capas solicitadas. Se compara con los controles en HTTP, nunca con la diferencia entre ejecutables. El protocolo conserva los mínimos históricos por CLI como barrera adicional de promoción.
+- Adicional. Se usan el mismo servidor y el mismo método de chat sin sistema adicional, herramientas ni gramática. Se fija contexto 4096 y presupuesto de salida 1024 para permitir respuestas largas. Cada solicitud es independiente y se desactiva la caché de prompts. Se guardan texto completo, motivo de finalización, tiempos y tokens. La latencia de solicitud excluye la carga inicial del modelo.
+- Rendimiento. llama-bench usa CUDA con 99 capas, Flash Attention, pp512, tg256 y cinco repeticiones, con muestras individuales. Los milisegundos del servidor, las tasas del prefill y del decodificador y el tiempo de pared se guardan por separado. La VRAM es una lectura global del dispositivo antes de iniciar, después del calentamiento y al terminar. No es un máximo ni una medida atribuible enteramente al modelo.
+
+## Batería cerrada
+
+Se redactaron 36 consignas sintéticas, con seis por grupo. Hay relaciones lógicas, actualizaciones numéricas, negaciones, orden, extracción en español, JSON y transcripciones completas con y sin viñetas. Las seis pruebas de posición usan la misma clave, con ocho o 54 registros secundarios. El dato se inserta al principio, en el medio o al final. Esto aísla la posición y limita la diversidad. En síntesis importan únicamente las tres relaciones clave–valor pedidas. Las otras notas son distractores. En transcripción cada ficha completa constituye una unidad. No se paga por longitud.
+
+Para cada tarea se compara una respuesta cerrada con campos, palabras o elementos explícitos. La cobertura factual es la fracción de valores correctos, sin contar repeticiones adicionales. La cobertura de requisitos de contenido exige la posición solicitada para listas y líneas. Ambas son medias por consigna y dan el mismo peso a los seis grupos. El formato se comprueba aparte. El acierto semántico exige todos los valores en orden y sin añadidos. El estricto requiere también el formato y una parada normal. En cantidades se admite una única conclusión explícita en notación boxed para la dimensión semántica. Se recuperan también respuestas breves en negrita y JSON rodeado de delimitadores para no premiar solo la presentación.
+
+Un conflicto se registra por caso cuando existe una sustitución incompatible en un campo reconocible. Una ausencia o salida no interpretable se registra como omisión o contenido no verificado. Un caso puede tener más de un defecto. Hay falsos negativos posibles ante paráfrasis, información no analizada y explicaciones contradictorias. No se afirma detectar todas las invenciones. No se puntuaron tareas abiertas con coincidencias léxicas. Los dos ejemplos documentales son diagnósticos cualitativos separados. La rúbrica propuesta para revisión humana exige contrastar con la fuente cada definición, las dos asociaciones de cantidad, la secuencia, los dos consejos, las invenciones, las secciones y el formato solicitado. No hubo evaluador humano disponible. No se les asigna una nota automática de calidad.
+
+## Regla de decisión
+
+El registro previo se fijó después de los controles y antes de cualquier variante nueva. Ver [score.py](score.py), función eligible. Se exige simultáneamente el piso por categoría de V10, 43 puntos en el histórico, 10 puntos porcentuales adicionales de cobertura, aumento de conservación factual, ausencia de caída en aciertos semánticos y ningún incremento de conflictos. Tanto tg256 como las respuestas correctas de al menos 256 tokens deben superar o igualar los 200 tok/s. Si faltan respuestas largas correctas, la condición sostenida no se considera demostrada. Se requiere también confirmación independiente. Si ninguna variante supera el filtro, el primer ensayo exploratorio se congela únicamente para contraste y se mantiene V10.
+
+La desviación de cobertura es muestral entre consignas, incluida la desviación de diferencias pareadas en puntos porcentuales. Las mediciones no son una prueba de significancia. Las consignas comparten estructura y la selección sobre desarrollo es adaptativa. Las pruebas finales no realimentan la selección.
