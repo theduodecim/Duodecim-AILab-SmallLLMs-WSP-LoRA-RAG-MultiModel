@@ -349,6 +349,8 @@ git pull origin main
 
 ## 12. Roadmap
 
+**Next research session:** [Duodecim roadmap](ROADMAP.md) · [Session 3 experimental protocol](wsp_lab/SESSION3_PROTOCOL.md) · [Codex prompt](prompts/SESSION3.md). General model improvement remains the priority; agent assistance is evaluated separately. These are plans, not completed experiments.
+
 - [X] NVIDIA GPU verification
 - [X] llama.cpp CUDA installation
 - [X] Original GGUF download
