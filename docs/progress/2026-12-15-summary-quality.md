@@ -56,3 +56,39 @@ D13 del benchmark congelado (wsp_lab/s3/dev.json): «Inés vigila el acceso rojo
 Auditar el sistema de evaluación y preparar la suite de fidelidad de resúmenes antes de lanzar LoRA V2. Mantener el laboratorio y los pesos actuales; no reinstalar ni repetir el entrenamiento exitoso de V1.
 
 Referencias: [progreso sesión 4](../../lora_lab/PROGRESS_2026-12-15.md), [comparación](../../lora_lab/comparison.json), [runtime congelado](../../wsp_lab/s3/runtime.py), [roadmap](../../ROADMAP.md).
+
+## Caso de uso habitual: material de estudio en PDF
+
+El propietario indica que la mayoría de sus solicitudes reales siguen esta estructura. El siguiente prompt es una plantilla de trabajo proporcionada explícitamente, no una nueva prueba ejecutada ni un pedido de producir el PDF ahora.
+
+> Prepara un resumen en PDF para la clase de Eduardo del día 10 de diciembre.
+>
+> Organiza el contenido como material de estudio claro, breve y profesional. Presenta los conceptos principales con una estructura ordenada, explicaciones concisas y ejemplos útiles cuando corresponda.
+>
+> Diseño: utiliza tarjetas o bloques visuales y una paleta de tonos claros, con buena jerarquía tipográfica, márgenes equilibrados y suficiente espacio en blanco.
+>
+> Imágenes adjuntas: incorpóralas únicamente cuando aporten al contenido; ajusta su tamaño y recórtalas con cuidado para que se vean completas, legibles y bien posicionadas, sin deformarlas ni tapar texto.
+>
+> Revisa la ortografía y la coherencia. Entrega el resultado final como un PDF listo para compartir.
+
+La información de la clase se añade antes o después de estas instrucciones. No se suministraron aquí notas ni imágenes concretas de esa clase. Usar versiones sintéticas o anonimizadas para las pruebas publicadas, sin material privado de alumnos.
+
+### Qué debe aprender el modelo
+
+- Separar instrucciones de presentación de los datos fuente; conservar el nombre y la fecha indicados sin confundirlos con los hechos de la clase.
+- Identificar conceptos, explicaciones, ejemplos y decisiones relevantes; distinguir información original de ejemplos didácticos nuevos, que deben ser correctos y señalados cuando corresponda.
+- Redactar material de estudio breve pero suficiente, organizado en secciones coherentes, sin inventar contenido de la clase ni afirmar que se creó un archivo cuando no se ejecutó ninguna herramienta.
+- Mantener fidelidad con notas ubicadas al comienzo o al final del prompt, con ruido, listas, párrafos y diferentes longitudes. Comprobar especialmente omisiones y finalización prematura.
+- Interpretar el diseño y las imágenes como requisitos de salida, no como conceptos de estudio que deban incluirse en el resumen.
+
+### Cómo probarlo
+
+Crear casos emparejados con la misma información antes y después del prompt, sin cambiar el contenido. Comparar el prompt real completo contra una instrucción de resumen más corta como diagnóstico, no como sustitución del uso real. Congelar hechos requeridos y rúbricas antes de generar respuestas. Medir fidelidad, cobertura, estructura pedagógica, ejemplos, concisión, ortografía, contradicciones, invenciones, finalización y velocidad. Incluir distintos temas técnicos y no técnicos, y reservar fuentes/familias no vistas para validación independiente.
+
+Separar tres capas:
+
+1. **Modelo intrínseco:** producir contenido textual profesional y completo a partir de notas. Sin herramientas, RAG ni corrección por otro modelo; no exigir que escriba un PDF binario.
+2. **Agente:** interpretar la intención de crear un PDF y transferir título, contenido y estilo al Document Engine, con autorización y manejo de errores. Evaluar tanto el resumen como la transferencia, sin confundir el éxito de la herramienta con una mejora de los pesos.
+3. **Renderizador:** aplicar tarjetas, tonos claros, tipografía, márgenes, paginación y espacio en blanco; comprobar visualmente legibilidad y ausencia de recortes o solapamientos. Las imágenes son opcionales y requieren un mecanismo de adjuntos y procesamiento visual; no asumir que el modelo textual o el motor actual ya pueden analizarlas e incorporarlas. Cuando se implementen, validar relevancia, proporciones y recorte no destructivo de contenido importante.
+
+La entrega de un PDF listo para compartir es el objetivo práctico final. Primero resolver la calidad semántica del contenido y después verificar el flujo completo por separado. Mantener tamaño y velocidad objetivo y no reducir el proyecto a memorizar esta plantilla específica.
