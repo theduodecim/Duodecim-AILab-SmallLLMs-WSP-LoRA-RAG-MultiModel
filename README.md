@@ -349,6 +349,8 @@ git pull origin main
 
 ## 12. Roadmap
 
+**Session 4 (planned):** [LoRA vs WSP experimental protocol](lora_lab/SESSION4_PROTOCOL.md) · [Codex prompt](prompts/SESSION4.md). Preserve WSP V10 as the reference and evaluate local LoRA on the same native instruction-tuned LFM2.5-350M checkpoint before promotion. No new training results are claimed.
+
 **Next research session:** [Duodecim roadmap](ROADMAP.md) · [Session 3 experimental protocol](wsp_lab/SESSION3_PROTOCOL.md) · [Codex prompt](prompts/SESSION3.md). General model improvement remains the priority; agent assistance is evaluated separately. These are plans, not completed experiments.
 
 - [X] NVIDIA GPU verification

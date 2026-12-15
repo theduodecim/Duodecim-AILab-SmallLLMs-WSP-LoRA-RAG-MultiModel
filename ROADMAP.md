@@ -1,10 +1,10 @@
 # Duodecim — roadmap de investigación
 
-Estado: planificación de sesión 3; no representa experimentos nuevos ejecutados.
+Estado: sesión 3 reportada localmente; planificación de sesión 4. Los nuevos resultados todavía no se verificaron en remoto.
 
 ## Misión
 
-Mejorar las capacidades intrínsecas de un modelo de lenguaje pequeño mediante WSP, sin aumentar parámetros, manteniendo la inferencia local y el objetivo de 200+ tokens/s. El agente amplía sus aplicaciones; no sustituye la investigación del modelo.
+Mejorar las capacidades intrínsecas de un modelo de lenguaje pequeño mediante WSP y una línea comparativa de especialización LoRA, sin aumentar parámetros, manteniendo la inferencia local y el objetivo de 200+ tokens/s. El agente amplía sus aplicaciones; no sustituye la investigación del modelo.
 
 Referencia congelada: Duodecim-LFM-350M-WSP-v10, 354.483.968 parámetros, GGUF Q4_K_M de 229.312.224 bytes (229,31 MB / 218,69 MiB; llama-bench informa 216,41 MiB de tensores). GPU GTX 1660 Ti 6 GB. El control original permanece intacto.
 
@@ -34,7 +34,16 @@ V0 CLI: 35/100; V10: 43/100. Los ocho aciertos nuevos en desarrollo son cinco ob
 
 Mantener separados: (A) cambios de pesos; (B) configuración de inferencia; (C) asistencia del agente; (D) calidad del renderizador. El éxito en C o D no cuenta como mejora en A.
 
-## Próxima sesión
+## Sesión 4 — línea LoRA comparativa
+
+La sesión 3 reportó nueve intervenciones (V13–V21) sin superar V10; V10 permanece congelado. Se autoriza explorar LoRA sobre el checkpoint nativo instruction-tuned del mismo LFM2.5-350M, manteniendo WSP como línea independiente. El protocolo histórico de sesión 3 sigue intacto: su prohibición de entrenamiento aplica únicamente a esa sesión. El objetivo es mejorar capacidades generales y conservación de información, no optimizar solo PDFs.
+
+- [Protocolo LoRA](lora_lab/SESSION4_PROTOCOL.md)
+- [Prompt Codex sesión 4](prompts/SESSION4.md)
+
+RAG, Internet y PDF siguen pendientes. No reemplazar V10 sin evidencia comparativa y validación nueva.
+
+## Sesión 3 — referencia histórica
 
 - [Protocolo experimental](wsp_lab/SESSION3_PROTOCOL.md)
 - [Prompt completo para Codex](prompts/SESSION3.md)
