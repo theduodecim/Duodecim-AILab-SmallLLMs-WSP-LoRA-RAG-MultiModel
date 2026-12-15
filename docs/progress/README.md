@@ -8,6 +8,7 @@ Bitácora cronológica de ingeniería e investigación. Cada entrada registra ev
 | 2026-12-14 | [Session 3 - WSP](2026-12-14-session3.md) |
 | 2026-12-14 | [Session 4 - Initial LoRA attempt](2026-12-14-session4.md) |
 | 2026-12-15 | [Session 4 - Completed LoRA training](../../lora_lab/PROGRESS_2026-12-15.md) |
+| 2026-12-15 | [Preparación sesión 5: resúmenes fieles y reproducibilidad](2026-12-15-summary-quality.md) |
 
 ## Convenciones
 

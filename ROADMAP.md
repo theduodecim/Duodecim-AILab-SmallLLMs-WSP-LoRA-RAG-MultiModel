@@ -1,6 +1,6 @@
 # Duodecim — roadmap de investigación
 
-Estado: sesión 3 reportada localmente; planificación de sesión 4. Los nuevos resultados todavía no se verificaron en remoto.
+Estado: sesiones 3 y 4 documentadas; LoRA V1 entrenado, exportado y evaluado localmente, no promovido. Preparación de sesión 5.
 
 ## Misión
 
@@ -42,6 +42,10 @@ La sesión 3 reportó nueve intervenciones (V13–V21) sin superar V10; V10 perm
 - [Prompt Codex sesión 4](prompts/SESSION4.md)
 
 RAG, Internet y PDF siguen pendientes. No reemplazar V10 sin evidencia comparativa y validación nueva.
+
+## Sesión 5 — preparación: resúmenes fieles
+
+Priorizar resúmenes útiles para documentos profesionales, conservación de hechos y ausencia de invenciones. Auditar la reproducibilidad API/chat y evaluar candidatos con pruebas nuevas antes de reentrenar. WSP V10 sigue como referencia; LoRA V1 es experimental. [Evidencia manual y propuesta de investigación](docs/progress/2026-12-15-summary-quality.md).
 
 ## Sesión 3 — referencia histórica
 
