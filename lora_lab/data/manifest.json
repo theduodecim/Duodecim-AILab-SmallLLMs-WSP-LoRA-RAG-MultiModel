@@ -1,0 +1,72 @@
+{
+  "seed": 412143,
+  "version": "4.1",
+  "splits": {
+    "train": {
+      "n": 384,
+      "sha256": "fc25f66bc5f788567ae6b55b5510f3e96670f9a1a6669cd1fab8bff783ab6c21",
+      "areas": {
+        "aritmética": 48,
+        "lógica": 48,
+        "restricciones": 48,
+        "español": 48,
+        "completitud": 32,
+        "síntesis": 32,
+        "herramientas": 32,
+        "variables": 48,
+        "retención": 32,
+        "relaciones": 16
+      },
+      "families": {
+        "asientos": 16,
+        "credencial": 16,
+        "umbral": 16,
+        "exclusion": 16,
+        "primeras": 16,
+        "estilo": 16,
+        "catalogo": 16,
+        "rotacion": 16,
+        "embalaje": 16,
+        "columnas": 16,
+        "ausencia": 16,
+        "concordancia": 16,
+        "pronombres": 16,
+        "deshacer": 16,
+        "intercambio": 16,
+        "rectificacion": 16,
+        "taller": 16,
+        "implicacion": 16,
+        "perimetro": 16,
+        "reparto": 16,
+        "cesion": 16,
+        "etiqueta": 16,
+        "decision": 16,
+        "minuta": 16
+      }
+    },
+    "valid": {
+      "n": 48,
+      "sha256": "e6548930683d0657b3dda34c8bfb79a41eb05316dad9a9c992c08b02fd153b4b",
+      "areas": {
+        "retención": 6,
+        "lógica": 6,
+        "relaciones": 6,
+        "aritmética": 6,
+        "variables": 6,
+        "completitud": 6,
+        "español": 6,
+        "herramientas": 6
+      },
+      "families": {
+        "llaves": 6,
+        "paridad": 6,
+        "prestamo": 6,
+        "reloj": 6,
+        "espejo": 6,
+        "acrostico": 6,
+        "negacion": 6,
+        "ambiguedad": 6
+      }
+    }
+  }
+}

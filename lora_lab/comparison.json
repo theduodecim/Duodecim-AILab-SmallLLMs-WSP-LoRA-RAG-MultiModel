@@ -1,0 +1,326 @@
+{
+  "reference": "v10",
+  "models": {
+    "control": {
+      "id": "control",
+      "history": 34,
+      "categories": {
+        "math": 1,
+        "logic": 21,
+        "instruction": 5,
+        "text": 7
+      },
+      "strict": 6,
+      "coverage": 0.314815,
+      "facts": 0.342593,
+      "conflicts": 13,
+      "format": 15,
+      "semantic": 10,
+      "groups": {
+        "retención": 1.0,
+        "variables": 0.333333,
+        "relaciones": 0.0,
+        "restricciones": 0.0,
+        "síntesis": 0.555556,
+        "completitud": 0.0
+      },
+      "long": {},
+      "prefill": 3493.841485,
+      "tg": 424.86181,
+      "sd": 6.821616,
+      "ms": 160.125,
+      "vram": {
+        "idle": 2197,
+        "loaded": 2583,
+        "end": 2881
+      },
+      "bytes": 229312224,
+      "sha256": "7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4",
+      "params": 354483968,
+      "probes": 0,
+      "internal": 0,
+      "vs_v10": {
+        "pp": -14.8148,
+        "sd_pp": 33.28,
+        "won": [],
+        "lost": [
+          "D16",
+          "D17",
+          "D25",
+          "D26",
+          "D27"
+        ],
+        "improved": [],
+        "worsened": [
+          "D09",
+          "D14",
+          "D16",
+          "D17",
+          "D25",
+          "D28",
+          "D29"
+        ]
+      }
+    },
+    "v10": {
+      "id": "v10",
+      "history": 42,
+      "categories": {
+        "math": 1,
+        "logic": 21,
+        "instruction": 10,
+        "text": 10
+      },
+      "strict": 11,
+      "coverage": 0.462963,
+      "facts": 0.490741,
+      "conflicts": 9,
+      "format": 21,
+      "semantic": 15,
+      "groups": {
+        "retención": 1.0,
+        "variables": 0.5,
+        "relaciones": 0.5,
+        "restricciones": 0.0,
+        "síntesis": 0.777778,
+        "completitud": 0.0
+      },
+      "long": {},
+      "prefill": 3371.822197,
+      "tg": 403.608719,
+      "sd": 11.94692,
+      "ms": 188.5265,
+      "vram": {
+        "idle": 2226,
+        "loaded": 2629,
+        "end": 2680
+      },
+      "bytes": 229312224,
+      "sha256": "0a89de7aff49d34f43405602d438a38a47e54d7b4b12bbedb3d389855b6a7f54",
+      "params": 354483968,
+      "probes": 0,
+      "internal": 0
+    },
+    "native": {
+      "id": "native",
+      "history": 36,
+      "categories": {
+        "math": 1,
+        "logic": 21,
+        "instruction": 5,
+        "text": 9
+      },
+      "strict": 6,
+      "coverage": 0.342593,
+      "facts": 0.37037,
+      "conflicts": 12,
+      "format": 15,
+      "semantic": 11,
+      "groups": {
+        "retención": 1.0,
+        "variables": 0.5,
+        "relaciones": 0.0,
+        "restricciones": 0.0,
+        "síntesis": 0.555556,
+        "completitud": 0.0
+      },
+      "long": {},
+      "prefill": 3555.057546,
+      "tg": 415.167728,
+      "sd": 22.68477,
+      "ms": 164.1175,
+      "vram": {
+        "idle": 996,
+        "loaded": 1371,
+        "end": 1355
+      },
+      "bytes": 229314688,
+      "sha256": "d01b2a285d3e00e896996a241cc6fa6804eed6a287cea4b05a0733bd56a9c737",
+      "params": 354483968,
+      "probes": 0,
+      "internal": 0,
+      "vs_v10": {
+        "pp": -12.037,
+        "sd_pp": 29.976,
+        "won": [],
+        "lost": [
+          "D16",
+          "D17",
+          "D25",
+          "D26",
+          "D27"
+        ],
+        "improved": [],
+        "worsened": [
+          "D14",
+          "D16",
+          "D17",
+          "D25",
+          "D28",
+          "D29"
+        ]
+      }
+    },
+    "v1": {
+      "id": "v1",
+      "history": 33,
+      "categories": {
+        "math": 0,
+        "logic": 14,
+        "instruction": 10,
+        "text": 9
+      },
+      "strict": 16,
+      "coverage": 0.508903,
+      "facts": 0.52386,
+      "conflicts": 12,
+      "format": 29,
+      "semantic": 16,
+      "groups": {
+        "retención": 1.0,
+        "variables": 0.0,
+        "relaciones": 0.666667,
+        "restricciones": 0.0,
+        "síntesis": 0.611111,
+        "completitud": 0.775641
+      },
+      "long": {
+        "D33": 375.92515990293316
+      },
+      "prefill": 3496.471602,
+      "tg": 429.942145,
+      "sd": 2.497132,
+      "ms": 126.072,
+      "vram": {
+        "idle": 922,
+        "loaded": 1308,
+        "end": 1309
+      },
+      "bytes": 229314592,
+      "sha256": "fc29692ad6283467ae4172459204fefc1d84492421c8f65aa45cf3f667c82233",
+      "params": 354483968,
+      "probes": 3,
+      "internal": 11,
+      "vs_v10": {
+        "pp": 4.594,
+        "sd_pp": 58.468,
+        "won": [
+          "D13",
+          "D14",
+          "D15",
+          "D30",
+          "D31",
+          "D32",
+          "D33"
+        ],
+        "lost": [
+          "D17",
+          "D25"
+        ],
+        "improved": [
+          "D13",
+          "D15",
+          "D29",
+          "D30",
+          "D31",
+          "D32",
+          "D33",
+          "D35",
+          "D36"
+        ],
+        "worsened": [
+          "D07",
+          "D08",
+          "D09",
+          "D17",
+          "D25",
+          "D28"
+        ]
+      }
+    }
+  },
+  "selection": {
+    "id": "v1",
+    "sha256": "fc29692ad6283467ae4172459204fefc1d84492421c8f65aa45cf3f667c82233",
+    "checks": {
+      "coverage": false,
+      "above_conversion": true,
+      "conflicts": false,
+      "groups": false,
+      "historical": false,
+      "size": true,
+      "parameters": true,
+      "speed": true,
+      "long_answers": true
+    },
+    "eligible": false,
+    "promoted": false,
+    "development": "22a6f7447a0777afb105214719c98a98be74cdbcd48104a7056dc6d2da8bb661"
+  },
+  "first_attempt": {
+    "date_local": "2026-12-14",
+    "initial_status": "blocked_before_training",
+    "git": {
+      "base": "0bcbbce4fc0f3ce167bd2cdeced9a8bb2eb495cc",
+      "origin_main": "c58d0c0e34560fb1b556df372523f45eeb0db6bf",
+      "merge": "4d647a7",
+      "branch": "research/session4-lora"
+    },
+    "gpu": {
+      "name": "NVIDIA GeForce GTX 1660 Ti",
+      "vram_mib": 6144,
+      "initial_free_mib": 4557,
+      "compute_capability": "7.5",
+      "driver": "621.24"
+    },
+    "ram": {
+      "bytes": 17033981952,
+      "initial_available": 3386384384
+    },
+    "workspace_free_bytes": 140015865856,
+    "venv": "Python 3.12.10 (Windows x64)",
+    "llama_cpp": "b12977 CUDA",
+    "source": {
+      "id": "LiquidAI/LFM2.5-350M",
+      "license": "LFM1.0",
+      "revision": "9921cd4d82c0e3986887aa4b376f9446729ef8a3",
+      "weight_expected_sha256": "1c9c77a4471a7f590f85240f74ed1fc26df7fbde88c3006724e2f93ca993ea4e",
+      "downloaded": false
+    },
+    "failures": [
+      {
+        "tool": "pip",
+        "host": "download.pytorch.org",
+        "error": "[Errno 11001] getaddrinfo failed",
+        "log": "pip.log"
+      },
+      {
+        "tool": "pip",
+        "host": "pypi.org",
+        "error": "[Errno 11001] getaddrinfo failed",
+        "log": "hub.log"
+      },
+      {
+        "tool": "native.py",
+        "host": "huggingface.co",
+        "error": "GET LICENSE, [Errno 11001] getaddrinfo failed",
+        "log": "native-download.log"
+      },
+      {
+        "tool": "train_local.py smoke",
+        "error": "FileNotFoundError: missing pinned native Safetensors. torch import separately failed with ModuleNotFoundError.",
+        "log": "smoke.log"
+      }
+    ],
+    "cuda_training_validated": false,
+    "optimizer_steps": 0,
+    "smoke_completed": false,
+    "full_pilots": 0,
+    "adapter": null,
+    "training_loss": null,
+    "peak_training_memory": null,
+    "converted_control": null,
+    "exported_candidate": null,
+    "validation_after_freeze": null
+  }
+}

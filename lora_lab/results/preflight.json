@@ -1,0 +1,66 @@
+{
+  "date_local": "2026-12-14",
+  "initial_status": "blocked_before_training",
+  "git": {
+    "base": "0bcbbce4fc0f3ce167bd2cdeced9a8bb2eb495cc",
+    "origin_main": "c58d0c0e34560fb1b556df372523f45eeb0db6bf",
+    "merge": "4d647a7",
+    "branch": "research/session4-lora"
+  },
+  "gpu": {
+    "name": "NVIDIA GeForce GTX 1660 Ti",
+    "vram_mib": 6144,
+    "initial_free_mib": 4557,
+    "compute_capability": "7.5",
+    "driver": "621.24"
+  },
+  "ram": {
+    "bytes": 17033981952,
+    "initial_available": 3386384384
+  },
+  "workspace_free_bytes": 140015865856,
+  "venv": "Python 3.12.10 (Windows x64)",
+  "llama_cpp": "b12977 CUDA",
+  "source": {
+    "id": "LiquidAI/LFM2.5-350M",
+    "license": "LFM1.0",
+    "revision": "9921cd4d82c0e3986887aa4b376f9446729ef8a3",
+    "weight_expected_sha256": "1c9c77a4471a7f590f85240f74ed1fc26df7fbde88c3006724e2f93ca993ea4e",
+    "downloaded": false
+  },
+  "failures": [
+    {
+      "tool": "pip",
+      "host": "download.pytorch.org",
+      "error": "[Errno 11001] getaddrinfo failed",
+      "log": "pip.log"
+    },
+    {
+      "tool": "pip",
+      "host": "pypi.org",
+      "error": "[Errno 11001] getaddrinfo failed",
+      "log": "hub.log"
+    },
+    {
+      "tool": "native.py",
+      "host": "huggingface.co",
+      "error": "GET LICENSE, [Errno 11001] getaddrinfo failed",
+      "log": "native-download.log"
+    },
+    {
+      "tool": "train_local.py smoke",
+      "error": "FileNotFoundError: missing pinned native Safetensors. torch import separately failed with ModuleNotFoundError.",
+      "log": "smoke.log"
+    }
+  ],
+  "cuda_training_validated": false,
+  "optimizer_steps": 0,
+  "smoke_completed": false,
+  "full_pilots": 0,
+  "adapter": null,
+  "training_loss": null,
+  "peak_training_memory": null,
+  "converted_control": null,
+  "exported_candidate": null,
+  "validation_after_freeze": null
+}

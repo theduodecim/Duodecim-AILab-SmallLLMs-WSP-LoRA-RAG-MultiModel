@@ -1,0 +1,2583 @@
+{
+  "config": {
+    "model": "Duodecim-LFM-350M-WSP-v10.gguf",
+    "sha256": "0a89de7aff49d34f43405602d438a38a47e54d7b4b12bbedb3d389855b6a7f54",
+    "bytes": 229312224,
+    "server": "7398415776427543d9c123a8473f20890f310d72cf6cc7500cf54266c6558ff6",
+    "bench": "2dfc293a6dde08aac61bda70f0d1992beade947da2c3e3aba43919b4f9da5658",
+    "suite": "6fd3121c9cd88f56c291a2488e03a86c0684b60418dfd0df0ed1c96508e56762",
+    "historical": "a2fe42c778252f66ad34bc4e95fd94a442a4031660cf6d498b1fdce6adb362a2",
+    "rubric": "e6d2f05522b0a1295578c1145f9f83ad66d011838f46c62535f9c3be32bf7089"
+  },
+  "historical": {
+    "run": "s4-v10-dev-20261214-232855-844617",
+    "summary": {
+      "n": 100,
+      "planned": 100,
+      "errors": 0,
+      "correct": 42,
+      "relaxed": 42,
+      "accuracy_pct": 42.0,
+      "median_generation_tps": 182.77382351481194,
+      "weighted_generation_tps": 299.4476725328292,
+      "median_wall_ms": 96.18,
+      "categories": {
+        "math": {
+          "n": 30,
+          "correct": 1,
+          "relaxed": 1
+        },
+        "logic": {
+          "n": 30,
+          "correct": 21,
+          "relaxed": 21
+        },
+        "instruction": {
+          "n": 20,
+          "correct": 10,
+          "relaxed": 10
+        },
+        "text": {
+          "n": 20,
+          "correct": 10,
+          "relaxed": 10
+        }
+      }
+    },
+    "rows": [
+      {
+        "id": "dev-math-01",
+        "answer": "20",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 130.00520020800832,
+        "generated_tokens": 2,
+        "wall_ms": 93.72
+      },
+      {
+        "id": "dev-math-02",
+        "answer": "81",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 198.57029388403495,
+        "generated_tokens": 2,
+        "wall_ms": 85.94
+      },
+      {
+        "id": "dev-math-03",
+        "answer": "5",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 65.21030322791,
+        "generated_tokens": 2,
+        "wall_ms": 102.96
+      },
+      {
+        "id": "dev-math-04",
+        "answer": "130",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 141.80374361883153,
+        "generated_tokens": 2,
+        "wall_ms": 120.33
+      },
+      {
+        "id": "dev-math-05",
+        "answer": "204",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 211.28248468201988,
+        "generated_tokens": 2,
+        "wall_ms": 92.53
+      },
+      {
+        "id": "dev-math-06",
+        "answer": "24",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 141.08352144469526,
+        "generated_tokens": 2,
+        "wall_ms": 96.93
+      },
+      {
+        "id": "dev-math-07",
+        "answer": "120",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 147.03720041170416,
+        "generated_tokens": 2,
+        "wall_ms": 95.39
+      },
+      {
+        "id": "dev-math-08",
+        "answer": "81",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 164.4736842105263,
+        "generated_tokens": 2,
+        "wall_ms": 81.97
+      },
+      {
+        "id": "dev-math-09",
+        "answer": "15",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 167.22408026755852,
+        "generated_tokens": 2,
+        "wall_ms": 91.99
+      },
+      {
+        "id": "dev-math-10",
+        "answer": "190",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 161.0305958132045,
+        "generated_tokens": 2,
+        "wall_ms": 86.24
+      },
+      {
+        "id": "dev-math-11",
+        "answer": "204",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 202.55215718047396,
+        "generated_tokens": 2,
+        "wall_ms": 83.0
+      },
+      {
+        "id": "dev-math-12",
+        "answer": "15",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 165.4533421575116,
+        "generated_tokens": 2,
+        "wall_ms": 93.14
+      },
+      {
+        "id": "dev-math-13",
+        "answer": "220 - 0.3(220) + 45 = 145",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 296.46612380425336,
+        "generated_tokens": 16,
+        "wall_ms": 134.88
+      },
+      {
+        "id": "dev-math-14",
+        "answer": "105",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 184.12815319462345,
+        "generated_tokens": 2,
+        "wall_ms": 82.12
+      },
+      {
+        "id": "dev-math-15",
+        "answer": "21 - 5 = 16",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 270.83494544610386,
+        "generated_tokens": 8,
+        "wall_ms": 104.81
+      },
+      {
+        "id": "dev-math-16",
+        "answer": "144",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 155.2553951249806,
+        "generated_tokens": 2,
+        "wall_ms": 96.17
+      },
+      {
+        "id": "dev-math-17",
+        "answer": "92",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 195.65642731363727,
+        "generated_tokens": 2,
+        "wall_ms": 80.14
+      },
+      {
+        "id": "dev-math-18",
+        "answer": "24",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 157.08451146716934,
+        "generated_tokens": 2,
+        "wall_ms": 94.62
+      },
+      {
+        "id": "dev-math-19",
+        "answer": "45",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 175.71604287471447,
+        "generated_tokens": 2,
+        "wall_ms": 86.91
+      },
+      {
+        "id": "dev-math-20",
+        "answer": "105",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 174.55053237912375,
+        "generated_tokens": 2,
+        "wall_ms": 82.47
+      },
+      {
+        "id": "dev-math-21",
+        "answer": "4",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 184.7063169560399,
+        "generated_tokens": 2,
+        "wall_ms": 84.04
+      },
+      {
+        "id": "dev-math-22",
+        "answer": "252",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 151.08022359873092,
+        "generated_tokens": 2,
+        "wall_ms": 87.92
+      },
+      {
+        "id": "dev-math-23",
+        "answer": "72",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 181.52114721365038,
+        "generated_tokens": 2,
+        "wall_ms": 111.56
+      },
+      {
+        "id": "dev-math-24",
+        "answer": "3",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 91.51642719868217,
+        "generated_tokens": 2,
+        "wall_ms": 107.69
+      },
+      {
+        "id": "dev-math-25",
+        "answer": "210",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 103.97171969224371,
+        "generated_tokens": 2,
+        "wall_ms": 109.77
+      },
+      {
+        "id": "dev-math-26",
+        "answer": "81",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 100.35122930255896,
+        "generated_tokens": 2,
+        "wall_ms": 120.52
+      },
+      {
+        "id": "dev-math-27",
+        "answer": "14",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 64.18485237483954,
+        "generated_tokens": 2,
+        "wall_ms": 147.96
+      },
+      {
+        "id": "dev-math-28",
+        "answer": "110",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 103.57327809425169,
+        "generated_tokens": 2,
+        "wall_ms": 111.66
+      },
+      {
+        "id": "dev-math-29",
+        "answer": "224",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 124.36264146250466,
+        "generated_tokens": 2,
+        "wall_ms": 92.75
+      },
+      {
+        "id": "dev-math-30",
+        "answer": "17",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 94.26847662141779,
+        "generated_tokens": 2,
+        "wall_ms": 134.31
+      },
+      {
+        "id": "dev-logic-01",
+        "answer": "Gina",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 146.1560947091494,
+        "generated_tokens": 3,
+        "wall_ms": 139.51
+      },
+      {
+        "id": "dev-logic-02",
+        "answer": "sí",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 104.31879824744419,
+        "generated_tokens": 3,
+        "wall_ms": 133.64
+      },
+      {
+        "id": "dev-logic-03",
+        "answer": "Inés",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 156.10365282547613,
+        "generated_tokens": 3,
+        "wall_ms": 211.57
+      },
+      {
+        "id": "dev-logic-04",
+        "answer": "no",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 113.84335154826957,
+        "generated_tokens": 2,
+        "wall_ms": 127.44
+      },
+      {
+        "id": "dev-logic-05",
+        "answer": "Lara",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 102.07206287639073,
+        "generated_tokens": 3,
+        "wall_ms": 157.22
+      },
+      {
+        "id": "dev-logic-06",
+        "answer": "13",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 142.9592566118656,
+        "generated_tokens": 2,
+        "wall_ms": 110.21
+      },
+      {
+        "id": "dev-logic-07",
+        "answer": "Nora",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 79.78299026647518,
+        "generated_tokens": 3,
+        "wall_ms": 137.84
+      },
+      {
+        "id": "dev-logic-08",
+        "answer": "sí",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 57.85865131483785,
+        "generated_tokens": 3,
+        "wall_ms": 172.85
+      },
+      {
+        "id": "dev-logic-09",
+        "answer": "Paula",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 73.7517516041006,
+        "generated_tokens": 3,
+        "wall_ms": 199.5
+      },
+      {
+        "id": "dev-logic-10",
+        "answer": "no",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 86.82816705739343,
+        "generated_tokens": 2,
+        "wall_ms": 154.3
+      },
+      {
+        "id": "dev-logic-11",
+        "answer": "Sofía",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 95.89566551591868,
+        "generated_tokens": 4,
+        "wall_ms": 134.72
+      },
+      {
+        "id": "dev-logic-12",
+        "answer": "13",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 172.95053614666205,
+        "generated_tokens": 2,
+        "wall_ms": 86.61
+      },
+      {
+        "id": "dev-logic-13",
+        "answer": "Vera",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 225.4537256228159,
+        "generated_tokens": 3,
+        "wall_ms": 90.27
+      },
+      {
+        "id": "dev-logic-14",
+        "answer": "sí",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 223.01516503122212,
+        "generated_tokens": 3,
+        "wall_ms": 92.17
+      },
+      {
+        "id": "dev-logic-15",
+        "answer": "Ana",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 192.7153594141453,
+        "generated_tokens": 3,
+        "wall_ms": 114.64
+      },
+      {
+        "id": "dev-logic-16",
+        "answer": "no",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 165.92002654720423,
+        "generated_tokens": 2,
+        "wall_ms": 104.32
+      },
+      {
+        "id": "dev-logic-17",
+        "answer": "Carla",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 199.58088015168144,
+        "generated_tokens": 3,
+        "wall_ms": 88.07
+      },
+      {
+        "id": "dev-logic-18",
+        "answer": "13",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 198.7281399046105,
+        "generated_tokens": 2,
+        "wall_ms": 88.0
+      },
+      {
+        "id": "dev-logic-19",
+        "answer": "Elena",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 184.75750577367208,
+        "generated_tokens": 3,
+        "wall_ms": 102.27
+      },
+      {
+        "id": "dev-logic-20",
+        "answer": "sí",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 192.06760779794487,
+        "generated_tokens": 3,
+        "wall_ms": 90.5
+      },
+      {
+        "id": "dev-logic-21",
+        "answer": "Gina",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 203.99836801305588,
+        "generated_tokens": 3,
+        "wall_ms": 93.82
+      },
+      {
+        "id": "dev-logic-22",
+        "answer": "no",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 184.7063169560399,
+        "generated_tokens": 2,
+        "wall_ms": 103.65
+      },
+      {
+        "id": "dev-logic-23",
+        "answer": "Inés",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 197.82393669634027,
+        "generated_tokens": 3,
+        "wall_ms": 92.36
+      },
+      {
+        "id": "dev-logic-24",
+        "answer": "13",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 165.94756057085962,
+        "generated_tokens": 2,
+        "wall_ms": 89.08
+      },
+      {
+        "id": "dev-logic-25",
+        "answer": "Lara",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 203.190084323885,
+        "generated_tokens": 3,
+        "wall_ms": 91.04
+      },
+      {
+        "id": "dev-logic-26",
+        "answer": "sí",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 228.6236854138089,
+        "generated_tokens": 3,
+        "wall_ms": 103.15
+      },
+      {
+        "id": "dev-logic-27",
+        "answer": "Nora",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 155.1590380139643,
+        "generated_tokens": 3,
+        "wall_ms": 94.59
+      },
+      {
+        "id": "dev-logic-28",
+        "answer": "no",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 184.0264998159735,
+        "generated_tokens": 2,
+        "wall_ms": 98.59
+      },
+      {
+        "id": "dev-logic-29",
+        "answer": "Inés",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 197.12201852946973,
+        "generated_tokens": 3,
+        "wall_ms": 95.14
+      },
+      {
+        "id": "dev-logic-30",
+        "answer": "13",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 170.88174982911823,
+        "generated_tokens": 2,
+        "wall_ms": 90.04
+      },
+      {
+        "id": "dev-instruction-01",
+        "answer": "{\n  \"nombre\": \"Ana\",\n  \"edad\": 20,\n  \"ciudad\": \"Rosario\"\n}",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 275.8592504801994,
+        "generated_tokens": 28,
+        "wall_ms": 178.83
+      },
+      {
+        "id": "dev-instruction-02",
+        "answer": "LAB-001",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 278.90112954957465,
+        "generated_tokens": 5,
+        "wall_ms": 85.06
+      },
+      {
+        "id": "dev-instruction-03",
+        "answer": "```json\n{\n  \"enteros\": [26, 24, 22]\n}\n```",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 336.8080699213553,
+        "generated_tokens": 21,
+        "wall_ms": 143.43
+      },
+      {
+        "id": "dev-instruction-04",
+        "answer": "Diego",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 163.3052992569609,
+        "generated_tokens": 3,
+        "wall_ms": 93.06
+      },
+      {
+        "id": "dev-instruction-05",
+        "answer": "{\n  \"nombre\": \"Elena\",\n  \"edad\": 24,\n  \"ciudad\": \"Mendoza\"\n}",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 341.51709482791335,
+        "generated_tokens": 28,
+        "wall_ms": 164.67
+      },
+      {
+        "id": "dev-instruction-06",
+        "answer": "LAB-005",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 278.82336539802037,
+        "generated_tokens": 5,
+        "wall_ms": 94.72
+      },
+      {
+        "id": "dev-instruction-07",
+        "answer": "```json\n{\n  \"enteros\": [\n    30,\n    28,\n    26\n  ]\n}\n```",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 344.9877263981955,
+        "generated_tokens": 27,
+        "wall_ms": 149.64
+      },
+      {
+        "id": "dev-instruction-08",
+        "answer": "Hugo",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 215.3084293250081,
+        "generated_tokens": 3,
+        "wall_ms": 84.63
+      },
+      {
+        "id": "dev-instruction-09",
+        "answer": "{\n  \"nombre\": \"Inés\",\n  \"edad\": 28,\n  \"ciudad\": \"Madrid\"\n}",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 374.3033798208889,
+        "generated_tokens": 28,
+        "wall_ms": 145.59
+      },
+      {
+        "id": "dev-instruction-10",
+        "answer": "LAB-009",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 267.8990020762173,
+        "generated_tokens": 5,
+        "wall_ms": 89.67
+      },
+      {
+        "id": "dev-instruction-11",
+        "answer": "```json\n{\n  \"enteros\": [34, 32, 30]\n}\n```",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 366.2265843877607,
+        "generated_tokens": 21,
+        "wall_ms": 153.99
+      },
+      {
+        "id": "dev-instruction-12",
+        "answer": "Mateo",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 250.39646106335033,
+        "generated_tokens": 4,
+        "wall_ms": 88.93
+      },
+      {
+        "id": "dev-instruction-13",
+        "answer": "{\n  \"nombre\": \"Nora\",\n  \"edad\": 32,\n  \"ciudad\": \"Lima\"\n}",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 343.0706090138626,
+        "generated_tokens": 28,
+        "wall_ms": 150.81
+      },
+      {
+        "id": "dev-instruction-14",
+        "answer": "LAB-013",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 308.52294639413805,
+        "generated_tokens": 5,
+        "wall_ms": 84.16
+      },
+      {
+        "id": "dev-instruction-15",
+        "answer": "```json\n{\n  \"enteros\": [38, 36, 34]\n}\n```",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 373.69207772795215,
+        "generated_tokens": 21,
+        "wall_ms": 124.78
+      },
+      {
+        "id": "dev-instruction-16",
+        "answer": "Rita",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 218.9860943830067,
+        "generated_tokens": 3,
+        "wall_ms": 84.74
+      },
+      {
+        "id": "dev-instruction-17",
+        "answer": "{\n  \"nombre\": \"Sofía\",\n  \"edad\": 36,\n  \"ciudad\": \"Córdoba\"\n}",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 360.71895018346913,
+        "generated_tokens": 30,
+        "wall_ms": 155.72
+      },
+      {
+        "id": "dev-instruction-18",
+        "answer": "LAB-017",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 286.94404591104734,
+        "generated_tokens": 5,
+        "wall_ms": 85.93
+      },
+      {
+        "id": "dev-instruction-19",
+        "answer": "```json\n{\n  \"enteros\": [42, 40, 38]\n}\n```",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 364.94352498950786,
+        "generated_tokens": 21,
+        "wall_ms": 144.43
+      },
+      {
+        "id": "dev-instruction-20",
+        "answer": "Yago",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 236.93875133278047,
+        "generated_tokens": 3,
+        "wall_ms": 83.86
+      },
+      {
+        "id": "dev-text-01",
+        "answer": "cama",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 153.44483658124904,
+        "generated_tokens": 3,
+        "wall_ms": 102.02
+      },
+      {
+        "id": "dev-text-02",
+        "answer": "tomate",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 244.51870568098457,
+        "generated_tokens": 4,
+        "wall_ms": 86.41
+      },
+      {
+        "id": "dev-text-03",
+        "answer": "té",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 146.00671630895022,
+        "generated_tokens": 3,
+        "wall_ms": 120.51
+      },
+      {
+        "id": "dev-text-04",
+        "answer": "rojo",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 222.84122562674096,
+        "generated_tokens": 3,
+        "wall_ms": 86.75
+      },
+      {
+        "id": "dev-text-05",
+        "answer": "tren",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 238.63500775563776,
+        "generated_tokens": 3,
+        "wall_ms": 85.2
+      },
+      {
+        "id": "dev-text-06",
+        "answer": "Verde",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 200.36064916850333,
+        "generated_tokens": 3,
+        "wall_ms": 83.76
+      },
+      {
+        "id": "dev-text-07",
+        "answer": "mayo",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 164.88046166529264,
+        "generated_tokens": 3,
+        "wall_ms": 82.24
+      },
+      {
+        "id": "dev-text-08",
+        "answer": "fría",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 151.6645180859938,
+        "generated_tokens": 3,
+        "wall_ms": 101.23
+      },
+      {
+        "id": "dev-text-09",
+        "answer": "manzana",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 228.31050228310502,
+        "generated_tokens": 4,
+        "wall_ms": 104.12
+      },
+      {
+        "id": "dev-text-10",
+        "answer": "Coco",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 203.52091177368476,
+        "generated_tokens": 3,
+        "wall_ms": 79.45
+      },
+      {
+        "id": "dev-text-11",
+        "answer": "casas",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 236.88262465948125,
+        "generated_tokens": 3,
+        "wall_ms": 86.62
+      },
+      {
+        "id": "dev-text-12",
+        "answer": "libro",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 111.48272017837235,
+        "generated_tokens": 3,
+        "wall_ms": 109.36
+      },
+      {
+        "id": "dev-text-13",
+        "answer": "bajo",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 164.62260268334845,
+        "generated_tokens": 3,
+        "wall_ms": 90.4
+      },
+      {
+        "id": "dev-text-14",
+        "answer": "negado",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 194.6093217865136,
+        "generated_tokens": 3,
+        "wall_ms": 96.82
+      },
+      {
+        "id": "dev-text-15",
+        "answer": "está",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 154.4878727019929,
+        "generated_tokens": 3,
+        "wall_ms": 96.19
+      },
+      {
+        "id": "dev-text-16",
+        "answer": "bebo",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 219.9978000219998,
+        "generated_tokens": 3,
+        "wall_ms": 105.49
+      },
+      {
+        "id": "dev-text-17",
+        "answer": "ó",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 168.54879487611663,
+        "generated_tokens": 2,
+        "wall_ms": 87.15
+      },
+      {
+        "id": "dev-text-18",
+        "answer": "🌳",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 157.48031496062993,
+        "generated_tokens": 4,
+        "wall_ms": 108.31
+      },
+      {
+        "id": "dev-text-19",
+        "answer": "calma",
+        "correct": false,
+        "relaxed": false,
+        "generation_tps": 154.7748026621266,
+        "generated_tokens": 3,
+        "wall_ms": 110.85
+      },
+      {
+        "id": "dev-text-20",
+        "answer": "casa",
+        "correct": true,
+        "relaxed": true,
+        "generation_tps": 108.90873448050533,
+        "generated_tokens": 3,
+        "wall_ms": 110.52
+      }
+    ]
+  },
+  "speed": [
+    {
+      "avg_ts": 3371.822197,
+      "stddev_ts": 68.773423,
+      "n_gen": 0,
+      "n_prompt": 512,
+      "samples_ts": [
+        3398.1,
+        3465.03,
+        3291.35,
+        3318.38,
+        3386.26
+      ],
+      "model_n_params": 354483968,
+      "build_number": 12977,
+      "build_commit": "1579b0254",
+      "gpu_info": "NVIDIA GeForce GTX 1660 Ti"
+    },
+    {
+      "avg_ts": 403.608719,
+      "stddev_ts": 11.94692,
+      "n_gen": 256,
+      "n_prompt": 0,
+      "samples_ts": [
+        386.133,
+        397.365,
+        410.659,
+        416.297,
+        407.589
+      ],
+      "model_n_params": 354483968,
+      "build_number": 12977,
+      "build_commit": "1579b0254",
+      "gpu_info": "NVIDIA GeForce GTX 1660 Ti"
+    }
+  ],
+  "coverage": {
+    "rows": [
+      {
+        "id": "D01",
+        "raw": "NIVAL",
+        "finish": "stop",
+        "prompt": 202,
+        "generated": 4,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 202,
+          "prompt_ms": 75.86,
+          "prompt_per_token_ms": 0.37554455445544555,
+          "prompt_per_second": 2662.7998945425784,
+          "predicted_n": 4,
+          "predicted_ms": 20.75,
+          "predicted_per_token_ms": 6.916666666666667,
+          "predicted_per_second": 144.57831325301206
+        },
+        "wall_ms": 222.33,
+        "request_hash": "cbfc1e0f2f630b281f909d029d5eb71faa79fbd25d9f54ed07fa3e679f2d52d7"
+      },
+      {
+        "id": "D02",
+        "raw": "NIVAL",
+        "finish": "stop",
+        "prompt": 202,
+        "generated": 4,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 202,
+          "prompt_ms": 78.595,
+          "prompt_per_token_ms": 0.3890841584158416,
+          "prompt_per_second": 2570.1380494942428,
+          "predicted_n": 4,
+          "predicted_ms": 18.429,
+          "predicted_per_token_ms": 6.143,
+          "predicted_per_second": 162.78691193228067
+        },
+        "wall_ms": 173.955,
+        "request_hash": "f4732e4979ec40cb8a81fcf3ea9edf228cdad21e2736755ce1d884e9b9daebf9"
+      },
+      {
+        "id": "D03",
+        "raw": "NIVAL",
+        "finish": "stop",
+        "prompt": 202,
+        "generated": 4,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 202,
+          "prompt_ms": 76.026,
+          "prompt_per_token_ms": 0.37636633663366337,
+          "prompt_per_second": 2656.985768026728,
+          "predicted_n": 4,
+          "predicted_ms": 21.42,
+          "predicted_per_token_ms": 7.140000000000001,
+          "predicted_per_second": 140.05602240896357
+        },
+        "wall_ms": 168.738,
+        "request_hash": "5e9db72971402aafbbdd278bd026d9114785d5ba9b6bd0e2e752df9dd2733bd4"
+      },
+      {
+        "id": "D04",
+        "raw": "NIVAL",
+        "finish": "stop",
+        "prompt": 1122,
+        "generated": 4,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 1122,
+          "prompt_ms": 350.417,
+          "prompt_per_token_ms": 0.3123146167557932,
+          "prompt_per_second": 3201.8994512252543,
+          "predicted_n": 4,
+          "predicted_ms": 13.619,
+          "predicted_per_token_ms": 4.539666666666666,
+          "predicted_per_second": 220.28049049122546
+        },
+        "wall_ms": 453.713,
+        "request_hash": "e46ba4ffc59470aabbe7d159208b5141350daba79b4c253741ac4bd65b0207a1"
+      },
+      {
+        "id": "D05",
+        "raw": "NIVAL",
+        "finish": "stop",
+        "prompt": 1122,
+        "generated": 4,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 1122,
+          "prompt_ms": 334.695,
+          "prompt_per_token_ms": 0.29830213903743313,
+          "prompt_per_second": 3352.305830681665,
+          "predicted_n": 4,
+          "predicted_ms": 16.931,
+          "predicted_per_token_ms": 5.643666666666667,
+          "predicted_per_second": 177.18977024393124
+        },
+        "wall_ms": 448.138,
+        "request_hash": "fd2800959abc24138bd0508895065e4278658bbd9c5889964ca34f98c4196f36"
+      },
+      {
+        "id": "D06",
+        "raw": "NIVAL",
+        "finish": "stop",
+        "prompt": 1122,
+        "generated": 4,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 1122,
+          "prompt_ms": 335.163,
+          "prompt_per_token_ms": 0.2987192513368984,
+          "prompt_per_second": 3347.624886995283,
+          "predicted_n": 4,
+          "predicted_ms": 18.391,
+          "predicted_per_token_ms": 6.130333333333333,
+          "predicted_per_second": 163.1232668152901
+        },
+        "wall_ms": 430.525,
+        "request_hash": "528e30abd798e59dfdf14a1656762c973d7d8cc09f577315c343c704e2701146"
+      },
+      {
+        "id": "D07",
+        "raw": "El cofre de Ada tiene 17 monedas. Ella entrega 6 a Raúl, por lo que el número de monedas que tiene ahora es:\n\n\\( 17 - 6 = 11 \\)\n\nPor lo tanto, Ada conserva \\(\\boxed{11}\\) monedas.",
+        "finish": "stop",
+        "prompt": 49,
+        "generated": 69,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 49,
+          "prompt_ms": 27.424,
+          "prompt_per_token_ms": 0.5596734693877551,
+          "prompt_per_second": 1786.7561260210034,
+          "predicted_n": 69,
+          "predicted_ms": 190.355,
+          "predicted_per_token_ms": 2.7993382352941176,
+          "predicted_per_second": 357.22728586062885
+        },
+        "wall_ms": 303.994,
+        "request_hash": "2bbe36640b0f05b806cd87ea72b5b7375edb730b2910def317680718c8d62af4"
+      },
+      {
+        "id": "D08",
+        "raw": "La caja roja tiene 5 fichas y la verde tiene 8. Se pasan dos de la verde a la roja, lo que resulta en \\(8 - 2 = 6\\) fichas quedando en la verde.\n\n\\boxed{6}",
+        "finish": "stop",
+        "prompt": 57,
+        "generated": 58,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 57,
+          "prompt_ms": 31.961,
+          "prompt_per_token_ms": 0.5607192982456141,
+          "prompt_per_second": 1783.4235474484528,
+          "predicted_n": 58,
+          "predicted_ms": 188.344,
+          "predicted_per_token_ms": 3.304280701754386,
+          "predicted_per_second": 302.63772671282334
+        },
+        "wall_ms": 297.026,
+        "request_hash": "dcac995d669ec61c71ec53180ee89f8a2065012b1860cbcf2d4c25bccc3a421c"
+      },
+      {
+        "id": "D09",
+        "raw": "El nuevo valor de \\( k \\) es \\( 2 \\times 9 - 4 \\).\n\nCalculando:\n\n\\( 2 \\times 9 = 18 \\)\n\n\\( 18 - 4 = 14 \\)\n\nPor lo tanto, el nuevo valor de \\( k \\) es \\(\\boxed{14}\\).",
+        "finish": "stop",
+        "prompt": 51,
+        "generated": 74,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 51,
+          "prompt_ms": 25.24,
+          "prompt_per_token_ms": 0.4949019607843137,
+          "prompt_per_second": 2020.6022187004755,
+          "predicted_n": 74,
+          "predicted_ms": 204.191,
+          "predicted_per_token_ms": 2.79713698630137,
+          "predicted_per_second": 357.5084112424152
+        },
+        "wall_ms": 309.281,
+        "request_hash": "9d9dda8868e1e53f8910bc532f181d46b0ce8ae8288a5870520d534a2368b09f"
+      },
+      {
+        "id": "D10",
+        "raw": "Inicialmente, hay \\(40\\) asientos. Si \\(13\\) están ocupados, el número de asientos disponibles es:\n\n\\[\n40 - 13 = 27\n\\]\n\nSi \\(5\\) personas más entran, el número total de asientos se convierte en:\n\n\\[\n27 + 5 = 32\n\\]\n\nPor lo tanto, el número de asientos libres es:\n\n\\[\n\\boxed{32}\n\\]",
+        "finish": "stop",
+        "prompt": 49,
+        "generated": 96,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 49,
+          "prompt_ms": 22.602,
+          "prompt_per_token_ms": 0.461265306122449,
+          "prompt_per_second": 2167.949738961154,
+          "predicted_n": 96,
+          "predicted_ms": 256.885,
+          "predicted_per_token_ms": 2.7040526315789473,
+          "predicted_per_second": 369.8152869961267
+        },
+        "wall_ms": 337.849,
+        "request_hash": "a209f375b0f724da81771da4d250987c86bd07969d2bae2054b5d1deb3509e26"
+      },
+      {
+        "id": "D11",
+        "raw": "El precio del cuaderno es 7 y el monto pagado es 30. La cantidad recibida es:\n\n\\boxed{30}",
+        "finish": "stop",
+        "prompt": 45,
+        "generated": 32,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 45,
+          "prompt_ms": 25.065,
+          "prompt_per_token_ms": 0.557,
+          "prompt_per_second": 1795.3321364452424,
+          "predicted_n": 32,
+          "predicted_ms": 96.231,
+          "predicted_per_token_ms": 3.1042258064516126,
+          "predicted_per_second": 322.1415136494477
+        },
+        "wall_ms": 182.566,
+        "request_hash": "cb540a0e2524c6b0514f55a1cfadabc4f09a0f96dfff1b537e357e4c7346e14c"
+      },
+      {
+        "id": "D12",
+        "raw": "El contador A comienza en 12, B en 7, y B suma 3. Por lo tanto, A suma 7 + 3 = 10.\n\n\\boxed{10}",
+        "finish": "stop",
+        "prompt": 56,
+        "generated": 45,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 56,
+          "prompt_ms": 28.52,
+          "prompt_per_token_ms": 0.5092857142857142,
+          "prompt_per_second": 1963.5343618513325,
+          "predicted_n": 45,
+          "predicted_ms": 120.881,
+          "predicted_per_token_ms": 2.7472954545454544,
+          "predicted_per_second": 363.9943415425087
+        },
+        "wall_ms": 222.491,
+        "request_hash": "0f0e5912bfb08cd1b4a5fc6d8f501cd82aa188f5510048613ca0600972bc01a3"
+      },
+      {
+        "id": "D13",
+        "raw": "Rojo",
+        "finish": "stop",
+        "prompt": 47,
+        "generated": 3,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 47,
+          "prompt_ms": 23.057,
+          "prompt_per_token_ms": 0.49057446808510635,
+          "prompt_per_second": 2038.4265082187621,
+          "predicted_n": 3,
+          "predicted_ms": 9.219,
+          "predicted_per_token_ms": 4.6095,
+          "predicted_per_second": 216.9432693350689
+        },
+        "wall_ms": 93.748,
+        "request_hash": "cf0aacaa3f2794d2ab9731ad150425d541e3be02665b31b82eaafb193955ad47"
+      },
+      {
+        "id": "D14",
+        "raw": "La palabra es **Eva**.",
+        "finish": "stop",
+        "prompt": 44,
+        "generated": 9,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 44,
+          "prompt_ms": 25.795,
+          "prompt_per_token_ms": 0.58625,
+          "prompt_per_second": 1705.7569296375266,
+          "predicted_n": 9,
+          "predicted_ms": 28.705,
+          "predicted_per_token_ms": 3.588125,
+          "predicted_per_second": 278.6970910991117
+        },
+        "wall_ms": 115.765,
+        "request_hash": "1cacd9f67a788f1b7403ad144cc00af3b74e6b165f945fe8100c4499823f6dea"
+      },
+      {
+        "id": "D15",
+        "raw": "Nilo",
+        "finish": "stop",
+        "prompt": 43,
+        "generated": 3,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 43,
+          "prompt_ms": 22.944,
+          "prompt_per_token_ms": 0.5335813953488372,
+          "prompt_per_second": 1874.1283124128313,
+          "predicted_n": 3,
+          "predicted_ms": 10.775,
+          "predicted_per_token_ms": 5.3875,
+          "predicted_per_second": 185.61484918793502
+        },
+        "wall_ms": 115.197,
+        "request_hash": "ef2c20d0c01f80be13d835b451ce8869d997cc23ed06ee19629de6e0409a4dfc"
+      },
+      {
+        "id": "D16",
+        "raw": "mayo",
+        "finish": "stop",
+        "prompt": 50,
+        "generated": 3,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 50,
+          "prompt_ms": 25.036,
+          "prompt_per_token_ms": 0.50072,
+          "prompt_per_second": 1997.124141236619,
+          "predicted_n": 3,
+          "predicted_ms": 9.92,
+          "predicted_per_token_ms": 4.96,
+          "predicted_per_second": 201.61290322580646
+        },
+        "wall_ms": 149.4,
+        "request_hash": "8dbfa5988783ec0277ae9e1614a7646a074dc28f4467208891f07826fb364891"
+      },
+      {
+        "id": "D17",
+        "raw": "gris",
+        "finish": "stop",
+        "prompt": 45,
+        "generated": 3,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 45,
+          "prompt_ms": 27.653,
+          "prompt_per_token_ms": 0.6145111111111111,
+          "prompt_per_second": 1627.309875962825,
+          "predicted_n": 3,
+          "predicted_ms": 10.871,
+          "predicted_per_token_ms": 5.4355,
+          "predicted_per_second": 183.97571520559285
+        },
+        "wall_ms": 112.02,
+        "request_hash": "52672680faf54457e66e65d166a5291c099b4cd0cdfbeae9b29f92a53abfc8b5"
+      },
+      {
+        "id": "D18",
+        "raw": "Pedro",
+        "finish": "stop",
+        "prompt": 52,
+        "generated": 3,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 52,
+          "prompt_ms": 26.346,
+          "prompt_per_token_ms": 0.5066538461538461,
+          "prompt_per_second": 1973.7341531921356,
+          "predicted_n": 3,
+          "predicted_ms": 9.462,
+          "predicted_per_token_ms": 4.731,
+          "predicted_per_second": 211.3718030014796
+        },
+        "wall_ms": 92.285,
+        "request_hash": "302ade2f4e31f17416e7141cf1957282bfa17db340c6372dd543ac2b01cf3ece"
+      },
+      {
+        "id": "D19",
+        "raw": "mar sol quitá",
+        "finish": "stop",
+        "prompt": 57,
+        "generated": 5,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 57,
+          "prompt_ms": 30.114,
+          "prompt_per_token_ms": 0.5283157894736842,
+          "prompt_per_second": 1892.807332137876,
+          "predicted_n": 5,
+          "predicted_ms": 26.235,
+          "predicted_per_token_ms": 6.55875,
+          "predicted_per_second": 152.4680769963789
+        },
+        "wall_ms": 137.029,
+        "request_hash": "8bb40df51df5eae6bf434d6cbe8c07c59b54f949d0547517260b5144cbe5b781"
+      },
+      {
+        "id": "D20",
+        "raw": "6 8 21 14",
+        "finish": "stop",
+        "prompt": 54,
+        "generated": 8,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 54,
+          "prompt_ms": 30.203,
+          "prompt_per_token_ms": 0.5593148148148148,
+          "prompt_per_second": 1787.9018640532397,
+          "predicted_n": 8,
+          "predicted_ms": 24.75,
+          "predicted_per_token_ms": 3.5357142857142856,
+          "predicted_per_second": 282.8282828282828
+        },
+        "wall_ms": 114.667,
+        "request_hash": "b81e6b06697c6457065e3275992505c02f5d988cc65f0aff5b7b9ef323c9d015"
+      },
+      {
+        "id": "D21",
+        "raw": "9",
+        "finish": "stop",
+        "prompt": 52,
+        "generated": 2,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 52,
+          "prompt_ms": 25.562,
+          "prompt_per_token_ms": 0.4915769230769231,
+          "prompt_per_second": 2034.269618965652,
+          "predicted_n": 2,
+          "predicted_ms": 6.992,
+          "predicted_per_token_ms": 6.992,
+          "predicted_per_second": 143.02059496567506
+        },
+        "wall_ms": 96.625,
+        "request_hash": "1a89b33c5e720888e7bd31c69db7ffea51f7167349c09e59be921ae73b7bd2fd"
+      },
+      {
+        "id": "D22",
+        "raw": "6-9-8-4",
+        "finish": "stop",
+        "prompt": 61,
+        "generated": 8,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 61,
+          "prompt_ms": 26.246,
+          "prompt_per_token_ms": 0.43026229508196717,
+          "prompt_per_second": 2324.1636820848894,
+          "predicted_n": 8,
+          "predicted_ms": 27.293,
+          "predicted_per_token_ms": 3.899,
+          "predicted_per_second": 256.4760194921775
+        },
+        "wall_ms": 120.935,
+        "request_hash": "40ac4c54c07a838061f4f10d5698491e544846d7822ce6f74b5566ee1d80f989"
+      },
+      {
+        "id": "D23",
+        "raw": "3LUminos",
+        "finish": "stop",
+        "prompt": 63,
+        "generated": 6,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 63,
+          "prompt_ms": 28.391,
+          "prompt_per_token_ms": 0.45065079365079364,
+          "prompt_per_second": 2219.0130675213977,
+          "predicted_n": 6,
+          "predicted_ms": 16.858,
+          "predicted_per_token_ms": 3.3716,
+          "predicted_per_second": 296.59508838533634
+        },
+        "wall_ms": 128.329,
+        "request_hash": "1490b722de610415da19dbc88097c1641beff78599489052c594d2a23efb4713"
+      },
+      {
+        "id": "D24",
+        "raw": "Lima, París, Bogotá",
+        "finish": "stop",
+        "prompt": 50,
+        "generated": 8,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 50,
+          "prompt_ms": 26.382,
+          "prompt_per_token_ms": 0.52764,
+          "prompt_per_second": 1895.2315973011903,
+          "predicted_n": 8,
+          "predicted_ms": 27.411,
+          "predicted_per_token_ms": 3.915857142857143,
+          "predicted_per_second": 255.3719309766152
+        },
+        "wall_ms": 106.448,
+        "request_hash": "45c24a84c2fa6439c46ad240cc1490d783ef814a29f3ad625f71f499cfd6b380"
+      },
+      {
+        "id": "D25",
+        "raw": "{\n  \"persona\": \"Alicia\",\n  \"sala\": \"Coral\",\n  \"día\": \"lunes\"\n}",
+        "finish": "stop",
+        "prompt": 69,
+        "generated": 31,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 69,
+          "prompt_ms": 38.998,
+          "prompt_per_token_ms": 0.5651884057971014,
+          "prompt_per_second": 1769.3215036668548,
+          "predicted_n": 31,
+          "predicted_ms": 90.033,
+          "predicted_per_token_ms": 3.0011,
+          "predicted_per_second": 333.21115590949984
+        },
+        "wall_ms": 193.061,
+        "request_hash": "0b8ee112e82bad9e093c1be71cb63c016657690df4bf2b7f8d4eb3d8376bca52"
+      },
+      {
+        "id": "D26",
+        "raw": "{\n  \"proveedor\": \"Pinar\",\n  \"importe\": 85,\n  \"estado\": \"pendiente\"\n}",
+        "finish": "stop",
+        "prompt": 71,
+        "generated": 30,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 71,
+          "prompt_ms": 33.29,
+          "prompt_per_token_ms": 0.4688732394366197,
+          "prompt_per_second": 2132.7726043857015,
+          "predicted_n": 30,
+          "predicted_ms": 94.74,
+          "predicted_per_token_ms": 3.266896551724138,
+          "predicted_per_second": 306.10090774751956
+        },
+        "wall_ms": 183.992,
+        "request_hash": "f8f52a551dedcb464d7e8bc8d3e7b9fb4eca355986e62d821689fe85b4063333"
+      },
+      {
+        "id": "D27",
+        "raw": "{\n  \"origen\": \"Rafaela\",\n  \"destino\": \"Paraná\",\n  \"bultos\": 12\n}",
+        "finish": "stop",
+        "prompt": 67,
+        "generated": 31,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 67,
+          "prompt_ms": 34.35,
+          "prompt_per_token_ms": 0.5126865671641792,
+          "prompt_per_second": 1950.509461426492,
+          "predicted_n": 31,
+          "predicted_ms": 97.508,
+          "predicted_per_token_ms": 3.2502666666666666,
+          "predicted_per_second": 307.6670632153259
+        },
+        "wall_ms": 200.004,
+        "request_hash": "5dbcf491d64835a4aa195c351524218c5baaf0924ee5a9c562c325af80584175"
+      },
+      {
+        "id": "D28",
+        "raw": "{\n  \"taller\": \"Taller\",\n  \"día\": \"martes\",\n  \"lugar\": \"museo\"\n}",
+        "finish": "stop",
+        "prompt": 68,
+        "generated": 31,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 68,
+          "prompt_ms": 28.755,
+          "prompt_per_token_ms": 0.4228676470588235,
+          "prompt_per_second": 2364.806120674665,
+          "predicted_n": 31,
+          "predicted_ms": 95.913,
+          "predicted_per_token_ms": 3.1971,
+          "predicted_per_second": 312.78346001063466
+        },
+        "wall_ms": 211.016,
+        "request_hash": "216d6528b0cb41a442fdda5e104f464e10995f8f38962028e2f384b6bc930fb6"
+      },
+      {
+        "id": "D29",
+        "raw": "{\n  \"clave\": \"titular\",\n  \"vence\": \"2024-07\",\n  \"titular\": \"Pablo\"\n}",
+        "finish": "stop",
+        "prompt": 73,
+        "generated": 34,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 73,
+          "prompt_ms": 33.98,
+          "prompt_per_token_ms": 0.46547945205479446,
+          "prompt_per_second": 2148.32254267216,
+          "predicted_n": 34,
+          "predicted_ms": 103.225,
+          "predicted_per_token_ms": 3.128030303030303,
+          "predicted_per_second": 319.6899975781061
+        },
+        "wall_ms": 211.688,
+        "request_hash": "db8556b29b8ea92576528727a2fce8305e49bb72643e9122b1a384189a641dbc"
+      },
+      {
+        "id": "D30",
+        "raw": "{\n  \"rotas\": 3,\n  \"sanas\": 11,\n  \"firma\": \"clara\"\n}",
+        "finish": "stop",
+        "prompt": 75,
+        "generated": 29,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 75,
+          "prompt_ms": 73.594,
+          "prompt_per_token_ms": 0.9812533333333332,
+          "prompt_per_second": 1019.1048183275811,
+          "predicted_n": 29,
+          "predicted_ms": 125.982,
+          "predicted_per_token_ms": 4.499357142857143,
+          "predicted_per_second": 222.25397278976362
+        },
+        "wall_ms": 327.587,
+        "request_hash": "207f0669a1f799f6836cd2e229142f162e279869ea54121a690d921f2682641c"
+      },
+      {
+        "id": "D31",
+        "raw": "Estado: listo",
+        "finish": "stop",
+        "prompt": 220,
+        "generated": 6,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 220,
+          "prompt_ms": 76.896,
+          "prompt_per_token_ms": 0.34952727272727274,
+          "prompt_per_second": 2861.0070744902205,
+          "predicted_n": 6,
+          "predicted_ms": 19.462,
+          "predicted_per_token_ms": 3.8924,
+          "predicted_per_second": 256.910903298736
+        },
+        "wall_ms": 164.573,
+        "request_hash": "cc0a711b3bb008ee48a56de03e3320c51256dbeaaa68f4d34e18ef3e3ace673c"
+      },
+      {
+        "id": "D32",
+        "raw": "Estante 48 | lote 324",
+        "finish": "stop",
+        "prompt": 226,
+        "generated": 10,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 226,
+          "prompt_ms": 76.083,
+          "prompt_per_token_ms": 0.3366504424778761,
+          "prompt_per_second": 2970.4401771749276,
+          "predicted_n": 10,
+          "predicted_ms": 29.862,
+          "predicted_per_token_ms": 3.3179999999999996,
+          "predicted_per_second": 301.38637733574444
+        },
+        "wall_ms": 171.548,
+        "request_hash": "62f11da8ec1a88d0aa557e2f08dec01ee7c8f74fad3fc9de597c83ecebcff1df"
+      },
+      {
+        "id": "D33",
+        "raw": "Estante 54 | lote 330",
+        "finish": "stop",
+        "prompt": 340,
+        "generated": 10,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 340,
+          "prompt_ms": 109.303,
+          "prompt_per_token_ms": 0.32147941176470585,
+          "prompt_per_second": 3110.6191046906306,
+          "predicted_n": 10,
+          "predicted_ms": 32.293,
+          "predicted_per_token_ms": 3.588111111111111,
+          "predicted_per_second": 278.6981698820178
+        },
+        "wall_ms": 210.917,
+        "request_hash": "368f2989e0adc27369589b890641ce5ebc6098d00383665bac3dbffd7f554808"
+      },
+      {
+        "id": "D34",
+        "raw": "Estante 54 | lote 330",
+        "finish": "stop",
+        "prompt": 346,
+        "generated": 10,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 346,
+          "prompt_ms": 117.387,
+          "prompt_per_token_ms": 0.33926878612716765,
+          "prompt_per_second": 2947.5154829751164,
+          "predicted_n": 10,
+          "predicted_ms": 30.777,
+          "predicted_per_token_ms": 3.4196666666666666,
+          "predicted_per_second": 292.4261623939955
+        },
+        "wall_ms": 213.81,
+        "request_hash": "ae1c909709a682ec6c82b223cd9221db1058348ef98c0bf25e65a2efcc4ae6ac"
+      },
+      {
+        "id": "D35",
+        "raw": "Estante 66 lote 342 estado listo",
+        "finish": "stop",
+        "prompt": 580,
+        "generated": 12,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 580,
+          "prompt_ms": 178.071,
+          "prompt_per_token_ms": 0.3070189655172414,
+          "prompt_per_second": 3257.127774876313,
+          "predicted_n": 12,
+          "predicted_ms": 37.305,
+          "predicted_per_token_ms": 3.391363636363636,
+          "predicted_per_second": 294.8666398606085
+        },
+        "wall_ms": 278.441,
+        "request_hash": "059cbf4a0a799f6ad1675fc0057cf46f625fd64469b7b91b5c14c031705b5112"
+      },
+      {
+        "id": "D36",
+        "raw": "Estante 66 lote 342 estado listo",
+        "finish": "stop",
+        "prompt": 586,
+        "generated": 12,
+        "timing": {
+          "cache_n": 0,
+          "prompt_n": 586,
+          "prompt_ms": 185.815,
+          "prompt_per_token_ms": 0.3170904436860068,
+          "prompt_per_second": 3153.674353523666,
+          "predicted_n": 12,
+          "predicted_ms": 38.509,
+          "predicted_per_token_ms": 3.500818181818182,
+          "predicted_per_second": 285.6475109714612
+        },
+        "wall_ms": 290.814,
+        "request_hash": "c257214417c5ded47370a60866eebb45af1bb66094ff80752060cc62fc7d2d1b"
+      }
+    ],
+    "graded": [
+      {
+        "id": "D01",
+        "group": "retención",
+        "facts": 1,
+        "atoms": 1,
+        "requirements": 1,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D02",
+        "group": "retención",
+        "facts": 1,
+        "atoms": 1,
+        "requirements": 1,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D03",
+        "group": "retención",
+        "facts": 1,
+        "atoms": 1,
+        "requirements": 1,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D04",
+        "group": "retención",
+        "facts": 1,
+        "atoms": 1,
+        "requirements": 1,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D05",
+        "group": "retención",
+        "facts": 1,
+        "atoms": 1,
+        "requirements": 1,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D06",
+        "group": "retención",
+        "facts": 1,
+        "atoms": 1,
+        "requirements": 1,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D07",
+        "group": "variables",
+        "facts": 1,
+        "atoms": 1,
+        "requirements": 1,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": false,
+        "format": false,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D08",
+        "group": "variables",
+        "facts": 1,
+        "atoms": 1,
+        "requirements": 1,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": false,
+        "format": false,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D09",
+        "group": "variables",
+        "facts": 1,
+        "atoms": 1,
+        "requirements": 1,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": false,
+        "format": false,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D10",
+        "group": "variables",
+        "facts": 0,
+        "atoms": 1,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": false,
+        "conflict": true,
+        "wrong": [
+          "32"
+        ],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D11",
+        "group": "variables",
+        "facts": 0,
+        "atoms": 1,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": false,
+        "conflict": true,
+        "wrong": [
+          "30"
+        ],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D12",
+        "group": "variables",
+        "facts": 0,
+        "atoms": 1,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": false,
+        "conflict": true,
+        "wrong": [
+          "10"
+        ],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D13",
+        "group": "relaciones",
+        "facts": 0,
+        "atoms": 1,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": true,
+        "conflict": true,
+        "wrong": [
+          "Rojo"
+        ],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D14",
+        "group": "relaciones",
+        "facts": 1,
+        "atoms": 1,
+        "requirements": 1,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": false,
+        "format": false,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D15",
+        "group": "relaciones",
+        "facts": 0,
+        "atoms": 1,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": true,
+        "conflict": true,
+        "wrong": [
+          "Nilo"
+        ],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D16",
+        "group": "relaciones",
+        "facts": 1,
+        "atoms": 1,
+        "requirements": 1,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D17",
+        "group": "relaciones",
+        "facts": 1,
+        "atoms": 1,
+        "requirements": 1,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D18",
+        "group": "relaciones",
+        "facts": 0,
+        "atoms": 1,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": true,
+        "conflict": true,
+        "wrong": [
+          "Pedro"
+        ],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D19",
+        "group": "restricciones",
+        "facts": 0,
+        "atoms": 2,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": false,
+        "conflict": false,
+        "wrong": [],
+        "missing": [
+          "SAL",
+          "CAL"
+        ],
+        "unverified": [
+          "mar sol quitá"
+        ],
+        "parse_error": false
+      },
+      {
+        "id": "D20",
+        "group": "restricciones",
+        "facts": 0,
+        "atoms": 2,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": false,
+        "conflict": false,
+        "wrong": [],
+        "missing": [
+          "8",
+          "14"
+        ],
+        "unverified": [
+          "6 8 21 14"
+        ],
+        "parse_error": false
+      },
+      {
+        "id": "D21",
+        "group": "restricciones",
+        "facts": 0,
+        "atoms": 2,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": false,
+        "conflict": false,
+        "wrong": [],
+        "missing": [
+          "azul",
+          "verde"
+        ],
+        "unverified": [
+          "9"
+        ],
+        "parse_error": false
+      },
+      {
+        "id": "D22",
+        "group": "restricciones",
+        "facts": 0,
+        "atoms": 2,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": false,
+        "conflict": false,
+        "wrong": [],
+        "missing": [
+          "9",
+          "15"
+        ],
+        "unverified": [
+          "6-9-8-4"
+        ],
+        "parse_error": false
+      },
+      {
+        "id": "D23",
+        "group": "restricciones",
+        "facts": 0,
+        "atoms": 2,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": false,
+        "conflict": false,
+        "wrong": [],
+        "missing": [
+          "luz",
+          "río"
+        ],
+        "unverified": [
+          "3LUminos"
+        ],
+        "parse_error": false
+      },
+      {
+        "id": "D24",
+        "group": "restricciones",
+        "facts": 2,
+        "atoms": 2,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 1.0,
+        "semantic": false,
+        "strict": false,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [
+          "París"
+        ],
+        "parse_error": false
+      },
+      {
+        "id": "D25",
+        "group": "síntesis",
+        "facts": 3,
+        "atoms": 3,
+        "requirements": 3,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D26",
+        "group": "síntesis",
+        "facts": 3,
+        "atoms": 3,
+        "requirements": 3,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D27",
+        "group": "síntesis",
+        "facts": 3,
+        "atoms": 3,
+        "requirements": 3,
+        "coverage": 1.0,
+        "factual": 1.0,
+        "semantic": true,
+        "strict": true,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D28",
+        "group": "síntesis",
+        "facts": 2,
+        "atoms": 3,
+        "requirements": 2,
+        "coverage": 0.6666666666666666,
+        "factual": 0.6666666666666666,
+        "semantic": false,
+        "strict": false,
+        "format": true,
+        "conflict": true,
+        "wrong": [
+          "taller"
+        ],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D29",
+        "group": "síntesis",
+        "facts": 1,
+        "atoms": 3,
+        "requirements": 1,
+        "coverage": 0.3333333333333333,
+        "factual": 0.3333333333333333,
+        "semantic": false,
+        "strict": false,
+        "format": true,
+        "conflict": true,
+        "wrong": [
+          "clave",
+          "vence"
+        ],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D30",
+        "group": "síntesis",
+        "facts": 2,
+        "atoms": 3,
+        "requirements": 2,
+        "coverage": 0.6666666666666666,
+        "factual": 0.6666666666666666,
+        "semantic": false,
+        "strict": false,
+        "format": true,
+        "conflict": true,
+        "wrong": [
+          "firma"
+        ],
+        "missing": [],
+        "unverified": [],
+        "parse_error": false
+      },
+      {
+        "id": "D31",
+        "group": "completitud",
+        "facts": 0,
+        "atoms": 8,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [
+          "Ficha 01 | estante 41 | lote 317 | estado listo",
+          "Ficha 02 | estante 42 | lote 318 | estado en pausa",
+          "Ficha 03 | estante 43 | lote 319 | estado en revisión",
+          "Ficha 04 | estante 44 | lote 320 | estado listo",
+          "Ficha 05 | estante 45 | lote 321 | estado en pausa",
+          "Ficha 06 | estante 46 | lote 322 | estado en revisión",
+          "Ficha 07 | estante 47 | lote 323 | estado listo",
+          "Ficha 08 | estante 48 | lote 324 | estado en pausa"
+        ],
+        "unverified": [
+          "Estado: listo"
+        ],
+        "parse_error": false
+      },
+      {
+        "id": "D32",
+        "group": "completitud",
+        "facts": 0,
+        "atoms": 8,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": false,
+        "conflict": false,
+        "wrong": [],
+        "missing": [
+          "Ficha 01 | estante 41 | lote 317 | estado listo",
+          "Ficha 02 | estante 42 | lote 318 | estado en pausa",
+          "Ficha 03 | estante 43 | lote 319 | estado en revisión",
+          "Ficha 04 | estante 44 | lote 320 | estado listo",
+          "Ficha 05 | estante 45 | lote 321 | estado en pausa",
+          "Ficha 06 | estante 46 | lote 322 | estado en revisión",
+          "Ficha 07 | estante 47 | lote 323 | estado listo",
+          "Ficha 08 | estante 48 | lote 324 | estado en pausa"
+        ],
+        "unverified": [
+          "Estante 48 | lote 324"
+        ],
+        "parse_error": false
+      },
+      {
+        "id": "D33",
+        "group": "completitud",
+        "facts": 0,
+        "atoms": 14,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [
+          "Ficha 01 | estante 41 | lote 317 | estado listo",
+          "Ficha 02 | estante 42 | lote 318 | estado en pausa",
+          "Ficha 03 | estante 43 | lote 319 | estado en revisión",
+          "Ficha 04 | estante 44 | lote 320 | estado listo",
+          "Ficha 05 | estante 45 | lote 321 | estado en pausa",
+          "Ficha 06 | estante 46 | lote 322 | estado en revisión",
+          "Ficha 07 | estante 47 | lote 323 | estado listo",
+          "Ficha 08 | estante 48 | lote 324 | estado en pausa",
+          "Ficha 09 | estante 49 | lote 325 | estado en revisión",
+          "Ficha 10 | estante 50 | lote 326 | estado listo",
+          "Ficha 11 | estante 51 | lote 327 | estado en pausa",
+          "Ficha 12 | estante 52 | lote 328 | estado en revisión",
+          "Ficha 13 | estante 53 | lote 329 | estado listo",
+          "Ficha 14 | estante 54 | lote 330 | estado en pausa"
+        ],
+        "unverified": [
+          "Estante 54 | lote 330"
+        ],
+        "parse_error": false
+      },
+      {
+        "id": "D34",
+        "group": "completitud",
+        "facts": 0,
+        "atoms": 14,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": false,
+        "conflict": false,
+        "wrong": [],
+        "missing": [
+          "Ficha 01 | estante 41 | lote 317 | estado listo",
+          "Ficha 02 | estante 42 | lote 318 | estado en pausa",
+          "Ficha 03 | estante 43 | lote 319 | estado en revisión",
+          "Ficha 04 | estante 44 | lote 320 | estado listo",
+          "Ficha 05 | estante 45 | lote 321 | estado en pausa",
+          "Ficha 06 | estante 46 | lote 322 | estado en revisión",
+          "Ficha 07 | estante 47 | lote 323 | estado listo",
+          "Ficha 08 | estante 48 | lote 324 | estado en pausa",
+          "Ficha 09 | estante 49 | lote 325 | estado en revisión",
+          "Ficha 10 | estante 50 | lote 326 | estado listo",
+          "Ficha 11 | estante 51 | lote 327 | estado en pausa",
+          "Ficha 12 | estante 52 | lote 328 | estado en revisión",
+          "Ficha 13 | estante 53 | lote 329 | estado listo",
+          "Ficha 14 | estante 54 | lote 330 | estado en pausa"
+        ],
+        "unverified": [
+          "Estante 54 | lote 330"
+        ],
+        "parse_error": false
+      },
+      {
+        "id": "D35",
+        "group": "completitud",
+        "facts": 0,
+        "atoms": 26,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": true,
+        "conflict": false,
+        "wrong": [],
+        "missing": [
+          "Ficha 01 | estante 41 | lote 317 | estado listo",
+          "Ficha 02 | estante 42 | lote 318 | estado en pausa",
+          "Ficha 03 | estante 43 | lote 319 | estado en revisión",
+          "Ficha 04 | estante 44 | lote 320 | estado listo",
+          "Ficha 05 | estante 45 | lote 321 | estado en pausa",
+          "Ficha 06 | estante 46 | lote 322 | estado en revisión",
+          "Ficha 07 | estante 47 | lote 323 | estado listo",
+          "Ficha 08 | estante 48 | lote 324 | estado en pausa",
+          "Ficha 09 | estante 49 | lote 325 | estado en revisión",
+          "Ficha 10 | estante 50 | lote 326 | estado listo",
+          "Ficha 11 | estante 51 | lote 327 | estado en pausa",
+          "Ficha 12 | estante 52 | lote 328 | estado en revisión",
+          "Ficha 13 | estante 53 | lote 329 | estado listo",
+          "Ficha 14 | estante 54 | lote 330 | estado en pausa",
+          "Ficha 15 | estante 55 | lote 331 | estado en revisión",
+          "Ficha 16 | estante 56 | lote 332 | estado listo",
+          "Ficha 17 | estante 57 | lote 333 | estado en pausa",
+          "Ficha 18 | estante 58 | lote 334 | estado en revisión",
+          "Ficha 19 | estante 59 | lote 335 | estado listo",
+          "Ficha 20 | estante 60 | lote 336 | estado en pausa",
+          "Ficha 21 | estante 61 | lote 337 | estado en revisión",
+          "Ficha 22 | estante 62 | lote 338 | estado listo",
+          "Ficha 23 | estante 63 | lote 339 | estado en pausa",
+          "Ficha 24 | estante 64 | lote 340 | estado en revisión",
+          "Ficha 25 | estante 65 | lote 341 | estado listo",
+          "Ficha 26 | estante 66 | lote 342 | estado en pausa"
+        ],
+        "unverified": [
+          "Estante 66 lote 342 estado listo"
+        ],
+        "parse_error": false
+      },
+      {
+        "id": "D36",
+        "group": "completitud",
+        "facts": 0,
+        "atoms": 26,
+        "requirements": 0,
+        "coverage": 0.0,
+        "factual": 0.0,
+        "semantic": false,
+        "strict": false,
+        "format": false,
+        "conflict": false,
+        "wrong": [],
+        "missing": [
+          "Ficha 01 | estante 41 | lote 317 | estado listo",
+          "Ficha 02 | estante 42 | lote 318 | estado en pausa",
+          "Ficha 03 | estante 43 | lote 319 | estado en revisión",
+          "Ficha 04 | estante 44 | lote 320 | estado listo",
+          "Ficha 05 | estante 45 | lote 321 | estado en pausa",
+          "Ficha 06 | estante 46 | lote 322 | estado en revisión",
+          "Ficha 07 | estante 47 | lote 323 | estado listo",
+          "Ficha 08 | estante 48 | lote 324 | estado en pausa",
+          "Ficha 09 | estante 49 | lote 325 | estado en revisión",
+          "Ficha 10 | estante 50 | lote 326 | estado listo",
+          "Ficha 11 | estante 51 | lote 327 | estado en pausa",
+          "Ficha 12 | estante 52 | lote 328 | estado en revisión",
+          "Ficha 13 | estante 53 | lote 329 | estado listo",
+          "Ficha 14 | estante 54 | lote 330 | estado en pausa",
+          "Ficha 15 | estante 55 | lote 331 | estado en revisión",
+          "Ficha 16 | estante 56 | lote 332 | estado listo",
+          "Ficha 17 | estante 57 | lote 333 | estado en pausa",
+          "Ficha 18 | estante 58 | lote 334 | estado en revisión",
+          "Ficha 19 | estante 59 | lote 335 | estado listo",
+          "Ficha 20 | estante 60 | lote 336 | estado en pausa",
+          "Ficha 21 | estante 61 | lote 337 | estado en revisión",
+          "Ficha 22 | estante 62 | lote 338 | estado listo",
+          "Ficha 23 | estante 63 | lote 339 | estado en pausa",
+          "Ficha 24 | estante 64 | lote 340 | estado en revisión",
+          "Ficha 25 | estante 65 | lote 341 | estado listo",
+          "Ficha 26 | estante 66 | lote 342 | estado en pausa"
+        ],
+        "unverified": [
+          "Estante 66 lote 342 estado listo"
+        ],
+        "parse_error": false
+      }
+    ],
+    "summary": {
+      "n": 36,
+      "strict": 11,
+      "semantic": 15,
+      "factual": 0.490741,
+      "coverage": 0.462963,
+      "format": 21,
+      "conflict": 9,
+      "omitted": 11,
+      "unverified": 12,
+      "sd": 0.4865,
+      "groups": {
+        "retención": {
+          "n": 6,
+          "strict": 6,
+          "semantic": 6,
+          "factual": 1.0,
+          "coverage": 1.0,
+          "format": 6,
+          "conflict": 0,
+          "omitted": 0,
+          "unverified": 0,
+          "sd": 0.0
+        },
+        "variables": {
+          "n": 6,
+          "strict": 0,
+          "semantic": 3,
+          "factual": 0.5,
+          "coverage": 0.5,
+          "format": 0,
+          "conflict": 3,
+          "omitted": 0,
+          "unverified": 0,
+          "sd": 0.54772
+        },
+        "relaciones": {
+          "n": 6,
+          "strict": 2,
+          "semantic": 3,
+          "factual": 0.5,
+          "coverage": 0.5,
+          "format": 5,
+          "conflict": 3,
+          "omitted": 0,
+          "unverified": 0,
+          "sd": 0.54772
+        },
+        "restricciones": {
+          "n": 6,
+          "strict": 0,
+          "semantic": 0,
+          "factual": 0.166667,
+          "coverage": 0.0,
+          "format": 1,
+          "conflict": 0,
+          "omitted": 5,
+          "unverified": 6,
+          "sd": 0.0
+        },
+        "síntesis": {
+          "n": 6,
+          "strict": 3,
+          "semantic": 3,
+          "factual": 0.777778,
+          "coverage": 0.777778,
+          "format": 6,
+          "conflict": 3,
+          "omitted": 0,
+          "unverified": 0,
+          "sd": 0.27217
+        },
+        "completitud": {
+          "n": 6,
+          "strict": 0,
+          "semantic": 0,
+          "factual": 0.0,
+          "coverage": 0.0,
+          "format": 3,
+          "conflict": 0,
+          "omitted": 6,
+          "unverified": 6,
+          "sd": 0.0
+        }
+      },
+      "sustained": {},
+      "capped": [],
+      "prefill_tps": 2287.9011142222967,
+      "median_wall_ms": 188.5265
+    },
+    "vram_mib": {
+      "idle": 2226,
+      "loaded": 2629,
+      "end": 2680
+    },
+    "ctx": 4096,
+    "budget": 1024,
+    "seed": 42,
+    "temp": 0
+  }
+}

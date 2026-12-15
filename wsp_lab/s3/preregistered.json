@@ -1,0 +1,173 @@
+{
+  "control": [
+    "control",
+    "v10"
+  ],
+  "historical_floor": {
+    "total": 43,
+    "math": 1,
+    "logic": 21,
+    "instruction": 10,
+    "text": 11
+  },
+  "rejection": "Descartar para promoción si falla cualquier criterio de score.eligible. Orden exploratorio score.ranking. Confirmar +10 pp de cobertura y sin más conflictos en el conjunto nuevo frente a V10. Si nadie cumple, congelar el mejor ensayo exploratorio frente a ambos controles sin promoverlo.",
+  "metric": "Media por consigna de requisitos de contenido en orden. Cobertura de hechos sin orden, formato y exactitud estricta separados. Unidades explícitas y comparación exacta. Conflictos y extras observables, sin afirmar detección universal de alucinaciones.",
+  "final": "Solo después del cierre. Mínimo 20 casos con formatos y escenarios diferentes. No modificar el ganador ni la rúbrica.",
+  "budget": "Nueve pruebas. Décima solo si dos intervenciones disjuntas mejoran cobertura sin pérdida histórica frente a V10. Combinar las dos primeras admisibles por ranking.",
+  "inputs": {
+    "dev.json": "6fd3121c9cd88f56c291a2488e03a86c0684b60418dfd0df0ed1c96508e56762",
+    "score.py": "e6d2f05522b0a1295578c1145f9f83ad66d011838f46c62535f9c3be32bf7089",
+    "evaluate.py": "441650f2ff6d1adac8633bab113df2591cbfed591f8204f8b45b56bfc0e458ee",
+    "runtime.py": "992a7614147c66b172edf90d5af00a2dc71cb3ebc8e816f4d0a33f572fc788b7",
+    "environment.json": "5bdaccb48e652a9fb056d511aabb9f7adafe968a5e5e85739019136ce99bda62",
+    "plan.py": "75abd7021f6626b94597e94d1a661cfc85adebd33f0757a51e653adb06976873",
+    "dev-control.json": "beac0745968ec4b337809ee9d59017192d07289f1d3b1b8dbf57a364a395dfc5",
+    "dev-v10.json": "76058ade6714a16f91eaa33fe43fd867e6435e3fa35f88fcbc4106073b65790b"
+  },
+  "trials": {
+    "v13": {
+      "parent": "v10",
+      "hypothesis": "Las seis transcripciones de V10 privilegian el último registro. Suavizar las consultas intermedias podría reducir el dominio de esa posición.",
+      "recipe": [
+        [
+          "norm",
+          "blk.5.attn_q_norm.weight",
+          0.88
+        ],
+        [
+          "norm",
+          "blk.8.attn_q_norm.weight",
+          0.88
+        ]
+      ]
+    },
+    "v14": {
+      "parent": "v10",
+      "hypothesis": "Las omisiones persisten con 8192 tokens. Elevar la contribución de valores en la atención tardía mediante la normalización previa podría rescatar referencias anteriores.",
+      "recipe": [
+        [
+          "norm",
+          "blk.10.attn_norm.weight",
+          1.1
+        ],
+        [
+          "norm",
+          "blk.12.attn_norm.weight",
+          1.1
+        ],
+        [
+          "norm",
+          "blk.14.attn_norm.weight",
+          1.1
+        ]
+      ]
+    },
+    "v15": {
+      "parent": "v10",
+      "hypothesis": "El token de cierre observado es im_end. Atenuar moderadamente su fila compartida permite probar si el cierre compite con continuar. También modifica la entrada. No se prohíbe EOS.",
+      "recipe": [
+        [
+          "row",
+          "<|im_end|>",
+          0.965
+        ]
+      ]
+    },
+    "v16": {
+      "parent": "v10",
+      "hypothesis": "Las fichas consecutivas se resumen en una sola línea. Reducir la mezcla central de las dos últimas convoluciones y restaurar normas podría reducir interferencia del último registro.",
+      "recipe": [
+        [
+          "carry",
+          "blk.13.shortconv.conv.weight",
+          0.78,
+          1
+        ],
+        [
+          "carry",
+          "blk.15.shortconv.conv.weight",
+          0.78,
+          1
+        ]
+      ]
+    },
+    "v17": {
+      "parent": "v10",
+      "hypothesis": "V10 mezcla consultas tardías atenuadas y convoluciones reforzadas. Recuperar las ganancias de consulta originales prueba si se diluye información de relaciones y cantidades.",
+      "recipe": [
+        [
+          "norm",
+          "blk.10.attn_q_norm.weight",
+          1.0
+        ],
+        [
+          "norm",
+          "blk.12.attn_q_norm.weight",
+          1.0
+        ],
+        [
+          "norm",
+          "blk.14.attn_q_norm.weight",
+          1.0
+        ]
+      ]
+    },
+    "v18": {
+      "parent": "v10",
+      "hypothesis": "Los tres cálculos sin resolver exigen combinar operaciones. Reforzar selectivamente las once unidades de mayor contraste numérico del último MLP para comprobar su contribución.",
+      "recipe": [
+        [
+          "numeric_ffn",
+          "blk.15.ffn_up.weight",
+          1.2,
+          11
+        ]
+      ]
+    },
+    "v19": {
+      "parent": "v10",
+      "hypothesis": "El modelo comprime filas sin reproducir separadores. Un pequeño refuerzo de la fila compartida de salto de línea prueba la competencia entre estructura y cierre.",
+      "recipe": [
+        [
+          "row",
+          "Ċ",
+          1.065
+        ]
+      ]
+    },
+    "v20": {
+      "parent": "v10",
+      "hypothesis": "La retención literal simple ya es perfecta. Aumentar el peso relativo del token vecino en los bloques convolucionales 6 y 7 podría preservar relaciones de varios términos.",
+      "recipe": [
+        [
+          "carry",
+          "blk.6.shortconv.conv.weight",
+          1.23,
+          1
+        ],
+        [
+          "carry",
+          "blk.7.shortconv.conv.weight",
+          1.23,
+          1
+        ]
+      ]
+    },
+    "v21": {
+      "parent": "v10",
+      "hypothesis": "La reducción del último MLP perjudicó la lógica en V11. Reforzar levemente los dos MLP previos al bloque final para medir selección de instrucciones y negaciones.",
+      "recipe": [
+        [
+          "norm",
+          "blk.12.ffn_norm.weight",
+          1.06
+        ],
+        [
+          "norm",
+          "blk.13.ffn_norm.weight",
+          1.06
+        ]
+      ]
+    }
+  }
+}

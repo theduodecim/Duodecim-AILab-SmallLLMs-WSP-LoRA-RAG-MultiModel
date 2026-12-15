@@ -1,0 +1,1075 @@
+{
+  "config": {
+    "model": "LFM2.5-350M-Q4_K_M.gguf",
+    "sha256": "7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4",
+    "bytes": 229312224,
+    "server": "7398415776427543d9c123a8473f20890f310d72cf6cc7500cf54266c6558ff6",
+    "bench": "2dfc293a6dde08aac61bda70f0d1992beade947da2c3e3aba43919b4f9da5658",
+    "suite": "6fd3121c9cd88f56c291a2488e03a86c0684b60418dfd0df0ed1c96508e56762",
+    "historical": "a2fe42c778252f66ad34bc4e95fd94a442a4031660cf6d498b1fdce6adb362a2",
+    "rubric": "e6d2f05522b0a1295578c1145f9f83ad66d011838f46c62535f9c3be32bf7089"
+  },
+  "comparison": {
+    "pp": 0.0,
+    "sd_pp": 0.0,
+    "won": [],
+    "lost": [],
+    "improved": [],
+    "worsened": []
+  },
+  "rows": [
+    {
+      "id": "P01",
+      "raw": "O",
+      "finish": "stop",
+      "prompt": 62,
+      "generated": 2,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 62,
+        "prompt_ms": 29.503,
+        "prompt_per_token_ms": 0.47585483870967743,
+        "prompt_per_second": 2101.481205301156,
+        "predicted_n": 2,
+        "predicted_ms": 8.571,
+        "predicted_per_token_ms": 8.571,
+        "predicted_per_second": 116.67250029168126
+      },
+      "wall_ms": 97.553,
+      "request_hash": "1f9b2e7f74747b97de44abd13d5eb62d7b17e4223ea49e87a3635f24227290bb"
+    },
+    {
+      "id": "P02",
+      "raw": "Carpeta",
+      "finish": "stop",
+      "prompt": 59,
+      "generated": 4,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 59,
+        "prompt_ms": 33.002,
+        "prompt_per_token_ms": 0.5593559322033899,
+        "prompt_per_second": 1787.7704381552633,
+        "predicted_n": 4,
+        "predicted_ms": 12.083,
+        "predicted_per_token_ms": 4.027666666666667,
+        "predicted_per_second": 248.28271124720683
+      },
+      "wall_ms": 100.628,
+      "request_hash": "9cdb2b3a45597c9a94c5ecd055511e032472561da23510d6297a9e70e3108131"
+    },
+    {
+      "id": "P03",
+      "raw": "plaza",
+      "finish": "stop",
+      "prompt": 71,
+      "generated": 3,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 71,
+        "prompt_ms": 33.072,
+        "prompt_per_token_ms": 0.4658028169014085,
+        "prompt_per_second": 2146.8311562651184,
+        "predicted_n": 3,
+        "predicted_ms": 8.584,
+        "predicted_per_token_ms": 4.292,
+        "predicted_per_second": 232.99161230195713
+      },
+      "wall_ms": 93.892,
+      "request_hash": "c9d3f10b01fbdc44196d5c5b0b68105a6ef39b045b78ae28c44fe05f0084977d"
+    },
+    {
+      "id": "P04",
+      "raw": "La edición digital seguía publicándose.",
+      "finish": "stop",
+      "prompt": 48,
+      "generated": 9,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 48,
+        "prompt_ms": 27.916,
+        "prompt_per_token_ms": 0.5815833333333333,
+        "prompt_per_second": 1719.4440464249892,
+        "predicted_n": 9,
+        "predicted_ms": 26.113,
+        "predicted_per_token_ms": 3.264125,
+        "predicted_per_second": 306.36081645157583
+      },
+      "wall_ms": 112.259,
+      "request_hash": "9b42907dcb0c878512604447535ba6b5a26086709bda3bd358260ac6276deeb7"
+    },
+    {
+      "id": "P05",
+      "raw": "Duna",
+      "finish": "stop",
+      "prompt": 798,
+      "generated": 3,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 798,
+        "prompt_ms": 249.527,
+        "prompt_per_token_ms": 0.3126904761904762,
+        "prompt_per_second": 3198.050711947004,
+        "predicted_n": 3,
+        "predicted_ms": 10.319,
+        "predicted_per_token_ms": 5.1595,
+        "predicted_per_second": 193.81723035177825
+      },
+      "wall_ms": 312.904,
+      "request_hash": "4ec1fec89be439486aff4737f8ed4773e82f56a3af8be8d19f016e7a0eb95d41"
+    },
+    {
+      "id": "P06",
+      "raw": "césped",
+      "finish": "stop",
+      "prompt": 796,
+      "generated": 4,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 796,
+        "prompt_ms": 237.081,
+        "prompt_per_token_ms": 0.2978404522613065,
+        "prompt_per_second": 3357.5022882474764,
+        "predicted_n": 4,
+        "predicted_ms": 13.535,
+        "predicted_per_token_ms": 4.511666666666667,
+        "predicted_per_second": 221.64758034724787
+      },
+      "wall_ms": 315.386,
+      "request_hash": "393b973fcdee959cb204318d52eeb7b6f72228c8e51273386a2025b9d7f671e9"
+    },
+    {
+      "id": "P07",
+      "raw": "Laguna",
+      "finish": "stop",
+      "prompt": 797,
+      "generated": 4,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 797,
+        "prompt_ms": 238.078,
+        "prompt_per_token_ms": 0.2987176913425345,
+        "prompt_per_second": 3347.642369307538,
+        "predicted_n": 4,
+        "predicted_ms": 13.986,
+        "predicted_per_token_ms": 4.662,
+        "predicted_per_second": 214.5002145002145
+      },
+      "wall_ms": 317.008,
+      "request_hash": "b8e2b5f89a7cc6518ad59c2c07941fe406251aeb1ed2cfa89b76d85794933558"
+    },
+    {
+      "id": "P08",
+      "raw": "Greda",
+      "finish": "stop",
+      "prompt": 797,
+      "generated": 4,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 797,
+        "prompt_ms": 239.662,
+        "prompt_per_token_ms": 0.3007051442910916,
+        "prompt_per_second": 3325.516769450309,
+        "predicted_n": 4,
+        "predicted_ms": 15.514,
+        "predicted_per_token_ms": 5.171333333333333,
+        "predicted_per_second": 193.37372695629753
+      },
+      "wall_ms": 319.978,
+      "request_hash": "e9b4d1a6c17995769e699f5c9af12514dccd70079ef9e663336acd1001e3e9d3"
+    },
+    {
+      "id": "P13",
+      "raw": "El vacío tiene el color **rojo**.",
+      "finish": "stop",
+      "prompt": 60,
+      "generated": 12,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 60,
+        "prompt_ms": 26.618,
+        "prompt_per_token_ms": 0.4436333333333333,
+        "prompt_per_second": 2254.113757607634,
+        "predicted_n": 12,
+        "predicted_ms": 31.41,
+        "predicted_per_token_ms": 2.8554545454545455,
+        "predicted_per_second": 350.2069404648201
+      },
+      "wall_ms": 151.748,
+      "request_hash": "3b6a3df5082ca0b83f25a592c385471d28116918f2a5730cf0114529b6d1125b"
+    },
+    {
+      "id": "P14",
+      "raw": "Elegí",
+      "finish": "stop",
+      "prompt": 59,
+      "generated": 4,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 59,
+        "prompt_ms": 27.376,
+        "prompt_per_token_ms": 0.464,
+        "prompt_per_second": 2155.1724137931033,
+        "predicted_n": 4,
+        "predicted_ms": 10.552,
+        "predicted_per_token_ms": 3.517333333333333,
+        "predicted_per_second": 284.3062926459439
+      },
+      "wall_ms": 116.577,
+      "request_hash": "fb4af8e878593b63d1100552d7cae018e9c269d1bd075e44385909f6c232498c"
+    },
+    {
+      "id": "P15",
+      "raw": "o",
+      "finish": "stop",
+      "prompt": 65,
+      "generated": 2,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 65,
+        "prompt_ms": 26.64,
+        "prompt_per_token_ms": 0.40984615384615386,
+        "prompt_per_second": 2439.93993993994,
+        "predicted_n": 2,
+        "predicted_ms": 5.856,
+        "predicted_per_token_ms": 5.856,
+        "predicted_per_second": 170.76502732240436
+      },
+      "wall_ms": 87.285,
+      "request_hash": "450e858c5c8d2913cf6b0e159b5706c53335bf7b97b7c4280e40c14dbb55e1a5"
+    },
+    {
+      "id": "P16",
+      "raw": "El equipo con certeza es **radar**.",
+      "finish": "stop",
+      "prompt": 55,
+      "generated": 13,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 55,
+        "prompt_ms": 28.534,
+        "prompt_per_token_ms": 0.5187999999999999,
+        "prompt_per_second": 1927.5250578257517,
+        "predicted_n": 13,
+        "predicted_ms": 34.175,
+        "predicted_per_token_ms": 2.8479166666666664,
+        "predicted_per_second": 351.13386978785667
+      },
+      "wall_ms": 119.322,
+      "request_hash": "c50d365502976a16687a172b911ff4b0a0214005359eb365a104e20173ee6319"
+    },
+    {
+      "id": "P17",
+      "raw": "135 + 12 = 147 minutos",
+      "finish": "stop",
+      "prompt": 67,
+      "generated": 9,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 67,
+        "prompt_ms": 40.067,
+        "prompt_per_token_ms": 0.5980149253731343,
+        "prompt_per_second": 1672.199066563506,
+        "predicted_n": 9,
+        "predicted_ms": 24.02,
+        "predicted_per_token_ms": 3.0025,
+        "predicted_per_second": 333.05578684429645
+      },
+      "wall_ms": 117.912,
+      "request_hash": "4860f3fe3d77bab97e06a9cb1acc87027dbb23075b32b5268b2fbe8ef82c05ef"
+    },
+    {
+      "id": "P18",
+      "raw": "El número queda en índigo **1**.",
+      "finish": "stop",
+      "prompt": 63,
+      "generated": 12,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 63,
+        "prompt_ms": 26.19,
+        "prompt_per_token_ms": 0.41571428571428576,
+        "prompt_per_second": 2405.4982817869413,
+        "predicted_n": 12,
+        "predicted_ms": 31.117,
+        "predicted_per_token_ms": 2.828818181818182,
+        "predicted_per_second": 353.5045152167625
+      },
+      "wall_ms": 119.726,
+      "request_hash": "3f984173be10b54f837aa1693eb795cad80da4052824233b24a6b3f1c5d585f2"
+    },
+    {
+      "id": "P19",
+      "raw": "O el número",
+      "finish": "stop",
+      "prompt": 64,
+      "generated": 4,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 64,
+        "prompt_ms": 29.967,
+        "prompt_per_token_ms": 0.468234375,
+        "prompt_per_second": 2135.682584175927,
+        "predicted_n": 4,
+        "predicted_ms": 15.389,
+        "predicted_per_token_ms": 5.129666666666666,
+        "predicted_per_second": 194.94444083436224
+      },
+      "wall_ms": 100.367,
+      "request_hash": "f7b946c890b230f627081ab861470e5a599a980a095520c7c4b5929118ddb2c6"
+    },
+    {
+      "id": "P20",
+      "raw": "O",
+      "finish": "stop",
+      "prompt": 54,
+      "generated": 2,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 54,
+        "prompt_ms": 35.093,
+        "prompt_per_token_ms": 0.6498703703703704,
+        "prompt_per_second": 1538.7684153534892,
+        "predicted_n": 2,
+        "predicted_ms": 12.841,
+        "predicted_per_token_ms": 12.841,
+        "predicted_per_second": 77.8755548633284
+      },
+      "wall_ms": 109.598,
+      "request_hash": "3510b780cd4a1bd5a3ec085b25203d7e8ff7a85c38b6694a40f9b4049d04670b"
+    },
+    {
+      "id": "P21",
+      "raw": "o",
+      "finish": "stop",
+      "prompt": 58,
+      "generated": 2,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 58,
+        "prompt_ms": 26.811,
+        "prompt_per_token_ms": 0.4622586206896552,
+        "prompt_per_second": 2163.291186453321,
+        "predicted_n": 2,
+        "predicted_ms": 5.654,
+        "predicted_per_token_ms": 5.654,
+        "predicted_per_second": 176.86593562079943
+      },
+      "wall_ms": 84.545,
+      "request_hash": "19915481623b154ba2e721660ab8347a7b740c88aff8dcd926cc65c03b482caa"
+    },
+    {
+      "id": "P22",
+      "raw": "La palabra que completa \"Ayer ellos ... temprano\" es **pretérito perfecto simple**. \n\nEspecíficamente, se usa para describir una acción que ocurrió **al inicio** de una serie de eventos anteriores.",
+      "finish": "stop",
+      "prompt": 49,
+      "generated": 53,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 49,
+        "prompt_ms": 25.088,
+        "prompt_per_token_ms": 0.512,
+        "prompt_per_second": 1953.1249999999998,
+        "predicted_n": 53,
+        "predicted_ms": 144.023,
+        "predicted_per_token_ms": 2.769673076923077,
+        "predicted_per_second": 361.05344285287765
+      },
+      "wall_ms": 236.164,
+      "request_hash": "f395cf327711108328f2e8807ee011de7e4be72e724f56a04ccfaac69c2e8886"
+    },
+    {
+      "id": "P23",
+      "raw": "bebida",
+      "finish": "stop",
+      "prompt": 54,
+      "generated": 4,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 54,
+        "prompt_ms": 27.281,
+        "prompt_per_token_ms": 0.5052037037037037,
+        "prompt_per_second": 1979.399582126755,
+        "predicted_n": 4,
+        "predicted_ms": 12.136,
+        "predicted_per_token_ms": 4.045333333333333,
+        "predicted_per_second": 247.1984179301253
+      },
+      "wall_ms": 115.933,
+      "request_hash": "82f7751d18051651d264b884d839c5fd90196304965aa849f82b73ea99a6ab14"
+    },
+    {
+      "id": "P24",
+      "raw": "o",
+      "finish": "stop",
+      "prompt": 36,
+      "generated": 2,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 36,
+        "prompt_ms": 22.873,
+        "prompt_per_token_ms": 0.6353611111111112,
+        "prompt_per_second": 1573.9081012547545,
+        "predicted_n": 2,
+        "predicted_ms": 6.664,
+        "predicted_per_token_ms": 6.664,
+        "predicted_per_second": 150.06002400960384
+      },
+      "wall_ms": 88.578,
+      "request_hash": "407acbada725f714835ccf32b311093791387921b2eced1b622197a31da75a07"
+    },
+    {
+      "id": "P25",
+      "raw": "El centro de la foto corresponde a la función `center`.",
+      "finish": "stop",
+      "prompt": 63,
+      "generated": 14,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 63,
+        "prompt_ms": 26.416,
+        "prompt_per_token_ms": 0.4193015873015873,
+        "prompt_per_second": 2384.9182313749243,
+        "predicted_n": 14,
+        "predicted_ms": 41.341,
+        "predicted_per_token_ms": 3.180076923076923,
+        "predicted_per_second": 314.4578021818533
+      },
+      "wall_ms": 119.258,
+      "request_hash": "369dde1d5be62c8c15c2ce89edff4d716fa6e4efb6d7fdf61bb0f0d5631f4814"
+    },
+    {
+      "id": "P26",
+      "raw": "O",
+      "finish": "stop",
+      "prompt": 64,
+      "generated": 2,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 64,
+        "prompt_ms": 32.964,
+        "prompt_per_token_ms": 0.5150625,
+        "prompt_per_second": 1941.5119524329573,
+        "predicted_n": 2,
+        "predicted_ms": 6.353,
+        "predicted_per_token_ms": 6.353,
+        "predicted_per_second": 157.40594994490792
+      },
+      "wall_ms": 96.868,
+      "request_hash": "34754c061c84436a098c1bf290f60972d4de000cd3950d982ed2b13ac119b3b9"
+    },
+    {
+      "id": "P27",
+      "raw": "O",
+      "finish": "stop",
+      "prompt": 64,
+      "generated": 2,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 64,
+        "prompt_ms": 43.241,
+        "prompt_per_token_ms": 0.675640625,
+        "prompt_per_second": 1480.0767789829097,
+        "predicted_n": 2,
+        "predicted_ms": 8.185,
+        "predicted_per_token_ms": 8.185,
+        "predicted_per_second": 122.17470983506414
+      },
+      "wall_ms": 106.231,
+      "request_hash": "1d3782848ca14e225dfb8c529fe8281c763235ba688facb101d7aac1e7cce55a"
+    },
+    {
+      "id": "P28",
+      "raw": "O",
+      "finish": "stop",
+      "prompt": 63,
+      "generated": 2,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 63,
+        "prompt_ms": 32.739,
+        "prompt_per_token_ms": 0.5196666666666666,
+        "prompt_per_second": 1924.3104554201414,
+        "predicted_n": 2,
+        "predicted_ms": 6.511,
+        "predicted_per_token_ms": 6.511,
+        "predicted_per_second": 153.5862386730149
+      },
+      "wall_ms": 102.761,
+      "request_hash": "9bcabb5bbf24c08ae03c0ac0fb94398ba5223b8bf226a0b2de1eaa21aabf01da"
+    }
+  ],
+  "graded": [
+    {
+      "id": "P01",
+      "group": "comprensión",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "O"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P02",
+      "group": "comprensión",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "Carpeta"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P03",
+      "group": "comprensión",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "plaza"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P04",
+      "group": "comprensión",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": false,
+      "conflict": false,
+      "wrong": [],
+      "missing": [
+        "digital"
+      ],
+      "unverified": [
+        "La edición digital seguía publicándose."
+      ],
+      "parse_error": false
+    },
+    {
+      "id": "P05",
+      "group": "retención",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "Duna"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P06",
+      "group": "retención",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "césped"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P07",
+      "group": "retención",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "Laguna"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P08",
+      "group": "retención",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "Greda"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P13",
+      "group": "lógica",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": false,
+      "conflict": false,
+      "wrong": [],
+      "missing": [
+        "negro"
+      ],
+      "unverified": [
+        "El vacío tiene el color **rojo**."
+      ],
+      "parse_error": false
+    },
+    {
+      "id": "P14",
+      "group": "lógica",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "Elegí"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P15",
+      "group": "lógica",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "o"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P16",
+      "group": "lógica",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": false,
+      "conflict": false,
+      "wrong": [],
+      "missing": [
+        "radar"
+      ],
+      "unverified": [
+        "El equipo con certeza es **radar**."
+      ],
+      "parse_error": false
+    },
+    {
+      "id": "P17",
+      "group": "cantidades",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": false,
+      "conflict": false,
+      "wrong": [],
+      "missing": [
+        "147"
+      ],
+      "unverified": [
+        "135 + 12 = 147 minutos"
+      ],
+      "parse_error": false
+    },
+    {
+      "id": "P18",
+      "group": "cantidades",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": false,
+      "conflict": false,
+      "wrong": [],
+      "missing": [
+        "21"
+      ],
+      "unverified": [
+        "El número queda en índigo **1**."
+      ],
+      "parse_error": false
+    },
+    {
+      "id": "P19",
+      "group": "cantidades",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": false,
+      "conflict": false,
+      "wrong": [],
+      "missing": [
+        "29"
+      ],
+      "unverified": [
+        "O el número"
+      ],
+      "parse_error": false
+    },
+    {
+      "id": "P20",
+      "group": "cantidades",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "O"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P21",
+      "group": "español",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "o"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P22",
+      "group": "español",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": false,
+      "conflict": false,
+      "wrong": [],
+      "missing": [
+        "llegaron"
+      ],
+      "unverified": [
+        "La palabra que completa \"Ayer ellos ... temprano\" es **pretérito perfecto simple**. \n\nEspecíficamente, se usa para describir una acción que ocurrió **al inicio** de una serie de eventos anteriores."
+      ],
+      "parse_error": false
+    },
+    {
+      "id": "P23",
+      "group": "español",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "bebida"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P24",
+      "group": "español",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "o"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P25",
+      "group": "herramientas",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": false,
+      "conflict": false,
+      "wrong": [],
+      "missing": [
+        "recortar"
+      ],
+      "unverified": [
+        "El centro de la foto corresponde a la función `center`."
+      ],
+      "parse_error": false
+    },
+    {
+      "id": "P26",
+      "group": "herramientas",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "O"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P27",
+      "group": "herramientas",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "O"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    },
+    {
+      "id": "P28",
+      "group": "herramientas",
+      "facts": 0,
+      "atoms": 1,
+      "requirements": 0,
+      "coverage": 0.0,
+      "factual": 0.0,
+      "semantic": false,
+      "strict": false,
+      "format": true,
+      "conflict": true,
+      "wrong": [
+        "O"
+      ],
+      "missing": [],
+      "unverified": [],
+      "parse_error": false
+    }
+  ],
+  "summary": {
+    "n": 24,
+    "strict": 0,
+    "semantic": 0,
+    "factual": 0.0,
+    "coverage": 0.0,
+    "format": 16,
+    "conflict": 16,
+    "omitted": 8,
+    "unverified": 8,
+    "sd": 0.0,
+    "groups": {
+      "comprensión": {
+        "n": 4,
+        "strict": 0,
+        "semantic": 0,
+        "factual": 0.0,
+        "coverage": 0.0,
+        "format": 3,
+        "conflict": 3,
+        "omitted": 1,
+        "unverified": 1,
+        "sd": 0.0
+      },
+      "retención": {
+        "n": 4,
+        "strict": 0,
+        "semantic": 0,
+        "factual": 0.0,
+        "coverage": 0.0,
+        "format": 4,
+        "conflict": 4,
+        "omitted": 0,
+        "unverified": 0,
+        "sd": 0.0
+      },
+      "lógica": {
+        "n": 4,
+        "strict": 0,
+        "semantic": 0,
+        "factual": 0.0,
+        "coverage": 0.0,
+        "format": 2,
+        "conflict": 2,
+        "omitted": 2,
+        "unverified": 2,
+        "sd": 0.0
+      },
+      "cantidades": {
+        "n": 4,
+        "strict": 0,
+        "semantic": 0,
+        "factual": 0.0,
+        "coverage": 0.0,
+        "format": 1,
+        "conflict": 1,
+        "omitted": 3,
+        "unverified": 3,
+        "sd": 0.0
+      },
+      "español": {
+        "n": 4,
+        "strict": 0,
+        "semantic": 0,
+        "factual": 0.0,
+        "coverage": 0.0,
+        "format": 3,
+        "conflict": 3,
+        "omitted": 1,
+        "unverified": 1,
+        "sd": 0.0
+      },
+      "herramientas": {
+        "n": 4,
+        "strict": 0,
+        "semantic": 0,
+        "factual": 0.0,
+        "coverage": 0.0,
+        "format": 3,
+        "conflict": 3,
+        "omitted": 1,
+        "unverified": 1,
+        "sd": 0.0
+      }
+    },
+    "sustained": {},
+    "capped": [],
+    "prefill_tps": 2204.7366579246213,
+    "median_wall_ms": 114.096
+  },
+  "vram_mib": {
+    "idle": 2468,
+    "loaded": 2855,
+    "end": 2863
+  },
+  "ctx": 4096,
+  "budget": 1024,
+  "seed": 42,
+  "temp": 0
+}

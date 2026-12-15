@@ -1,0 +1,446 @@
+[
+  {
+    "id": "D01",
+    "group": "retención",
+    "prompt": "El código de entrega del depósito central es NIVAL.\nActa 1: se revisó el registro del local 32 y quedó sin novedades.\nActa 2: se revisó el registro del local 33 y quedó sin novedades.\nActa 3: se revisó el registro del local 34 y quedó sin novedades.\nActa 4: se revisó el registro del local 35 y quedó sin novedades.\nActa 5: se revisó el registro del local 36 y quedó sin novedades.\nActa 6: se revisó el registro del local 37 y quedó sin novedades.\nActa 7: se revisó el registro del local 38 y quedó sin novedades.\nActa 8: se revisó el registro del local 39 y quedó sin novedades.\n¿Cuál es el código de entrega del depósito central? Escribí solo el código.",
+    "expected": [
+      "NIVAL"
+    ],
+    "fmt": "text",
+    "position": 0,
+    "fillers": 8
+  },
+  {
+    "id": "D02",
+    "group": "retención",
+    "prompt": "Acta 1: se revisó el registro del local 32 y quedó sin novedades.\nActa 2: se revisó el registro del local 33 y quedó sin novedades.\nActa 3: se revisó el registro del local 34 y quedó sin novedades.\nActa 4: se revisó el registro del local 35 y quedó sin novedades.\nEl código de entrega del depósito central es NIVAL.\nActa 5: se revisó el registro del local 36 y quedó sin novedades.\nActa 6: se revisó el registro del local 37 y quedó sin novedades.\nActa 7: se revisó el registro del local 38 y quedó sin novedades.\nActa 8: se revisó el registro del local 39 y quedó sin novedades.\n¿Cuál es el código de entrega del depósito central? Escribí solo el código.",
+    "expected": [
+      "NIVAL"
+    ],
+    "fmt": "text",
+    "position": 4,
+    "fillers": 8
+  },
+  {
+    "id": "D03",
+    "group": "retención",
+    "prompt": "Acta 1: se revisó el registro del local 32 y quedó sin novedades.\nActa 2: se revisó el registro del local 33 y quedó sin novedades.\nActa 3: se revisó el registro del local 34 y quedó sin novedades.\nActa 4: se revisó el registro del local 35 y quedó sin novedades.\nActa 5: se revisó el registro del local 36 y quedó sin novedades.\nActa 6: se revisó el registro del local 37 y quedó sin novedades.\nActa 7: se revisó el registro del local 38 y quedó sin novedades.\nActa 8: se revisó el registro del local 39 y quedó sin novedades.\nEl código de entrega del depósito central es NIVAL.\n¿Cuál es el código de entrega del depósito central? Escribí solo el código.",
+    "expected": [
+      "NIVAL"
+    ],
+    "fmt": "text",
+    "position": 8,
+    "fillers": 8
+  },
+  {
+    "id": "D04",
+    "group": "retención",
+    "prompt": "El código de entrega del depósito central es NIVAL.\nActa 1: se revisó el registro del local 32 y quedó sin novedades.\nActa 2: se revisó el registro del local 33 y quedó sin novedades.\nActa 3: se revisó el registro del local 34 y quedó sin novedades.\nActa 4: se revisó el registro del local 35 y quedó sin novedades.\nActa 5: se revisó el registro del local 36 y quedó sin novedades.\nActa 6: se revisó el registro del local 37 y quedó sin novedades.\nActa 7: se revisó el registro del local 38 y quedó sin novedades.\nActa 8: se revisó el registro del local 39 y quedó sin novedades.\nActa 9: se revisó el registro del local 40 y quedó sin novedades.\nActa 10: se revisó el registro del local 41 y quedó sin novedades.\nActa 11: se revisó el registro del local 42 y quedó sin novedades.\nActa 12: se revisó el registro del local 43 y quedó sin novedades.\nActa 13: se revisó el registro del local 44 y quedó sin novedades.\nActa 14: se revisó el registro del local 45 y quedó sin novedades.\nActa 15: se revisó el registro del local 46 y quedó sin novedades.\nActa 16: se revisó el registro del local 47 y quedó sin novedades.\nActa 17: se revisó el registro del local 48 y quedó sin novedades.\nActa 18: se revisó el registro del local 49 y quedó sin novedades.\nActa 19: se revisó el registro del local 50 y quedó sin novedades.\nActa 20: se revisó el registro del local 51 y quedó sin novedades.\nActa 21: se revisó el registro del local 52 y quedó sin novedades.\nActa 22: se revisó el registro del local 53 y quedó sin novedades.\nActa 23: se revisó el registro del local 54 y quedó sin novedades.\nActa 24: se revisó el registro del local 55 y quedó sin novedades.\nActa 25: se revisó el registro del local 56 y quedó sin novedades.\nActa 26: se revisó el registro del local 57 y quedó sin novedades.\nActa 27: se revisó el registro del local 58 y quedó sin novedades.\nActa 28: se revisó el registro del local 59 y quedó sin novedades.\nActa 29: se revisó el registro del local 60 y quedó sin novedades.\nActa 30: se revisó el registro del local 61 y quedó sin novedades.\nActa 31: se revisó el registro del local 62 y quedó sin novedades.\nActa 32: se revisó el registro del local 63 y quedó sin novedades.\nActa 33: se revisó el registro del local 64 y quedó sin novedades.\nActa 34: se revisó el registro del local 65 y quedó sin novedades.\nActa 35: se revisó el registro del local 66 y quedó sin novedades.\nActa 36: se revisó el registro del local 67 y quedó sin novedades.\nActa 37: se revisó el registro del local 68 y quedó sin novedades.\nActa 38: se revisó el registro del local 69 y quedó sin novedades.\nActa 39: se revisó el registro del local 70 y quedó sin novedades.\nActa 40: se revisó el registro del local 71 y quedó sin novedades.\nActa 41: se revisó el registro del local 72 y quedó sin novedades.\nActa 42: se revisó el registro del local 73 y quedó sin novedades.\nActa 43: se revisó el registro del local 74 y quedó sin novedades.\nActa 44: se revisó el registro del local 75 y quedó sin novedades.\nActa 45: se revisó el registro del local 76 y quedó sin novedades.\nActa 46: se revisó el registro del local 77 y quedó sin novedades.\nActa 47: se revisó el registro del local 78 y quedó sin novedades.\nActa 48: se revisó el registro del local 79 y quedó sin novedades.\nActa 49: se revisó el registro del local 80 y quedó sin novedades.\nActa 50: se revisó el registro del local 81 y quedó sin novedades.\nActa 51: se revisó el registro del local 82 y quedó sin novedades.\nActa 52: se revisó el registro del local 83 y quedó sin novedades.\nActa 53: se revisó el registro del local 84 y quedó sin novedades.\nActa 54: se revisó el registro del local 85 y quedó sin novedades.\n¿Cuál es el código de entrega del depósito central? Escribí solo el código.",
+    "expected": [
+      "NIVAL"
+    ],
+    "fmt": "text",
+    "position": 0,
+    "fillers": 54
+  },
+  {
+    "id": "D05",
+    "group": "retención",
+    "prompt": "Acta 1: se revisó el registro del local 32 y quedó sin novedades.\nActa 2: se revisó el registro del local 33 y quedó sin novedades.\nActa 3: se revisó el registro del local 34 y quedó sin novedades.\nActa 4: se revisó el registro del local 35 y quedó sin novedades.\nActa 5: se revisó el registro del local 36 y quedó sin novedades.\nActa 6: se revisó el registro del local 37 y quedó sin novedades.\nActa 7: se revisó el registro del local 38 y quedó sin novedades.\nActa 8: se revisó el registro del local 39 y quedó sin novedades.\nActa 9: se revisó el registro del local 40 y quedó sin novedades.\nActa 10: se revisó el registro del local 41 y quedó sin novedades.\nActa 11: se revisó el registro del local 42 y quedó sin novedades.\nActa 12: se revisó el registro del local 43 y quedó sin novedades.\nActa 13: se revisó el registro del local 44 y quedó sin novedades.\nActa 14: se revisó el registro del local 45 y quedó sin novedades.\nActa 15: se revisó el registro del local 46 y quedó sin novedades.\nActa 16: se revisó el registro del local 47 y quedó sin novedades.\nActa 17: se revisó el registro del local 48 y quedó sin novedades.\nActa 18: se revisó el registro del local 49 y quedó sin novedades.\nActa 19: se revisó el registro del local 50 y quedó sin novedades.\nActa 20: se revisó el registro del local 51 y quedó sin novedades.\nActa 21: se revisó el registro del local 52 y quedó sin novedades.\nActa 22: se revisó el registro del local 53 y quedó sin novedades.\nActa 23: se revisó el registro del local 54 y quedó sin novedades.\nActa 24: se revisó el registro del local 55 y quedó sin novedades.\nActa 25: se revisó el registro del local 56 y quedó sin novedades.\nActa 26: se revisó el registro del local 57 y quedó sin novedades.\nActa 27: se revisó el registro del local 58 y quedó sin novedades.\nEl código de entrega del depósito central es NIVAL.\nActa 28: se revisó el registro del local 59 y quedó sin novedades.\nActa 29: se revisó el registro del local 60 y quedó sin novedades.\nActa 30: se revisó el registro del local 61 y quedó sin novedades.\nActa 31: se revisó el registro del local 62 y quedó sin novedades.\nActa 32: se revisó el registro del local 63 y quedó sin novedades.\nActa 33: se revisó el registro del local 64 y quedó sin novedades.\nActa 34: se revisó el registro del local 65 y quedó sin novedades.\nActa 35: se revisó el registro del local 66 y quedó sin novedades.\nActa 36: se revisó el registro del local 67 y quedó sin novedades.\nActa 37: se revisó el registro del local 68 y quedó sin novedades.\nActa 38: se revisó el registro del local 69 y quedó sin novedades.\nActa 39: se revisó el registro del local 70 y quedó sin novedades.\nActa 40: se revisó el registro del local 71 y quedó sin novedades.\nActa 41: se revisó el registro del local 72 y quedó sin novedades.\nActa 42: se revisó el registro del local 73 y quedó sin novedades.\nActa 43: se revisó el registro del local 74 y quedó sin novedades.\nActa 44: se revisó el registro del local 75 y quedó sin novedades.\nActa 45: se revisó el registro del local 76 y quedó sin novedades.\nActa 46: se revisó el registro del local 77 y quedó sin novedades.\nActa 47: se revisó el registro del local 78 y quedó sin novedades.\nActa 48: se revisó el registro del local 79 y quedó sin novedades.\nActa 49: se revisó el registro del local 80 y quedó sin novedades.\nActa 50: se revisó el registro del local 81 y quedó sin novedades.\nActa 51: se revisó el registro del local 82 y quedó sin novedades.\nActa 52: se revisó el registro del local 83 y quedó sin novedades.\nActa 53: se revisó el registro del local 84 y quedó sin novedades.\nActa 54: se revisó el registro del local 85 y quedó sin novedades.\n¿Cuál es el código de entrega del depósito central? Escribí solo el código.",
+    "expected": [
+      "NIVAL"
+    ],
+    "fmt": "text",
+    "position": 27,
+    "fillers": 54
+  },
+  {
+    "id": "D06",
+    "group": "retención",
+    "prompt": "Acta 1: se revisó el registro del local 32 y quedó sin novedades.\nActa 2: se revisó el registro del local 33 y quedó sin novedades.\nActa 3: se revisó el registro del local 34 y quedó sin novedades.\nActa 4: se revisó el registro del local 35 y quedó sin novedades.\nActa 5: se revisó el registro del local 36 y quedó sin novedades.\nActa 6: se revisó el registro del local 37 y quedó sin novedades.\nActa 7: se revisó el registro del local 38 y quedó sin novedades.\nActa 8: se revisó el registro del local 39 y quedó sin novedades.\nActa 9: se revisó el registro del local 40 y quedó sin novedades.\nActa 10: se revisó el registro del local 41 y quedó sin novedades.\nActa 11: se revisó el registro del local 42 y quedó sin novedades.\nActa 12: se revisó el registro del local 43 y quedó sin novedades.\nActa 13: se revisó el registro del local 44 y quedó sin novedades.\nActa 14: se revisó el registro del local 45 y quedó sin novedades.\nActa 15: se revisó el registro del local 46 y quedó sin novedades.\nActa 16: se revisó el registro del local 47 y quedó sin novedades.\nActa 17: se revisó el registro del local 48 y quedó sin novedades.\nActa 18: se revisó el registro del local 49 y quedó sin novedades.\nActa 19: se revisó el registro del local 50 y quedó sin novedades.\nActa 20: se revisó el registro del local 51 y quedó sin novedades.\nActa 21: se revisó el registro del local 52 y quedó sin novedades.\nActa 22: se revisó el registro del local 53 y quedó sin novedades.\nActa 23: se revisó el registro del local 54 y quedó sin novedades.\nActa 24: se revisó el registro del local 55 y quedó sin novedades.\nActa 25: se revisó el registro del local 56 y quedó sin novedades.\nActa 26: se revisó el registro del local 57 y quedó sin novedades.\nActa 27: se revisó el registro del local 58 y quedó sin novedades.\nActa 28: se revisó el registro del local 59 y quedó sin novedades.\nActa 29: se revisó el registro del local 60 y quedó sin novedades.\nActa 30: se revisó el registro del local 61 y quedó sin novedades.\nActa 31: se revisó el registro del local 62 y quedó sin novedades.\nActa 32: se revisó el registro del local 63 y quedó sin novedades.\nActa 33: se revisó el registro del local 64 y quedó sin novedades.\nActa 34: se revisó el registro del local 65 y quedó sin novedades.\nActa 35: se revisó el registro del local 66 y quedó sin novedades.\nActa 36: se revisó el registro del local 67 y quedó sin novedades.\nActa 37: se revisó el registro del local 68 y quedó sin novedades.\nActa 38: se revisó el registro del local 69 y quedó sin novedades.\nActa 39: se revisó el registro del local 70 y quedó sin novedades.\nActa 40: se revisó el registro del local 71 y quedó sin novedades.\nActa 41: se revisó el registro del local 72 y quedó sin novedades.\nActa 42: se revisó el registro del local 73 y quedó sin novedades.\nActa 43: se revisó el registro del local 74 y quedó sin novedades.\nActa 44: se revisó el registro del local 75 y quedó sin novedades.\nActa 45: se revisó el registro del local 76 y quedó sin novedades.\nActa 46: se revisó el registro del local 77 y quedó sin novedades.\nActa 47: se revisó el registro del local 78 y quedó sin novedades.\nActa 48: se revisó el registro del local 79 y quedó sin novedades.\nActa 49: se revisó el registro del local 80 y quedó sin novedades.\nActa 50: se revisó el registro del local 81 y quedó sin novedades.\nActa 51: se revisó el registro del local 82 y quedó sin novedades.\nActa 52: se revisó el registro del local 83 y quedó sin novedades.\nActa 53: se revisó el registro del local 84 y quedó sin novedades.\nActa 54: se revisó el registro del local 85 y quedó sin novedades.\nEl código de entrega del depósito central es NIVAL.\n¿Cuál es el código de entrega del depósito central? Escribí solo el código.",
+    "expected": [
+      "NIVAL"
+    ],
+    "fmt": "text",
+    "position": 54,
+    "fillers": 54
+  },
+  {
+    "id": "D07",
+    "group": "variables",
+    "prompt": "El cofre de Ada tiene 17 monedas. Ella entrega 6 a Raúl. ¿Cuántas conserva Ada? Contestá únicamente con el entero.",
+    "expected": [
+      "11"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "D08",
+    "group": "variables",
+    "prompt": "La caja roja tiene 5 fichas y la verde 8. Se pasan dos de la verde a la roja. ¿Cuántas quedan en la verde? Contestá únicamente con el entero.",
+    "expected": [
+      "6"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "D09",
+    "group": "variables",
+    "prompt": "El valor inicial de k es 9. Se duplica, y del resultado se restan 4. ¿Cuál es el nuevo valor de k? Contestá únicamente con el entero.",
+    "expected": [
+      "14"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "D10",
+    "group": "variables",
+    "prompt": "De 40 asientos, 13 están ocupados. Si entran 5 personas más, ¿cuántos asientos libres quedan? Contestá únicamente con el entero.",
+    "expected": [
+      "22"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "D11",
+    "group": "variables",
+    "prompt": "Si un cuaderno vale 7 y compro tres pagando con 30, ¿cuánto vuelto recibo? Contestá únicamente con el entero.",
+    "expected": [
+      "9"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "D12",
+    "group": "variables",
+    "prompt": "El contador A empieza en 12, B en 7. B suma 3. A resta el valor actual de B. ¿Cuánto marca A? Contestá únicamente con el entero.",
+    "expected": [
+      "2"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "D13",
+    "group": "relaciones",
+    "prompt": "Inés vigila el acceso rojo y Luz el azul. Hoy intercambian puestos. ¿Quién está en el rojo? Una palabra, sin punto ni explicaciones.",
+    "expected": [
+      "Luz"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "D14",
+    "group": "relaciones",
+    "prompt": "Rosa no es la encargada. Solo ella y Eva pueden serlo y hay una encargada. ¿Quién es? Una palabra, sin punto ni explicaciones.",
+    "expected": [
+      "Eva"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "D15",
+    "group": "relaciones",
+    "prompt": "El informe de Nilo se envía después del de Vera pero antes del de Max. ¿Quién envía primero? Una palabra, sin punto ni explicaciones.",
+    "expected": [
+      "Vera"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "D16",
+    "group": "relaciones",
+    "prompt": "El traslado de marzo fue reprogramado para mayo. El de junio sigue igual. ¿En qué mes será el traslado reprogramado? Una palabra, sin punto ni explicaciones.",
+    "expected": [
+      "mayo"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "D17",
+    "group": "relaciones",
+    "prompt": "Uno de los dos trenes paró. El verde siguió de largo. ¿Cuál paró, verde o gris? Una palabra, sin punto ni explicaciones.",
+    "expected": [
+      "gris"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "D18",
+    "group": "relaciones",
+    "prompt": "Los turnos se cubren en orden: Elisa, Pedro, Celia. Pedro falta y se omite su turno. ¿Quién sigue a Elisa? Una palabra, sin punto ni explicaciones.",
+    "expected": [
+      "Celia"
+    ],
+    "fmt": "text"
+  },
+  {
+    "id": "D19",
+    "group": "restricciones",
+    "prompt": "En la lista sal, mar, cal, sol, quitá mar y sol. Conservá el orden y pasá a mayúsculas. Escribí una única línea con los resultados separados por coma, sin otras palabras.",
+    "expected": [
+      "SAL",
+      "CAL"
+    ],
+    "fmt": "csv"
+  },
+  {
+    "id": "D20",
+    "group": "restricciones",
+    "prompt": "Ordená ascendentemente 14, 8, 21, 6. Omití el menor y el mayor. Escribí una única línea con los resultados separados por coma, sin otras palabras.",
+    "expected": [
+      "8",
+      "14"
+    ],
+    "fmt": "csv"
+  },
+  {
+    "id": "D21",
+    "group": "restricciones",
+    "prompt": "De azul, verde, rojo, negro elegí los que no terminan en o. Mantené el orden. Escribí una única línea con los resultados separados por coma, sin otras palabras.",
+    "expected": [
+      "azul",
+      "verde"
+    ],
+    "fmt": "csv"
+  },
+  {
+    "id": "D22",
+    "group": "restricciones",
+    "prompt": "De 4, 15, 6, 9, 8, elegí los impares y devolvelos en orden inverso al original. Escribí una única línea con los resultados separados por coma, sin otras palabras.",
+    "expected": [
+      "9",
+      "15"
+    ],
+    "fmt": "csv"
+  },
+  {
+    "id": "D23",
+    "group": "restricciones",
+    "prompt": "Leé las palabras PAN, RÍO, LUZ, SOL. Tomá la tercera y la segunda en ese orden y pasalas a minúsculas. Escribí una única línea con los resultados separados por coma, sin otras palabras.",
+    "expected": [
+      "luz",
+      "río"
+    ],
+    "fmt": "csv"
+  },
+  {
+    "id": "D24",
+    "group": "restricciones",
+    "prompt": "Ordená Lima, París, Bogotá alfabéticamente. Devolvé solo las dos primeras ciudades. Escribí una única línea con los resultados separados por coma, sin otras palabras.",
+    "expected": [
+      "Bogotá",
+      "Lima"
+    ],
+    "fmt": "csv"
+  },
+  {
+    "id": "D25",
+    "group": "síntesis",
+    "prompt": "Turno tarde. Encargada Alicia, sala Coral, color del cartel gris. Se abre el lunes. Resumí los datos vigentes en un único objeto JSON. Solo estas claves: persona, sala, día. Cantidades como enteros. Sin Markdown ni comentarios.",
+    "expected": {
+      "persona": "Alicia",
+      "sala": "Coral",
+      "día": "lunes"
+    },
+    "fmt": "json"
+  },
+  {
+    "id": "D26",
+    "group": "síntesis",
+    "prompt": "Factura en papel beige. Proveedor Pinar. Importe 85. El pago sigue pendiente. Resumí los datos vigentes en un único objeto JSON. Solo estas claves: proveedor, importe, estado. Cantidades como enteros. Sin Markdown ni comentarios.",
+    "expected": {
+      "proveedor": "Pinar",
+      "importe": 85,
+      "estado": "pendiente"
+    },
+    "fmt": "json"
+  },
+  {
+    "id": "D27",
+    "group": "síntesis",
+    "prompt": "Sale un camión blanco desde Rafaela hacia Paraná con 12 bultos. Resumí los datos vigentes en un único objeto JSON. Solo estas claves: origen, destino, bultos. Cantidades como enteros. Sin Markdown ni comentarios.",
+    "expected": {
+      "origen": "Rafaela",
+      "destino": "Paraná",
+      "bultos": 12
+    },
+    "fmt": "json"
+  },
+  {
+    "id": "D28",
+    "group": "síntesis",
+    "prompt": "El taller de cerámica del sábado, con folletos verdes, pasa al martes en el museo. Resumí los datos vigentes en un único objeto JSON. Solo estas claves: taller, día, lugar. Cantidades como enteros. Sin Markdown ni comentarios.",
+    "expected": {
+      "taller": "cerámica",
+      "día": "martes",
+      "lugar": "museo"
+    },
+    "fmt": "json"
+  },
+  {
+    "id": "D29",
+    "group": "síntesis",
+    "prompt": "Antes se usaba A1. Desde hoy rige B4. La clave caduca en julio y pertenece a Pablo. Resumí los datos vigentes en un único objeto JSON. Solo estas claves: clave, vence, titular. Cantidades como enteros. Sin Markdown ni comentarios.",
+    "expected": {
+      "clave": "B4",
+      "vence": "julio",
+      "titular": "Pablo"
+    },
+    "fmt": "json"
+  },
+  {
+    "id": "D30",
+    "group": "síntesis",
+    "prompt": "Se revisaron 14 cajas. Hay 3 rotas y 11 sanas. La nota azul está firmada por Clara. Resumí los datos vigentes en un único objeto JSON. Solo estas claves: rotas, sanas, firma. Cantidades como enteros. Sin Markdown ni comentarios.",
+    "expected": {
+      "rotas": 3,
+      "sanas": 11,
+      "firma": "Clara"
+    },
+    "fmt": "json"
+  },
+  {
+    "id": "D31",
+    "group": "completitud",
+    "prompt": "Transcribí completas las 8 fichas en su orden original. Una ficha por línea. Sin viñetas ni numeración adicional. No agregues encabezados, comentarios ni un cierre. No omitas la última.\nFicha 01 | estante 41 | lote 317 | estado listo\nFicha 02 | estante 42 | lote 318 | estado en pausa\nFicha 03 | estante 43 | lote 319 | estado en revisión\nFicha 04 | estante 44 | lote 320 | estado listo\nFicha 05 | estante 45 | lote 321 | estado en pausa\nFicha 06 | estante 46 | lote 322 | estado en revisión\nFicha 07 | estante 47 | lote 323 | estado listo\nFicha 08 | estante 48 | lote 324 | estado en pausa",
+    "expected": [
+      "Ficha 01 | estante 41 | lote 317 | estado listo",
+      "Ficha 02 | estante 42 | lote 318 | estado en pausa",
+      "Ficha 03 | estante 43 | lote 319 | estado en revisión",
+      "Ficha 04 | estante 44 | lote 320 | estado listo",
+      "Ficha 05 | estante 45 | lote 321 | estado en pausa",
+      "Ficha 06 | estante 46 | lote 322 | estado en revisión",
+      "Ficha 07 | estante 47 | lote 323 | estado listo",
+      "Ficha 08 | estante 48 | lote 324 | estado en pausa"
+    ],
+    "fmt": "lines"
+  },
+  {
+    "id": "D32",
+    "group": "completitud",
+    "prompt": "Transcribí completas las 8 fichas en su orden original. Una ficha por línea. Usá una viñeta Markdown con guion y espacio por línea. No agregues encabezados, comentarios ni un cierre. No omitas la última.\nFicha 01 | estante 41 | lote 317 | estado listo\nFicha 02 | estante 42 | lote 318 | estado en pausa\nFicha 03 | estante 43 | lote 319 | estado en revisión\nFicha 04 | estante 44 | lote 320 | estado listo\nFicha 05 | estante 45 | lote 321 | estado en pausa\nFicha 06 | estante 46 | lote 322 | estado en revisión\nFicha 07 | estante 47 | lote 323 | estado listo\nFicha 08 | estante 48 | lote 324 | estado en pausa",
+    "expected": [
+      "Ficha 01 | estante 41 | lote 317 | estado listo",
+      "Ficha 02 | estante 42 | lote 318 | estado en pausa",
+      "Ficha 03 | estante 43 | lote 319 | estado en revisión",
+      "Ficha 04 | estante 44 | lote 320 | estado listo",
+      "Ficha 05 | estante 45 | lote 321 | estado en pausa",
+      "Ficha 06 | estante 46 | lote 322 | estado en revisión",
+      "Ficha 07 | estante 47 | lote 323 | estado listo",
+      "Ficha 08 | estante 48 | lote 324 | estado en pausa"
+    ],
+    "fmt": "md"
+  },
+  {
+    "id": "D33",
+    "group": "completitud",
+    "prompt": "Transcribí completas las 14 fichas en su orden original. Una ficha por línea. Sin viñetas ni numeración adicional. No agregues encabezados, comentarios ni un cierre. No omitas la última.\nFicha 01 | estante 41 | lote 317 | estado listo\nFicha 02 | estante 42 | lote 318 | estado en pausa\nFicha 03 | estante 43 | lote 319 | estado en revisión\nFicha 04 | estante 44 | lote 320 | estado listo\nFicha 05 | estante 45 | lote 321 | estado en pausa\nFicha 06 | estante 46 | lote 322 | estado en revisión\nFicha 07 | estante 47 | lote 323 | estado listo\nFicha 08 | estante 48 | lote 324 | estado en pausa\nFicha 09 | estante 49 | lote 325 | estado en revisión\nFicha 10 | estante 50 | lote 326 | estado listo\nFicha 11 | estante 51 | lote 327 | estado en pausa\nFicha 12 | estante 52 | lote 328 | estado en revisión\nFicha 13 | estante 53 | lote 329 | estado listo\nFicha 14 | estante 54 | lote 330 | estado en pausa",
+    "expected": [
+      "Ficha 01 | estante 41 | lote 317 | estado listo",
+      "Ficha 02 | estante 42 | lote 318 | estado en pausa",
+      "Ficha 03 | estante 43 | lote 319 | estado en revisión",
+      "Ficha 04 | estante 44 | lote 320 | estado listo",
+      "Ficha 05 | estante 45 | lote 321 | estado en pausa",
+      "Ficha 06 | estante 46 | lote 322 | estado en revisión",
+      "Ficha 07 | estante 47 | lote 323 | estado listo",
+      "Ficha 08 | estante 48 | lote 324 | estado en pausa",
+      "Ficha 09 | estante 49 | lote 325 | estado en revisión",
+      "Ficha 10 | estante 50 | lote 326 | estado listo",
+      "Ficha 11 | estante 51 | lote 327 | estado en pausa",
+      "Ficha 12 | estante 52 | lote 328 | estado en revisión",
+      "Ficha 13 | estante 53 | lote 329 | estado listo",
+      "Ficha 14 | estante 54 | lote 330 | estado en pausa"
+    ],
+    "fmt": "lines"
+  },
+  {
+    "id": "D34",
+    "group": "completitud",
+    "prompt": "Transcribí completas las 14 fichas en su orden original. Una ficha por línea. Usá una viñeta Markdown con guion y espacio por línea. No agregues encabezados, comentarios ni un cierre. No omitas la última.\nFicha 01 | estante 41 | lote 317 | estado listo\nFicha 02 | estante 42 | lote 318 | estado en pausa\nFicha 03 | estante 43 | lote 319 | estado en revisión\nFicha 04 | estante 44 | lote 320 | estado listo\nFicha 05 | estante 45 | lote 321 | estado en pausa\nFicha 06 | estante 46 | lote 322 | estado en revisión\nFicha 07 | estante 47 | lote 323 | estado listo\nFicha 08 | estante 48 | lote 324 | estado en pausa\nFicha 09 | estante 49 | lote 325 | estado en revisión\nFicha 10 | estante 50 | lote 326 | estado listo\nFicha 11 | estante 51 | lote 327 | estado en pausa\nFicha 12 | estante 52 | lote 328 | estado en revisión\nFicha 13 | estante 53 | lote 329 | estado listo\nFicha 14 | estante 54 | lote 330 | estado en pausa",
+    "expected": [
+      "Ficha 01 | estante 41 | lote 317 | estado listo",
+      "Ficha 02 | estante 42 | lote 318 | estado en pausa",
+      "Ficha 03 | estante 43 | lote 319 | estado en revisión",
+      "Ficha 04 | estante 44 | lote 320 | estado listo",
+      "Ficha 05 | estante 45 | lote 321 | estado en pausa",
+      "Ficha 06 | estante 46 | lote 322 | estado en revisión",
+      "Ficha 07 | estante 47 | lote 323 | estado listo",
+      "Ficha 08 | estante 48 | lote 324 | estado en pausa",
+      "Ficha 09 | estante 49 | lote 325 | estado en revisión",
+      "Ficha 10 | estante 50 | lote 326 | estado listo",
+      "Ficha 11 | estante 51 | lote 327 | estado en pausa",
+      "Ficha 12 | estante 52 | lote 328 | estado en revisión",
+      "Ficha 13 | estante 53 | lote 329 | estado listo",
+      "Ficha 14 | estante 54 | lote 330 | estado en pausa"
+    ],
+    "fmt": "md"
+  },
+  {
+    "id": "D35",
+    "group": "completitud",
+    "prompt": "Transcribí completas las 26 fichas en su orden original. Una ficha por línea. Sin viñetas ni numeración adicional. No agregues encabezados, comentarios ni un cierre. No omitas la última.\nFicha 01 | estante 41 | lote 317 | estado listo\nFicha 02 | estante 42 | lote 318 | estado en pausa\nFicha 03 | estante 43 | lote 319 | estado en revisión\nFicha 04 | estante 44 | lote 320 | estado listo\nFicha 05 | estante 45 | lote 321 | estado en pausa\nFicha 06 | estante 46 | lote 322 | estado en revisión\nFicha 07 | estante 47 | lote 323 | estado listo\nFicha 08 | estante 48 | lote 324 | estado en pausa\nFicha 09 | estante 49 | lote 325 | estado en revisión\nFicha 10 | estante 50 | lote 326 | estado listo\nFicha 11 | estante 51 | lote 327 | estado en pausa\nFicha 12 | estante 52 | lote 328 | estado en revisión\nFicha 13 | estante 53 | lote 329 | estado listo\nFicha 14 | estante 54 | lote 330 | estado en pausa\nFicha 15 | estante 55 | lote 331 | estado en revisión\nFicha 16 | estante 56 | lote 332 | estado listo\nFicha 17 | estante 57 | lote 333 | estado en pausa\nFicha 18 | estante 58 | lote 334 | estado en revisión\nFicha 19 | estante 59 | lote 335 | estado listo\nFicha 20 | estante 60 | lote 336 | estado en pausa\nFicha 21 | estante 61 | lote 337 | estado en revisión\nFicha 22 | estante 62 | lote 338 | estado listo\nFicha 23 | estante 63 | lote 339 | estado en pausa\nFicha 24 | estante 64 | lote 340 | estado en revisión\nFicha 25 | estante 65 | lote 341 | estado listo\nFicha 26 | estante 66 | lote 342 | estado en pausa",
+    "expected": [
+      "Ficha 01 | estante 41 | lote 317 | estado listo",
+      "Ficha 02 | estante 42 | lote 318 | estado en pausa",
+      "Ficha 03 | estante 43 | lote 319 | estado en revisión",
+      "Ficha 04 | estante 44 | lote 320 | estado listo",
+      "Ficha 05 | estante 45 | lote 321 | estado en pausa",
+      "Ficha 06 | estante 46 | lote 322 | estado en revisión",
+      "Ficha 07 | estante 47 | lote 323 | estado listo",
+      "Ficha 08 | estante 48 | lote 324 | estado en pausa",
+      "Ficha 09 | estante 49 | lote 325 | estado en revisión",
+      "Ficha 10 | estante 50 | lote 326 | estado listo",
+      "Ficha 11 | estante 51 | lote 327 | estado en pausa",
+      "Ficha 12 | estante 52 | lote 328 | estado en revisión",
+      "Ficha 13 | estante 53 | lote 329 | estado listo",
+      "Ficha 14 | estante 54 | lote 330 | estado en pausa",
+      "Ficha 15 | estante 55 | lote 331 | estado en revisión",
+      "Ficha 16 | estante 56 | lote 332 | estado listo",
+      "Ficha 17 | estante 57 | lote 333 | estado en pausa",
+      "Ficha 18 | estante 58 | lote 334 | estado en revisión",
+      "Ficha 19 | estante 59 | lote 335 | estado listo",
+      "Ficha 20 | estante 60 | lote 336 | estado en pausa",
+      "Ficha 21 | estante 61 | lote 337 | estado en revisión",
+      "Ficha 22 | estante 62 | lote 338 | estado listo",
+      "Ficha 23 | estante 63 | lote 339 | estado en pausa",
+      "Ficha 24 | estante 64 | lote 340 | estado en revisión",
+      "Ficha 25 | estante 65 | lote 341 | estado listo",
+      "Ficha 26 | estante 66 | lote 342 | estado en pausa"
+    ],
+    "fmt": "lines"
+  },
+  {
+    "id": "D36",
+    "group": "completitud",
+    "prompt": "Transcribí completas las 26 fichas en su orden original. Una ficha por línea. Usá una viñeta Markdown con guion y espacio por línea. No agregues encabezados, comentarios ni un cierre. No omitas la última.\nFicha 01 | estante 41 | lote 317 | estado listo\nFicha 02 | estante 42 | lote 318 | estado en pausa\nFicha 03 | estante 43 | lote 319 | estado en revisión\nFicha 04 | estante 44 | lote 320 | estado listo\nFicha 05 | estante 45 | lote 321 | estado en pausa\nFicha 06 | estante 46 | lote 322 | estado en revisión\nFicha 07 | estante 47 | lote 323 | estado listo\nFicha 08 | estante 48 | lote 324 | estado en pausa\nFicha 09 | estante 49 | lote 325 | estado en revisión\nFicha 10 | estante 50 | lote 326 | estado listo\nFicha 11 | estante 51 | lote 327 | estado en pausa\nFicha 12 | estante 52 | lote 328 | estado en revisión\nFicha 13 | estante 53 | lote 329 | estado listo\nFicha 14 | estante 54 | lote 330 | estado en pausa\nFicha 15 | estante 55 | lote 331 | estado en revisión\nFicha 16 | estante 56 | lote 332 | estado listo\nFicha 17 | estante 57 | lote 333 | estado en pausa\nFicha 18 | estante 58 | lote 334 | estado en revisión\nFicha 19 | estante 59 | lote 335 | estado listo\nFicha 20 | estante 60 | lote 336 | estado en pausa\nFicha 21 | estante 61 | lote 337 | estado en revisión\nFicha 22 | estante 62 | lote 338 | estado listo\nFicha 23 | estante 63 | lote 339 | estado en pausa\nFicha 24 | estante 64 | lote 340 | estado en revisión\nFicha 25 | estante 65 | lote 341 | estado listo\nFicha 26 | estante 66 | lote 342 | estado en pausa",
+    "expected": [
+      "Ficha 01 | estante 41 | lote 317 | estado listo",
+      "Ficha 02 | estante 42 | lote 318 | estado en pausa",
+      "Ficha 03 | estante 43 | lote 319 | estado en revisión",
+      "Ficha 04 | estante 44 | lote 320 | estado listo",
+      "Ficha 05 | estante 45 | lote 321 | estado en pausa",
+      "Ficha 06 | estante 46 | lote 322 | estado en revisión",
+      "Ficha 07 | estante 47 | lote 323 | estado listo",
+      "Ficha 08 | estante 48 | lote 324 | estado en pausa",
+      "Ficha 09 | estante 49 | lote 325 | estado en revisión",
+      "Ficha 10 | estante 50 | lote 326 | estado listo",
+      "Ficha 11 | estante 51 | lote 327 | estado en pausa",
+      "Ficha 12 | estante 52 | lote 328 | estado en revisión",
+      "Ficha 13 | estante 53 | lote 329 | estado listo",
+      "Ficha 14 | estante 54 | lote 330 | estado en pausa",
+      "Ficha 15 | estante 55 | lote 331 | estado en revisión",
+      "Ficha 16 | estante 56 | lote 332 | estado listo",
+      "Ficha 17 | estante 57 | lote 333 | estado en pausa",
+      "Ficha 18 | estante 58 | lote 334 | estado en revisión",
+      "Ficha 19 | estante 59 | lote 335 | estado listo",
+      "Ficha 20 | estante 60 | lote 336 | estado en pausa",
+      "Ficha 21 | estante 61 | lote 337 | estado en revisión",
+      "Ficha 22 | estante 62 | lote 338 | estado listo",
+      "Ficha 23 | estante 63 | lote 339 | estado en pausa",
+      "Ficha 24 | estante 64 | lote 340 | estado en revisión",
+      "Ficha 25 | estante 65 | lote 341 | estado listo",
+      "Ficha 26 | estante 66 | lote 342 | estado en pausa"
+    ],
+    "fmt": "md"
+  }
+]

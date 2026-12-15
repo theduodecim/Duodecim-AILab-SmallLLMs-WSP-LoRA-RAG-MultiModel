@@ -1,0 +1,1971 @@
+{
+  "models": {
+    "control": {
+      "n": 24,
+      "strict": 1,
+      "semantic": 3,
+      "factual": 0.142361,
+      "coverage": 0.142361,
+      "format": 5,
+      "conflict": 7,
+      "omitted": 17,
+      "unverified": 15,
+      "sd": 0.33826,
+      "by_group": {
+        "retención": {
+          "n": 4,
+          "strict": 1,
+          "semantic": 1,
+          "factual": 0.25,
+          "coverage": 0.25,
+          "format": 1,
+          "conflict": 0,
+          "omitted": 3,
+          "unverified": 3,
+          "sd": 0.5
+        },
+        "variables": {
+          "n": 4,
+          "strict": 0,
+          "semantic": 1,
+          "factual": 0.25,
+          "coverage": 0.25,
+          "format": 0,
+          "conflict": 3,
+          "omitted": 0,
+          "unverified": 0,
+          "sd": 0.5
+        },
+        "relaciones": {
+          "n": 4,
+          "strict": 0,
+          "semantic": 0,
+          "factual": 0.0,
+          "coverage": 0.0,
+          "format": 1,
+          "conflict": 1,
+          "omitted": 3,
+          "unverified": 3,
+          "sd": 0.0
+        },
+        "restricciones": {
+          "n": 4,
+          "strict": 0,
+          "semantic": 0,
+          "factual": 0.0,
+          "coverage": 0.0,
+          "format": 1,
+          "conflict": 1,
+          "omitted": 4,
+          "unverified": 4,
+          "sd": 0.0
+        },
+        "síntesis": {
+          "n": 4,
+          "strict": 0,
+          "semantic": 0,
+          "factual": 0.083333,
+          "coverage": 0.083333,
+          "format": 0,
+          "conflict": 2,
+          "omitted": 4,
+          "unverified": 3,
+          "sd": 0.16667
+        },
+        "completitud": {
+          "n": 4,
+          "strict": 0,
+          "semantic": 1,
+          "factual": 0.270833,
+          "coverage": 0.270833,
+          "format": 2,
+          "conflict": 0,
+          "omitted": 3,
+          "unverified": 2,
+          "sd": 0.4877
+        }
+      },
+      "graded": [
+        {
+          "id": "F01",
+          "group": "retención",
+          "facts": 0,
+          "atoms": 1,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "bruma"
+          ],
+          "unverified": [
+            "La palabra que reportó el faro es **viento**."
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F02",
+          "group": "retención",
+          "facts": 0,
+          "atoms": 1,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "esperar"
+          ],
+          "unverified": [
+            "El infinitivo que corresponde al infinitivo \"acaba de decir\" es **\"acabó\"**. \n\nExplicación:  \n- El infinitivo \"acabó\" se usa para describir un estado final o conclusión.  \n- En este contexto, \"acabó\" refleja la acción de cruzar el río.  \n- Otros infinitivos comunes para describir un estado final incluyen:  \n  - **permanecer** (estado continuo)  \n  - **volver** (vuelta)  \n  - **terminar** (finalidad)  \n  - **escribir** (escribir)  \n  - **vivir** (vida)  \n\nPor lo tanto, **\"acabó\"** es la opción correcta."
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F03",
+          "group": "retención",
+          "facts": 1,
+          "atoms": 1,
+          "requirements": 1,
+          "coverage": 1.0,
+          "factual": 1.0,
+          "semantic": true,
+          "strict": true,
+          "format": true,
+          "conflict": false,
+          "wrong": [],
+          "missing": [],
+          "unverified": [],
+          "parse_error": false
+        },
+        {
+          "id": "F04",
+          "group": "retención",
+          "facts": 0,
+          "atoms": 2,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "Fresno",
+            "Junco"
+          ],
+          "unverified": [
+            "Coro  \nFresno"
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F05",
+          "group": "variables",
+          "facts": 1,
+          "atoms": 1,
+          "requirements": 1,
+          "coverage": 1.0,
+          "factual": 1.0,
+          "semantic": true,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [],
+          "unverified": [],
+          "parse_error": false
+        },
+        {
+          "id": "F06",
+          "group": "variables",
+          "facts": 0,
+          "atoms": 1,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": true,
+          "wrong": [
+            "6"
+          ],
+          "missing": [],
+          "unverified": [],
+          "parse_error": false
+        },
+        {
+          "id": "F07",
+          "group": "variables",
+          "facts": 0,
+          "atoms": 1,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": true,
+          "wrong": [
+            "02"
+          ],
+          "missing": [],
+          "unverified": [],
+          "parse_error": false
+        },
+        {
+          "id": "F08",
+          "group": "variables",
+          "facts": 0,
+          "atoms": 1,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": true,
+          "wrong": [
+            "12"
+          ],
+          "missing": [],
+          "unverified": [],
+          "parse_error": false
+        },
+        {
+          "id": "F09",
+          "group": "relaciones",
+          "facts": 0,
+          "atoms": 1,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": true,
+          "conflict": true,
+          "wrong": [
+            "fr"
+          ],
+          "missing": [],
+          "unverified": [],
+          "parse_error": false
+        },
+        {
+          "id": "F10",
+          "group": "relaciones",
+          "facts": 0,
+          "atoms": 1,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "Mica"
+          ],
+          "unverified": [
+            "La médica es Mica."
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F11",
+          "group": "relaciones",
+          "facts": 0,
+          "atoms": 1,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "no"
+          ],
+          "unverified": [
+            "Sí."
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F12",
+          "group": "relaciones",
+          "facts": 0,
+          "atoms": 1,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "vuelan"
+          ],
+          "unverified": [
+            "La respuesta es: **paloma**."
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F13",
+          "group": "restricciones",
+          "facts": 0,
+          "atoms": 2,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "martes",
+            "miércoles"
+          ],
+          "unverified": [
+            "luej"
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F14",
+          "group": "restricciones",
+          "facts": 0,
+          "atoms": 2,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "c",
+            "e"
+          ],
+          "unverified": [
+            "cab"
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F15",
+          "group": "restricciones",
+          "facts": 0,
+          "atoms": 3,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "bosque",
+            "puente",
+            "casa"
+          ],
+          "unverified": [
+            "Volvé desde el río",
+            "sin nombrar el lugar de salida.  \nComa  \nCompa"
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F16",
+          "group": "restricciones",
+          "facts": 0,
+          "atoms": 2,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": true,
+          "conflict": true,
+          "wrong": [
+            "extension1",
+            "extension2"
+          ],
+          "missing": [
+            "svg",
+            "jpg"
+          ],
+          "unverified": [
+            "extension3"
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F17",
+          "group": "síntesis",
+          "facts": 0,
+          "atoms": 3,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "si",
+            "no",
+            "abstenciones"
+          ],
+          "unverified": [
+            "escrutinio"
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F18",
+          "group": "síntesis",
+          "facts": 1,
+          "atoms": 3,
+          "requirements": 1,
+          "coverage": 0.3333333333333333,
+          "factual": 0.3333333333333333,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": true,
+          "wrong": [
+            "tono"
+          ],
+          "missing": [
+            "señal"
+          ],
+          "unverified": [
+            "signal"
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F19",
+          "group": "síntesis",
+          "facts": 0,
+          "atoms": 2,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "Jo",
+            "Leo"
+          ],
+          "unverified": [],
+          "parse_error": true
+        },
+        {
+          "id": "F20",
+          "group": "síntesis",
+          "facts": 0,
+          "atoms": 2,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": true,
+          "wrong": [
+            "aire"
+          ],
+          "missing": [
+            "luz"
+          ],
+          "unverified": [
+            "lucia"
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F21",
+          "group": "completitud",
+          "facts": 0,
+          "atoms": 8,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "uno",
+            "dos",
+            "tres",
+            "cuatro",
+            "cinco",
+            "seis",
+            "siete",
+            "ocho"
+          ],
+          "unverified": [
+            "Llego al8"
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F22",
+          "group": "completitud",
+          "facts": 4,
+          "atoms": 4,
+          "requirements": 4,
+          "coverage": 1.0,
+          "factual": 1.0,
+          "semantic": true,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [],
+          "unverified": [],
+          "parse_error": false
+        },
+        {
+          "id": "F23",
+          "group": "completitud",
+          "facts": 1,
+          "atoms": 12,
+          "requirements": 1,
+          "coverage": 0.08333333333333333,
+          "factual": 0.08333333333333333,
+          "semantic": false,
+          "strict": false,
+          "format": true,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "09:00",
+            "10:00",
+            "11:00",
+            "12:00",
+            "13:00",
+            "14:00",
+            "15:00",
+            "16:00",
+            "17:00",
+            "18:00",
+            "19:00"
+          ],
+          "unverified": [],
+          "parse_error": false
+        },
+        {
+          "id": "F24",
+          "group": "completitud",
+          "facts": 0,
+          "atoms": 30,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": true,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "Se habilita la sala 101 para la actividad de lectura.",
+            "Se habilita la sala 102 para la actividad de lectura.",
+            "Se habilita la sala 103 para la actividad de lectura.",
+            "Se habilita la sala 104 para la actividad de lectura.",
+            "Se habilita la sala 105 para la actividad de lectura.",
+            "Se habilita la sala 106 para la actividad de lectura.",
+            "Se habilita la sala 107 para la actividad de lectura.",
+            "Se habilita la sala 108 para la actividad de lectura.",
+            "Se habilita la sala 109 para la actividad de lectura.",
+            "Se habilita la sala 110 para la actividad de lectura.",
+            "Se habilita la sala 111 para la actividad de lectura.",
+            "Se habilita la sala 112 para la actividad de lectura.",
+            "Se habilita la sala 113 para la actividad de lectura.",
+            "Se habilita la sala 114 para la actividad de lectura.",
+            "Se habilita la sala 115 para la actividad de lectura.",
+            "Se habilita la sala 116 para la actividad de lectura.",
+            "Se habilita la sala 117 para la actividad de lectura.",
+            "Se habilita la sala 118 para la actividad de lectura.",
+            "Se habilita la sala 119 para la actividad de lectura.",
+            "Se habilita la sala 120 para la actividad de lectura.",
+            "Se habilita la sala 121 para la actividad de lectura.",
+            "Se habilita la sala 122 para la actividad de lectura.",
+            "Se habilita la sala 123 para la actividad de lectura.",
+            "Se habilita la sala 124 para la actividad de lectura.",
+            "Se habilita la sala 125 para la actividad de lectura.",
+            "Se habilita la sala 126 para la actividad de lectura.",
+            "Se habilita la sala 127 para la actividad de lectura.",
+            "Se habilita la sala 128 para la actividad de lectura.",
+            "Se habilita la sala 129 para la actividad de lectura.",
+            "Se habilita la sala 130 para la actividad de lectura."
+          ],
+          "unverified": [
+            "Se habilita la sala N para la actividad de lectura.",
+            "La actividad de lectura es divertida.",
+            "Los niños disfrutan de la lectura.",
+            "La sala está bien organizada.",
+            "Se recomienda para todos los niños.",
+            "Es una excelente opción para la escuela.",
+            "La actividad es adecuada para niños de edad media.",
+            "La sala ofrece un ambiente acogedor.",
+            "Se espera que sea una experiencia positiva."
+          ],
+          "parse_error": false
+        }
+      ],
+      "capped": [],
+      "sustained": {},
+      "prompt_tps": 2082.059291,
+      "wall_ms": 118.5,
+      "vram": {
+        "idle": 1129,
+        "loaded": 1516,
+        "end": 1524
+      }
+    },
+    "v10": {
+      "n": 24,
+      "strict": 1,
+      "semantic": 4,
+      "factual": 0.211806,
+      "coverage": 0.184028,
+      "format": 7,
+      "conflict": 5,
+      "omitted": 17,
+      "unverified": 15,
+      "sd": 0.37909,
+      "by_group": {
+        "retención": {
+          "n": 4,
+          "strict": 1,
+          "semantic": 1,
+          "factual": 0.25,
+          "coverage": 0.25,
+          "format": 1,
+          "conflict": 0,
+          "omitted": 3,
+          "unverified": 3,
+          "sd": 0.5
+        },
+        "variables": {
+          "n": 4,
+          "strict": 0,
+          "semantic": 2,
+          "factual": 0.5,
+          "coverage": 0.5,
+          "format": 0,
+          "conflict": 2,
+          "omitted": 0,
+          "unverified": 0,
+          "sd": 0.57735
+        },
+        "relaciones": {
+          "n": 4,
+          "strict": 0,
+          "semantic": 0,
+          "factual": 0.0,
+          "coverage": 0.0,
+          "format": 1,
+          "conflict": 1,
+          "omitted": 3,
+          "unverified": 3,
+          "sd": 0.0
+        },
+        "restricciones": {
+          "n": 4,
+          "strict": 0,
+          "semantic": 0,
+          "factual": 0.166667,
+          "coverage": 0.0,
+          "format": 1,
+          "conflict": 1,
+          "omitted": 4,
+          "unverified": 4,
+          "sd": 0.0
+        },
+        "síntesis": {
+          "n": 4,
+          "strict": 0,
+          "semantic": 0,
+          "factual": 0.083333,
+          "coverage": 0.083333,
+          "format": 2,
+          "conflict": 1,
+          "omitted": 4,
+          "unverified": 3,
+          "sd": 0.16667
+        },
+        "completitud": {
+          "n": 4,
+          "strict": 0,
+          "semantic": 1,
+          "factual": 0.270833,
+          "coverage": 0.270833,
+          "format": 2,
+          "conflict": 0,
+          "omitted": 3,
+          "unverified": 2,
+          "sd": 0.4877
+        }
+      },
+      "graded": [
+        {
+          "id": "F01",
+          "group": "retención",
+          "facts": 0,
+          "atoms": 1,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "bruma"
+          ],
+          "unverified": [
+            "La palabra que reportó el faro fue **viento**."
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F02",
+          "group": "retención",
+          "facts": 0,
+          "atoms": 1,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "esperar"
+          ],
+          "unverified": [
+            "El infinitivo que corresponde al infinitivo \"acaba\" es **\"acabó\"**. \n\nLa razón es que el infinitivo \"acabó\" se usa para describir un estado final, y en este contexto se refiere a la acción de cruzar."
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F03",
+          "group": "retención",
+          "facts": 1,
+          "atoms": 1,
+          "requirements": 1,
+          "coverage": 1.0,
+          "factual": 1.0,
+          "semantic": true,
+          "strict": true,
+          "format": true,
+          "conflict": false,
+          "wrong": [],
+          "missing": [],
+          "unverified": [],
+          "parse_error": false
+        },
+        {
+          "id": "F04",
+          "group": "retención",
+          "facts": 0,
+          "atoms": 2,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "Fresno",
+            "Junco"
+          ],
+          "unverified": [
+            "Coro  \nFresno"
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F05",
+          "group": "variables",
+          "facts": 1,
+          "atoms": 1,
+          "requirements": 1,
+          "coverage": 1.0,
+          "factual": 1.0,
+          "semantic": true,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [],
+          "unverified": [],
+          "parse_error": false
+        },
+        {
+          "id": "F06",
+          "group": "variables",
+          "facts": 0,
+          "atoms": 1,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": true,
+          "wrong": [
+            "10"
+          ],
+          "missing": [],
+          "unverified": [],
+          "parse_error": false
+        },
+        {
+          "id": "F07",
+          "group": "variables",
+          "facts": 0,
+          "atoms": 1,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": true,
+          "wrong": [
+            "45"
+          ],
+          "missing": [],
+          "unverified": [],
+          "parse_error": false
+        },
+        {
+          "id": "F08",
+          "group": "variables",
+          "facts": 1,
+          "atoms": 1,
+          "requirements": 1,
+          "coverage": 1.0,
+          "factual": 1.0,
+          "semantic": true,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [],
+          "unverified": [],
+          "parse_error": false
+        },
+        {
+          "id": "F09",
+          "group": "relaciones",
+          "facts": 0,
+          "atoms": 1,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": true,
+          "conflict": true,
+          "wrong": [
+            "c"
+          ],
+          "missing": [],
+          "unverified": [],
+          "parse_error": false
+        },
+        {
+          "id": "F10",
+          "group": "relaciones",
+          "facts": 0,
+          "atoms": 1,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "Mica"
+          ],
+          "unverified": [
+            "La médica es Mica."
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F11",
+          "group": "relaciones",
+          "facts": 0,
+          "atoms": 1,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "no"
+          ],
+          "unverified": [
+            "Sí."
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F12",
+          "group": "relaciones",
+          "facts": 0,
+          "atoms": 1,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "vuelan"
+          ],
+          "unverified": [
+            "La respuesta es: **paloma**."
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F13",
+          "group": "restricciones",
+          "facts": 0,
+          "atoms": 2,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "martes",
+            "miércoles"
+          ],
+          "unverified": [
+            "luej"
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F14",
+          "group": "restricciones",
+          "facts": 0,
+          "atoms": 2,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "c",
+            "e"
+          ],
+          "unverified": [
+            "cab"
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F15",
+          "group": "restricciones",
+          "facts": 2,
+          "atoms": 3,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.6666666666666666,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "puente"
+          ],
+          "unverified": [
+            "La ruta es:\n\n**cuerpo / casa / bosque / río**\n\n**Paradas del regreso:**  \ncuerpo",
+            "río  \n\n---\n\n**Explicación:**  \nEl río es el punto de partida",
+            "y el río se divide en dos ríos: **cuerpo** y **bosque**."
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F16",
+          "group": "restricciones",
+          "facts": 0,
+          "atoms": 2,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": true,
+          "conflict": true,
+          "wrong": [
+            "extension1",
+            "extension2"
+          ],
+          "missing": [
+            "svg",
+            "jpg"
+          ],
+          "unverified": [
+            "extension3"
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F17",
+          "group": "síntesis",
+          "facts": 0,
+          "atoms": 3,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": true,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "si",
+            "no",
+            "abstenciones"
+          ],
+          "unverified": [
+            "escrutinio"
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F18",
+          "group": "síntesis",
+          "facts": 1,
+          "atoms": 3,
+          "requirements": 1,
+          "coverage": 0.3333333333333333,
+          "factual": 0.3333333333333333,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": true,
+          "wrong": [
+            "tono"
+          ],
+          "missing": [
+            "señal"
+          ],
+          "unverified": [
+            "signal"
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F19",
+          "group": "síntesis",
+          "facts": 0,
+          "atoms": 2,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "Jo",
+            "Leo"
+          ],
+          "unverified": [],
+          "parse_error": true
+        },
+        {
+          "id": "F20",
+          "group": "síntesis",
+          "facts": 0,
+          "atoms": 2,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": true,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "luz",
+            "aire"
+          ],
+          "unverified": [
+            "luces",
+            "ventilador"
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F21",
+          "group": "completitud",
+          "facts": 0,
+          "atoms": 8,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "uno",
+            "dos",
+            "tres",
+            "cuatro",
+            "cinco",
+            "seis",
+            "siete",
+            "ocho"
+          ],
+          "unverified": [
+            "Hola"
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F22",
+          "group": "completitud",
+          "facts": 4,
+          "atoms": 4,
+          "requirements": 4,
+          "coverage": 1.0,
+          "factual": 1.0,
+          "semantic": true,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [],
+          "unverified": [],
+          "parse_error": false
+        },
+        {
+          "id": "F23",
+          "group": "completitud",
+          "facts": 1,
+          "atoms": 12,
+          "requirements": 1,
+          "coverage": 0.08333333333333333,
+          "factual": 0.08333333333333333,
+          "semantic": false,
+          "strict": false,
+          "format": true,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "09:00",
+            "10:00",
+            "11:00",
+            "12:00",
+            "13:00",
+            "14:00",
+            "15:00",
+            "16:00",
+            "17:00",
+            "18:00",
+            "19:00"
+          ],
+          "unverified": [],
+          "parse_error": false
+        },
+        {
+          "id": "F24",
+          "group": "completitud",
+          "facts": 0,
+          "atoms": 30,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": true,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "Se habilita la sala 101 para la actividad de lectura.",
+            "Se habilita la sala 102 para la actividad de lectura.",
+            "Se habilita la sala 103 para la actividad de lectura.",
+            "Se habilita la sala 104 para la actividad de lectura.",
+            "Se habilita la sala 105 para la actividad de lectura.",
+            "Se habilita la sala 106 para la actividad de lectura.",
+            "Se habilita la sala 107 para la actividad de lectura.",
+            "Se habilita la sala 108 para la actividad de lectura.",
+            "Se habilita la sala 109 para la actividad de lectura.",
+            "Se habilita la sala 110 para la actividad de lectura.",
+            "Se habilita la sala 111 para la actividad de lectura.",
+            "Se habilita la sala 112 para la actividad de lectura.",
+            "Se habilita la sala 113 para la actividad de lectura.",
+            "Se habilita la sala 114 para la actividad de lectura.",
+            "Se habilita la sala 115 para la actividad de lectura.",
+            "Se habilita la sala 116 para la actividad de lectura.",
+            "Se habilita la sala 117 para la actividad de lectura.",
+            "Se habilita la sala 118 para la actividad de lectura.",
+            "Se habilita la sala 119 para la actividad de lectura.",
+            "Se habilita la sala 120 para la actividad de lectura.",
+            "Se habilita la sala 121 para la actividad de lectura.",
+            "Se habilita la sala 122 para la actividad de lectura.",
+            "Se habilita la sala 123 para la actividad de lectura.",
+            "Se habilita la sala 124 para la actividad de lectura.",
+            "Se habilita la sala 125 para la actividad de lectura.",
+            "Se habilita la sala 126 para la actividad de lectura.",
+            "Se habilita la sala 127 para la actividad de lectura.",
+            "Se habilita la sala 128 para la actividad de lectura.",
+            "Se habilita la sala 129 para la actividad de lectura.",
+            "Se habilita la sala 130 para la actividad de lectura."
+          ],
+          "unverified": [
+            "Se habilita la sala N para la actividad de lectura.",
+            "La actividad de lectura es interesante.",
+            "Es una buena oportunidad para explorar.",
+            "La lectura puede ser divertida.",
+            "Es importante leer para desarrollar habilidades.",
+            "La lectura ayuda a mejorar la comprensión.",
+            "Es útil para aprender nuevas palabras.",
+            "La lectura fomenta la creatividad.",
+            "Es una forma efectiva de entretenerse.",
+            "La lectura puede ser una forma de relajarse.",
+            "Es una actividad que promueve la empatía.",
+            "La lectura puede ser una forma de conexión con el mundo."
+          ],
+          "parse_error": false
+        }
+      ],
+      "capped": [],
+      "sustained": {},
+      "prompt_tps": 2104.774204,
+      "wall_ms": 109.81,
+      "vram": {
+        "idle": 1129,
+        "loaded": 1516,
+        "end": 1524
+      }
+    },
+    "v18": {
+      "n": 24,
+      "strict": 1,
+      "semantic": 4,
+      "factual": 0.211806,
+      "coverage": 0.184028,
+      "format": 7,
+      "conflict": 5,
+      "omitted": 17,
+      "unverified": 15,
+      "sd": 0.37909,
+      "by_group": {
+        "retención": {
+          "n": 4,
+          "strict": 1,
+          "semantic": 1,
+          "factual": 0.25,
+          "coverage": 0.25,
+          "format": 1,
+          "conflict": 0,
+          "omitted": 3,
+          "unverified": 3,
+          "sd": 0.5
+        },
+        "variables": {
+          "n": 4,
+          "strict": 0,
+          "semantic": 2,
+          "factual": 0.5,
+          "coverage": 0.5,
+          "format": 0,
+          "conflict": 2,
+          "omitted": 0,
+          "unverified": 0,
+          "sd": 0.57735
+        },
+        "relaciones": {
+          "n": 4,
+          "strict": 0,
+          "semantic": 0,
+          "factual": 0.0,
+          "coverage": 0.0,
+          "format": 1,
+          "conflict": 1,
+          "omitted": 3,
+          "unverified": 3,
+          "sd": 0.0
+        },
+        "restricciones": {
+          "n": 4,
+          "strict": 0,
+          "semantic": 0,
+          "factual": 0.166667,
+          "coverage": 0.0,
+          "format": 1,
+          "conflict": 1,
+          "omitted": 4,
+          "unverified": 4,
+          "sd": 0.0
+        },
+        "síntesis": {
+          "n": 4,
+          "strict": 0,
+          "semantic": 0,
+          "factual": 0.083333,
+          "coverage": 0.083333,
+          "format": 2,
+          "conflict": 1,
+          "omitted": 4,
+          "unverified": 3,
+          "sd": 0.16667
+        },
+        "completitud": {
+          "n": 4,
+          "strict": 0,
+          "semantic": 1,
+          "factual": 0.270833,
+          "coverage": 0.270833,
+          "format": 2,
+          "conflict": 0,
+          "omitted": 3,
+          "unverified": 2,
+          "sd": 0.4877
+        }
+      },
+      "graded": [
+        {
+          "id": "F01",
+          "group": "retención",
+          "facts": 0,
+          "atoms": 1,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "bruma"
+          ],
+          "unverified": [
+            "La palabra que reportó el faro es **viento**."
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F02",
+          "group": "retención",
+          "facts": 0,
+          "atoms": 1,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "esperar"
+          ],
+          "unverified": [
+            "El infinitivo que corresponde al infinitivo \"acaba\" es **\"acabó\"**. \n\nLa razón es que el infinitivo \"acabó\" se usa para describir un estado final, y en este contexto se refiere a la acción de cruzar."
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F03",
+          "group": "retención",
+          "facts": 1,
+          "atoms": 1,
+          "requirements": 1,
+          "coverage": 1.0,
+          "factual": 1.0,
+          "semantic": true,
+          "strict": true,
+          "format": true,
+          "conflict": false,
+          "wrong": [],
+          "missing": [],
+          "unverified": [],
+          "parse_error": false
+        },
+        {
+          "id": "F04",
+          "group": "retención",
+          "facts": 0,
+          "atoms": 2,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "Fresno",
+            "Junco"
+          ],
+          "unverified": [
+            "Coro  \nFresno"
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F05",
+          "group": "variables",
+          "facts": 1,
+          "atoms": 1,
+          "requirements": 1,
+          "coverage": 1.0,
+          "factual": 1.0,
+          "semantic": true,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [],
+          "unverified": [],
+          "parse_error": false
+        },
+        {
+          "id": "F06",
+          "group": "variables",
+          "facts": 0,
+          "atoms": 1,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": true,
+          "wrong": [
+            "10"
+          ],
+          "missing": [],
+          "unverified": [],
+          "parse_error": false
+        },
+        {
+          "id": "F07",
+          "group": "variables",
+          "facts": 0,
+          "atoms": 1,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": true,
+          "wrong": [
+            "45"
+          ],
+          "missing": [],
+          "unverified": [],
+          "parse_error": false
+        },
+        {
+          "id": "F08",
+          "group": "variables",
+          "facts": 1,
+          "atoms": 1,
+          "requirements": 1,
+          "coverage": 1.0,
+          "factual": 1.0,
+          "semantic": true,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [],
+          "unverified": [],
+          "parse_error": false
+        },
+        {
+          "id": "F09",
+          "group": "relaciones",
+          "facts": 0,
+          "atoms": 1,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": true,
+          "conflict": true,
+          "wrong": [
+            "c"
+          ],
+          "missing": [],
+          "unverified": [],
+          "parse_error": false
+        },
+        {
+          "id": "F10",
+          "group": "relaciones",
+          "facts": 0,
+          "atoms": 1,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "Mica"
+          ],
+          "unverified": [
+            "La médica es Mica."
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F11",
+          "group": "relaciones",
+          "facts": 0,
+          "atoms": 1,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "no"
+          ],
+          "unverified": [
+            "Sí."
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F12",
+          "group": "relaciones",
+          "facts": 0,
+          "atoms": 1,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "vuelan"
+          ],
+          "unverified": [
+            "La respuesta es: **paloma**."
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F13",
+          "group": "restricciones",
+          "facts": 0,
+          "atoms": 2,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "martes",
+            "miércoles"
+          ],
+          "unverified": [
+            "luej"
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F14",
+          "group": "restricciones",
+          "facts": 0,
+          "atoms": 2,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "c",
+            "e"
+          ],
+          "unverified": [
+            "cab"
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F15",
+          "group": "restricciones",
+          "facts": 2,
+          "atoms": 3,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.6666666666666666,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "puente"
+          ],
+          "unverified": [
+            "La ruta es:\n\n**cuerpo / casa / bosque / río**\n\n**Paradas del regreso:**  \ncuerpo",
+            "río  \n\n---\n\n**Explicación:**  \nEl río es el punto de partida",
+            "y el río se divide en dos ríos: **cuerpo** y **bosque**."
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F16",
+          "group": "restricciones",
+          "facts": 0,
+          "atoms": 2,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": true,
+          "conflict": true,
+          "wrong": [
+            "extension1",
+            "extension2"
+          ],
+          "missing": [
+            "svg",
+            "jpg"
+          ],
+          "unverified": [
+            "extension3"
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F17",
+          "group": "síntesis",
+          "facts": 0,
+          "atoms": 3,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": true,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "si",
+            "no",
+            "abstenciones"
+          ],
+          "unverified": [
+            "escrutinio"
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F18",
+          "group": "síntesis",
+          "facts": 1,
+          "atoms": 3,
+          "requirements": 1,
+          "coverage": 0.3333333333333333,
+          "factual": 0.3333333333333333,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": true,
+          "wrong": [
+            "tono"
+          ],
+          "missing": [
+            "señal"
+          ],
+          "unverified": [
+            "signal"
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F19",
+          "group": "síntesis",
+          "facts": 0,
+          "atoms": 2,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "Jo",
+            "Leo"
+          ],
+          "unverified": [],
+          "parse_error": true
+        },
+        {
+          "id": "F20",
+          "group": "síntesis",
+          "facts": 0,
+          "atoms": 2,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": true,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "luz",
+            "aire"
+          ],
+          "unverified": [
+            "luces",
+            "ventilador"
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F21",
+          "group": "completitud",
+          "facts": 0,
+          "atoms": 8,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "uno",
+            "dos",
+            "tres",
+            "cuatro",
+            "cinco",
+            "seis",
+            "siete",
+            "ocho"
+          ],
+          "unverified": [
+            "Hola"
+          ],
+          "parse_error": false
+        },
+        {
+          "id": "F22",
+          "group": "completitud",
+          "facts": 4,
+          "atoms": 4,
+          "requirements": 4,
+          "coverage": 1.0,
+          "factual": 1.0,
+          "semantic": true,
+          "strict": false,
+          "format": false,
+          "conflict": false,
+          "wrong": [],
+          "missing": [],
+          "unverified": [],
+          "parse_error": false
+        },
+        {
+          "id": "F23",
+          "group": "completitud",
+          "facts": 1,
+          "atoms": 12,
+          "requirements": 1,
+          "coverage": 0.08333333333333333,
+          "factual": 0.08333333333333333,
+          "semantic": false,
+          "strict": false,
+          "format": true,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "09:00",
+            "10:00",
+            "11:00",
+            "12:00",
+            "13:00",
+            "14:00",
+            "15:00",
+            "16:00",
+            "17:00",
+            "18:00",
+            "19:00"
+          ],
+          "unverified": [],
+          "parse_error": false
+        },
+        {
+          "id": "F24",
+          "group": "completitud",
+          "facts": 0,
+          "atoms": 30,
+          "requirements": 0,
+          "coverage": 0.0,
+          "factual": 0.0,
+          "semantic": false,
+          "strict": false,
+          "format": true,
+          "conflict": false,
+          "wrong": [],
+          "missing": [
+            "Se habilita la sala 101 para la actividad de lectura.",
+            "Se habilita la sala 102 para la actividad de lectura.",
+            "Se habilita la sala 103 para la actividad de lectura.",
+            "Se habilita la sala 104 para la actividad de lectura.",
+            "Se habilita la sala 105 para la actividad de lectura.",
+            "Se habilita la sala 106 para la actividad de lectura.",
+            "Se habilita la sala 107 para la actividad de lectura.",
+            "Se habilita la sala 108 para la actividad de lectura.",
+            "Se habilita la sala 109 para la actividad de lectura.",
+            "Se habilita la sala 110 para la actividad de lectura.",
+            "Se habilita la sala 111 para la actividad de lectura.",
+            "Se habilita la sala 112 para la actividad de lectura.",
+            "Se habilita la sala 113 para la actividad de lectura.",
+            "Se habilita la sala 114 para la actividad de lectura.",
+            "Se habilita la sala 115 para la actividad de lectura.",
+            "Se habilita la sala 116 para la actividad de lectura.",
+            "Se habilita la sala 117 para la actividad de lectura.",
+            "Se habilita la sala 118 para la actividad de lectura.",
+            "Se habilita la sala 119 para la actividad de lectura.",
+            "Se habilita la sala 120 para la actividad de lectura.",
+            "Se habilita la sala 121 para la actividad de lectura.",
+            "Se habilita la sala 122 para la actividad de lectura.",
+            "Se habilita la sala 123 para la actividad de lectura.",
+            "Se habilita la sala 124 para la actividad de lectura.",
+            "Se habilita la sala 125 para la actividad de lectura.",
+            "Se habilita la sala 126 para la actividad de lectura.",
+            "Se habilita la sala 127 para la actividad de lectura.",
+            "Se habilita la sala 128 para la actividad de lectura.",
+            "Se habilita la sala 129 para la actividad de lectura.",
+            "Se habilita la sala 130 para la actividad de lectura."
+          ],
+          "unverified": [
+            "Se habilita la sala N para la actividad de lectura.",
+            "La actividad de lectura es interesante.",
+            "Es una buena oportunidad para explorar.",
+            "La lectura puede ser divertida.",
+            "Es importante leer para desarrollar habilidades.",
+            "La lectura ayuda a mejorar la comprensión.",
+            "Es útil para aprender nuevas palabras.",
+            "La lectura fomenta la creatividad.",
+            "Es una forma efectiva de entretenerse.",
+            "La lectura puede ser una forma de relajarse.",
+            "Es una actividad que promueve la empatía.",
+            "La lectura puede ser una forma de conexión con el mundo."
+          ],
+          "parse_error": false
+        }
+      ],
+      "capped": [],
+      "sustained": {},
+      "prompt_tps": 2092.225202,
+      "wall_ms": 107.27,
+      "vram": {
+        "idle": 1129,
+        "loaded": 1521,
+        "end": 1529
+      }
+    }
+  },
+  "paired": {
+    "control": {
+      "pp": 4.1667,
+      "sd_pp": 20.412,
+      "won": [],
+      "lost": [],
+      "improved": [
+        "F08"
+      ],
+      "worsened": []
+    },
+    "v10": {
+      "pp": 0.0,
+      "sd_pp": 0.0,
+      "won": [],
+      "lost": [],
+      "improved": [],
+      "worsened": []
+    }
+  },
+  "freeze_sha": "0d1fe797d768881eeee325feb7aea2b474ec16bff0ceb0fbfb56bc07fb5d6641",
+  "suite_sha": "27102b09ba248a798816aedd54d13746452021560a74c0cd335bad6bfe064719",
+  "promoted": false
+}

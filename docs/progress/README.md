@@ -1,10 +1,13 @@
-# Engineering progress log
+﻿# Engineering progress log
 
 Bitácora cronológica de ingeniería e investigación. Cada entrada registra evidencia, decisiones, resultados negativos y próximos pasos. No sustituye los benchmarks originales ni los archivos locales.
 
 | Fecha (UTC-3) | Registro |
 |---|---|
 | 2026-12-14 | [WSP, Nano Agent y Document Engine](2026-12-14-wsp-nano-agent.md) |
+| 2026-12-14 | [Session 3 - WSP](2026-12-14-session3.md) |
+| 2026-12-14 | [Session 4 - Initial LoRA attempt](2026-12-14-session4.md) |
+| 2026-12-15 | [Session 4 - Completed LoRA training](../../lora_lab/PROGRESS_2026-12-15.md) |
 
 ## Convenciones
 
@@ -15,3 +18,4 @@ Bitácora cronológica de ingeniería e investigación. Cada entrada registra ev
 - Conservar resultados negativos. No publicar pesos, backups, datos privados ni credenciales.
 
 Referencias: [WSP lab](../../wsp_lab/README.md), [Nano Agent](../../nano_agent/README.md), [Document Engine](../../nano_agent/DESIGN.md).
+
