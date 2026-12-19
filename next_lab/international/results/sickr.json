@@ -1,0 +1,185 @@
+{
+  "task": "SICK-R",
+  "metric": "cosine_spearman",
+  "n": 9927,
+  "models": {
+    "control": {
+      "protocol": {
+        "model": "LFM2.5-350M-Q4_K_M.gguf",
+        "sha256": "7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4",
+        "bytes": 229312224,
+        "params": 354483968,
+        "quant": "Q4_K_M",
+        "engine": "7398415776427543d9c123a8473f20890f310d72cf6cc7500cf54266c6558ff6",
+        "build": "b12977 1579b0254",
+        "hardware": {
+          "gpu": "NVIDIA GeForce GTX 1660 Ti, 6144 MiB, 621.24",
+          "os": "Windows-11-10.0.26300-SP0",
+          "cpu": "Intel64 Family 6 Model 60 Stepping 3, GenuineIntel",
+          "ram": 17033981952,
+          "python": "3.12.10"
+        },
+        "task": "sickr",
+        "revision": "20a6d6f312dd54037fe07a32d58e5e168867909d",
+        "data": "92d0f895b7337345b96319b33ed0e327e924a96d4451737526fcdf225d981ae0",
+        "split": "test",
+        "pairs": 9927,
+        "unique": 6077,
+        "texts_sha": "8cb9efc18e1735c90a09a72efc7200020501c4391fd6b65ba0021efe9c0a5182",
+        "pooling": "mean",
+        "dims": 1024,
+        "context": 4096,
+        "slots": 1,
+        "batch": 512,
+        "ubatch": 512,
+        "endpoint": "/v1/embeddings",
+        "template": null,
+        "flash": true,
+        "offload": 99,
+        "dtype": "<f4"
+      },
+      "raw_sha256": "02fecd3c59ee883b1b7266ca1fb905f5b29b061cf26ed355f2121fe9ba280804",
+      "cosine_sha256": "06f818eb20765fbfad7d52fb1376be8bb57d1b3a276f7a91b13eb4b05fc30324",
+      "sessions": [
+        {
+          "count": 405,
+          "seconds": 50.91739,
+          "end": "2026-12-19T23:34:11.2031437+00:00",
+          "global_vram_mib": {
+            "idle": 1081,
+            "loaded": 1295
+          },
+          "note": "Until last write, original urllib transport. Resumed at index 405 with HTTP keep-alive.",
+          "start": "2026-12-19T23:33:20.285754+00:00"
+        },
+        {
+          "start": "2026-12-19T23:34:23.141994+00:00",
+          "end": "2026-12-19T23:35:35.356455+00:00",
+          "count": 5672,
+          "seconds": 72.21440089999999,
+          "global_vram_mib": {
+            "idle": 1098,
+            "loaded": 1356
+          }
+        }
+      ],
+      "rho": 0.5358173465233598
+    },
+    "v10": {
+      "protocol": {
+        "model": "Duodecim-LFM-350M-WSP-v10.gguf",
+        "sha256": "0a89de7aff49d34f43405602d438a38a47e54d7b4b12bbedb3d389855b6a7f54",
+        "bytes": 229312224,
+        "params": 354483968,
+        "quant": "Q4_K_M",
+        "engine": "7398415776427543d9c123a8473f20890f310d72cf6cc7500cf54266c6558ff6",
+        "build": "b12977 1579b0254",
+        "hardware": {
+          "gpu": "NVIDIA GeForce GTX 1660 Ti, 6144 MiB, 621.24",
+          "os": "Windows-11-10.0.26300-SP0",
+          "cpu": "Intel64 Family 6 Model 60 Stepping 3, GenuineIntel",
+          "ram": 17033981952,
+          "python": "3.12.10"
+        },
+        "task": "sickr",
+        "revision": "20a6d6f312dd54037fe07a32d58e5e168867909d",
+        "data": "92d0f895b7337345b96319b33ed0e327e924a96d4451737526fcdf225d981ae0",
+        "split": "test",
+        "pairs": 9927,
+        "unique": 6077,
+        "texts_sha": "8cb9efc18e1735c90a09a72efc7200020501c4391fd6b65ba0021efe9c0a5182",
+        "pooling": "mean",
+        "dims": 1024,
+        "context": 4096,
+        "slots": 1,
+        "batch": 512,
+        "ubatch": 512,
+        "endpoint": "/v1/embeddings",
+        "template": null,
+        "flash": true,
+        "offload": 99,
+        "dtype": "<f4"
+      },
+      "raw_sha256": "7f569975a30e360f704c611a968590b398697633660627d7e059debb69b2a99c",
+      "cosine_sha256": "46f6db5a561675269edbb590e9083f5343db1f9ddccdf80502417f7efe678859",
+      "sessions": [
+        {
+          "start": "2026-12-19T23:35:37.208341+00:00",
+          "end": "2026-12-19T23:36:57.926852+00:00",
+          "count": 6077,
+          "seconds": 80.71858299999997,
+          "global_vram_mib": {
+            "idle": 920,
+            "loaded": 1426
+          }
+        }
+      ],
+      "rho": 0.5349589950563169
+    },
+    "Hybrid": {
+      "protocol": {
+        "model": "DuodecimModel-Next-Hybrid.gguf",
+        "sha256": "72b7beaf880c9840b62b00a34044015dd632cfa386cd9dbad18a054f321908a1",
+        "bytes": 229314592,
+        "params": 354483968,
+        "quant": "Q4_K_M",
+        "engine": "7398415776427543d9c123a8473f20890f310d72cf6cc7500cf54266c6558ff6",
+        "build": "b12977 1579b0254",
+        "hardware": {
+          "gpu": "NVIDIA GeForce GTX 1660 Ti, 6144 MiB, 621.24",
+          "os": "Windows-11-10.0.26300-SP0",
+          "cpu": "Intel64 Family 6 Model 60 Stepping 3, GenuineIntel",
+          "ram": 17033981952,
+          "python": "3.12.10"
+        },
+        "task": "sickr",
+        "revision": "20a6d6f312dd54037fe07a32d58e5e168867909d",
+        "data": "92d0f895b7337345b96319b33ed0e327e924a96d4451737526fcdf225d981ae0",
+        "split": "test",
+        "pairs": 9927,
+        "unique": 6077,
+        "texts_sha": "8cb9efc18e1735c90a09a72efc7200020501c4391fd6b65ba0021efe9c0a5182",
+        "pooling": "mean",
+        "dims": 1024,
+        "context": 4096,
+        "slots": 1,
+        "batch": 512,
+        "ubatch": 512,
+        "endpoint": "/v1/embeddings",
+        "template": null,
+        "flash": true,
+        "offload": 99,
+        "dtype": "<f4"
+      },
+      "raw_sha256": "1f224fe67bf84d0a7378a6000513f187ac7bdcb486f281cfa8f4e2da5010faf1",
+      "cosine_sha256": "eb28136ca0e00d21b6e4a3393b998e81b17d74b0c896bd06776818fdbf2f2745",
+      "sessions": [
+        {
+          "start": "2026-12-19T23:37:00.067290+00:00",
+          "end": "2026-12-19T23:38:09.365280+00:00",
+          "count": 6077,
+          "seconds": 69.2974365,
+          "global_vram_mib": {
+            "idle": 930,
+            "loaded": 1322
+          }
+        }
+      ],
+      "rho": 0.5384411532888852
+    }
+  },
+  "paired": {
+    "control-v10": {
+      "delta_rho": -0.0008583514670428283,
+      "relative_pct": -0.16019478887949873
+    },
+    "control-Hybrid": {
+      "delta_rho": 0.002623806765525427,
+      "relative_pct": 0.4896830575848179
+    },
+    "v10-Hybrid": {
+      "delta_rho": 0.0034821582325682554,
+      "relative_pct": 0.6509205873249551
+    }
+  }
+}
