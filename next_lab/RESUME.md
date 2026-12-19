@@ -1,5 +1,27 @@
 # Reproducir el piloto local
 
+## Evaluación internacional
+
+Esta etapa se ejecuta independientemente del piloto NG1. [Informe](../docs/progress/2026-12-19-international.md) · [Panel](index.html#international-J). Conservar el directorio `international/` junto a `index.html` para ver las comparaciones sin conexión.
+
+Desde la raíz del proyecto, usar el entorno Windows preparado. Los comandos de verificación no cargan modelos ni consultan la red.
+
+| Comando | Efecto |
+|---|---|
+| `npm run public:status` | Muestra cuántas respuestas o vectores locales hay y si existe el resumen de cada tarea. |
+| `npm run public:verify` | Verifica los resúmenes compartidos, hashes de referencia, tamaños y comparaciones pareadas sin necesitar las salidas locales. |
+| `npm run public:verify -- --local` | También comprueba los hashes de respuestas, protocolos y vectores de este equipo. |
+| `npm run public:test` | Pruebas de extracción, emparejamiento, rangos con empates y reanudación. Con los datos presentes también revisa solapamiento exacto. |
+| `npm run public:dashboard` | Regenera el CSV y el JS de datos y prueba el panel en Chromium local aislado. Para otra instalación, configurar `CHROME` con la ruta al ejecutable. |
+
+**Continuación de una ejecución interrumpida.** Primero comprobar el estado y que no haya otro controlador activo. Con la GPU libre, `npm run public:resume` recorre IFEval, SICK-R y GSM8K en orden. Se puede indicar una prueba con `npm run public:resume -- --tasks gsm8k`. Conserva los resúmenes existentes y completa solo casos pendientes en las tareas sin resumen. No usar los comandos históricos de entrenamiento para esta etapa.
+
+Entradas y dependencias del evaluador de Google están en `benchmarks/international/`. Si faltan, `npm run public:prepare` recupera únicamente los archivos fijados y las dependencias aisladas de IFEval. Comprueba SHA-256 de los datos y del código externo. No descarga modelos ni reemplaza llama.cpp. La comprobación de las dependencias se hace por versión. El servidor requiere los GGUF, DLL y ejecutable de NG1.
+
+**Checkpoints.** En `benchmarks/international/<tarea>/<modelo>/`, `protocol.json` fija la configuración. Cada línea de `responses.jsonl` identifica un caso completado por ID y huella del prompt. El orden de llegada puede variar. SICK-R guarda registros de 4.096 bytes en `vectors.f32`, un vector float32 por texto en orden de primera aparición. Los tiempos están en `session-*.json`. Si una interrupción deja una línea o registro incompleto, conservar una copia y comprobar el último registro antes de continuar. Ante un cambio de hashes o configuración, el controlador rechaza mezclar resultados.
+
+**Réplica independiente.** Para generar una nueva corrida autorizada usar un directorio de trabajo separado sin checkpoints locales, copiar allí los artefactos verificados y conservar los resúmenes de referencia. Con los datos preparados, el comando explícito `.\.venv\Scripts\python.exe next_lab/international/run_public.py ifeval sickr gsm8k` inicia los tres bancos. En esa copia, puntuar con `score.py ifeval gsm8k`, `similarity.py`, `uncertainty.py` y `dashboard.py` desde el mismo entorno y directorio de scripts. Las réplicas pueden diferir por concurrencia y aritmética en GPU. No borrar resúmenes para forzar una corrida.
+
 ## Archivos publicados y locales
 
 | Disponible en GitHub | Qué permite comprobar |

@@ -8,6 +8,16 @@ Mejorar las capacidades intrínsecas de un modelo de lenguaje pequeño mediante 
 
 Referencia congelada: Duodecim-LFM-350M-WSP-v10, 354.483.968 parámetros, GGUF Q4_K_M de 229.312.224 bytes (229,31 MB / 218,69 MiB; llama-bench informa 216,41 MiB de tensores). GPU GTX 1660 Ti 6 GB. El control original permanece intacto.
 
+## Evaluación internacional · 19 de diciembre de 2026
+
+[Evidencia y fuentes](docs/progress/2026-12-19-international.md) · [Panel A–L](next_lab/index.html#international-J) · [Reanudación](next_lab/RESUME.md#evaluación-internacional)
+
+IFEval no distingue de forma concluyente a V10 ni a Hybrid del Original. Hybrid obtiene una ventaja pequeña en SICK-R inglés (+0,00262 en ρ frente al Original). El agregado de Ai2 usa modelos base. No se asigna puesto internacional a los GGUF instruct ni se promueve al candidato.
+
+1. Separar cálculo y cumplimiento de formato en familias de problemas nuevas. Conservar los bancos públicos ya vistos para regresión.
+2. Evaluar recuperación en español e inglés con el mismo catálogo, negativos y controles léxicos para los tres codificadores.
+3. Validar el adaptador de llamada a funciones antes de BFCL. Mantener el enrutamiento, el rechazo y la ejecución controlada como mediciones del sistema.
+
 ## Líneas de trabajo
 
 | Fase | Objetivo | Criterio de avance |

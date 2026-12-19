@@ -14,6 +14,7 @@
 - [Session 3](SESSION3.md)
 - [Session 4](SESSION4.md)
 - [Next Generation](next_lab/README.md)
+- [International evaluation](docs/progress/2026-12-19-international.md) · [Dashboard](next_lab/index.html) · [Checkpoints](next_lab/international/pipeline.py)
 - [Reproduction](next_lab/RESUME.md)
 
 ## Assisted tool routing

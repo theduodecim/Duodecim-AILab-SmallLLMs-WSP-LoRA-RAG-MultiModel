@@ -10,8 +10,8 @@ Bitácora cronológica de ingeniería e investigación. Cada entrada registra ev
 | 2026-12-15 | [Session 4 - Completed LoRA training](../../lora_lab/PROGRESS_2026-12-15.md) |
 | 2026-12-15 | [Preparación sesión 5: resúmenes fieles y reproducibilidad](2026-12-15-summary-quality.md) |
 | 2026-12-19 | [Next Generation · destilación local, WSP y validación independiente](2026-12-19-next-generation.md) |
-
 | 2026-12-19 | [SMTR Lab v0.1 - MCP tool routing](2026-12-19-smtr-lab.md) |
+| 2026-12-19 | [Evaluación internacional · IFEval, SICK-R, GSM8K y cohortes publicadas](2026-12-19-international.md) |
 
 ## Convenciones
 

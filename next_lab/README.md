@@ -1,5 +1,7 @@
 # DuodecimModel Next Generation · NG1
 
+**19 dic 2026 · Evaluación internacional posterior.** [Panel comparativo](index.html#international-J) · [Método, fuentes y límites](../docs/progress/2026-12-19-international.md) · [Reanudar sin duplicar casos](RESUME.md#evaluación-internacional). Las tablas históricas de NG1 mantienen su protocolo original.
+
 **Conservar V10 como referencia general.** Hybrid es el candidato experimental congelado. Combinó la destilación de respuestas de Qwen4, LoRA por dificultad y las ediciones de V10. Logró tres aciertos adicionales frente a V10 en 32 casos independientes. Perdió un caso de lógica histórica y 10,19 puntos de cobertura S3. Ninguna variante cumplió los criterios de promoción.
 
 [Bitácora](../docs/progress/2026-12-19-next-generation.md) · [Panel local](index.html) · [Datos](evolution.json) · [CSV](evolution.csv) · [Diseño previo](design.md) · [Métodos](METHODS.md) · [Reanudación](RESUME.md) · [Verificación](hashes.json) · [Ejemplo PDF](documents/ejemplo/notas.pdf)

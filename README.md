@@ -6,6 +6,16 @@ Duodecim studies whether direct weight edits, local distillation and LoRA can im
 
 [Research roadmap](ROADMAP.md) · [Progress log](docs/progress/README.md) · [NG1 results CSV](next_lab/evolution.csv) · [Local inference guide](next_lab/RESUME.md)
 
+## International evaluations · 2026-12-19
+
+[Interactive tables A–L](next_lab/index.html#international-J) · [Protocol and results](docs/progress/2026-12-19-international.md) · [CSV by cohort](next_lab/international/results/comparison.csv) · [Reproduction](next_lab/RESUME.md#evaluación-internacional)
+
+The three frozen Q4_K_M models share one generation template for the local comparisons. IFEval strict prompt accuracy was 376/541 for the original, 369/541 for V10 and 379/541 for Hybrid. The paired differences from the original are inconclusive. On the full MTEB SICK-R test split, mean-pooled embeddings achieved Spearman correlations of 0.53582, 0.53496 and 0.53844 respectively. This is one English similarity task.
+
+The [Ai2 Olmicro report](https://allenai.org/papers/olmicro#page=42) gives 30.5 to **LFM2.5-350M-Base**. The local GGUF comes from the instruction-tuned line. No overall international rank is assigned to the local models.
+
+Use `npm run public:status` for checkpoints and `npm run public:verify` for the portable summaries. Open `next_lab/index.html` locally with the adjacent `international/` directory. The architecture atlas and historical NG1 tables are preserved.
+
 ## Quick Start - Interactive Model Launcher
 
 DuodecimModel provides an interactive CLI launcher for running local models.
@@ -67,6 +77,8 @@ Experimental MCP tool selection using DuodecimModel Next Hybrid.
 
 The lexical-only validation baseline achieved 57.69% Top 1.
 Adding embeddings improved this result by 15.39 percentage points.
+
+**2026-12-19 evidence update.** The preceding figures refer to the initial F/G comparison. Corrected H/I validation was 19/26 vs 16/26 (+11.54 percentage points). At the separately calibrated H threshold, 12 of 17 accepted queries were correct and four of 14 negatives were accepted. The peak of 137.47 requests/s covers embedding plus legacy F ranking. It excludes tool execution. Hybrid occupies 229,314,592 bytes on disk. [Paired evidence and limitations](docs/progress/2026-12-19-international.md).
 
 ### Reproduction
 
