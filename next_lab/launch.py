@@ -5,6 +5,7 @@ cli=argparse.ArgumentParser()
 cli.add_argument('--variant',help='Omit to use the locked experimental candidate. v10 is the WSP reference.')
 cli.add_argument('--port',type=int,default=8091)
 cli.add_argument('--check',action='store_true')
+cli.add_argument('--embeddings',action='store_true')
 a=cli.parse_args()
 lock=read(H/'locked.json')
 v=a.variant or lock['selected']
@@ -17,6 +18,7 @@ if not a.check:
     if rt.vram()>=3000:raise RuntimeError('GPU busy. Release teacher before serving.')
     with socket.socket() as s:s.bind(('127.0.0.1',a.port))
     cmd=[str(rt.SERVER),'-m',str(path),'-ngl','99','-fa','on','-c','4096','-np','1','--host','127.0.0.1','--port',str(a.port)]
+    if a.embeddings:cmd.extend(['--embeddings','--pooling','mean'])
     print(f'http://127.0.0.1:{a.port}/v1',flush=True)
     try:subprocess.run(cmd,cwd=rt.SERVER.parent,check=True)
     except KeyboardInterrupt:pass

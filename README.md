@@ -35,6 +35,19 @@ Currently configured for Windows.
 
 Press Ctrl+C to stop the server.
 
+### Embeddings mode
+
+Run: npm run dev:embeddings
+
+Alternatively, select option 3 in the interactive launcher.
+
+- Endpoint: http://127.0.0.1:8091/v1/embeddings
+- Vector dimensions: 1024
+- Pooling: mean
+- Intended use: semantic search and MCP tool routing.
+
+Generation and embeddings are separate launch modes.
+
 ## Objectives
 
 - Run local models at 200+ tokens per second.

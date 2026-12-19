@@ -5,11 +5,12 @@ def main():
     models = [
         ("DuodecimModel Next Hybrid", []),
         ("DuodecimModel WSP v10", ["--variant", "v10"]),
+        ("DuodecimModel Next Hybrid - Embeddings", ["--embeddings"]),
     ]
 
     while True:
         print("\n" + "=" * 50)
-        print("       DUODECIM MODEL LAUNCHER v1.0")
+        print("       DUODECIM MODEL LAUNCHER v1.1")
         print("=" * 50)
 
         for i, (name, args) in enumerate(models, 1):

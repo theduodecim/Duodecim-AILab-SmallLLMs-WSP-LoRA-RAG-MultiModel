@@ -11,7 +11,8 @@
     "dev": ".\\.venv\\Scripts\\python.exe next_lab\\selector.py",
     "check": ".\\.venv\\Scripts\\python.exe next_lab\\launch.py --check",
     "dev:hybrid": ".\\.venv\\Scripts\\python.exe next_lab\\launch.py",
-    "dev:v10": ".\\.venv\\Scripts\\python.exe next_lab\\launch.py --variant v10"
+    "dev:v10": ".\\.venv\\Scripts\\python.exe next_lab\\launch.py --variant v10",
+    "dev:embeddings": ".\\.venv\\Scripts\\python.exe next_lab\\launch.py --embeddings"
   },
   "repository": {
     "type": "git",
