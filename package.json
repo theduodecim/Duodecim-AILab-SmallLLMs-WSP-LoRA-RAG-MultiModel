@@ -20,7 +20,8 @@
     "mcp:rejection": "node mcp_lab/rejection.mjs",
     "mcp:performance": "node mcp_lab/performance.mjs",
     "mcp:performance:hybrid": "node mcp_lab/performance-hybrid.mjs",
-    "mcp:rejection:fixed": "node mcp_lab/rejection-fixed.mjs"
+    "mcp:rejection:fixed": "node mcp_lab/rejection-fixed.mjs",
+    "mcp:concurrency": "node mcp_lab/concurrency.mjs"
   },
   "repository": {
     "type": "git",
