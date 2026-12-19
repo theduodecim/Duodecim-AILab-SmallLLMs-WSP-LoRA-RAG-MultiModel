@@ -22,7 +22,9 @@
     "mcp:performance:hybrid": "node mcp_lab/performance-hybrid.mjs",
     "mcp:rejection:fixed": "node mcp_lab/rejection-fixed.mjs",
     "mcp:concurrency": "node mcp_lab/concurrency.mjs",
-    "mcp:chat": "node mcp_lab/chat.mjs"
+    "mcp:chat": "node mcp_lab/chat.mjs",
+    "mcp:discover:all": "node mcp_lab/discover-all.mjs",
+    "mcp:universal": "node mcp_lab/universal.mjs"
   },
   "repository": {
     "type": "git",
@@ -37,6 +39,7 @@
   "homepage": "https://github.com/theduodecim/testing_small_models_with_Weight-Space-Programming#readme",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.0",
+    "@modelcontextprotocol/server-filesystem": "^1.0.0",
     "ajv": "^8.20.0"
   }
 }

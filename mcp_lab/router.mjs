@@ -20,12 +20,12 @@ const strategies = {
     A_name: t => t.name.replaceAll("_", " "),
     B_original: t => t.name.replaceAll("_", " ") + " " + t.description,
     C_bilingual: t => t.name.replaceAll("_", " ") + " " +
-        (descriptions[t.name] || t.description || "")
+        (descriptions[t.originalName ?? t.name] || t.description || "")
 };
 
 strategies.D_multivector = t => [
     t.name.replaceAll("_", " "),
-    ...(descriptions[t.name] || t.description || "")
+    ...(descriptions[t.originalName ?? t.name] || t.description || "")
         .split(".")
         .map(x => x.trim())
         .filter(Boolean)
@@ -114,3 +114,4 @@ export async function createRouter(tools, options = {}) {
         }
     };
 }
+

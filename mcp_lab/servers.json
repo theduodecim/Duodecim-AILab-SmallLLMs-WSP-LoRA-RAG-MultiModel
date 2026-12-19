@@ -1,0 +1,16 @@
+﻿{
+    "servers": {
+        "tuxguitar": {
+            "command": "node",
+            "args": ["dist/index.js"],
+            "cwd": "I:/Work/mcp_tux_guitar"
+        },
+        "filesystem": {
+            "command": "node",
+            "args": [
+                "./node_modules/@modelcontextprotocol/server-filesystem/dist/index.js",
+                "./mcp_lab/sandbox"
+            ]
+        }
+    }
+}
