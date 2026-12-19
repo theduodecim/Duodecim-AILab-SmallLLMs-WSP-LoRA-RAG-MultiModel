@@ -1,0 +1,14 @@
+{
+  "parent": "Mixed",
+  "step": 23,
+  "scale": 1.0,
+  "adapter": "f29861dc91e12ce426095671dcc02c4bc53816ec6a388e55b7ff2c30c0d2b639",
+  "merged": "8e16d9347889f40245bc601e8def0d1f33e9fbd0c4cd0b093e6c947cad1c6a6d",
+  "max_abs_merge": 4.1961669921875e-05,
+  "converter": "1579b02545274244eb159d204218d8dfab37baf0",
+  "quantizer": "3916d3dea6b7fa712a60ffc895256d2929e18dee240ca4faceb210163cee3277",
+  "parameters": 354483968,
+  "sha256": "c3982fbb0ad376e75527ee1c23aa9675be11acdeb0d3ac691dba80c254764fbd",
+  "f16": "7bacddd08dfa2110843b4d5933e7243f6e6c145898be2b4a300a4725c1952f36",
+  "bytes": 229314592
+}

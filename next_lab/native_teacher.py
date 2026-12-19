@@ -3,10 +3,13 @@ import os,subprocess,json,time,threading,sys
 from pathlib import Path
 
 from pilot import ID,groups,record,validate,D,HERE
-from strata_local import OUT
+from strata_local import OUT,profile_settings
 from suites import grade,cases
 def run():
-    cfg=json.loads((OUT/'strata-local.json').read_bytes())
+    if all((D/f'batch-{n}.json').exists() for n,_,_ in groups()) and (HERE/'results/NGD29-teacher.json').exists():
+        validate()
+        return
+    cfg,_,_,_=profile_settings()
     assert cfg['model_name']==ID
     assert not any(k in cfg['args'] for k in ('--expert-profile-save','--dump-logits'))
     sys.path.insert(0,str(Path(cfg['cwd'])/'tools'))

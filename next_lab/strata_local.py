@@ -18,7 +18,7 @@ def chat(prompt,limit=64,**kw):
     c=r['choices'][0]
     return dict(raw=c['message'].get('content',''),finish=c['finish_reason'],usage=r.get('usage'),wall_s=round(time.perf_counter()-t,3),
                 fields=list(c),logprob_count=len(((c.get('logprobs') or {}).get('content') or [])))
-def launch():
+def profile_settings():
     st=Path.home()/'AppData/Local/Strata'
     src=st/'install'/('strata-'+ID+'.json')
     cfg=json.loads(src.read_text(encoding='utf-8-sig'))
@@ -29,11 +29,15 @@ def launch():
     assert exe.is_file() and py.is_file() and Path(cfg['tokenizer']).is_dir()
     for i,key in enumerate(cfg['args']):
         if key in ('--pack','--native','--ple-gguf','--expert-profile','--native-dense-gguf'):assert Path(cfg['args'][i+1]).exists()
-    with socket.socket() as sock:
-        assert sock.connect_ex(('127.0.0.1',8080))!=0,'Port in use. Leave existing server untouched.'
     cfg.update(exe=str(exe),log=str(OUT/'teacher-engine.log'))
     profile=OUT/'strata-local.json'
     profile.write_text(json.dumps(cfg),encoding='utf8')
+    return cfg,root,py,profile
+
+def launch():
+    with socket.socket() as sock:
+        assert sock.connect_ex(('127.0.0.1',8080))!=0,'Port in use. Leave existing server untouched.'
+    cfg,root,py,profile=profile_settings()
     env=dict(os.environ,**cfg['env'])
     env.update(STRATA_KEEP_LEFTOVERS='1',STRATA_INSTALL_DIR=str(OUT),STRATA_OFFLINE='1',PYTHONDONTWRITEBYTECODE='1')
     with (OUT/'strata.log').open('ab') as log:
