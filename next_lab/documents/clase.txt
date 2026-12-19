@@ -1,0 +1,17 @@
+Título: Consultas seguras a una API
+Objetivo: Consultar el inventario de la librería y detectar faltantes sin modificar los registros.
+Concepto: Una solicitud GET pide información al servidor. El cliente recibe un estado HTTP y, cuando corresponde, datos.
+Concepto: Un objeto JSON asocia claves y valores. Para leer existencias usamos la clave stock.
+Concepto: En este ejercicio, el código 200 indica que la consulta se completó y 404 indica que el recurso no se encontró.
+Resumen: Probamos el catálogo con dos productos. El cuaderno tenía 12 unidades y el lápiz tenía 3.
+Decisión: El equipo acordó marcar como faltante cada producto con menos de 5 unidades. Solo el lápiz cumple la condición.
+Decisión: Si la consulta devuelve 404, se informa el error sin registrar el producto como agotado.
+Tarea: Inés | Preparar dos respuestas JSON de prueba, una correcta y otra sin la clave stock.
+Tarea: Pablo | Revisar que la tabla distinga una cantidad igual a cero de un dato ausente.
+Tarea: Sin asignar | Documentar el criterio de reposición para el próximo encuentro.
+Próximo paso: Probar el límite con 4, 5 y 6 unidades antes de conectar una fuente real.
+Próximo paso: Comparar la salida del programa con los resultados calculados a mano.
+Ejemplo: El criterio se prueba sobre un diccionario local. Si falta el dato, se devuelve un valor desconocido.
+Código: stock = producto.get("stock")
+Código: faltante = None if stock is None else stock < 5
+Nota: La consulta se practicó con datos ficticios. No se usaron credenciales ni servicios externos.

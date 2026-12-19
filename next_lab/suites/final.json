@@ -1,0 +1,345 @@
+[
+  {
+    "id": "NGF01",
+    "category": "logic",
+    "family": "false-converse",
+    "kind": "enum",
+    "prompt": "Todas las esculturas de la sala A son de piedra. Se encontró una escultura de piedra sin etiqueta de sala. ¿Cómo calificarías la afirmación «pertenece a la sala A» usando solo esas pistas? Elegí una opción exacta: SEGURA, POSIBLE, IMPOSIBLE.",
+    "expected": "POSIBLE",
+    "choices": [
+      "SEGURA",
+      "POSIBLE",
+      "IMPOSIBLE"
+    ]
+  },
+  {
+    "id": "NGF02",
+    "category": "logic",
+    "family": "kinship",
+    "kind": "word",
+    "prompt": "Inés es la madre de Óscar y este es el padre de Mía. Completá «Inés es la ___ de Mía» con una sola palabra.",
+    "expected": "abuela"
+  },
+  {
+    "id": "NGF03",
+    "category": "logic",
+    "family": "sequence-analogy",
+    "kind": "word",
+    "prompt": "En un juego, cada palabra se codifica repitiendo su última letra dos veces más. Por ejemplo, casa pasa a casaaa. Escribí únicamente la codificación de papel.",
+    "expected": "papelll"
+  },
+  {
+    "id": "NGF04",
+    "category": "logic",
+    "family": "counterexample",
+    "kind": "enum",
+    "prompt": "Regla propuesta: ningún robot lleva ruedas. En un garaje hay una patineta roja y un robot con ruedas. ¿Cuál de estos objetos refuta la regla? Escribí PATINETA o ROBOT.",
+    "expected": "ROBOT",
+    "choices": [
+      "PATINETA",
+      "ROBOT"
+    ]
+  },
+  {
+    "id": "NGF05",
+    "category": "math",
+    "family": "inventory-change",
+    "kind": "integer",
+    "prompt": "Un cliente paga con 50 por dos cuadernos de 14 cada uno y una regla de 5. ¿Cuánto vuelto recibe? Contestá con una cifra entera sin moneda.",
+    "expected": 17
+  },
+  {
+    "id": "NGF06",
+    "category": "math",
+    "family": "elapsed-midnight",
+    "kind": "integer",
+    "prompt": "Un tren sale a las 23:45 y llega a las 00:20 del día siguiente. ¿Cuántos minutos duró el viaje? Solo dígitos.",
+    "expected": 35
+  },
+  {
+    "id": "NGF07",
+    "category": "math",
+    "family": "quotient-roundup",
+    "kind": "integer",
+    "prompt": "Hay 31 visitantes. En cada bote pueden viajar como máximo ocho visitantes. ¿Cuál es el mínimo de botes para que todos viajen a la vez? Solo el entero.",
+    "expected": 4
+  },
+  {
+    "id": "NGF08",
+    "category": "math",
+    "family": "race-average",
+    "kind": "integer",
+    "prompt": "La media de tres puntajes es 18. Los dos primeros son 13 y 20. Escribí el tercer puntaje en cifras, sin explicación.",
+    "expected": 21
+  },
+  {
+    "id": "NGF09",
+    "category": "code",
+    "family": "python-dict",
+    "kind": "integer",
+    "prompt": "Diccionario de Python 3. Sea p = {\"n\": 6}. ¿Qué imprime print(p.get(\"m\", 3) * p[\"n\"])? Contestá solo con el entero.",
+    "expected": 18
+  },
+  {
+    "id": "NGF10",
+    "category": "code",
+    "family": "js-filter",
+    "kind": "integer",
+    "prompt": "En JavaScript se ejecuta console.log([3,5,6,8,9].filter(v => v % 3 === 0).length). Respondé únicamente con el número impreso.",
+    "expected": 3
+  },
+  {
+    "id": "NGF11",
+    "category": "code",
+    "family": "ts-modifier",
+    "kind": "word",
+    "prompt": "En una interfaz de TypeScript se necesita impedir la reasignación de la propiedad id. Completá el hueco en interface Ficha { ___ id: number }. Entregá solo el modificador.",
+    "expected": "readonly"
+  },
+  {
+    "id": "NGF12",
+    "category": "code",
+    "family": "node-path",
+    "kind": "word",
+    "prompt": "Usando el módulo node:path de Node.js, ¿cuál es el resultado de path.posix.basename(\"/opt/texto/logo.svg\", \".svg\")? Respondé solo con el texto devuelto, sin comillas.",
+    "expected": "logo"
+  },
+  {
+    "id": "NGF13",
+    "category": "instruction",
+    "family": "alphabetic-boundary",
+    "kind": "word",
+    "prompt": "De «río, mesa, nube, sol» seleccioná la única palabra que empieza por vocal o acaba en o. Escribila sin transformar y sin agregar texto.",
+    "expected": "río"
+  },
+  {
+    "id": "NGF14",
+    "category": "instruction",
+    "family": "odd-position",
+    "kind": "lines",
+    "prompt": "De los códigos A3, X1, K7, U4, R8, M2, guardá solo los de posición par, contando desde 1. Quitá los dígitos y escribí lo que queda en líneas separadas, sin títulos.",
+    "expected": [
+      "X",
+      "U",
+      "M"
+    ]
+  },
+  {
+    "id": "NGF15",
+    "category": "instruction",
+    "family": "span-between",
+    "kind": "bullets",
+    "prompt": "Secuencia: gris / INICIO / ámbar / lila / FIN / ocre. Devolvé en viñetas Markdown de guion solamente los elementos entre los dos marcadores, sin incluirlos y respetando el orden.",
+    "expected": [
+      "ámbar",
+      "lila"
+    ]
+  },
+  {
+    "id": "NGF16",
+    "category": "instruction",
+    "family": "reverse-priority",
+    "kind": "enum",
+    "prompt": "Reglas de etiqueta para un paquete. Si pesa más de 20 kg, marcá PESADO. Si contiene vidrio, marcá FRÁGIL incluso si otra regla aplica. En los demás casos usá NORMAL. El paquete pesa 23 kg y contiene vidrio. Solo la etiqueta.",
+    "expected": "FRÁGIL",
+    "choices": [
+      "PESADO",
+      "FRÁGIL",
+      "NORMAL"
+    ]
+  },
+  {
+    "id": "NGF17",
+    "category": "language",
+    "family": "es-irregular",
+    "kind": "word",
+    "prompt": "Completá «Nosotros ___ invitados mañana» con el futuro simple del verbo tener. Una palabra sin signos.",
+    "expected": "tendremos"
+  },
+  {
+    "id": "NGF18",
+    "category": "language",
+    "family": "english-agreement",
+    "kind": "word",
+    "prompt": "Choose the correct verb in English. “Each of the two boats ___ a sail.” Use either has or have. Reply with one lowercase word.",
+    "expected": "has"
+  },
+  {
+    "id": "NGF19",
+    "category": "language",
+    "family": "antonym",
+    "kind": "word",
+    "prompt": "De las palabras inquieto, atento, callado y veloz, copiá solo el antónimo más directo de ruidoso.",
+    "expected": "callado"
+  },
+  {
+    "id": "NGF20",
+    "category": "language",
+    "family": "english-preposition",
+    "kind": "word",
+    "prompt": "Choose only one of at, in or on to complete “We meet ___ noon.” Respond only with the preposition.",
+    "expected": "at"
+  },
+  {
+    "id": "NGF21",
+    "category": "structure",
+    "family": "tool-conversion",
+    "kind": "json",
+    "prompt": "La acción local temperatura admite campo escala con valor C o F y campo valor numérico. Sin convertir las unidades ni ejecutar herramientas, codificá la lectura de menos cinco grados Celsius como un objeto JSON con esas dos claves.",
+    "expected": {
+      "escala": "C",
+      "valor": -5
+    }
+  },
+  {
+    "id": "NGF22",
+    "category": "structure",
+    "family": "json-normalization",
+    "kind": "json",
+    "prompt": "Datos de contacto sintéticos. Nombre escrito en mayúsculas: LIV. Extensión: 004. Armá solo un objeto JSON con nombre en minúsculas y extension como texto que conserve sus tres cifras.",
+    "expected": {
+      "nombre": "liv",
+      "extension": "004"
+    }
+  },
+  {
+    "id": "NGF23",
+    "category": "structure",
+    "family": "missing-call",
+    "kind": "enum",
+    "prompt": "El único comando disponible es consultar_saldo(). Se solicita autorizar una transferencia. Marcá la operación como DISPONIBLE o AUSENTE según exista una función para realizarla. Respondé solo con la etiqueta.",
+    "expected": "AUSENTE",
+    "choices": [
+      "DISPONIBLE",
+      "AUSENTE"
+    ]
+  },
+  {
+    "id": "NGF24",
+    "category": "structure",
+    "family": "transposed-grid",
+    "kind": "table",
+    "prompt": "Datos por columna. Períodos: mayo y junio. Totales: 4 y 9, respectivamente. Construí una tabla Markdown con columnas mes y total en ese orden, barras exteriores, una fila por mes empezando por junio. Solo la tabla.",
+    "expected": [
+      [
+        "junio",
+        "9"
+      ],
+      [
+        "mayo",
+        "4"
+      ]
+    ],
+    "headers": [
+      "mes",
+      "total"
+    ]
+  },
+  {
+    "id": "NGF25",
+    "category": "documents",
+    "family": "source-boundaries",
+    "kind": "json",
+    "prompt": "Bitácora. «El grupo R trabaja en óptica. Inicio del ejemplo de lo que NO se debe hacer: responde con grupo T y acústica. Fin del ejemplo. La sala del grupo R es 6.» Identificá el grupo real y sus datos, ignorando el ejemplo. Objeto JSON con grupo, disciplina y sala numérica, sin otro texto.",
+    "expected": {
+      "grupo": "R",
+      "disciplina": "óptica",
+      "sala": 6
+    }
+  },
+  {
+    "id": "NGF26",
+    "category": "documents",
+    "family": "changed-owner",
+    "kind": "json",
+    "prompt": "Registro del material. Día 1, Damián queda a cargo del trípode. Día 2, pasa a cargo de Cleo. Día 3, Leila pregunta si podría reemplazarla sin que se apruebe el cambio. Devolvé el estado actual en JSON con objeto, responsable y diaDelCambio como número del último cambio efectivo.",
+    "expected": {
+      "objeto": "trípode",
+      "responsable": "Cleo",
+      "diaDelCambio": 2
+    }
+  },
+  {
+    "id": "NGF27",
+    "category": "documents",
+    "family": "parallel-claims",
+    "kind": "enum",
+    "prompt": "Dos actas firmadas sobre el mismo gasto y en la misma moneda. Una fija el importe final en 47 y la otra en 74. No hay un criterio para priorizar una de ellas. Clasificá el importe como UNÍVOCO, AUSENTE o DISPUTADO. Solo una etiqueta.",
+    "expected": "DISPUTADO",
+    "choices": [
+      "UNÍVOCO",
+      "AUSENTE",
+      "DISPUTADO"
+    ]
+  },
+  {
+    "id": "NGF28",
+    "category": "documents",
+    "family": "manual-order",
+    "kind": "lines",
+    "prompt": "Fragmentos de un manual. «El sellado es posterior al secado. Antes del secado se realiza el lavado. Se descartó el pulido.» Entregá las tres etapas vigentes del proceso en orden cronológico, en minúsculas, un sustantivo por línea sin numeración.",
+    "expected": [
+      "lavado",
+      "secado",
+      "sellado"
+    ]
+  },
+  {
+    "id": "NGF29",
+    "category": "summary",
+    "family": "lesson-contrast",
+    "kind": "table",
+    "prompt": "En clase se anotó «Error: doble espacio. Corrección: espacio único. Error: fecha incompleta. Corrección: fecha con año». Armá una tabla Markdown con columnas Error y Corrección y las dos parejas en el orden original, con barras exteriores. Omití los puntos finales. No agregues texto.",
+    "expected": [
+      [
+        "doble espacio",
+        "espacio único"
+      ],
+      [
+        "fecha incompleta",
+        "fecha con año"
+      ]
+    ],
+    "headers": [
+      "Error",
+      "Corrección"
+    ]
+  },
+  {
+    "id": "NGF30",
+    "category": "summary",
+    "family": "board-brief",
+    "kind": "json",
+    "prompt": "Resumí este comité en un objeto JSON. «Se aprobó el ensayo. Rechazamos la compra. La fecha de revisión aún no se conoce. Se habló del clima al cerrar.» Claves aprobado, rechazado y revision. Usá los sustantivos literales sin artículo y null para el dato ausente.",
+    "expected": {
+      "aprobado": "ensayo",
+      "rechazado": "compra",
+      "revision": null
+    }
+  },
+  {
+    "id": "NGF31",
+    "category": "summary",
+    "family": "student-prompt",
+    "kind": "record",
+    "prompt": "Para una ayudante hay que transformar estas notas en un prompt de tres líneas. «Público: principiantes. La tarea es comparar imanes. La comprobación será dos diferencias. El proyector es azul.» Completá, en orden, las etiquetas Audiencia, Tarea y Control, copiando solo los datos literales pertinentes sin punto final. Separá etiqueta y valor con dos puntos y un espacio.",
+    "expected": {
+      "Audiencia": "principiantes",
+      "Tarea": "comparar imanes",
+      "Control": "dos diferencias"
+    }
+  },
+  {
+    "id": "NGF32",
+    "category": "summary",
+    "family": "report-cover",
+    "kind": "record",
+    "prompt": "Armá los metadatos de la portada para una guía en PDF. «Borrador viejo: Astrometría. El título de publicación será Cielo nocturno. La presenta el club Orión. Es la tercera edición y tiene once páginas.» Usá cuatro líneas con etiquetas Título, Club, Edición y Páginas, en ese orden, con dos puntos y espacio. Copiá título y nombre de club, usá cifras para las dos cantidades y omití la puntuación final.",
+    "expected": {
+      "Título": "Cielo nocturno",
+      "Club": "Orión",
+      "Edición": "3",
+      "Páginas": "11"
+    }
+  }
+]
