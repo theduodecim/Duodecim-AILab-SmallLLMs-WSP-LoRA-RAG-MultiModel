@@ -1,0 +1,1551 @@
+{
+  "models": [
+    {
+      "id": "control",
+      "total": 43,
+      "historical": 34,
+      "s3": 6,
+      "ng": 3,
+      "instruction": 5,
+      "logic": 21,
+      "math": 1,
+      "text": 7,
+      "coverage": 0.314815,
+      "conflict": 13,
+      "tg": 476.8462,
+      "sha256": "7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4",
+      "size": 229312224,
+      "params": 354483968,
+      "mem_mib": {
+        "idle": 1074,
+        "loaded": 1460,
+        "end": 1468
+      },
+      "categories": {
+        "logic": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 4,
+          "omitted": 0,
+          "wrong": 4,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "math": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 4,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 4,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "code": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 3,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 3,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "instruction": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 4,
+          "wrong": 3,
+          "extra": 4,
+          "unparsed": 0,
+          "atoms": 8,
+          "correct_atoms": 1
+        },
+        "language": {
+          "strict": 2,
+          "semantic": 2,
+          "format": 3,
+          "omitted": 1,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 4,
+          "correct_atoms": 2
+        },
+        "structure": {
+          "strict": 1,
+          "semantic": 2,
+          "format": 1,
+          "omitted": 3,
+          "wrong": 2,
+          "extra": 2,
+          "unparsed": 0,
+          "atoms": 11,
+          "correct_atoms": 6
+        },
+        "documents": {
+          "strict": 0,
+          "semantic": 1,
+          "format": 0,
+          "omitted": 1,
+          "wrong": 6,
+          "extra": 21,
+          "unparsed": 0,
+          "atoms": 12,
+          "correct_atoms": 5
+        },
+        "summary": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 6,
+          "wrong": 4,
+          "extra": 9,
+          "unparsed": 0,
+          "atoms": 13,
+          "correct_atoms": 3
+        }
+      },
+      "ng1": {
+        "strict": 3,
+        "semantic": 5,
+        "format": 11,
+        "omitted": 22,
+        "wrong": 21,
+        "extra": 36,
+        "unparsed": 8,
+        "atoms": 60,
+        "correct_atoms": 17
+      },
+      "s3_groups": {
+        "retención": {
+          "n": 6,
+          "strict": 6,
+          "semantic": 6,
+          "factual": 1.0,
+          "coverage": 1.0,
+          "format": 6,
+          "conflict": 0,
+          "omitted": 0,
+          "unverified": 0,
+          "sd": 0.0
+        },
+        "variables": {
+          "n": 6,
+          "strict": 0,
+          "semantic": 2,
+          "factual": 0.333333,
+          "coverage": 0.333333,
+          "format": 0,
+          "conflict": 4,
+          "omitted": 0,
+          "unverified": 0,
+          "sd": 0.5164
+        },
+        "relaciones": {
+          "n": 6,
+          "strict": 0,
+          "semantic": 0,
+          "factual": 0.0,
+          "coverage": 0.0,
+          "format": 5,
+          "conflict": 6,
+          "omitted": 0,
+          "unverified": 0,
+          "sd": 0.0
+        },
+        "restricciones": {
+          "n": 6,
+          "strict": 0,
+          "semantic": 0,
+          "factual": 0.166667,
+          "coverage": 0.0,
+          "format": 1,
+          "conflict": 0,
+          "omitted": 5,
+          "unverified": 6,
+          "sd": 0.0
+        },
+        "síntesis": {
+          "n": 6,
+          "strict": 0,
+          "semantic": 2,
+          "factual": 0.555556,
+          "coverage": 0.555556,
+          "format": 0,
+          "conflict": 3,
+          "omitted": 1,
+          "unverified": 0,
+          "sd": 0.45542
+        },
+        "completitud": {
+          "n": 6,
+          "strict": 0,
+          "semantic": 0,
+          "factual": 0.0,
+          "coverage": 0.0,
+          "format": 3,
+          "conflict": 0,
+          "omitted": 6,
+          "unverified": 6,
+          "sd": 0.0
+        }
+      },
+      "speed": {
+        "tg": {
+          "n": 5,
+          "mean": 476.8462,
+          "median": 477.333,
+          "low": 472.384,
+          "high": 479.706,
+          "sd": 2.712071754213002
+        },
+        "pp": {
+          "n": 5,
+          "mean": 3599.752,
+          "median": 3630.77,
+          "low": 3437.82,
+          "high": 3664.64,
+          "sd": 91.90292144431527
+        }
+      },
+      "sustained": {},
+      "gpu": "memory.used [MiB], utilization.gpu [%], power.draw [W]\n1468 MiB, 95 %, 91.11 W\n",
+      "ram_available_mib": 5814,
+      "passed": false,
+      "capped": 0,
+      "contexts": {
+        "6": {
+          "prompt": {
+            "n": 3,
+            "mean": 77,
+            "median": 77,
+            "low": 77,
+            "high": 77,
+            "sd": 0.0
+          },
+          "out": {
+            "n": 3,
+            "mean": 12,
+            "median": 12,
+            "low": 12,
+            "high": 12,
+            "sd": 0.0
+          },
+          "prefill": {
+            "n": 3,
+            "mean": 2119.6414216955936,
+            "median": 2139.3643031784845,
+            "low": 1863.9554587267005,
+            "high": 2355.6045031815956,
+            "sd": 246.4172067223472
+          },
+          "decode": {
+            "n": 3,
+            "mean": 357.08493350880883,
+            "median": 360.4430172357297,
+            "low": 345.314707267305,
+            "high": 365.4970760233918,
+            "sd": 10.501883016365468
+          },
+          "ttft_ms": {
+            "n": 3,
+            "mean": 62.28546666716284,
+            "median": 51.197300001149415,
+            "low": 41.07050000129675,
+            "high": 94.58859999904234,
+            "sd": 28.429866986184486
+          },
+          "wall_ms": {
+            "n": 3,
+            "mean": 92.93870000025588,
+            "median": 81.36650000051304,
+            "low": 71.70370000130788,
+            "high": 125.7458999989467,
+            "sd": 28.81972770120728
+          }
+        },
+        "140": {
+          "prompt": {
+            "n": 3,
+            "mean": 1149,
+            "median": 1149,
+            "low": 1149,
+            "high": 1149,
+            "sd": 0.0
+          },
+          "out": {
+            "n": 3,
+            "mean": 16,
+            "median": 16,
+            "low": 16,
+            "high": 16,
+            "sd": 0.0
+          },
+          "prefill": {
+            "n": 3,
+            "mean": 3296.4175083949344,
+            "median": 3417.954224995984,
+            "low": 3052.5711735263176,
+            "high": 3418.7271266625016,
+            "sd": 211.17747421514858
+          },
+          "decode": {
+            "n": 3,
+            "mean": 351.5761660382958,
+            "median": 361.70725825898245,
+            "low": 330.01848103493796,
+            "high": 363.002758820967,
+            "sd": 18.68073653404826
+          },
+          "ttft_ms": {
+            "n": 3,
+            "mean": 363.3260666665592,
+            "median": 352.56459999982326,
+            "low": 352.0650000009482,
+            "high": 385.34859999890614,
+            "sd": 19.073709152141017
+          },
+          "wall_ms": {
+            "n": 3,
+            "mean": 406.1436666670488,
+            "median": 397.6674000005005,
+            "low": 393.987700001162,
+            "high": 426.77589999948395,
+            "sd": 17.96251199677591
+          }
+        },
+        "460": {
+          "prompt": {
+            "n": 3,
+            "mean": 3709,
+            "median": 3709,
+            "low": 3709,
+            "high": 3709,
+            "sd": 0.0
+          },
+          "out": {
+            "n": 3,
+            "mean": 80.66666666666667,
+            "median": 88,
+            "low": 55,
+            "high": 99,
+            "sd": 22.89832599412746
+          },
+          "prefill": {
+            "n": 3,
+            "mean": 3225.961675237609,
+            "median": 3223.8353471077185,
+            "low": 3221.3042069763947,
+            "high": 3232.7454716287148,
+            "sd": 6.009707788077654
+          },
+          "decode": {
+            "n": 3,
+            "mean": 360.4613586392363,
+            "median": 363.3159470644489,
+            "low": 353.13915484431243,
+            "high": 364.9289740089476,
+            "sd": 6.392297340684169
+          },
+          "ttft_ms": {
+            "n": 3,
+            "mean": 1195.02033333265,
+            "median": 1193.1528999994043,
+            "low": 1188.8128999999026,
+            "high": 1203.0951999986428,
+            "sd": 7.321987691473613
+          },
+          "wall_ms": {
+            "n": 3,
+            "mean": 1416.5540333336442,
+            "median": 1442.4325999989378,
+            "low": 1337.0234000012715,
+            "high": 1470.2061000007234,
+            "sd": 70.26153324738603
+          }
+        }
+      },
+      "overlap8": {
+        "strict": 0,
+        "semantic": 0,
+        "format": 2,
+        "omitted": 9,
+        "wrong": 3,
+        "extra": 6,
+        "unparsed": 2,
+        "atoms": 15,
+        "correct_atoms": 3
+      }
+    },
+    {
+      "id": "v10",
+      "total": 56,
+      "historical": 42,
+      "s3": 11,
+      "ng": 3,
+      "instruction": 10,
+      "logic": 21,
+      "math": 1,
+      "text": 10,
+      "coverage": 0.462963,
+      "conflict": 9,
+      "tg": 480.4724,
+      "sha256": "0a89de7aff49d34f43405602d438a38a47e54d7b4b12bbedb3d389855b6a7f54",
+      "size": 229312224,
+      "params": 354483968,
+      "mem_mib": {
+        "idle": 1074,
+        "loaded": 1460,
+        "end": 1461
+      },
+      "categories": {
+        "logic": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 4,
+          "omitted": 0,
+          "wrong": 4,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "math": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 4,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 4,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "code": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 3,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 3,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "instruction": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 5,
+          "wrong": 3,
+          "extra": 3,
+          "unparsed": 1,
+          "atoms": 8,
+          "correct_atoms": 0
+        },
+        "language": {
+          "strict": 1,
+          "semantic": 1,
+          "format": 2,
+          "omitted": 2,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 2,
+          "atoms": 4,
+          "correct_atoms": 1
+        },
+        "structure": {
+          "strict": 2,
+          "semantic": 2,
+          "format": 2,
+          "omitted": 3,
+          "wrong": 2,
+          "extra": 2,
+          "unparsed": 0,
+          "atoms": 11,
+          "correct_atoms": 6
+        },
+        "documents": {
+          "strict": 0,
+          "semantic": 1,
+          "format": 1,
+          "omitted": 0,
+          "wrong": 7,
+          "extra": 14,
+          "unparsed": 0,
+          "atoms": 12,
+          "correct_atoms": 5
+        },
+        "summary": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 6,
+          "wrong": 4,
+          "extra": 9,
+          "unparsed": 0,
+          "atoms": 13,
+          "correct_atoms": 3
+        }
+      },
+      "ng1": {
+        "strict": 3,
+        "semantic": 4,
+        "format": 12,
+        "omitted": 23,
+        "wrong": 22,
+        "extra": 28,
+        "unparsed": 10,
+        "atoms": 60,
+        "correct_atoms": 15
+      },
+      "s3_groups": {
+        "retención": {
+          "n": 6,
+          "strict": 6,
+          "semantic": 6,
+          "factual": 1.0,
+          "coverage": 1.0,
+          "format": 6,
+          "conflict": 0,
+          "omitted": 0,
+          "unverified": 0,
+          "sd": 0.0
+        },
+        "variables": {
+          "n": 6,
+          "strict": 0,
+          "semantic": 3,
+          "factual": 0.5,
+          "coverage": 0.5,
+          "format": 0,
+          "conflict": 3,
+          "omitted": 0,
+          "unverified": 0,
+          "sd": 0.54772
+        },
+        "relaciones": {
+          "n": 6,
+          "strict": 2,
+          "semantic": 3,
+          "factual": 0.5,
+          "coverage": 0.5,
+          "format": 5,
+          "conflict": 3,
+          "omitted": 0,
+          "unverified": 0,
+          "sd": 0.54772
+        },
+        "restricciones": {
+          "n": 6,
+          "strict": 0,
+          "semantic": 0,
+          "factual": 0.166667,
+          "coverage": 0.0,
+          "format": 1,
+          "conflict": 0,
+          "omitted": 5,
+          "unverified": 6,
+          "sd": 0.0
+        },
+        "síntesis": {
+          "n": 6,
+          "strict": 3,
+          "semantic": 3,
+          "factual": 0.777778,
+          "coverage": 0.777778,
+          "format": 6,
+          "conflict": 3,
+          "omitted": 0,
+          "unverified": 0,
+          "sd": 0.27217
+        },
+        "completitud": {
+          "n": 6,
+          "strict": 0,
+          "semantic": 0,
+          "factual": 0.0,
+          "coverage": 0.0,
+          "format": 3,
+          "conflict": 0,
+          "omitted": 6,
+          "unverified": 6,
+          "sd": 0.0
+        }
+      },
+      "speed": {
+        "tg": {
+          "n": 5,
+          "mean": 480.4724,
+          "median": 479.5,
+          "low": 475.441,
+          "high": 485.096,
+          "sd": 3.9479650834322353
+        },
+        "pp": {
+          "n": 5,
+          "mean": 3576.32,
+          "median": 3641.4,
+          "low": 3278.6,
+          "high": 3670.92,
+          "sd": 166.917770773516
+        }
+      },
+      "sustained": {},
+      "gpu": "memory.used [MiB], utilization.gpu [%], power.draw [W]\n1461 MiB, 94 %, 62.69 W\n",
+      "ram_available_mib": 5828,
+      "passed": false,
+      "capped": 0,
+      "contexts": {
+        "6": {
+          "prompt": {
+            "n": 3,
+            "mean": 77,
+            "median": 77,
+            "low": 77,
+            "high": 77,
+            "sd": 0.0
+          },
+          "out": {
+            "n": 3,
+            "mean": 26,
+            "median": 33,
+            "low": 12,
+            "high": 33,
+            "sd": 12.12435565298214
+          },
+          "prefill": {
+            "n": 3,
+            "mean": 2390.808039800306,
+            "median": 2394.5019746866938,
+            "low": 2309.8152147828173,
+            "high": 2468.106929931406,
+            "sd": 79.21048312805023
+          },
+          "decode": {
+            "n": 3,
+            "mean": 409.23519743609575,
+            "median": 416.5256553770859,
+            "low": 392.75895311886313,
+            "high": 418.4209838123382,
+            "sd": 14.300281031162427
+          },
+          "ttft_ms": {
+            "n": 3,
+            "mean": 62.43886666622226,
+            "median": 63.055299999177805,
+            "low": 61.15540000064357,
+            "high": 63.105899998845416,
+            "sd": 1.1118026359162683
+          },
+          "wall_ms": {
+            "n": 3,
+            "mean": 123.01099999907213,
+            "median": 138.14239999919664,
+            "low": 91.16829999948095,
+            "high": 139.7222999985388,
+            "sd": 27.58789913077749
+          }
+        },
+        "140": {
+          "prompt": {
+            "n": 3,
+            "mean": 1149,
+            "median": 1149,
+            "low": 1149,
+            "high": 1149,
+            "sd": 0.0
+          },
+          "out": {
+            "n": 3,
+            "mean": 16,
+            "median": 16,
+            "low": 16,
+            "high": 16,
+            "sd": 0.0
+          },
+          "prefill": {
+            "n": 3,
+            "mean": 3374.8428521884916,
+            "median": 3373.8548273431998,
+            "low": 3341.0972407596414,
+            "high": 3409.5764884626337,
+            "sd": 34.250313667368516
+          },
+          "decode": {
+            "n": 3,
+            "mean": 344.3408358760056,
+            "median": 337.7769771212394,
+            "low": 326.2146057152799,
+            "high": 369.0309247914975,
+            "sd": 22.149999461027303
+          },
+          "ttft_ms": {
+            "n": 3,
+            "mean": 361.58743333423143,
+            "median": 358.77480000090145,
+            "low": 351.65910000068834,
+            "high": 374.32840000110446,
+            "sd": 11.59342358098054
+          },
+          "wall_ms": {
+            "n": 3,
+            "mean": 405.36110000054276,
+            "median": 404.8662000004697,
+            "low": 395.9900000008929,
+            "high": 415.22710000026564,
+            "sd": 9.628094235310579
+          }
+        },
+        "460": {
+          "prompt": {
+            "n": 3,
+            "mean": 3709,
+            "median": 3709,
+            "low": 3709,
+            "high": 3709,
+            "sd": 0.0
+          },
+          "out": {
+            "n": 3,
+            "mean": 73.33333333333333,
+            "median": 77,
+            "low": 55,
+            "high": 88,
+            "sd": 16.802777548171413
+          },
+          "prefill": {
+            "n": 3,
+            "mean": 3205.076424097579,
+            "median": 3205.7958437881116,
+            "low": 3200.0897302054304,
+            "high": 3209.343698299195,
+            "sd": 4.668742324057592
+          },
+          "decode": {
+            "n": 3,
+            "mean": 361.83248812899006,
+            "median": 363.77734911616466,
+            "low": 354.8126392146813,
+            "high": 366.9074760561242,
+            "sd": 6.277589724556417
+          },
+          "ttft_ms": {
+            "n": 3,
+            "mean": 1198.4579000006004,
+            "median": 1200.627700000041,
+            "low": 1180.712900000799,
+            "high": 1214.033100000961,
+            "sd": 16.765737563282997
+          },
+          "wall_ms": {
+            "n": 3,
+            "mean": 1398.0133666670251,
+            "median": 1409.6382000006997,
+            "low": 1333.1060000000434,
+            "high": 1451.295900000332,
+            "sd": 59.94635667032936
+          }
+        }
+      },
+      "overlap8": {
+        "strict": 0,
+        "semantic": 0,
+        "format": 2,
+        "omitted": 10,
+        "wrong": 3,
+        "extra": 5,
+        "unparsed": 3,
+        "atoms": 15,
+        "correct_atoms": 2
+      }
+    },
+    {
+      "id": "native",
+      "total": 45,
+      "historical": 36,
+      "s3": 6,
+      "ng": 3,
+      "instruction": 5,
+      "logic": 21,
+      "math": 1,
+      "text": 9,
+      "coverage": 0.342593,
+      "conflict": 12,
+      "tg": 444.4652,
+      "sha256": "d01b2a285d3e00e896996a241cc6fa6804eed6a287cea4b05a0733bd56a9c737",
+      "size": 229314688,
+      "params": 354483968,
+      "mem_mib": {
+        "idle": 1070,
+        "loaded": 1456,
+        "end": 1463
+      },
+      "categories": {
+        "logic": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 4,
+          "omitted": 0,
+          "wrong": 4,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "math": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 4,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 4,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "code": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 3,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 3,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "instruction": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 4,
+          "wrong": 3,
+          "extra": 4,
+          "unparsed": 0,
+          "atoms": 8,
+          "correct_atoms": 1
+        },
+        "language": {
+          "strict": 2,
+          "semantic": 2,
+          "format": 3,
+          "omitted": 1,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 4,
+          "correct_atoms": 2
+        },
+        "structure": {
+          "strict": 1,
+          "semantic": 2,
+          "format": 1,
+          "omitted": 3,
+          "wrong": 2,
+          "extra": 2,
+          "unparsed": 0,
+          "atoms": 11,
+          "correct_atoms": 6
+        },
+        "documents": {
+          "strict": 0,
+          "semantic": 1,
+          "format": 0,
+          "omitted": 1,
+          "wrong": 6,
+          "extra": 27,
+          "unparsed": 0,
+          "atoms": 12,
+          "correct_atoms": 5
+        },
+        "summary": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 6,
+          "wrong": 4,
+          "extra": 9,
+          "unparsed": 0,
+          "atoms": 13,
+          "correct_atoms": 3
+        }
+      },
+      "ng1": {
+        "strict": 3,
+        "semantic": 5,
+        "format": 11,
+        "omitted": 22,
+        "wrong": 21,
+        "extra": 42,
+        "unparsed": 8,
+        "atoms": 60,
+        "correct_atoms": 17
+      },
+      "s3_groups": {
+        "retención": {
+          "n": 6,
+          "strict": 6,
+          "semantic": 6,
+          "factual": 1.0,
+          "coverage": 1.0,
+          "format": 6,
+          "conflict": 0,
+          "omitted": 0,
+          "unverified": 0,
+          "sd": 0.0
+        },
+        "variables": {
+          "n": 6,
+          "strict": 0,
+          "semantic": 3,
+          "factual": 0.5,
+          "coverage": 0.5,
+          "format": 0,
+          "conflict": 3,
+          "omitted": 0,
+          "unverified": 0,
+          "sd": 0.54772
+        },
+        "relaciones": {
+          "n": 6,
+          "strict": 0,
+          "semantic": 0,
+          "factual": 0.0,
+          "coverage": 0.0,
+          "format": 5,
+          "conflict": 6,
+          "omitted": 0,
+          "unverified": 0,
+          "sd": 0.0
+        },
+        "restricciones": {
+          "n": 6,
+          "strict": 0,
+          "semantic": 0,
+          "factual": 0.166667,
+          "coverage": 0.0,
+          "format": 1,
+          "conflict": 0,
+          "omitted": 5,
+          "unverified": 6,
+          "sd": 0.0
+        },
+        "síntesis": {
+          "n": 6,
+          "strict": 0,
+          "semantic": 2,
+          "factual": 0.555556,
+          "coverage": 0.555556,
+          "format": 0,
+          "conflict": 3,
+          "omitted": 1,
+          "unverified": 0,
+          "sd": 0.45542
+        },
+        "completitud": {
+          "n": 6,
+          "strict": 0,
+          "semantic": 0,
+          "factual": 0.0,
+          "coverage": 0.0,
+          "format": 3,
+          "conflict": 0,
+          "omitted": 6,
+          "unverified": 6,
+          "sd": 0.0
+        }
+      },
+      "speed": {
+        "tg": {
+          "n": 5,
+          "mean": 444.4652,
+          "median": 444.443,
+          "low": 436.989,
+          "high": 454.404,
+          "sd": 7.275499652944807
+        },
+        "pp": {
+          "n": 5,
+          "mean": 3602.402,
+          "median": 3618.9,
+          "low": 3486.06,
+          "high": 3663.91,
+          "sd": 70.19826970802056
+        }
+      },
+      "sustained": {},
+      "gpu": "memory.used [MiB], utilization.gpu [%], power.draw [W]\n1463 MiB, 99 %, 64.17 W\n",
+      "ram_available_mib": 5832,
+      "passed": false,
+      "capped": 0,
+      "contexts": {
+        "6": {
+          "prompt": {
+            "n": 3,
+            "mean": 77,
+            "median": 77,
+            "low": 77,
+            "high": 77,
+            "sd": 0.0
+          },
+          "out": {
+            "n": 3,
+            "mean": 12,
+            "median": 12,
+            "low": 12,
+            "high": 12,
+            "sd": 0.0
+          },
+          "prefill": {
+            "n": 3,
+            "mean": 2432.857473250659,
+            "median": 2456.8456654222905,
+            "low": 2334.889926617745,
+            "high": 2506.8368277119416,
+            "sd": 88.44777680485643
+          },
+          "decode": {
+            "n": 3,
+            "mean": 389.63585896192785,
+            "median": 389.33918521926876,
+            "low": 388.61018865258245,
+            "high": 390.95820301393235,
+            "sd": 1.20179213779416
+          },
+          "ttft_ms": {
+            "n": 3,
+            "mean": 69.63533333328087,
+            "median": 62.69849999989674,
+            "low": 50.05870000059076,
+            "high": 96.1487999993551,
+            "sd": 23.815206738455707
+          },
+          "wall_ms": {
+            "n": 3,
+            "mean": 97.9376999997233,
+            "median": 91.10869999858551,
+            "low": 78.37210000070627,
+            "high": 124.33229999987816,
+            "sd": 23.72891541458701
+          }
+        },
+        "140": {
+          "prompt": {
+            "n": 3,
+            "mean": 1149,
+            "median": 1149,
+            "low": 1149,
+            "high": 1149,
+            "sd": 0.0
+          },
+          "out": {
+            "n": 3,
+            "mean": 16,
+            "median": 16,
+            "low": 16,
+            "high": 16,
+            "sd": 0.0
+          },
+          "prefill": {
+            "n": 3,
+            "mean": 3388.646169489376,
+            "median": 3390.6407691354307,
+            "low": 3382.734804189998,
+            "high": 3392.5629351426996,
+            "sd": 5.208825233859632
+          },
+          "decode": {
+            "n": 3,
+            "mean": 365.6592250855238,
+            "median": 366.14836331681596,
+            "low": 357.2023908746696,
+            "high": 373.6269210650858,
+            "sd": 8.223183091173208
+          },
+          "ttft_ms": {
+            "n": 3,
+            "mean": 362.77253333355475,
+            "median": 359.1943999999785,
+            "low": 353.61659999944095,
+            "high": 375.5066000012448,
+            "sd": 11.37520565239945
+          },
+          "wall_ms": {
+            "n": 3,
+            "mean": 404.00816666685085,
+            "median": 399.4996000001265,
+            "low": 395.7945000001928,
+            "high": 416.7304000002332,
+            "sd": 11.172437390477796
+          }
+        },
+        "460": {
+          "prompt": {
+            "n": 3,
+            "mean": 3709,
+            "median": 3709,
+            "low": 3709,
+            "high": 3709,
+            "sd": 0.0
+          },
+          "out": {
+            "n": 3,
+            "mean": 84.33333333333333,
+            "median": 88,
+            "low": 55,
+            "high": 110,
+            "sd": 27.682726262659415
+          },
+          "prefill": {
+            "n": 3,
+            "mean": 3178.674235334272,
+            "median": 3191.5561869637536,
+            "low": 3129.6567250070457,
+            "high": 3214.8097940320163,
+            "sd": 44.01385917448142
+          },
+          "decode": {
+            "n": 3,
+            "mean": 357.62594637512547,
+            "median": 357.6301045074639,
+            "low": 353.59761240511256,
+            "high": 361.6501222127999,
+            "sd": 4.026256514216843
+          },
+          "ttft_ms": {
+            "n": 3,
+            "mean": 1203.4331666660971,
+            "median": 1202.5097999994614,
+            "low": 1174.2416999986744,
+            "high": 1233.5480000001553,
+            "sd": 29.663930276805907
+          },
+          "wall_ms": {
+            "n": 3,
+            "mean": 1436.7877333334036,
+            "median": 1474.4198999997025,
+            "low": 1325.358399999459,
+            "high": 1510.5849000010494,
+            "sd": 98.18018665550535
+          }
+        }
+      },
+      "overlap8": {
+        "strict": 0,
+        "semantic": 0,
+        "format": 2,
+        "omitted": 9,
+        "wrong": 3,
+        "extra": 6,
+        "unparsed": 2,
+        "atoms": 15,
+        "correct_atoms": 3
+      }
+    },
+    {
+      "id": "v1",
+      "total": 55,
+      "historical": 33,
+      "s3": 16,
+      "ng": 6,
+      "instruction": 10,
+      "logic": 14,
+      "math": 0,
+      "text": 9,
+      "coverage": 0.508903,
+      "conflict": 12,
+      "tg": 477.8026,
+      "sha256": "fc29692ad6283467ae4172459204fefc1d84492421c8f65aa45cf3f667c82233",
+      "size": 229314592,
+      "params": 354483968,
+      "mem_mib": {
+        "idle": 1056,
+        "loaded": 1442,
+        "end": 1450
+      },
+      "categories": {
+        "logic": {
+          "strict": 1,
+          "semantic": 1,
+          "format": 4,
+          "omitted": 0,
+          "wrong": 3,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 4,
+          "correct_atoms": 1
+        },
+        "math": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 3,
+          "omitted": 1,
+          "wrong": 3,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "code": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 3,
+          "omitted": 1,
+          "wrong": 3,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "instruction": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 4,
+          "wrong": 4,
+          "extra": 3,
+          "unparsed": 1,
+          "atoms": 8,
+          "correct_atoms": 0
+        },
+        "language": {
+          "strict": 2,
+          "semantic": 2,
+          "format": 4,
+          "omitted": 0,
+          "wrong": 2,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 4,
+          "correct_atoms": 2
+        },
+        "structure": {
+          "strict": 2,
+          "semantic": 2,
+          "format": 2,
+          "omitted": 4,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 11,
+          "correct_atoms": 7
+        },
+        "documents": {
+          "strict": 1,
+          "semantic": 1,
+          "format": 1,
+          "omitted": 10,
+          "wrong": 0,
+          "extra": 1,
+          "unparsed": 2,
+          "atoms": 12,
+          "correct_atoms": 2
+        },
+        "summary": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 2,
+          "omitted": 1,
+          "wrong": 7,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 13,
+          "correct_atoms": 5
+        }
+      },
+      "ng1": {
+        "strict": 6,
+        "semantic": 6,
+        "format": 20,
+        "omitted": 21,
+        "wrong": 22,
+        "extra": 5,
+        "unparsed": 6,
+        "atoms": 60,
+        "correct_atoms": 17
+      },
+      "s3_groups": {
+        "retención": {
+          "n": 6,
+          "strict": 6,
+          "semantic": 6,
+          "factual": 1.0,
+          "coverage": 1.0,
+          "format": 6,
+          "conflict": 0,
+          "omitted": 0,
+          "unverified": 0,
+          "sd": 0.0
+        },
+        "variables": {
+          "n": 6,
+          "strict": 0,
+          "semantic": 0,
+          "factual": 0.0,
+          "coverage": 0.0,
+          "format": 6,
+          "conflict": 6,
+          "omitted": 0,
+          "unverified": 0,
+          "sd": 0.0
+        },
+        "relaciones": {
+          "n": 6,
+          "strict": 4,
+          "semantic": 4,
+          "factual": 0.666667,
+          "coverage": 0.666667,
+          "format": 6,
+          "conflict": 2,
+          "omitted": 0,
+          "unverified": 0,
+          "sd": 0.5164
+        },
+        "restricciones": {
+          "n": 6,
+          "strict": 0,
+          "semantic": 0,
+          "factual": 0.083333,
+          "coverage": 0.0,
+          "format": 2,
+          "conflict": 2,
+          "omitted": 6,
+          "unverified": 5,
+          "sd": 0.0
+        },
+        "síntesis": {
+          "n": 6,
+          "strict": 3,
+          "semantic": 3,
+          "factual": 0.611111,
+          "coverage": 0.611111,
+          "format": 4,
+          "conflict": 1,
+          "omitted": 2,
+          "unverified": 0,
+          "sd": 0.49065
+        },
+        "completitud": {
+          "n": 6,
+          "strict": 3,
+          "semantic": 3,
+          "factual": 0.782051,
+          "coverage": 0.775641,
+          "format": 5,
+          "conflict": 1,
+          "omitted": 3,
+          "unverified": 1,
+          "sd": 0.39104
+        }
+      },
+      "speed": {
+        "tg": {
+          "n": 5,
+          "mean": 477.8026,
+          "median": 477.106,
+          "low": 474.769,
+          "high": 481.581,
+          "sd": 2.5181795607144513
+        },
+        "pp": {
+          "n": 5,
+          "mean": 3606.258,
+          "median": 3625.36,
+          "low": 3475.37,
+          "high": 3679.56,
+          "sd": 77.76504368930816
+        }
+      },
+      "sustained": {
+        "D33": 416.58827639960225
+      },
+      "gpu": "memory.used [MiB], utilization.gpu [%], power.draw [W]\n1450 MiB, 96 %, 59.59 W\n",
+      "ram_available_mib": 5712,
+      "passed": false,
+      "capped": 0,
+      "contexts": {
+        "6": {
+          "prompt": {
+            "n": 3,
+            "mean": 77,
+            "median": 77,
+            "low": 77,
+            "high": 77,
+            "sd": 0.0
+          },
+          "out": {
+            "n": 3,
+            "mean": 7,
+            "median": 7,
+            "low": 7,
+            "high": 7,
+            "sd": 0.0
+          },
+          "prefill": {
+            "n": 3,
+            "mean": 2430.5429506992987,
+            "median": 2380.0692383778437,
+            "low": 2361.8907395478664,
+            "high": 2549.668874172186,
+            "sd": 103.5656974455298
+          },
+          "decode": {
+            "n": 3,
+            "mean": 344.4537529800335,
+            "median": 349.65034965034965,
+            "low": 330.9979588459205,
+            "high": 352.7129504438305,
+            "sd": 11.753241158922114
+          },
+          "ttft_ms": {
+            "n": 3,
+            "mean": 46.494666666452154,
+            "median": 40.31529999883787,
+            "low": 40.00880000057805,
+            "high": 59.159899999940535,
+            "sd": 10.969484359167128
+          },
+          "wall_ms": {
+            "n": 3,
+            "mean": 64.19300000015937,
+            "median": 58.57140000080108,
+            "low": 57.61949999941862,
+            "high": 76.38810000025842,
+            "sd": 10.571985452717469
+          }
+        },
+        "140": {
+          "prompt": {
+            "n": 3,
+            "mean": 1149,
+            "median": 1149,
+            "low": 1149,
+            "high": 1149,
+            "sd": 0.0
+          },
+          "out": {
+            "n": 3,
+            "mean": 11,
+            "median": 11,
+            "low": 11,
+            "high": 11,
+            "sd": 0.0
+          },
+          "prefill": {
+            "n": 3,
+            "mean": 3286.4364634525928,
+            "median": 3373.656703270891,
+            "low": 3084.9364352740604,
+            "high": 3400.7162518128275,
+            "sd": 175.02785723645653
+          },
+          "decode": {
+            "n": 3,
+            "mean": 336.0327722697731,
+            "median": 336.2474781439139,
+            "low": 319.9488081906895,
+            "high": 351.90203047471584,
+            "sd": 15.977693123301396
+          },
+          "ttft_ms": {
+            "n": 3,
+            "mean": 366.824166666144,
+            "median": 364.41329999979644,
+            "low": 354.2106999993848,
+            "high": 381.84849999925063,
+            "sd": 13.975736323010857
+          },
+          "wall_ms": {
+            "n": 3,
+            "mean": 396.77883333267044,
+            "median": 395.7883999992191,
+            "low": 384.2296000002534,
+            "high": 410.31849999853875,
+            "sd": 13.07262002894377
+          }
+        },
+        "460": {
+          "prompt": {
+            "n": 3,
+            "mean": 3709,
+            "median": 3709,
+            "low": 3709,
+            "high": 3709,
+            "sd": 0.0
+          },
+          "out": {
+            "n": 3,
+            "mean": 31,
+            "median": 31,
+            "low": 31,
+            "high": 31,
+            "sd": 0.0
+          },
+          "prefill": {
+            "n": 3,
+            "mean": 3199.1472543349932,
+            "median": 3198.0341014420896,
+            "low": 3196.4273095027575,
+            "high": 3202.980352060132,
+            "sd": 3.415395103340988
+          },
+          "decode": {
+            "n": 3,
+            "mean": 346.32119567897325,
+            "median": 347.5359699728922,
+            "low": 330.40375338663847,
+            "high": 361.0238636773891,
+            "sd": 15.346157368973767
+          },
+          "ttft_ms": {
+            "n": 3,
+            "mean": 1217.780166666368,
+            "median": 1210.6013000011444,
+            "low": 1202.7330999990227,
+            "high": 1240.0060999989364,
+            "sd": 19.64615044216511
+          },
+          "wall_ms": {
+            "n": 3,
+            "mean": 1304.5214000000367,
+            "median": 1301.1643000008917,
+            "low": 1289.2964000002394,
+            "high": 1323.1034999989788,
+            "sd": 17.151751889657984
+          }
+        }
+      },
+      "overlap8": {
+        "strict": 1,
+        "semantic": 1,
+        "format": 4,
+        "omitted": 7,
+        "wrong": 5,
+        "extra": 0,
+        "unparsed": 2,
+        "atoms": 15,
+        "correct_atoms": 3
+      }
+    }
+  ],
+  "locked": {},
+  "teacher": {
+    "n": 8,
+    "strict": 5,
+    "semantic": 8,
+    "format": 5,
+    "omitted": 0,
+    "wrong": 0,
+    "extra": 0,
+    "unparsed": 0,
+    "atoms": 15,
+    "correct_atoms": 15
+  }
+}

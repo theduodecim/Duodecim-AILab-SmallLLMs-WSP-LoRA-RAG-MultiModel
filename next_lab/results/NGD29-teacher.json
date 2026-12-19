@@ -1,0 +1,28 @@
+{
+  "id": "NGD29",
+  "category": "summary",
+  "g": {
+    "strict": true,
+    "coverage": 1.0,
+    "format": true,
+    "conflict": false,
+    "correct_atoms": 3,
+    "atoms": 3,
+    "omitted": 0,
+    "wrong": 0,
+    "extra": 0,
+    "semantic": true,
+    "wrapped": false,
+    "unparsed": false,
+    "error": null
+  },
+  "raw": "Tema: circuitos\nMeta: medir tensión\nPráctica: conectar el sensor",
+  "finish": "stop",
+  "prompt_tokens": 103,
+  "generated": 18,
+  "wall_s": 10.199,
+  "done": "DONE 18 103 8288.6 1903.4 stop 0 0 0 3841 5760 0 0 2678.6 103 0 chunk=98 experts_streamed=4136",
+  "backend": "strata.exe --serve GEN",
+  "greedy": true,
+  "effort": "off"
+}

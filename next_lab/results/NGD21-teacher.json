@@ -1,0 +1,28 @@
+{
+  "id": "NGD21",
+  "category": "structure",
+  "g": {
+    "strict": false,
+    "coverage": 1.0,
+    "format": false,
+    "conflict": false,
+    "correct_atoms": 3,
+    "atoms": 3,
+    "omitted": 0,
+    "wrong": 0,
+    "extra": 0,
+    "semantic": true,
+    "wrapped": true,
+    "unparsed": false,
+    "error": null
+  },
+  "raw": "```json\n{\n  \"herramienta\": \"recortar_audio\",\n  \"inicio\": 12,\n  \"fin\": 45\n}\n```",
+  "finish": "stop",
+  "prompt_tokens": 87,
+  "generated": 38,
+  "wall_s": 17.226,
+  "done": "DONE 38 87 9617.2 7599.9 stop 0 3 0 7109 13120 0 0 8265.8 87 0 chunk=82 experts_streamed=4095",
+  "backend": "strata.exe --serve GEN",
+  "greedy": true,
+  "effort": "off"
+}

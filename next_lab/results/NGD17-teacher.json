@@ -1,0 +1,28 @@
+{
+  "id": "NGD17",
+  "category": "language",
+  "g": {
+    "strict": true,
+    "coverage": 1.0,
+    "format": true,
+    "conflict": false,
+    "correct_atoms": 1,
+    "atoms": 1,
+    "omitted": 0,
+    "wrong": 0,
+    "extra": 0,
+    "semantic": true,
+    "wrapped": false,
+    "unparsed": false,
+    "error": null
+  },
+  "raw": "llegó",
+  "finish": "stop",
+  "prompt_tokens": 50,
+  "generated": 4,
+  "wall_s": 7.128,
+  "done": "DONE 4 50 6615.9 504.8 stop 0 0 0 928 1280 0 0 512.9 50 0 chunk=0 experts_streamed=0",
+  "backend": "strata.exe --serve GEN",
+  "greedy": true,
+  "effort": "off"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "NGD13",
+  "category": "instruction",
+  "g": {
+    "strict": false,
+    "coverage": 1.0,
+    "format": false,
+    "conflict": false,
+    "correct_atoms": 2,
+    "atoms": 2,
+    "omitted": 0,
+    "wrong": 0,
+    "extra": 0,
+    "semantic": true,
+    "wrapped": true,
+    "unparsed": false,
+    "error": null
+  },
+  "raw": "```json\n{\n  \"izq\": \"L\",\n  \"der\": \"N\"\n}\n```",
+  "finish": "stop",
+  "prompt_tokens": 65,
+  "generated": 26,
+  "wall_s": 11.889,
+  "done": "DONE 26 65 6975.8 4909.6 stop 0 1 0 5000 8640 0 0 4876.7 65 0 chunk=0 experts_streamed=0",
+  "backend": "strata.exe --serve GEN",
+  "greedy": true,
+  "effort": "off"
+}

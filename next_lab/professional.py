@@ -48,6 +48,7 @@ def run(v):
     pred=[]
     extra={}
     with rt.serve(v,4096,'professional') as (base,mem):
+        extra['rendered']=rt.lab.request(base+'/apply-template',dict(messages=[dict(role='user',content=rows[0]['prompt'])]))
         if v=='control':
             try:extra['bias']=check_bias(base)
             except Exception as e:extra['bias']=str(e)

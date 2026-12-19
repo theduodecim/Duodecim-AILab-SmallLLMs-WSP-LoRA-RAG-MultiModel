@@ -1,0 +1,28 @@
+{
+  "id": "NGD25",
+  "category": "documents",
+  "g": {
+    "strict": false,
+    "coverage": 1.0,
+    "format": false,
+    "conflict": false,
+    "correct_atoms": 3,
+    "atoms": 3,
+    "omitted": 0,
+    "wrong": 0,
+    "extra": 0,
+    "semantic": true,
+    "wrapped": true,
+    "unparsed": false,
+    "error": null
+  },
+  "raw": "```json\n{\n  \"tema\": \"mapas mentales\",\n  \"tutora\": \"Iris\",\n  \"entrega\": \"esquema de lectura\"\n}\n```",
+  "finish": "stop",
+  "prompt_tokens": 76,
+  "generated": 44,
+  "wall_s": 13.03,
+  "done": "DONE 44 76 7661.1 5359.7 stop 0 0 0 8969 14080 0 0 6529.5 76 0 chunk=71 experts_streamed=3656",
+  "backend": "strata.exe --serve GEN",
+  "greedy": true,
+  "effort": "off"
+}

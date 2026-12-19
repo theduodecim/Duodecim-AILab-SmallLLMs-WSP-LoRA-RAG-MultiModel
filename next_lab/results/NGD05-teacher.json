@@ -1,0 +1,28 @@
+{
+  "id": "NGD05",
+  "category": "math",
+  "g": {
+    "strict": true,
+    "coverage": 1.0,
+    "format": true,
+    "conflict": false,
+    "correct_atoms": 1,
+    "atoms": 1,
+    "omitted": 0,
+    "wrong": 0,
+    "extra": 0,
+    "semantic": true,
+    "wrapped": false,
+    "unparsed": false,
+    "error": null
+  },
+  "raw": "12",
+  "finish": "stop",
+  "prompt_tokens": 42,
+  "generated": 3,
+  "wall_s": 6.623,
+  "done": "DONE 3 42 5876.6 738.3 stop 0 0 0 366 960 0 0 887.8 42 0 chunk=0 experts_streamed=0",
+  "backend": "strata.exe --serve GEN",
+  "greedy": true,
+  "effort": "off"
+}
