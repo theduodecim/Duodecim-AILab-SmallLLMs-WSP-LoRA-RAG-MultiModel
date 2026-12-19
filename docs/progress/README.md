@@ -9,6 +9,7 @@ Bitácora cronológica de ingeniería e investigación. Cada entrada registra ev
 | 2026-12-14 | [Session 4 - Initial LoRA attempt](2026-12-14-session4.md) |
 | 2026-12-15 | [Session 4 - Completed LoRA training](../../lora_lab/PROGRESS_2026-12-15.md) |
 | 2026-12-15 | [Preparación sesión 5: resúmenes fieles y reproducibilidad](2026-12-15-summary-quality.md) |
+| 2026-12-19 | [Next Generation · destilación local, WSP y validación independiente](2026-12-19-next-generation.md) |
 
 ## Convenciones
 
@@ -18,5 +19,4 @@ Bitácora cronológica de ingeniería e investigación. Cada entrada registra ev
 - Registrar modelo, configuración, commit, métricas y criterios de éxito.
 - Conservar resultados negativos. No publicar pesos, backups, datos privados ni credenciales.
 
-Referencias: [WSP lab](../../wsp_lab/README.md), [Nano Agent](../../nano_agent/README.md), [Document Engine](../../nano_agent/DESIGN.md).
-
+Referencias: [WSP lab](../../wsp_lab/README.md), [LoRA](../../lora_lab/PROGRESS_2026-12-15.md), [Next Generation](../../next_lab/README.md), [Nano Agent](../../nano_agent/README.md), [Document Engine](../../nano_agent/DESIGN.md).

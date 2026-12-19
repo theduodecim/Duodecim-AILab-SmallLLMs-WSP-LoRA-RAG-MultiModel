@@ -182,10 +182,10 @@ Se recuperó 0bcbbce y se integró c58d0c0 en research/session4-lora. Los dos co
 
 La resolución DNS bloqueó el checkpoint nativo y PyTorch. Cero pasos LoRA. Conservar V10. El [informe](SESSION4.md) describe la reanudación con lora_lab/resume.ps1 y el [panel](lora_lab/index.html) mantiene los controles separados. El historial se preserva en benchmarks/wsp-session4.bundle.
 
-## DuodecimModel Next Generation (NG1)
+## DuodecimModel Next Generation · 18–19 de diciembre de 2026
 
-Se conservan V10 y todos los modelos previos. El piloto con Qwen4 local produjo 68 respuestas verificadas de 80, dos entrenamientos LoRA y seis GGUF experimentales. Hybrid obtuvo 41/100 en el desarrollo original frente a 42/100 de V10 y 34/100 del original. En NG1 final obtuvo 4/32 frente a 1/32 y 2/32. No se demostró superioridad general. Los diez modelos obtuvieron 0/12 en la prueba profesional estricta. El PDF asistido se mide por separado.
+Tras el [cierre de LoRA V1](lora_lab/PROGRESS_2026-12-15.md), la rama `research/next` aplicó los cambios de V10 a tres padres compatibles. Se comprobaron vocabulario, geometría y bytes antes de editar los 9.344 valores efectivos. [WSP](next_lab/results/WSP-weights.json) parte de la reconversión nativa. [Hybrid](next_lab/results/Hybrid-weights.json) parte de Curriculum y [Blend](next_lab/results/Blend-weights.json) parte de su actualización al 50 %.
 
-[Informe y resultados](next_lab/README.md) · [Panel](next_lab/index.html) · [Reanudar](next_lab/RESUME.md) · [Hashes](next_lab/hashes.json)
+Se mantuvo V10. Hybrid reprodujo 168 respuestas de desarrollo y perdió cobertura S3. El checkpoint local de selección `6522fb3` corresponde a [d10e943](https://github.com/theduodecim/testing_small_models_with_Weight-Space-Programming/commit/d10e94378bd72c9b8e84ce487f0e373a744ac852) en GitHub. El cierre experimental local `3a4f42e` se conserva en `benchmarks/duodecim-next.bundle`.
 
-El candidato congelado en 6522fb3 se reprodujo en las 168 respuestas de desarrollo. La rama independiente research/next parte de 6eb8016. El bundle se guarda en benchmarks/duodecim-next.bundle. Conservar V10 y preparar nuevas familias de validación antes del siguiente piloto.
+[Registro cronológico](docs/progress/2026-12-19-next-generation.md) · [Resultados y regresiones](next_lab/README.md) · [Reanudación y artefactos locales](next_lab/RESUME.md)

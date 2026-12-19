@@ -2,7 +2,7 @@
 
 **Conservar V10 como referencia general.** Hybrid es el candidato experimental congelado. Combinó la destilación de respuestas de Qwen4, LoRA por dificultad y las ediciones de V10. Logró tres aciertos adicionales frente a V10 en 32 casos independientes. Perdió un caso de lógica histórica y 10,19 puntos de cobertura S3. Ninguna variante cumplió los criterios de promoción.
 
-[Panel local](index.html) · [Datos](evolution.json) · [CSV](evolution.csv) · [Diseño previo](design.md) · [Métodos](METHODS.md) · [Reanudación](RESUME.md) · [Verificación](hashes.json) · [Ejemplo PDF](documents/ejemplo/notas.pdf)
+[Bitácora](../docs/progress/2026-12-19-next-generation.md) · [Panel local](index.html) · [Datos](evolution.json) · [CSV](evolution.csv) · [Diseño previo](design.md) · [Métodos](METHODS.md) · [Reanudación](RESUME.md) · [Verificación](hashes.json) · [Ejemplo PDF](documents/ejemplo/notas.pdf)
 
 ## Qué se midió
 
@@ -23,6 +23,19 @@ Se ejecutaron los diez modelos en la misma GTX 1660 Ti con llama.cpp b12977, tem
 
 El mejor histórico aislado fue WSP sobre reconversión y la mayor cobertura fue la de LoRA v1. Los dos presentan regresiones. Hybrid ganó la suma exploratoria de los tres bancos de desarrollo entre los nuevos modelos, 57/168. La repetición reprodujo las 168 respuestas exactas. No se repitió el entrenamiento con otra semilla. El archivo final es models/DuodecimModel-Next-Hybrid.gguf, ocupa 229.314.592 bytes y su SHA-256 es 72b7beaf880c9840b62b00a34044015dd632cfa386cd9dbad18a054f321908a1.
 
+### Cómo leer las seis variantes
+
+| Variante | Cambio frente a su base | Evidencia |
+|---|---|---|
+| WSP | Replica las ediciones de V10 sobre el nativo reconvertido | [Tensores y SHA-256](results/WSP-weights.json) |
+| Mixed | Destila respuestas con repaso en orden aleatorio | [Entrenamiento](results/Mixed-train.json) · [F16 frente a Q4](results/Mixed-precision.json) |
+| Curriculum | Usa los mismos ejemplos en orden de dificultad | [Entrenamiento](results/Curriculum-train.json) · [F16 frente a Q4](results/Curriculum-precision.json) |
+| Hybrid | Aplica el delta WSP de V10 a Curriculum cuantizado | [Ediciones](results/Hybrid-weights.json) · [Repetición](results/Hybrid-repeat.json) |
+| Half | Reduce a la mitad la actualización de Curriculum antes de fusionar y cuantizar | [Fusión](results/Half-weights.json) |
+| Blend | Aplica el delta WSP de V10 a Half cuantizado | [Ediciones](results/Blend-weights.json) |
+
+Los cuatro controles ya existían. El [control F16](results/native-precision.json) se compara con su propia reconversión Q4. Todos los GGUF de despliegue conservan el número de parámetros. Los archivos F16 son intermedios locales.
+
 ## Qué mejoró y qué se perdió
 
 * Frente al original, Hybrid sumó 7 puntos en el histórico, equivalentes a una mejora relativa del 20,6 % sobre 34/100. Ganó nueve casos y perdió dos. El resultado queda debajo de la meta orientativa del 30 %. Los cambios fueron 1 a 1 en matemática sobre 30, 21 a 20 en lógica sobre 30, 5 a 10 en instrucciones sobre 20 y 7 a 10 en español sobre 20. V10 ya igualaba esas dos últimas cifras.
@@ -37,13 +50,13 @@ El frontend HTTP de Strata no pudo iniciar su motor. Se usó la API nativa local
 
 Se validaron 68 de 80 respuestas, 60 para entrenamiento y ocho para validación. Se añadieron 30 ejemplos de repaso. Ambos pilotos ajustaron 172.032 parámetros LoRA y produjeron checkpoints en los pasos 11 y 23. La pérdida media de validación pasó de 2,353 a 1,776 en Mixed y 1,751 en Curriculum. Ambos eligieron el paso 23. El pico registrado por PyTorch fue 1,63 GiB aproximadamente. Las diferencias máximas en la prueba de fusión estuvieron por debajo de 0,00005. La pérdida no indica por sí misma generalización.
 
-El coseno entre actualizaciones LoRA fue 0,849. Para medir el efecto de cuantizar se restó el control reconvertido en cada precisión y se compararon las doce proyecciones antes y después. Los cosenos F16 frente a Q4 fueron 0,124 en ambos pilotos y 0,258 en LoRA v1. La cuantización cambió la geometría de una actualización pequeña. En NG1 dev la comparación F16 contra Q4 produjo exactamente los mismos aciertos estrictos en los 96 pares probados. Solo 12/32 textos de la base y 15/32 de cada piloto fueron idénticos. Esta medición descarta una pérdida neta de aciertos por cuantización en ese banco. No permite extrapolar al resto de tareas.
+El [coseno entre actualizaciones LoRA](alignment.json) fue 0,849. Para medir el efecto de cuantizar se restó el control reconvertido en cada precisión y se compararon las doce proyecciones antes y después. Los cosenos F16 frente a Q4 fueron 0,124 en ambos pilotos y 0,258 en LoRA v1. La cuantización cambió la geometría de una actualización pequeña. En NG1 dev la comparación F16 contra Q4 produjo exactamente los mismos aciertos estrictos en los 96 pares probados. Solo 12/32 textos de la base y 15/32 de cada piloto fueron idénticos. Esta medición descarta una pérdida neta de aciertos por cuantización en ese banco. No permite extrapolar al resto de tareas.
 
 ## Rendimiento y documentos
 
-Hybrid obtuvo 412,1 ± 20,4 tok/s en TG256 y 3.469,7 tok/s en PP512. Su primera medición coincidió con análisis de archivos en CPU y hubo variación de carga. En una segunda medición de TG256 sin ese análisis dio 449,0 tok/s. Con Flash Attention desactivada dio 435,7, con caché Q8 dio 445,4 y con batch 256, microbatch 128 y dos hilos dio 479,1. El último ensayo cambia tres parámetros a la vez y no se adoptó como configuración oficial. Se mantuvo la configuración original para comparar calidad. No se atribuye a los pesos una aceleración del motor.
+Hybrid obtuvo [412,1 ± 20,4 tok/s en TG256](results/bench-Hybrid.json) y 3.469,7 tok/s en PP512. Su primera medición coincidió con análisis de archivos en CPU y hubo variación de carga. En una segunda medición de TG256 sin ese análisis dio 449,0 tok/s. Con Flash Attention desactivada dio 435,7, con caché Q8 dio 445,4 y con batch 256, microbatch 128 y dos hilos dio 479,1. El último ensayo cambia tres parámetros a la vez y no se adoptó como configuración oficial. Se mantuvo la configuración original para comparar calidad. No se atribuye a los pesos una aceleración del motor.
 
-La VRAM total observada al cargar Hybrid pasó de 700 a 1.086 MiB. Se registraron 6.851 MiB de RAM disponible en la instantánea de esa ejecución. Las siguientes medianas proceden de tres respuestas libres por longitud en la primera pasada. Algunas muestras son muy breves. Se superó el objetivo sintético, pero no se demostró generación sostenida de respuestas largas, correctas y completas a 300 tok/s.
+La VRAM total observada al cargar Hybrid pasó de 700 a 1.086 MiB. Se registraron 6.851 MiB de RAM disponible en la instantánea de esa ejecución. Las siguientes medianas proceden de tres respuestas libres por longitud en la primera pasada. Algunas muestras son muy breves. El objetivo de 200 tok/s se superó en TG256. La brevedad de las salidas impide afirmar que se sostengan 200 o 300 tok/s al generar respuestas largas, correctas y completas.
 
 | Entrada en tokens | Salida mediana | Primer contenido ms | Total ms | Generación tok/s |
 |---:|---:|---:|---:|---:|
@@ -55,7 +68,13 @@ El valor de perplejidad local fue 830,77 en Hybrid, 728,50 en V10 y 722,90 en el
 
 En la [clase sintética](documents/clase.txt) Hybrid eligió R1 y R5 con un esquema restringido, sin activar respaldo. Python preservó las citas y ReportLab produjo [tres páginas](documents/ejemplo/notas.pdf), [Markdown](documents/ejemplo/notas.md) y [JSON](documents/ejemplo/notas.json). En la prueba de 41 unidades y dos niveles de selección se conservaron cuatro tareas y tres entradas en revisión. Las citas R8 y R12 omitieron la decisión final. Se añadió un bloque de decisiones de la fuente en la portada y se comprobó el texto de las dos portadas conservando idénticas selecciones. La mejora depende de las etiquetas y del programa, no acredita una capacidad intrínseca nueva.
 
+### Evidencia por tarea
+
+En [results](results/) se conservan las respuestas y las calificaciones por variante. Los nombres con `-dev` reúnen el histórico, S3 y NG1 dev. Los sufijos `-final` y `-professional` identifican las pruebas posteriores a la selección. El [CSV](evolution.csv) reúne también PP512, perplejidad local, tiempos y hashes. Los archivos `bench-*.json` conservan las pasadas de llama-bench con el nombre del GGUF en lugar de la ruta del equipo.
+
+- [Resultados independientes de Hybrid](results/Hybrid-final.json) · [Tareas profesionales](results/Hybrid-professional.json) · [Copia libre](results/Hybrid-copy.json) · [Ajustes de inferencia](results/Hybrid-tuning.json).
+- [Acta de reunión](documents/reunion/acta.txt) · [PDF inicial](documents/reunion/original.pdf) · [PDF con decisiones](documents/reunion/notas.pdf) · [Markdown](documents/reunion/notas.md) · [JSON de fuente y selección](documents/reunion/notas.json) · [Comprobaciones de portada](results/cover.json).
+
 ## Próxima investigación
 
 Conservar V10, el adaptador Curriculum y el GGUF Hybrid. Para una sesión posterior conviene reservar nuevas familias completas de validación y comparar longitudes de respuesta con y sin repaso extenso. Probar supervisión de listas completas y cierre final bajo un presupuesto fijo de tokens. Medir retención de variables, casos contradictorios y fin de turno antes de ampliar datos. Las baterías finales aquí publicadas ya fueron observadas y deben quedar como regresión. No se requieren cambios del entorno para consultar estos resultados.
-

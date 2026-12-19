@@ -1,8 +1,10 @@
-﻿ @'
+﻿# Small Models with Weight-Space Programming
 
-# Small Models with Weight-Space Programming
+Duodecim studies whether direct weight edits, local distillation and LoRA can improve LFM2.5-350M while keeping the deployed architecture at 354,483,968 parameters.
 
-Experimental research project focused on improving small language models through Weight-Space Programming (WSP), without increasing their parameter count.
+**WSP V10 remains the general reference.** The latest [Next Generation pilot](next_lab/README.md) evaluated six new Q4_K_M variants and four controls on a GTX 1660 Ti. Hybrid is the frozen experimental candidate. It improved on a small independent set but lost historical accuracy and information coverage relative to V10.
+
+[Research roadmap](ROADMAP.md) · [Progress log](docs/progress/README.md) · [NG1 results CSV](next_lab/evolution.csv) · [Local inference guide](next_lab/RESUME.md)
 
 ## Objectives
 
@@ -89,7 +91,8 @@ curl.exe -L --fail -C - --progress-bar "https://huggingface.co/LiquidAI/LFM2.5-3
 | ------------ | ---------- |
 | Parameters   | 354.48M    |
 | Quantization | Q4_K_M     |
-| Model size   | 216.41 MiB |
+| Tensor data  | 216.41 MiB |
+| GGUF size    | 229,312,224 bytes |
 | Format       | GGUF       |
 
 ## 4. Performance Benchmark
@@ -105,7 +108,7 @@ curl.exe -L --fail -C - --progress-bar "https://huggingface.co/LiquidAI/LFM2.5-3
 | Prompt processing pp512 |  3109.77 |             957.33 |
 | Text generation tg256   |   377.72 |              49.48 |
 
-The initial generation target of 200 tokens/s was exceeded by 88.86%.
+This initial **synthetic** generation measurement exceeded 200 tokens/s by 88.86%. See [interactive chat](#5-interactive-chat) and [NG1 streaming measurements](next_lab/README.md#rendimiento-y-documentos) for separate client measurements.
 
 ### Potential Engine Optimizations
 
@@ -230,7 +233,7 @@ The holdout dataset is publicly accessible. A new independent evaluation dataset
 
 ## 8. Weight-Space Programming
 
-Experimental objectives:
+The original WSP experiments used the following constraints. [Session 4](lora_lab/PROGRESS_2026-12-15.md) introduced supervised LoRA as a separate comparison.
 
 - Improve intrinsic model capabilities.
 - Modify weights directly.
@@ -292,9 +295,32 @@ Ten additional interventions were tested on development only. The selected model
 
 An independent 40-prompt check created after freezing v10 scored 5/40 versus 3/40. Both additional strict passes came from removing Markdown fences around already correct objects. These results support a narrow formatting improvement. They do not establish general reasoning gains. This separate suite has a different task mix from development.
 
-## 9. Future Local Agent
+### DuodecimModel Next Generation · 2026-12-19
 
-Planned capabilities:
+Qwen4-35B-A3B supplied local responses to 80 synthetic exercises. Of 68 accepted responses, 60 entered training and eight monitored validation loss. The Mixed and Curriculum pilots each used the same 30 additional replay examples. Hybrid combined Curriculum with 9,344 effective WSP edits. Blend applied those edits after halving the learned update.
+
+| Model | Historical HTTP /100 | S3 coverage | NG1 final /32 | Professional /12 | Synthetic TG256 tok/s |
+|---|---:|---:|---:|---:|---:|
+| Original | 34 | 31.48% | 2 | 0 | 476.8 |
+| WSP V10 | 42 | 46.30% | 1 | 0 | 480.5 |
+| Hybrid | 41 | 36.11% | 4 | 0 | 412.1 |
+
+These rows use matched HTTP settings. The earlier CLI scores above have a different baseline. Hybrid repeated all 168 development responses exactly. Three additional passes over V10 on the 32 independent cases gave an exact paired p-value of 0.25. All ten models failed every strict professional case.
+
+Hybrid averaged **412.1 ± 20.4 tok/s** in five synthetic TG256 runs. With 3,709 input tokens, the streaming client measured median generation of **292.9 tok/s**, 1.258 s to first content and only 11 output tokens. Sustained speed on long, correct answers remains open.
+
+On the prepared Windows machine, verify and start the local server with the existing environment.
+
+```powershell
+.\.venv\Scripts\python.exe next_lab/launch.py --check
+.\.venv\Scripts\python.exe next_lab/launch.py --port 8091
+```
+
+The default is Hybrid. Add `--variant v10` to serve the general reference. [Setup and inference](next_lab/RESUME.md) lists the required local assets. [Session log](docs/progress/2026-12-19-next-generation.md) · [All ten models](next_lab/README.md) · [Offline dashboard](next_lab/index.html) · [Paired outcomes](next_lab/paired.json) · [Assisted PDF](next_lab/documents/ejemplo/notas.pdf).
+
+## 9. Local Agent
+
+The [Nano Agent](nano_agent/README.md) and its [Document Engine](nano_agent/DESIGN.md) have a separate evaluation history. The original project targeted the following capabilities.
 
 - File listing.
 - File reading.
@@ -307,7 +333,7 @@ Planned capabilities:
 - Workspace isolation.
 - Persistent memory.
 
-Agent-assisted performance will be evaluated separately from intrinsic model intelligence.
+The [NG1 document example](next_lab/documents/ejemplo/notas.md) uses constrained source selection and deterministic rendering. Agent or renderer assistance earns no intrinsic benchmark credit.
 
 ## 10. Project Structure
 
@@ -323,35 +349,44 @@ small_llm_test/
     dev.json
     holdout.json
     README.md
+    s3/
+  lora_lab/
+  next_lab/
+    data/
+    documents/
+    results/
+    suites/
+  nano_agent/
+  docs/progress/
+  prompts/
   .gitignore
   LICENSE
   README.md
+  ROADMAP.md
+  WSP_PROGRESS.md
 ```
 
-Model weights, engine binaries, backups and generated benchmark outputs remain local and are excluded from Git.
+Git contains source code, synthetic data, selected measurements, model hashes and synthetic examples. Weights, adapters, engine binaries, caches, raw runtime logs, backups and Git bundles stay local. See the [artifact inventory](next_lab/RESUME.md#archivos-publicados-y-locales).
 
 ## 11. Git Synchronization
 
-Initialize an existing local project directory:
+To inspect the published experiment in a fresh checkout, use the research branch.
 
 ```powershell
-git init
-git remote add origin https://github.com/theduodecim/testing_small_models_with_Weight-Space-Programming.git
-git fetch origin
-git switch -c main --track origin/main
+git clone --branch research/next https://github.com/theduodecim/testing_small_models_with_Weight-Space-Programming.git
 ```
 
-Update an already synchronized repository:
-
-```powershell
-git pull origin main
-```
+The [progress index](docs/progress/README.md) links each session to its original evidence. The repository excludes the local model files required to run inference.
 
 ## 12. Roadmap
 
+**[Next Generation findings](docs/progress/2026-12-19-next-generation.md)** · [Design](next_lab/design.md) · [Frozen candidates](next_lab/locked.json) · [Hashes](next_lab/hashes.json)
+
+The next priority is preserving facts, roles and sequence order through the end of a response. Reserve new task families for independent evaluation. Keep the published NG1 final cases for regression testing.
+
 **[Session 4 results](lora_lab/PROGRESS_2026-12-15.md)** · [LoRA dashboard](lora_lab/index.html) · [Protocol](lora_lab/SESSION4_PROTOCOL.md) · [Prompt](prompts/SESSION4.md)
 
-LoRA V1 training, merging and GGUF export completed successfully. The candidate achieved 50.89% coverage, 16/36 strict answers and 429.94 synthetic tokens/s at approximately 229 MB. WSP V10 remains the reference due to historical accuracy and logic regressions. Independent validation remains pending.
+LoRA V1 training, merging and GGUF export completed successfully. The candidate achieved 50.89% coverage, 16/36 strict answers and 429.94 synthetic tokens/s at approximately 229 MB. WSP V10 remains the reference due to historical accuracy and logic regressions. The initial [Session 4 report](SESSION4.md) records the setup blocker. NG1 subsequently included LoRA V1 as a control on new cases.
 
 **[Session 3 results](SESSION3.md)** · [Evolution dashboard](wsp_lab/s3/index.html) · [Measurements](wsp_lab/s3/ranking.csv) · [Protocol](wsp_lab/SESSION3_PROTOCOL.md) · [Prompt](prompts/SESSION3.md)
 
@@ -373,8 +408,10 @@ V10 remains the best WSP candidate after experiments V13-V21.
 - [X] Direct weight modification
 - [X] Experimental WSP model
 - [X] Before/after benchmark comparison
-- [ ] Independent generalization evaluation
-- [ ] Local agent with tools
+- [X] NG1 independent evaluation after freezing the candidate
+- [X] Experimental local agent with tools
+- [ ] Demonstrated general improvement over V10 without material regressions
+- [ ] Sustained generation at 200+ tokens/s on long, correct answers
 - [ ] Alternative inference engine benchmarks
 
 ## References
@@ -388,28 +425,3 @@ V10 remains the best WSP candidate after experiments V13-V21.
 Juan Sebastian Cabrera - DuodecimStudio
 
 Experimental local AI research project.
-'@ | Set-Content -Path ".\README.md" -Encoding UTF8
-
-git add README.md
-git commit -m "docs: document installation, verified benchmarks and WSP roadmap"
-git push origin ma
-
-# Testing Small Models with Weight-Space Programming
-
-Laboratorio de evaluación local para LFM2.5 350M y futuras variantes WSP. No contiene pesos ni motores; reutiliza los archivos locales existentes.
-
-Desde la raíz, con Python 3.9+ y llama.cpp instalado:
-
-```powershell
-python .\wsp_lab\lab.py run --limit 5 --label smoke
-python .\wsp_lab\lab.py run --label baseline --split dev
-```
-
-Consultar [documentación del laboratorio](wsp_lab/README.md). El conjunto de validación es público: no usarlo para diseñar parches; reservar una evaluación nueva e independiente si se necesita una prueba ciega.
-
-
-## DuodecimModel Next Generation (NG1)
-
-Se conservan V10 y todos los modelos previos. El piloto con Qwen4 local produjo 68 respuestas verificadas de 80, dos entrenamientos LoRA y seis GGUF experimentales. Hybrid obtuvo 41/100 en el desarrollo original frente a 42/100 de V10 y 34/100 del original. En NG1 final obtuvo 4/32 frente a 1/32 y 2/32. No se demostró superioridad general. Los diez modelos obtuvieron 0/12 en la prueba profesional estricta. El PDF asistido se mide por separado.
-
-[Informe y resultados](next_lab/README.md) · [Panel](next_lab/index.html) · [Reanudar](next_lab/RESUME.md) · [Hashes](next_lab/hashes.json)

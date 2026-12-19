@@ -1,6 +1,6 @@
 # Duodecim — roadmap de investigación
 
-Estado: sesiones 3 y 4 documentadas; LoRA V1 entrenado, exportado y evaluado localmente, no promovido. Preparación de sesión 5.
+**Estado al 19 de diciembre de 2026.** El piloto [Next Generation](next_lab/README.md) terminó con cuatro controles y seis variantes. **WSP V10 sigue como referencia general.** Hybrid quedó congelado para investigación. Ningún candidato cumplió todos los criterios de promoción.
 
 ## Misión
 
@@ -18,7 +18,7 @@ Referencia congelada: Duodecim-LFM-350M-WSP-v10, 354.483.968 parámetros, GGUF Q
 | 4 | Verificación | Cobertura de requisitos, consistencia factual y trazabilidad de fuentes; errores explícitos |
 | 5 | Documentos profesionales | PDF completo, fiel a las notas, con comparación visual y semántica independiente |
 
-La verificación es transversal, desde fase 1. Las fases posteriores no son una orden de implementación para sesión 3. Si WSP no mejora suficientemente, registrar el límite y revisar la estrategia con el propietario antes de cambiar la técnica o descargar otro modelo.
+La prioridad sigue siendo la fase 1. En la fase 5 hay un [prototipo asistido](next_lab/documents/ejemplo/notas.pdf) con trazabilidad de citas. Queda pendiente demostrar fidelidad y completitud en respuestas libres. RAG y navegación web siguen fuera de la evaluación intrínseca.
 
 ## Prioridad de esfuerzo propuesta
 
@@ -26,11 +26,24 @@ La verificación es transversal, desde fase 1. Las fases posteriores no son una 
 - 20%: diagnóstico de inferencia, contexto y, si la evidencia lo requiere, asistencia mínima de memoria/procesamiento.
 - 10%: pruebas de aplicación y validación del agente.
 
-Son prioridades orientativas, no resultados ni cuotas rígidas. No dedicar sesión 3 a rediseñar PDFs o construir navegación web.
+Estas prioridades son orientativas. La medición del modelo, la asistencia del agente y el renderizado se informan por separado.
 
-## Evidencia y límites
+## Next Generation · 18 y 19 de diciembre
 
-V0 CLI: 35/100; V10: 43/100. Los ocho aciertos nuevos en desarrollo son cinco objetos JSON y tres respuestas en español. Aritmética 1/30 y lógica 21/30 permanecen iguales. Validación separada: 3/40 a 5/40; los dos aciertos nuevos son de formato JSON. Esto no demuestra mejora general del razonamiento. Dos pruebas de PDF con el modelo real generaron contenido insuficiente pese a crear archivos válidos.
+[Bitácora](docs/progress/2026-12-19-next-generation.md) · [Criterios previos](next_lab/design.md) · [Comparación completa](next_lab/evolution.csv) · [Reproducción](next_lab/RESUME.md)
+
+El piloto combinó destilación de respuestas de Qwen4, dos órdenes de entrenamiento LoRA y ediciones WSP. En HTTP, Hybrid obtuvo 41/100 en desarrollo y 36,11 % de cobertura S3 frente a 42/100 y 46,30 % de V10. Los 4/32 aciertos de Hybrid frente a 1/32 de V10 en NG1 final son insuficientes para promoverlo. Todos los modelos quedaron en 0/12 en los casos profesionales estrictos.
+
+### Próximas decisiones
+
+1. **Conservación y cierre.** Medir relaciones, orden, contradicciones y el motivo de finalización. Reservar nuevas familias de documentos antes de entrenar. Las baterías NG1 publicadas quedan para regresión.
+2. **Fidelidad.** Contrastar instrucciones y mensajes efectivos de API y chat. Revisar a ciegas hechos, responsables, fechas y distinción entre propuesta y decisión. El registro de citas permite auditar el documento asistido.
+3. **Validación.** Comparar con V10 y el control reconvertido en idénticas condiciones. Repetir con otras semillas antes de atribuir efectos al orden del entrenamiento. Postergar el aumento de datos hasta conservar lógica, variables y cobertura.
+4. **Rendimiento.** Medir 200+ tok/s en respuestas largas correctas. Los 412,1 tok/s de Hybrid en TG256 son sintéticos. El cliente produjo medianas de solo 3 a 11 tokens de salida según la longitud de entrada.
+
+## Evidencia histórica y límites
+
+Sesión 2, V0 CLI: 35/100; V10: 43/100. Los ocho aciertos nuevos en desarrollo son cinco objetos JSON y tres respuestas en español. Aritmética 1/30 y lógica 21/30 permanecen iguales. Validación separada: 3/40 a 5/40; los dos aciertos nuevos son de formato JSON. Esto no demuestra mejora general del razonamiento. Dos pruebas de PDF con el modelo real generaron contenido insuficiente pese a crear archivos válidos.
 
 Mantener separados: (A) cambios de pesos; (B) configuración de inferencia; (C) asistencia del agente; (D) calidad del renderizador. El éxito en C o D no cuenta como mejora en A.
 
@@ -41,17 +54,20 @@ La sesión 3 reportó nueve intervenciones (V13–V21) sin superar V10; V10 perm
 - [Protocolo LoRA](lora_lab/SESSION4_PROTOCOL.md)
 - [Prompt Codex sesión 4](prompts/SESSION4.md)
 
-RAG, Internet y PDF siguen pendientes. No reemplazar V10 sin evidencia comparativa y validación nueva.
+El [intento inicial](SESSION4.md) quedó bloqueado. El [cierre del 15 de diciembre](lora_lab/PROGRESS_2026-12-15.md) documenta el entrenamiento, la fusión y el GGUF de LoRA V1. Mejoró la cobertura S3 y retrocedió en lógica. La referencia siguió siendo V10.
 
-## Sesión 5 — preparación: resúmenes fieles
+## Preparación de la sesión 5 · resúmenes fieles
 
-Priorizar resúmenes útiles para documentos profesionales, conservación de hechos y ausencia de invenciones. Auditar la reproducibilidad API/chat y evaluar candidatos con pruebas nuevas antes de reentrenar. WSP V10 sigue como referencia; LoRA V1 es experimental. [Evidencia manual y propuesta de investigación](docs/progress/2026-12-15-summary-quality.md).
+Priorizar resúmenes útiles para documentos profesionales, conservación de hechos y ausencia de invenciones. Auditar la reproducibilidad API/chat y evaluar candidatos con pruebas nuevas antes de reentrenar. WSP V10 sigue como referencia; LoRA V1 es experimental.
+
+La [propuesta del 15 de diciembre](docs/progress/2026-12-15-summary-quality.md) precede al piloto NG1. La escala 0,5 de Half y Blend corresponde al adaptador Curriculum. Sigue pendiente la comparación de escalas planteada para LoRA V1 y la revisión humana de resúmenes abiertos.
 
 ## Sesión 3 — referencia histórica
 
 - [Protocolo experimental](wsp_lab/SESSION3_PROTOCOL.md)
 - [Prompt completo para Codex](prompts/SESSION3.md)
-- [Resultados históricos](SESSION2.md)
+- [Resultados de sesión 3](SESSION3.md)
+- [Resultados de sesión 2](SESSION2.md)
 - [Bitácora de ingeniería](docs/progress/README.md)
 
-No se modifican los benchmarks históricos, variantes congeladas, resultados ni motores en este cambio de planificación.
+Los protocolos y las conclusiones de cada sesión se conservan en sus informes originales.
