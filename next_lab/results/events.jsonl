@@ -1,0 +1,88 @@
+{"time": 1797649135.226204, "script": "report.py", "args": [], "state": "start"}
+{"time": 1797649135.802544, "script": "report.py", "args": [], "state": 0}
+{"time": 1797649136.3872874, "script": "report.py", "args": [], "state": "start"}
+{"time": 1797649136.9377093, "script": "report.py", "args": [], "state": 0}
+{"time": 1797649137.5564346, "script": "report.py", "args": [], "state": "start"}
+{"time": 1797649138.1218326, "script": "report.py", "args": [], "state": 0}
+{"time": 1797649138.763624, "script": "report.py", "args": [], "state": "start"}
+{"time": 1797649139.3392763, "script": "report.py", "args": [], "state": 0}
+{"time": 1797649139.9277472, "script": "measure.py", "args": ["WSP"], "state": "start"}
+{"time": 1797649182.377239, "script": "measure.py", "args": ["WSP"], "state": 0}
+{"time": 1797649183.03744, "script": "report.py", "args": [], "state": "start"}
+{"time": 1797649183.6564612, "script": "report.py", "args": [], "state": 0}
+{"time": 1797649183.658998, "script": "train.py", "args": ["Mixed"], "state": "start"}
+{"time": 1797649363.4292543, "script": "train.py", "args": ["Mixed"], "state": 0}
+{"time": 1797649363.4302557, "script": "measure.py", "args": ["Mixed"], "state": "start"}
+{"time": 1797649403.70832, "script": "measure.py", "args": ["Mixed"], "state": 0}
+{"time": 1797649404.4108632, "script": "report.py", "args": [], "state": "start"}
+{"time": 1797649405.0586812, "script": "report.py", "args": [], "state": 0}
+{"time": 1797649405.059681, "script": "train.py", "args": ["Curriculum"], "state": "start"}
+{"time": 1797649529.1418295, "script": "train.py", "args": ["Curriculum"], "state": 0}
+{"time": 1797649529.142837, "script": "measure.py", "args": ["Curriculum"], "state": "start"}
+{"time": 1797649567.8767314, "script": "measure.py", "args": ["Curriculum"], "state": 0}
+{"time": 1797649568.5739272, "script": "report.py", "args": [], "state": "start"}
+{"time": 1797649569.287724, "script": "report.py", "args": [], "state": 0}
+{"time": 1797649569.2977543, "script": "space.py", "args": ["Curriculum", "Hybrid", "1"], "state": "start"}
+{"time": 1797649576.6100352, "script": "space.py", "args": ["Curriculum", "Hybrid", "1"], "state": 0}
+{"time": 1797649577.5739126, "script": "measure.py", "args": ["Hybrid"], "state": "start"}
+{"time": 1797649633.045556, "script": "measure.py", "args": ["Hybrid"], "state": 0}
+{"time": 1797649633.959579, "script": "report.py", "args": [], "state": "start"}
+{"time": 1797649634.6316109, "script": "report.py", "args": [], "state": 0}
+{"time": 1797649634.638704, "script": "train.py", "args": ["Half", "Curriculum"], "state": "start"}
+{"time": 1797649887.4938855, "script": "train.py", "args": ["Half", "Curriculum"], "state": 0}
+{"time": 1797649887.4958758, "script": "measure.py", "args": ["Half"], "state": "start"}
+{"time": 1797649934.4519875, "script": "measure.py", "args": ["Half"], "state": 0}
+{"time": 1797649935.2224245, "script": "report.py", "args": [], "state": "start"}
+{"time": 1797649936.1083055, "script": "report.py", "args": [], "state": 0}
+{"time": 1797649936.110316, "script": "space.py", "args": ["Half", "Blend", "1"], "state": "start"}
+{"time": 1797649943.3914971, "script": "space.py", "args": ["Half", "Blend", "1"], "state": 0}
+{"time": 1797649944.0259721, "script": "measure.py", "args": ["Blend"], "state": "start"}
+{"time": 1797649989.6847687, "script": "measure.py", "args": ["Blend"], "state": 0}
+{"time": 1797649990.7395103, "script": "report.py", "args": [], "state": "start"}
+{"time": 1797649991.7667716, "script": "report.py", "args": [], "state": 0}
+{"time": 1797650000.6399055, "script": "measure.py", "args": ["--final", "control"], "state": "start"}
+{"time": 1797650014.272574, "script": "measure.py", "args": ["--final", "control"], "state": 0}
+{"time": 1797650014.2745745, "script": "report.py", "args": [], "state": "start"}
+{"time": 1797650015.4000947, "script": "report.py", "args": [], "state": 0}
+{"time": 1797650015.4016037, "script": "measure.py", "args": ["--final", "v10"], "state": "start"}
+{"time": 1797650031.1139193, "script": "measure.py", "args": ["--final", "v10"], "state": 0}
+{"time": 1797650031.1169257, "script": "report.py", "args": [], "state": "start"}
+{"time": 1797650032.2466323, "script": "report.py", "args": [], "state": 0}
+{"time": 1797650032.2466323, "script": "measure.py", "args": ["--final", "native"], "state": "start"}
+{"time": 1797650046.63914, "script": "measure.py", "args": ["--final", "native"], "state": 0}
+{"time": 1797650046.6401484, "script": "report.py", "args": [], "state": "start"}
+{"time": 1797650047.5518415, "script": "report.py", "args": [], "state": 0}
+{"time": 1797650047.5528371, "script": "measure.py", "args": ["--final", "v1"], "state": "start"}
+{"time": 1797650056.6965356, "script": "measure.py", "args": ["--final", "v1"], "state": 0}
+{"time": 1797650056.6987693, "script": "report.py", "args": [], "state": "start"}
+{"time": 1797650057.7068663, "script": "report.py", "args": [], "state": 0}
+{"time": 1797650057.7078662, "script": "measure.py", "args": ["--final", "WSP"], "state": "start"}
+{"time": 1797650070.0501392, "script": "measure.py", "args": ["--final", "WSP"], "state": 0}
+{"time": 1797650070.0516508, "script": "report.py", "args": [], "state": "start"}
+{"time": 1797650071.0082235, "script": "report.py", "args": [], "state": 0}
+{"time": 1797650071.0102367, "script": "measure.py", "args": ["--final", "Mixed"], "state": "start"}
+{"time": 1797650080.9324245, "script": "measure.py", "args": ["--final", "Mixed"], "state": 0}
+{"time": 1797650080.9334319, "script": "report.py", "args": [], "state": "start"}
+{"time": 1797650081.7794743, "script": "report.py", "args": [], "state": 0}
+{"time": 1797650081.7804763, "script": "measure.py", "args": ["--final", "Curriculum"], "state": "start"}
+{"time": 1797650091.8827386, "script": "measure.py", "args": ["--final", "Curriculum"], "state": 0}
+{"time": 1797650091.8837433, "script": "report.py", "args": [], "state": "start"}
+{"time": 1797650092.9129686, "script": "report.py", "args": [], "state": 0}
+{"time": 1797650092.9129686, "script": "measure.py", "args": ["--final", "Hybrid"], "state": "start"}
+{"time": 1797650101.0267217, "script": "measure.py", "args": ["--final", "Hybrid"], "state": 0}
+{"time": 1797650101.0282547, "script": "report.py", "args": [], "state": "start"}
+{"time": 1797650101.6716547, "script": "report.py", "args": [], "state": 0}
+{"time": 1797650101.6716547, "script": "measure.py", "args": ["--final", "Half"], "state": "start"}
+{"time": 1797650110.4593894, "script": "measure.py", "args": ["--final", "Half"], "state": 0}
+{"time": 1797650110.4603906, "script": "report.py", "args": [], "state": "start"}
+{"time": 1797650111.1248379, "script": "report.py", "args": [], "state": 0}
+{"time": 1797650111.1248379, "script": "measure.py", "args": ["--final", "Blend"], "state": "start"}
+{"time": 1797650119.639147, "script": "measure.py", "args": ["--final", "Blend"], "state": 0}
+{"time": 1797650119.639652, "script": "report.py", "args": [], "state": "start"}
+{"time": 1797650120.2966177, "script": "report.py", "args": [], "state": 0}
+{"time": 1797650139.860082, "script": "professional.py", "args": [], "state": "start"}
+{"time": 1797650222.2073896, "script": "professional.py", "args": [], "state": 0}
+{"time": 1797650222.2084255, "script": "report.py", "args": [], "state": "start"}
+{"time": 1797650223.0268304, "script": "report.py", "args": [], "state": 0}
+{"time": 1797650317.4884255, "script": "precision.py", "args": [], "state": "start"}
+{"time": 1797650356.0516248, "script": "precision.py", "args": [], "state": 0}
