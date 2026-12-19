@@ -381,7 +381,254 @@
         "unparsed": 2,
         "atoms": 15,
         "correct_atoms": 3
-      }
+      },
+      "final": {
+        "strict": 2,
+        "semantic": 2,
+        "format": 12,
+        "omitted": 23,
+        "wrong": 26,
+        "extra": 13,
+        "unparsed": 12,
+        "atoms": 56,
+        "correct_atoms": 7
+      },
+      "final_groups": {
+        "logic": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 3,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 3,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "math": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 3,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 3,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "code": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 2,
+          "omitted": 2,
+          "wrong": 2,
+          "extra": 0,
+          "unparsed": 2,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "instruction": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 3,
+          "wrong": 4,
+          "extra": 6,
+          "unparsed": 1,
+          "atoms": 7,
+          "correct_atoms": 0
+        },
+        "language": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 3,
+          "omitted": 1,
+          "wrong": 3,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "structure": {
+          "strict": 1,
+          "semantic": 1,
+          "format": 1,
+          "omitted": 4,
+          "wrong": 4,
+          "extra": 5,
+          "unparsed": 2,
+          "atoms": 9,
+          "correct_atoms": 1
+        },
+        "documents": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 2,
+          "omitted": 2,
+          "wrong": 7,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 10,
+          "correct_atoms": 1
+        },
+        "summary": {
+          "strict": 1,
+          "semantic": 1,
+          "format": 1,
+          "omitted": 5,
+          "wrong": 4,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 14,
+          "correct_atoms": 5
+        }
+      },
+      "professional": {
+        "strict": 0,
+        "semantic": 2,
+        "format": 1,
+        "omitted": 22,
+        "wrong": 6,
+        "extra": 7,
+        "unparsed": 3,
+        "atoms": 32,
+        "correct_atoms": 4
+      },
+      "professional_groups": {
+        "clase": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "reunión": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 4,
+          "wrong": 0,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "objetivos": {
+          "strict": 0,
+          "semantic": 1,
+          "format": 0,
+          "omitted": 0,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 1,
+          "correct_atoms": 1
+        },
+        "tareas": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 2,
+          "wrong": 0,
+          "extra": 2,
+          "unparsed": 0,
+          "atoms": 2,
+          "correct_atoms": 0
+        },
+        "conflicto": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "decisiones": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "prompt": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 0,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 1,
+          "correct_atoms": 0
+        },
+        "markdown": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 0,
+          "wrong": 2,
+          "extra": 2,
+          "unparsed": 0,
+          "atoms": 2,
+          "correct_atoms": 0
+        },
+        "pdf": {
+          "strict": 0,
+          "semantic": 1,
+          "format": 0,
+          "omitted": 0,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 3,
+          "correct_atoms": 3
+        },
+        "herramienta": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 0,
+          "wrong": 3,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "transcripción": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "english": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 4,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 4,
+          "correct_atoms": 0
+        }
+      },
+      "ppl": 722.8978
     },
     {
       "id": "v10",
@@ -764,7 +1011,254 @@
         "unparsed": 3,
         "atoms": 15,
         "correct_atoms": 2
-      }
+      },
+      "final": {
+        "strict": 1,
+        "semantic": 2,
+        "format": 12,
+        "omitted": 27,
+        "wrong": 22,
+        "extra": 13,
+        "unparsed": 13,
+        "atoms": 56,
+        "correct_atoms": 7
+      },
+      "final_groups": {
+        "logic": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 3,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 3,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "math": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 3,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 3,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "code": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 2,
+          "omitted": 2,
+          "wrong": 2,
+          "extra": 0,
+          "unparsed": 2,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "instruction": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 3,
+          "wrong": 4,
+          "extra": 6,
+          "unparsed": 1,
+          "atoms": 7,
+          "correct_atoms": 0
+        },
+        "language": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 3,
+          "omitted": 1,
+          "wrong": 3,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "structure": {
+          "strict": 1,
+          "semantic": 1,
+          "format": 1,
+          "omitted": 4,
+          "wrong": 4,
+          "extra": 5,
+          "unparsed": 2,
+          "atoms": 9,
+          "correct_atoms": 1
+        },
+        "documents": {
+          "strict": 0,
+          "semantic": 1,
+          "format": 2,
+          "omitted": 2,
+          "wrong": 5,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 10,
+          "correct_atoms": 3
+        },
+        "summary": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 9,
+          "wrong": 2,
+          "extra": 1,
+          "unparsed": 1,
+          "atoms": 14,
+          "correct_atoms": 3
+        }
+      },
+      "professional": {
+        "strict": 0,
+        "semantic": 2,
+        "format": 1,
+        "omitted": 22,
+        "wrong": 6,
+        "extra": 6,
+        "unparsed": 3,
+        "atoms": 32,
+        "correct_atoms": 4
+      },
+      "professional_groups": {
+        "clase": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "reunión": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 4,
+          "wrong": 0,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "objetivos": {
+          "strict": 0,
+          "semantic": 1,
+          "format": 0,
+          "omitted": 0,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 1,
+          "correct_atoms": 1
+        },
+        "tareas": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 2,
+          "wrong": 0,
+          "extra": 2,
+          "unparsed": 0,
+          "atoms": 2,
+          "correct_atoms": 0
+        },
+        "conflicto": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "decisiones": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "prompt": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 0,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 1,
+          "correct_atoms": 0
+        },
+        "markdown": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 0,
+          "wrong": 2,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 2,
+          "correct_atoms": 0
+        },
+        "pdf": {
+          "strict": 0,
+          "semantic": 1,
+          "format": 0,
+          "omitted": 0,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 3,
+          "correct_atoms": 3
+        },
+        "herramienta": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 0,
+          "wrong": 3,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "transcripción": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "english": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 4,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 4,
+          "correct_atoms": 0
+        }
+      },
+      "ppl": 728.5044
     },
     {
       "id": "native",
@@ -1147,7 +1641,254 @@
         "unparsed": 2,
         "atoms": 15,
         "correct_atoms": 3
-      }
+      },
+      "final": {
+        "strict": 3,
+        "semantic": 3,
+        "format": 12,
+        "omitted": 22,
+        "wrong": 25,
+        "extra": 22,
+        "unparsed": 11,
+        "atoms": 56,
+        "correct_atoms": 9
+      },
+      "final_groups": {
+        "logic": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 3,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 3,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "math": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 3,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 3,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "code": {
+          "strict": 1,
+          "semantic": 1,
+          "format": 2,
+          "omitted": 2,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 2,
+          "atoms": 4,
+          "correct_atoms": 1
+        },
+        "instruction": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 3,
+          "wrong": 4,
+          "extra": 10,
+          "unparsed": 1,
+          "atoms": 7,
+          "correct_atoms": 0
+        },
+        "language": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 3,
+          "omitted": 1,
+          "wrong": 3,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "structure": {
+          "strict": 1,
+          "semantic": 1,
+          "format": 1,
+          "omitted": 3,
+          "wrong": 5,
+          "extra": 10,
+          "unparsed": 1,
+          "atoms": 9,
+          "correct_atoms": 1
+        },
+        "documents": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 2,
+          "omitted": 2,
+          "wrong": 7,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 10,
+          "correct_atoms": 1
+        },
+        "summary": {
+          "strict": 1,
+          "semantic": 1,
+          "format": 1,
+          "omitted": 5,
+          "wrong": 3,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 14,
+          "correct_atoms": 6
+        }
+      },
+      "professional": {
+        "strict": 0,
+        "semantic": 2,
+        "format": 1,
+        "omitted": 22,
+        "wrong": 6,
+        "extra": 7,
+        "unparsed": 3,
+        "atoms": 32,
+        "correct_atoms": 4
+      },
+      "professional_groups": {
+        "clase": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "reunión": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 4,
+          "wrong": 0,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "objetivos": {
+          "strict": 0,
+          "semantic": 1,
+          "format": 0,
+          "omitted": 0,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 1,
+          "correct_atoms": 1
+        },
+        "tareas": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 2,
+          "wrong": 0,
+          "extra": 2,
+          "unparsed": 0,
+          "atoms": 2,
+          "correct_atoms": 0
+        },
+        "conflicto": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "decisiones": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "prompt": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 0,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 1,
+          "correct_atoms": 0
+        },
+        "markdown": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 0,
+          "wrong": 2,
+          "extra": 2,
+          "unparsed": 0,
+          "atoms": 2,
+          "correct_atoms": 0
+        },
+        "pdf": {
+          "strict": 0,
+          "semantic": 1,
+          "format": 0,
+          "omitted": 0,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 3,
+          "correct_atoms": 3
+        },
+        "herramienta": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 0,
+          "wrong": 3,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "transcripción": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "english": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 4,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 4,
+          "correct_atoms": 0
+        }
+      },
+      "ppl": 779.1394
     },
     {
       "id": "v1",
@@ -1532,7 +2273,254 @@
         "unparsed": 2,
         "atoms": 15,
         "correct_atoms": 3
-      }
+      },
+      "final": {
+        "strict": 2,
+        "semantic": 2,
+        "format": 23,
+        "omitted": 17,
+        "wrong": 31,
+        "extra": 2,
+        "unparsed": 4,
+        "atoms": 56,
+        "correct_atoms": 8
+      },
+      "final_groups": {
+        "logic": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 4,
+          "omitted": 0,
+          "wrong": 4,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "math": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 3,
+          "omitted": 1,
+          "wrong": 3,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "code": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 4,
+          "omitted": 0,
+          "wrong": 4,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "instruction": {
+          "strict": 1,
+          "semantic": 1,
+          "format": 3,
+          "omitted": 2,
+          "wrong": 4,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 7,
+          "correct_atoms": 1
+        },
+        "language": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 4,
+          "omitted": 0,
+          "wrong": 4,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "structure": {
+          "strict": 1,
+          "semantic": 1,
+          "format": 2,
+          "omitted": 4,
+          "wrong": 4,
+          "extra": 1,
+          "unparsed": 1,
+          "atoms": 9,
+          "correct_atoms": 1
+        },
+        "documents": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 2,
+          "omitted": 4,
+          "wrong": 4,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 10,
+          "correct_atoms": 2
+        },
+        "summary": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 6,
+          "wrong": 4,
+          "extra": 1,
+          "unparsed": 1,
+          "atoms": 14,
+          "correct_atoms": 4
+        }
+      },
+      "professional": {
+        "strict": 0,
+        "semantic": 0,
+        "format": 2,
+        "omitted": 26,
+        "wrong": 5,
+        "extra": 1,
+        "unparsed": 8,
+        "atoms": 32,
+        "correct_atoms": 1
+      },
+      "professional_groups": {
+        "clase": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "reunión": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 4,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "objetivos": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 1,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 1,
+          "correct_atoms": 0
+        },
+        "tareas": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 2,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 2,
+          "correct_atoms": 0
+        },
+        "conflicto": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "decisiones": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "prompt": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 0,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 1,
+          "correct_atoms": 0
+        },
+        "markdown": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 0,
+          "wrong": 2,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 2,
+          "correct_atoms": 0
+        },
+        "pdf": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 1,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 3,
+          "correct_atoms": 1
+        },
+        "herramienta": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 2,
+          "wrong": 1,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "transcripción": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "english": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 4,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 4,
+          "correct_atoms": 0
+        }
+      },
+      "ppl": 347.7454
     },
     {
       "id": "WSP",
@@ -1915,7 +2903,254 @@
         "unparsed": 3,
         "atoms": 15,
         "correct_atoms": 2
-      }
+      },
+      "final": {
+        "strict": 1,
+        "semantic": 2,
+        "format": 12,
+        "omitted": 27,
+        "wrong": 22,
+        "extra": 12,
+        "unparsed": 14,
+        "atoms": 56,
+        "correct_atoms": 7
+      },
+      "final_groups": {
+        "logic": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 3,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 3,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "math": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 3,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 3,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "code": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 2,
+          "omitted": 2,
+          "wrong": 2,
+          "extra": 0,
+          "unparsed": 2,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "instruction": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 3,
+          "wrong": 4,
+          "extra": 6,
+          "unparsed": 1,
+          "atoms": 7,
+          "correct_atoms": 0
+        },
+        "language": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 3,
+          "omitted": 1,
+          "wrong": 3,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "structure": {
+          "strict": 1,
+          "semantic": 1,
+          "format": 1,
+          "omitted": 4,
+          "wrong": 4,
+          "extra": 5,
+          "unparsed": 2,
+          "atoms": 9,
+          "correct_atoms": 1
+        },
+        "documents": {
+          "strict": 0,
+          "semantic": 1,
+          "format": 2,
+          "omitted": 2,
+          "wrong": 5,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 10,
+          "correct_atoms": 3
+        },
+        "summary": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 9,
+          "wrong": 2,
+          "extra": 0,
+          "unparsed": 2,
+          "atoms": 14,
+          "correct_atoms": 3
+        }
+      },
+      "professional": {
+        "strict": 0,
+        "semantic": 2,
+        "format": 1,
+        "omitted": 22,
+        "wrong": 6,
+        "extra": 6,
+        "unparsed": 3,
+        "atoms": 32,
+        "correct_atoms": 4
+      },
+      "professional_groups": {
+        "clase": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "reunión": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 4,
+          "wrong": 0,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "objetivos": {
+          "strict": 0,
+          "semantic": 1,
+          "format": 0,
+          "omitted": 0,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 1,
+          "correct_atoms": 1
+        },
+        "tareas": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 2,
+          "wrong": 0,
+          "extra": 2,
+          "unparsed": 0,
+          "atoms": 2,
+          "correct_atoms": 0
+        },
+        "conflicto": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "decisiones": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "prompt": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 0,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 1,
+          "correct_atoms": 0
+        },
+        "markdown": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 0,
+          "wrong": 2,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 2,
+          "correct_atoms": 0
+        },
+        "pdf": {
+          "strict": 0,
+          "semantic": 1,
+          "format": 0,
+          "omitted": 0,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 3,
+          "correct_atoms": 3
+        },
+        "herramienta": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 0,
+          "wrong": 3,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "transcripción": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "english": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 4,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 4,
+          "correct_atoms": 0
+        }
+      },
+      "ppl": 781.6093
     },
     {
       "id": "Mixed",
@@ -2298,7 +3533,254 @@
         "unparsed": 1,
         "atoms": 15,
         "correct_atoms": 7
-      }
+      },
+      "final": {
+        "strict": 3,
+        "semantic": 4,
+        "format": 15,
+        "omitted": 24,
+        "wrong": 23,
+        "extra": 7,
+        "unparsed": 11,
+        "atoms": 56,
+        "correct_atoms": 9
+      },
+      "final_groups": {
+        "logic": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 3,
+          "omitted": 1,
+          "wrong": 3,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "math": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 3,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 3,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "code": {
+          "strict": 2,
+          "semantic": 2,
+          "format": 2,
+          "omitted": 2,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 2,
+          "atoms": 4,
+          "correct_atoms": 2
+        },
+        "instruction": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 3,
+          "wrong": 4,
+          "extra": 4,
+          "unparsed": 1,
+          "atoms": 7,
+          "correct_atoms": 0
+        },
+        "language": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 4,
+          "omitted": 0,
+          "wrong": 4,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "structure": {
+          "strict": 1,
+          "semantic": 1,
+          "format": 1,
+          "omitted": 3,
+          "wrong": 5,
+          "extra": 3,
+          "unparsed": 1,
+          "atoms": 9,
+          "correct_atoms": 1
+        },
+        "documents": {
+          "strict": 0,
+          "semantic": 1,
+          "format": 2,
+          "omitted": 3,
+          "wrong": 4,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 10,
+          "correct_atoms": 3
+        },
+        "summary": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 9,
+          "wrong": 2,
+          "extra": 0,
+          "unparsed": 2,
+          "atoms": 14,
+          "correct_atoms": 3
+        }
+      },
+      "professional": {
+        "strict": 0,
+        "semantic": 0,
+        "format": 1,
+        "omitted": 23,
+        "wrong": 6,
+        "extra": 5,
+        "unparsed": 4,
+        "atoms": 32,
+        "correct_atoms": 3
+      },
+      "professional_groups": {
+        "clase": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "reunión": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 4,
+          "wrong": 0,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "objetivos": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 1,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 1,
+          "correct_atoms": 0
+        },
+        "tareas": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 2,
+          "wrong": 0,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 2,
+          "correct_atoms": 0
+        },
+        "conflicto": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "decisiones": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "prompt": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 0,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 1,
+          "correct_atoms": 0
+        },
+        "markdown": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 0,
+          "wrong": 2,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 2,
+          "correct_atoms": 0
+        },
+        "pdf": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 0,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 3,
+          "correct_atoms": 2
+        },
+        "herramienta": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 0,
+          "wrong": 2,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 3,
+          "correct_atoms": 1
+        },
+        "transcripción": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "english": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 4,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 4,
+          "correct_atoms": 0
+        }
+      },
+      "ppl": 1162.4755
     },
     {
       "id": "Curriculum",
@@ -2681,7 +4163,254 @@
         "unparsed": 1,
         "atoms": 15,
         "correct_atoms": 5
-      }
+      },
+      "final": {
+        "strict": 3,
+        "semantic": 3,
+        "format": 15,
+        "omitted": 25,
+        "wrong": 24,
+        "extra": 4,
+        "unparsed": 10,
+        "atoms": 56,
+        "correct_atoms": 7
+      },
+      "final_groups": {
+        "logic": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 3,
+          "omitted": 1,
+          "wrong": 3,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "math": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 3,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 3,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "code": {
+          "strict": 2,
+          "semantic": 2,
+          "format": 2,
+          "omitted": 2,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 2,
+          "atoms": 4,
+          "correct_atoms": 2
+        },
+        "instruction": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 4,
+          "wrong": 3,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 7,
+          "correct_atoms": 0
+        },
+        "language": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 4,
+          "omitted": 0,
+          "wrong": 4,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "structure": {
+          "strict": 1,
+          "semantic": 1,
+          "format": 1,
+          "omitted": 4,
+          "wrong": 4,
+          "extra": 1,
+          "unparsed": 2,
+          "atoms": 9,
+          "correct_atoms": 1
+        },
+        "documents": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 2,
+          "omitted": 2,
+          "wrong": 7,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 10,
+          "correct_atoms": 1
+        },
+        "summary": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 9,
+          "wrong": 2,
+          "extra": 3,
+          "unparsed": 1,
+          "atoms": 14,
+          "correct_atoms": 3
+        }
+      },
+      "professional": {
+        "strict": 0,
+        "semantic": 0,
+        "format": 1,
+        "omitted": 26,
+        "wrong": 4,
+        "extra": 4,
+        "unparsed": 6,
+        "atoms": 32,
+        "correct_atoms": 2
+      },
+      "professional_groups": {
+        "clase": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "reunión": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 4,
+          "wrong": 0,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "objetivos": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 1,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 1,
+          "correct_atoms": 0
+        },
+        "tareas": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 2,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 2,
+          "correct_atoms": 0
+        },
+        "conflicto": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "decisiones": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "prompt": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 0,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 1,
+          "correct_atoms": 0
+        },
+        "markdown": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 0,
+          "wrong": 2,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 2,
+          "correct_atoms": 0
+        },
+        "pdf": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 0,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 3,
+          "correct_atoms": 2
+        },
+        "herramienta": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "transcripción": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "english": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 4,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 4,
+          "correct_atoms": 0
+        }
+      },
+      "ppl": 853.7753
     },
     {
       "id": "Hybrid",
@@ -3064,10 +4793,1623 @@
         "unparsed": 1,
         "atoms": 15,
         "correct_atoms": 6
-      }
+      },
+      "final": {
+        "strict": 4,
+        "semantic": 4,
+        "format": 16,
+        "omitted": 24,
+        "wrong": 23,
+        "extra": 2,
+        "unparsed": 9,
+        "atoms": 56,
+        "correct_atoms": 9
+      },
+      "final_groups": {
+        "logic": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 3,
+          "omitted": 1,
+          "wrong": 3,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "math": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 3,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 3,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "code": {
+          "strict": 2,
+          "semantic": 2,
+          "format": 2,
+          "omitted": 1,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 4,
+          "correct_atoms": 2
+        },
+        "instruction": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 4,
+          "wrong": 3,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 7,
+          "correct_atoms": 0
+        },
+        "language": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 4,
+          "omitted": 0,
+          "wrong": 4,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "structure": {
+          "strict": 1,
+          "semantic": 1,
+          "format": 1,
+          "omitted": 4,
+          "wrong": 4,
+          "extra": 1,
+          "unparsed": 2,
+          "atoms": 9,
+          "correct_atoms": 1
+        },
+        "documents": {
+          "strict": 1,
+          "semantic": 1,
+          "format": 3,
+          "omitted": 2,
+          "wrong": 5,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 10,
+          "correct_atoms": 3
+        },
+        "summary": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 9,
+          "wrong": 2,
+          "extra": 1,
+          "unparsed": 1,
+          "atoms": 14,
+          "correct_atoms": 3
+        }
+      },
+      "professional": {
+        "strict": 0,
+        "semantic": 0,
+        "format": 1,
+        "omitted": 24,
+        "wrong": 4,
+        "extra": 5,
+        "unparsed": 6,
+        "atoms": 32,
+        "correct_atoms": 4
+      },
+      "professional_groups": {
+        "clase": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "reunión": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 4,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "objetivos": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 1,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 1,
+          "correct_atoms": 0
+        },
+        "tareas": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 2,
+          "wrong": 0,
+          "extra": 2,
+          "unparsed": 0,
+          "atoms": 2,
+          "correct_atoms": 0
+        },
+        "conflicto": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 1,
+          "wrong": 0,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 3,
+          "correct_atoms": 2
+        },
+        "decisiones": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "prompt": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 0,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 1,
+          "correct_atoms": 0
+        },
+        "markdown": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 0,
+          "wrong": 2,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 2,
+          "correct_atoms": 0
+        },
+        "pdf": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 0,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 3,
+          "correct_atoms": 2
+        },
+        "herramienta": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "transcripción": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "english": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 4,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 4,
+          "correct_atoms": 0
+        }
+      },
+      "ppl": 830.7698
+    },
+    {
+      "id": "Half",
+      "total": 45,
+      "historical": 34,
+      "s3": 7,
+      "ng": 4,
+      "instruction": 5,
+      "logic": 19,
+      "math": 1,
+      "text": 9,
+      "coverage": 0.333333,
+      "conflict": 9,
+      "tg": 370.73359999999997,
+      "sha256": "eee8447fc3ee25913a7dcf4b0cf4539b5345b4f32a60c8dd6ecf24e5cf2b590e",
+      "size": 229314592,
+      "params": 354483968,
+      "mem_mib": {
+        "idle": 718,
+        "loaded": 1147,
+        "end": 1092
+      },
+      "categories": {
+        "logic": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 4,
+          "omitted": 0,
+          "wrong": 4,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "math": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 4,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 4,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "code": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 3,
+          "omitted": 1,
+          "wrong": 3,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "instruction": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 5,
+          "wrong": 3,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 8,
+          "correct_atoms": 0
+        },
+        "language": {
+          "strict": 2,
+          "semantic": 2,
+          "format": 3,
+          "omitted": 1,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 4,
+          "correct_atoms": 2
+        },
+        "structure": {
+          "strict": 1,
+          "semantic": 3,
+          "format": 1,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 11,
+          "correct_atoms": 8
+        },
+        "documents": {
+          "strict": 0,
+          "semantic": 1,
+          "format": 0,
+          "omitted": 0,
+          "wrong": 7,
+          "extra": 14,
+          "unparsed": 0,
+          "atoms": 12,
+          "correct_atoms": 5
+        },
+        "summary": {
+          "strict": 1,
+          "semantic": 1,
+          "format": 2,
+          "omitted": 3,
+          "wrong": 4,
+          "extra": 4,
+          "unparsed": 0,
+          "atoms": 13,
+          "correct_atoms": 6
+        }
+      },
+      "ng1": {
+        "strict": 4,
+        "semantic": 7,
+        "format": 14,
+        "omitted": 17,
+        "wrong": 22,
+        "extra": 19,
+        "unparsed": 7,
+        "atoms": 60,
+        "correct_atoms": 21
+      },
+      "s3_groups": {
+        "retención": {
+          "n": 6,
+          "strict": 6,
+          "semantic": 6,
+          "factual": 1.0,
+          "coverage": 1.0,
+          "format": 6,
+          "conflict": 0,
+          "omitted": 0,
+          "unverified": 0,
+          "sd": 0.0
+        },
+        "variables": {
+          "n": 6,
+          "strict": 0,
+          "semantic": 2,
+          "factual": 0.333333,
+          "coverage": 0.333333,
+          "format": 0,
+          "conflict": 4,
+          "omitted": 0,
+          "unverified": 0,
+          "sd": 0.5164
+        },
+        "relaciones": {
+          "n": 6,
+          "strict": 1,
+          "semantic": 2,
+          "factual": 0.333333,
+          "coverage": 0.333333,
+          "format": 5,
+          "conflict": 4,
+          "omitted": 0,
+          "unverified": 0,
+          "sd": 0.5164
+        },
+        "restricciones": {
+          "n": 6,
+          "strict": 0,
+          "semantic": 0,
+          "factual": 0.166667,
+          "coverage": 0.0,
+          "format": 1,
+          "conflict": 0,
+          "omitted": 5,
+          "unverified": 6,
+          "sd": 0.0
+        },
+        "síntesis": {
+          "n": 6,
+          "strict": 0,
+          "semantic": 2,
+          "factual": 0.333333,
+          "coverage": 0.333333,
+          "format": 0,
+          "conflict": 0,
+          "omitted": 4,
+          "unverified": 0,
+          "sd": 0.5164
+        },
+        "completitud": {
+          "n": 6,
+          "strict": 0,
+          "semantic": 0,
+          "factual": 0.0,
+          "coverage": 0.0,
+          "format": 3,
+          "conflict": 1,
+          "omitted": 6,
+          "unverified": 5,
+          "sd": 0.0
+        }
+      },
+      "speed": {
+        "tg": {
+          "n": 5,
+          "mean": 370.73359999999997,
+          "median": 367.481,
+          "low": 357.716,
+          "high": 384.215,
+          "sd": 10.952513583648267
+        },
+        "pp": {
+          "n": 5,
+          "mean": 3085.888,
+          "median": 3081.76,
+          "low": 2968.76,
+          "high": 3213.36,
+          "sd": 91.62373557108438
+        }
+      },
+      "sustained": {},
+      "gpu": "memory.used [MiB], utilization.gpu [%], power.draw [W]\n1092 MiB, 92 %, 56.84 W\n",
+      "ram_available_mib": 6416,
+      "passed": false,
+      "capped": 0,
+      "contexts": {
+        "6": {
+          "prompt": {
+            "n": 3,
+            "mean": 77,
+            "median": 77,
+            "low": 77,
+            "high": 77,
+            "sd": 0.0
+          },
+          "out": {
+            "n": 3,
+            "mean": 32,
+            "median": 20,
+            "low": 20,
+            "high": 56,
+            "sd": 20.784609690826528
+          },
+          "prefill": {
+            "n": 3,
+            "mean": 2407.896172878937,
+            "median": 2380.7315338713165,
+            "low": 2288.805659592176,
+            "high": 2554.1513251733177,
+            "sd": 134.74241637281665
+          },
+          "decode": {
+            "n": 3,
+            "mean": 389.3526907082671,
+            "median": 389.67964231510723,
+            "low": 357.2838902574324,
+            "high": 421.09453955226166,
+            "sd": 31.906581043286902
+          },
+          "ttft_ms": {
+            "n": 3,
+            "mean": 62.78949999978067,
+            "median": 62.2707000002265,
+            "low": 40.89810000004945,
+            "high": 85.19969999906607,
+            "sd": 22.155356140172298
+          },
+          "wall_ms": {
+            "n": 3,
+            "mean": 140.47706666679005,
+            "median": 111.24320000089938,
+            "low": 94.2704999979469,
+            "high": 215.91750000152388,
+            "sd": 65.88218554849915
+          }
+        },
+        "140": {
+          "prompt": {
+            "n": 3,
+            "mean": 1149,
+            "median": 1149,
+            "low": 1149,
+            "high": 1149,
+            "sd": 0.0
+          },
+          "out": {
+            "n": 3,
+            "mean": 12.666666666666666,
+            "median": 12,
+            "low": 12,
+            "high": 14,
+            "sd": 1.1547005383792515
+          },
+          "prefill": {
+            "n": 3,
+            "mean": 3294.4996419351146,
+            "median": 3357.5089562793305,
+            "low": 3168.0296454784584,
+            "high": 3357.960324047555,
+            "sd": 109.52646226380874
+          },
+          "decode": {
+            "n": 3,
+            "mean": 334.5423521331982,
+            "median": 323.294620874885,
+            "low": 319.9720751643493,
+            "high": 360.3603603603604,
+            "sd": 22.42068217323036
+          },
+          "ttft_ms": {
+            "n": 3,
+            "mean": 367.3952666661838,
+            "median": 370.4719999986992,
+            "low": 357.36030000043684,
+            "high": 374.35349999941536,
+            "sd": 8.904601481867639
+          },
+          "wall_ms": {
+            "n": 3,
+            "mean": 402.5589666671294,
+            "median": 408.65990000020247,
+            "low": 388.1503000011435,
+            "high": 410.86670000004233,
+            "sd": 12.526960839662758
+          }
+        },
+        "460": {
+          "prompt": {
+            "n": 3,
+            "mean": 3709,
+            "median": 3709,
+            "low": 3709,
+            "high": 3709,
+            "sd": 0.0
+          },
+          "out": {
+            "n": 3,
+            "mean": 66,
+            "median": 55,
+            "low": 55,
+            "high": 88,
+            "sd": 19.05255888325765
+          },
+          "prefill": {
+            "n": 3,
+            "mean": 2929.4074888024147,
+            "median": 2903.1654600801053,
+            "low": 2684.553071493506,
+            "high": 3200.5039348336322,
+            "sd": 258.9745284752001
+          },
+          "decode": {
+            "n": 3,
+            "mean": 267.1562501053463,
+            "median": 304.9761949136748,
+            "low": 184.0576460084878,
+            "high": 312.43490939387624,
+            "sd": 72.06206774412674
+          },
+          "ttft_ms": {
+            "n": 3,
+            "mean": 1306.249500001286,
+            "median": 1313.0735999984608,
+            "low": 1179.803000002721,
+            "high": 1425.8719000026758,
+            "sd": 123.1763051174028
+          },
+          "wall_ms": {
+            "n": 3,
+            "mean": 1584.6789666672219,
+            "median": 1603.1237000024703,
+            "low": 1353.2374000023992,
+            "high": 1797.6757999967958,
+            "sd": 222.7925694188456
+          }
+        }
+      },
+      "overlap8": {
+        "strict": 1,
+        "semantic": 1,
+        "format": 3,
+        "omitted": 7,
+        "wrong": 3,
+        "extra": 1,
+        "unparsed": 3,
+        "atoms": 15,
+        "correct_atoms": 5
+      },
+      "final": {
+        "strict": 3,
+        "semantic": 3,
+        "format": 14,
+        "omitted": 24,
+        "wrong": 25,
+        "extra": 10,
+        "unparsed": 11,
+        "atoms": 56,
+        "correct_atoms": 7
+      },
+      "final_groups": {
+        "logic": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 2,
+          "omitted": 2,
+          "wrong": 2,
+          "extra": 0,
+          "unparsed": 2,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "math": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 2,
+          "wrong": 2,
+          "extra": 0,
+          "unparsed": 2,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "code": {
+          "strict": 2,
+          "semantic": 2,
+          "format": 2,
+          "omitted": 2,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 2,
+          "atoms": 4,
+          "correct_atoms": 2
+        },
+        "instruction": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 3,
+          "wrong": 4,
+          "extra": 4,
+          "unparsed": 1,
+          "atoms": 7,
+          "correct_atoms": 0
+        },
+        "language": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 4,
+          "omitted": 0,
+          "wrong": 4,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "structure": {
+          "strict": 1,
+          "semantic": 1,
+          "format": 1,
+          "omitted": 4,
+          "wrong": 4,
+          "extra": 5,
+          "unparsed": 2,
+          "atoms": 9,
+          "correct_atoms": 1
+        },
+        "documents": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 2,
+          "omitted": 2,
+          "wrong": 7,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 10,
+          "correct_atoms": 1
+        },
+        "summary": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 9,
+          "wrong": 2,
+          "extra": 0,
+          "unparsed": 2,
+          "atoms": 14,
+          "correct_atoms": 3
+        }
+      },
+      "professional": {
+        "strict": 0,
+        "semantic": 2,
+        "format": 1,
+        "omitted": 22,
+        "wrong": 6,
+        "extra": 6,
+        "unparsed": 3,
+        "atoms": 32,
+        "correct_atoms": 4
+      },
+      "professional_groups": {
+        "clase": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "reunión": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 4,
+          "wrong": 0,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "objetivos": {
+          "strict": 0,
+          "semantic": 1,
+          "format": 0,
+          "omitted": 0,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 1,
+          "correct_atoms": 1
+        },
+        "tareas": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 2,
+          "wrong": 0,
+          "extra": 2,
+          "unparsed": 0,
+          "atoms": 2,
+          "correct_atoms": 0
+        },
+        "conflicto": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "decisiones": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "prompt": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 0,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 1,
+          "correct_atoms": 0
+        },
+        "markdown": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 0,
+          "wrong": 2,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 2,
+          "correct_atoms": 0
+        },
+        "pdf": {
+          "strict": 0,
+          "semantic": 1,
+          "format": 0,
+          "omitted": 0,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 3,
+          "correct_atoms": 3
+        },
+        "herramienta": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 0,
+          "wrong": 3,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "transcripción": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "english": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 4,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 4,
+          "correct_atoms": 0
+        }
+      },
+      "ppl": 943.0298
+    },
+    {
+      "id": "Blend",
+      "total": 54,
+      "historical": 39,
+      "s3": 10,
+      "ng": 5,
+      "instruction": 9,
+      "logic": 19,
+      "math": 1,
+      "text": 10,
+      "coverage": 0.361111,
+      "conflict": 7,
+      "tg": 437.4438,
+      "sha256": "cdb6260356e75e295e0aa5cf03fd4864028462e9e602d7ef33a3cbc28ce7669e",
+      "size": 229314592,
+      "params": 354483968,
+      "mem_mib": {
+        "idle": 819,
+        "loaded": 1206,
+        "end": 1214
+      },
+      "categories": {
+        "logic": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 4,
+          "omitted": 0,
+          "wrong": 4,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "math": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 4,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 4,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "code": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 2,
+          "omitted": 2,
+          "wrong": 2,
+          "extra": 0,
+          "unparsed": 2,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "instruction": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 4,
+          "wrong": 3,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 8,
+          "correct_atoms": 1
+        },
+        "language": {
+          "strict": 2,
+          "semantic": 2,
+          "format": 3,
+          "omitted": 1,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 4,
+          "correct_atoms": 2
+        },
+        "structure": {
+          "strict": 2,
+          "semantic": 3,
+          "format": 2,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 11,
+          "correct_atoms": 8
+        },
+        "documents": {
+          "strict": 0,
+          "semantic": 1,
+          "format": 2,
+          "omitted": 0,
+          "wrong": 7,
+          "extra": 14,
+          "unparsed": 0,
+          "atoms": 12,
+          "correct_atoms": 5
+        },
+        "summary": {
+          "strict": 1,
+          "semantic": 1,
+          "format": 2,
+          "omitted": 3,
+          "wrong": 4,
+          "extra": 4,
+          "unparsed": 0,
+          "atoms": 13,
+          "correct_atoms": 6
+        }
+      },
+      "ng1": {
+        "strict": 5,
+        "semantic": 7,
+        "format": 16,
+        "omitted": 17,
+        "wrong": 21,
+        "extra": 20,
+        "unparsed": 7,
+        "atoms": 60,
+        "correct_atoms": 22
+      },
+      "s3_groups": {
+        "retención": {
+          "n": 6,
+          "strict": 6,
+          "semantic": 6,
+          "factual": 1.0,
+          "coverage": 1.0,
+          "format": 6,
+          "conflict": 0,
+          "omitted": 0,
+          "unverified": 0,
+          "sd": 0.0
+        },
+        "variables": {
+          "n": 6,
+          "strict": 0,
+          "semantic": 3,
+          "factual": 0.5,
+          "coverage": 0.5,
+          "format": 0,
+          "conflict": 3,
+          "omitted": 0,
+          "unverified": 0,
+          "sd": 0.54772
+        },
+        "relaciones": {
+          "n": 6,
+          "strict": 2,
+          "semantic": 2,
+          "factual": 0.333333,
+          "coverage": 0.333333,
+          "format": 6,
+          "conflict": 4,
+          "omitted": 0,
+          "unverified": 0,
+          "sd": 0.5164
+        },
+        "restricciones": {
+          "n": 6,
+          "strict": 0,
+          "semantic": 0,
+          "factual": 0.166667,
+          "coverage": 0.0,
+          "format": 1,
+          "conflict": 0,
+          "omitted": 5,
+          "unverified": 6,
+          "sd": 0.0
+        },
+        "síntesis": {
+          "n": 6,
+          "strict": 2,
+          "semantic": 2,
+          "factual": 0.333333,
+          "coverage": 0.333333,
+          "format": 2,
+          "conflict": 0,
+          "omitted": 4,
+          "unverified": 0,
+          "sd": 0.5164
+        },
+        "completitud": {
+          "n": 6,
+          "strict": 0,
+          "semantic": 0,
+          "factual": 0.0,
+          "coverage": 0.0,
+          "format": 3,
+          "conflict": 0,
+          "omitted": 6,
+          "unverified": 6,
+          "sd": 0.0
+        }
+      },
+      "speed": {
+        "tg": {
+          "n": 5,
+          "mean": 437.4438,
+          "median": 437.322,
+          "low": 409.964,
+          "high": 459.35,
+          "sd": 18.600978178579755
+        },
+        "pp": {
+          "n": 5,
+          "mean": 3567.198,
+          "median": 3571.9,
+          "low": 3442.49,
+          "high": 3663.39,
+          "sd": 83.30423860764832
+        }
+      },
+      "sustained": {},
+      "gpu": "memory.used [MiB], utilization.gpu [%], power.draw [W]\n1214 MiB, 89 %, 87.55 W\n",
+      "ram_available_mib": 6353,
+      "passed": false,
+      "capped": 0,
+      "contexts": {
+        "6": {
+          "prompt": {
+            "n": 3,
+            "mean": 77,
+            "median": 77,
+            "low": 77,
+            "high": 77,
+            "sd": 0.0
+          },
+          "out": {
+            "n": 3,
+            "mean": 15.333333333333334,
+            "median": 16,
+            "low": 12,
+            "high": 18,
+            "sd": 3.0550504633038935
+          },
+          "prefill": {
+            "n": 3,
+            "mean": 2101.719077190509,
+            "median": 2097.4068424493353,
+            "low": 2097.178341867306,
+            "high": 2110.572047254886,
+            "sd": 7.667748192889694
+          },
+          "decode": {
+            "n": 3,
+            "mean": 313.91261872651194,
+            "median": 312.53906738342295,
+            "low": 305.6234718826406,
+            "high": 323.5753169134722,
+            "sd": 9.054400447949286
+          },
+          "ttft_ms": {
+            "n": 3,
+            "mean": 74.57506666590537,
+            "median": 58.020299999043345,
+            "low": 46.16779999923892,
+            "high": 119.53709999943385,
+            "sd": 39.38665726074422
+          },
+          "wall_ms": {
+            "n": 3,
+            "mean": 120.26496666536939,
+            "median": 98.50109999752021,
+            "low": 94.34349999719416,
+            "high": 167.95030000139377,
+            "sd": 41.348998427610034
+          }
+        },
+        "140": {
+          "prompt": {
+            "n": 3,
+            "mean": 1149,
+            "median": 1149,
+            "low": 1149,
+            "high": 1149,
+            "sd": 0.0
+          },
+          "out": {
+            "n": 3,
+            "mean": 16,
+            "median": 16,
+            "low": 16,
+            "high": 16,
+            "sd": 0.0
+          },
+          "prefill": {
+            "n": 3,
+            "mean": 2894.8423236510016,
+            "median": 2876.390317904966,
+            "low": 2864.3152192609623,
+            "high": 2943.8214337870763,
+            "sd": 42.84468373213775
+          },
+          "decode": {
+            "n": 3,
+            "mean": 303.81452980406925,
+            "median": 307.28259756222474,
+            "low": 295.1884286135983,
+            "high": 308.97256323638464,
+            "sd": 7.518059078388682
+          },
+          "ttft_ms": {
+            "n": 3,
+            "mean": 412.2980999976183,
+            "median": 410.5556999966211,
+            "low": 407.67679999771644,
+            "high": 418.6617999985174,
+            "sd": 5.696009530979159
+          },
+          "wall_ms": {
+            "n": 3,
+            "mean": 461.6055666653362,
+            "median": 461.3471999982721,
+            "low": 455.9081999977934,
+            "high": 467.561299999943,
+            "sd": 5.830844700042355
+          }
+        },
+        "460": {
+          "prompt": {
+            "n": 3,
+            "mean": 3709,
+            "median": 3709,
+            "low": 3709,
+            "high": 3709,
+            "sd": 0.0
+          },
+          "out": {
+            "n": 3,
+            "mean": 66,
+            "median": 55,
+            "low": 55,
+            "high": 88,
+            "sd": 19.05255888325765
+          },
+          "prefill": {
+            "n": 3,
+            "mean": 2749.2891777821924,
+            "median": 2746.7970080722803,
+            "low": 2744.6404032675205,
+            "high": 2756.4301220067764,
+            "sd": 6.277543260300415
+          },
+          "decode": {
+            "n": 3,
+            "mean": 306.94254710556334,
+            "median": 309.896380623996,
+            "low": 299.64541958682224,
+            "high": 311.2858411058718,
+            "sd": 6.357570497151411
+          },
+          "ttft_ms": {
+            "n": 3,
+            "mean": 1392.6972000020517,
+            "median": 1383.9614000025904,
+            "low": 1375.7611000000907,
+            "high": 1418.3691000034742,
+            "sd": 22.607433894518497
+          },
+          "wall_ms": {
+            "n": 3,
+            "mean": 1604.2700000010275,
+            "median": 1591.973800001142,
+            "low": 1556.0337999995681,
+            "high": 1664.8024000023725,
+            "sd": 55.41705051218801
+          }
+        }
+      },
+      "overlap8": {
+        "strict": 1,
+        "semantic": 1,
+        "format": 4,
+        "omitted": 6,
+        "wrong": 3,
+        "extra": 2,
+        "unparsed": 2,
+        "atoms": 15,
+        "correct_atoms": 6
+      },
+      "final": {
+        "strict": 4,
+        "semantic": 4,
+        "format": 15,
+        "omitted": 25,
+        "wrong": 22,
+        "extra": 11,
+        "unparsed": 11,
+        "atoms": 56,
+        "correct_atoms": 9
+      },
+      "final_groups": {
+        "logic": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 2,
+          "omitted": 2,
+          "wrong": 2,
+          "extra": 0,
+          "unparsed": 2,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "math": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 3,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 3,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "code": {
+          "strict": 2,
+          "semantic": 2,
+          "format": 2,
+          "omitted": 2,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 2,
+          "atoms": 4,
+          "correct_atoms": 2
+        },
+        "instruction": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 3,
+          "wrong": 4,
+          "extra": 3,
+          "unparsed": 1,
+          "atoms": 7,
+          "correct_atoms": 0
+        },
+        "language": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 4,
+          "omitted": 0,
+          "wrong": 4,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "structure": {
+          "strict": 1,
+          "semantic": 1,
+          "format": 1,
+          "omitted": 4,
+          "wrong": 4,
+          "extra": 5,
+          "unparsed": 2,
+          "atoms": 9,
+          "correct_atoms": 1
+        },
+        "documents": {
+          "strict": 1,
+          "semantic": 1,
+          "format": 3,
+          "omitted": 2,
+          "wrong": 5,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 10,
+          "correct_atoms": 3
+        },
+        "summary": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 9,
+          "wrong": 2,
+          "extra": 2,
+          "unparsed": 1,
+          "atoms": 14,
+          "correct_atoms": 3
+        }
+      },
+      "professional": {
+        "strict": 0,
+        "semantic": 1,
+        "format": 1,
+        "omitted": 26,
+        "wrong": 3,
+        "extra": 6,
+        "unparsed": 5,
+        "atoms": 32,
+        "correct_atoms": 3
+      },
+      "professional_groups": {
+        "clase": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "reunión": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 4,
+          "wrong": 0,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 4,
+          "correct_atoms": 0
+        },
+        "objetivos": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 1,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 1,
+          "correct_atoms": 0
+        },
+        "tareas": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 2,
+          "wrong": 0,
+          "extra": 2,
+          "unparsed": 0,
+          "atoms": 2,
+          "correct_atoms": 0
+        },
+        "conflicto": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "decisiones": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "prompt": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 1,
+          "omitted": 0,
+          "wrong": 1,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 1,
+          "correct_atoms": 0
+        },
+        "markdown": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 0,
+          "wrong": 2,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 2,
+          "correct_atoms": 0
+        },
+        "pdf": {
+          "strict": 0,
+          "semantic": 1,
+          "format": 0,
+          "omitted": 0,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 0,
+          "atoms": 3,
+          "correct_atoms": 3
+        },
+        "herramienta": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "transcripción": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 3,
+          "wrong": 0,
+          "extra": 1,
+          "unparsed": 0,
+          "atoms": 3,
+          "correct_atoms": 0
+        },
+        "english": {
+          "strict": 0,
+          "semantic": 0,
+          "format": 0,
+          "omitted": 4,
+          "wrong": 0,
+          "extra": 0,
+          "unparsed": 1,
+          "atoms": 4,
+          "correct_atoms": 0
+        }
+      },
+      "ppl": 940.7752
     }
   ],
-  "locked": {},
+  "locked": {
+    "models": {
+      "control": "7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4",
+      "v10": "0a89de7aff49d34f43405602d438a38a47e54d7b4b12bbedb3d389855b6a7f54",
+      "native": "d01b2a285d3e00e896996a241cc6fa6804eed6a287cea4b05a0733bd56a9c737",
+      "v1": "fc29692ad6283467ae4172459204fefc1d84492421c8f65aa45cf3f667c82233",
+      "WSP": "ea3db72c533b0ee26f0881467ca1c69b18946c16da2feb9d521974a84c8b9de7",
+      "Mixed": "c3982fbb0ad376e75527ee1c23aa9675be11acdeb0d3ac691dba80c254764fbd",
+      "Curriculum": "7c1d049485d575a1ad3bcc9490d396b9bcd2c02bd474a31d413ef3502454ebfb",
+      "Hybrid": "72b7beaf880c9840b62b00a34044015dd632cfa386cd9dbad18a054f321908a1",
+      "Half": "eee8447fc3ee25913a7dcf4b0cf4539b5345b4f32a60c8dd6ecf24e5cf2b590e",
+      "Blend": "cdb6260356e75e295e0aa5cf03fd4864028462e9e602d7ef33a3cbc28ce7669e"
+    },
+    "selected": "Hybrid",
+    "eligible": [],
+    "reference": "v10",
+    "parent": "Curriculum",
+    "suite": {
+      "files": {
+        "check.py": "a2ae5f04a23bf7f91a697cb7b1f9909477583242463ae5af8185d9352ada9b74",
+        "dev.json": "348c13cdc7d3db9641fb996d3dcf69eeb03a82f4c0d71152490113fefb6f39d9",
+        "final.json": "7e6a40d50d9adc8b6c5c3194ef2796f45b70b15d06c2a5bb70b533c7651abead",
+        "__init__.py": "93394e2e272ab5990caf2d8dd89c635be0f1b884d125baf8d7434800bc2aa5e0"
+      }
+    },
+    "design": "4f800bf4f9e7c47fe60968897b878172bbfb901059a07e21f6f340f351bedb8c",
+    "dev": {
+      "WSP": {
+        "total": 55,
+        "historical": 43,
+        "s3": 10,
+        "ng": 2,
+        "instruction": 10,
+        "logic": 21,
+        "math": 1,
+        "text": 11,
+        "coverage": 0.416667,
+        "conflict": 10,
+        "tg": 440.9886
+      },
+      "Mixed": {
+        "total": 46,
+        "historical": 34,
+        "s3": 8,
+        "ng": 4,
+        "instruction": 5,
+        "logic": 20,
+        "math": 1,
+        "text": 8,
+        "coverage": 0.333333,
+        "conflict": 7,
+        "tg": 463.5502
+      },
+      "Curriculum": {
+        "total": 48,
+        "historical": 36,
+        "s3": 8,
+        "ng": 4,
+        "instruction": 5,
+        "logic": 20,
+        "math": 1,
+        "text": 10,
+        "coverage": 0.305556,
+        "conflict": 9,
+        "tg": 468.37780000000004
+      },
+      "Hybrid": {
+        "total": 57,
+        "historical": 41,
+        "s3": 11,
+        "ng": 5,
+        "instruction": 10,
+        "logic": 20,
+        "math": 1,
+        "text": 10,
+        "coverage": 0.361111,
+        "conflict": 7,
+        "tg": 412.1474
+      },
+      "Half": {
+        "total": 45,
+        "historical": 34,
+        "s3": 7,
+        "ng": 4,
+        "instruction": 5,
+        "logic": 19,
+        "math": 1,
+        "text": 9,
+        "coverage": 0.333333,
+        "conflict": 9,
+        "tg": 370.73359999999997
+      },
+      "Blend": {
+        "total": 54,
+        "historical": 39,
+        "s3": 10,
+        "ng": 5,
+        "instruction": 9,
+        "logic": 19,
+        "math": 1,
+        "text": 10,
+        "coverage": 0.361111,
+        "conflict": 7,
+        "tg": 437.4438
+      }
+    }
+  },
   "teacher": {
     "n": 8,
     "strict": 5,

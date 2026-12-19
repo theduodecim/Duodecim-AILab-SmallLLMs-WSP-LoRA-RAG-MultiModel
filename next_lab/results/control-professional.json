@@ -1,0 +1,660 @@
+{
+  "sha256": "7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4",
+  "suite": "124c15821386f73b9a6551f80aa0d5247d3fcc5fed1795b3b38fbd001432f9ae",
+  "rows": [
+    {
+      "id": "P01",
+      "category": "clase",
+      "g": {
+        "strict": false,
+        "coverage": 0.0,
+        "format": false,
+        "conflict": false,
+        "correct_atoms": 0,
+        "atoms": 3,
+        "omitted": 3,
+        "wrong": 0,
+        "extra": 0,
+        "semantic": false,
+        "wrapped": false,
+        "unparsed": true,
+        "error": "malformed_or_duplicate"
+      },
+      "raw": "tema: evaporación  \nmateriales: agua, aceite  \nentrega: objeto",
+      "finish": "stop",
+      "prompt": 153,
+      "generated": 19,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 153,
+        "prompt_ms": 63.106,
+        "prompt_per_token_ms": 0.41245751633986927,
+        "prompt_per_second": 2424.4921243621843,
+        "predicted_n": 19,
+        "predicted_ms": 58.818,
+        "predicted_per_token_ms": 3.2676666666666665,
+        "predicted_per_second": 306.0287667040702
+      },
+      "wall_ms": 178.659,
+      "request_hash": "7cb440bb09821923cad60ab1bfba54a5b888ee6007e14e45058fcee0d394c37c"
+    },
+    {
+      "id": "P02",
+      "category": "reunión",
+      "g": {
+        "strict": false,
+        "coverage": 0.0,
+        "format": false,
+        "conflict": false,
+        "correct_atoms": 0,
+        "atoms": 4,
+        "omitted": 4,
+        "wrong": 0,
+        "extra": 1,
+        "semantic": false,
+        "wrapped": true,
+        "unparsed": false,
+        "error": null
+      },
+      "raw": "```json\n{\n  \"objeto\": \"presupuesto\"\n}\n```",
+      "finish": "stop",
+      "prompt": 148,
+      "generated": 18,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 148,
+        "prompt_ms": 75.057,
+        "prompt_per_token_ms": 0.507141891891892,
+        "prompt_per_second": 1971.8347389317453,
+        "predicted_n": 18,
+        "predicted_ms": 49.741,
+        "predicted_per_token_ms": 2.9259411764705883,
+        "predicted_per_second": 341.77037051928994
+      },
+      "wall_ms": 183.718,
+      "request_hash": "bfead8099119bf2906aa437973700dc587af67e38f8ffc4441e1cb9771db682f"
+    },
+    {
+      "id": "P03",
+      "category": "objetivos",
+      "g": {
+        "strict": false,
+        "coverage": 1.0,
+        "format": false,
+        "conflict": false,
+        "correct_atoms": 1,
+        "atoms": 1,
+        "omitted": 0,
+        "wrong": 0,
+        "extra": 0,
+        "semantic": true,
+        "wrapped": true,
+        "unparsed": false,
+        "error": null
+      },
+      "raw": "```json\n{\n  \"objetivos\": [\n    \"reconocer plagas\",\n    \"cuidar raíces\"\n  ]\n}\n```",
+      "finish": "stop",
+      "prompt": 138,
+      "generated": 34,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 138,
+        "prompt_ms": 51.701,
+        "prompt_per_token_ms": 0.3746449275362319,
+        "prompt_per_second": 2669.1940194580375,
+        "predicted_n": 34,
+        "predicted_ms": 89.119,
+        "predicted_per_token_ms": 2.7005757575757574,
+        "predicted_per_second": 370.29140811723653
+      },
+      "wall_ms": 195.46,
+      "request_hash": "e9b50427b9cf969d56ec8c0a200af30aec3ae00ce0a3d12aa88f79715824adbe"
+    },
+    {
+      "id": "P04",
+      "category": "tareas",
+      "g": {
+        "strict": false,
+        "coverage": 0.0,
+        "format": false,
+        "conflict": false,
+        "correct_atoms": 0,
+        "atoms": 2,
+        "omitted": 2,
+        "wrong": 0,
+        "extra": 2,
+        "semantic": false,
+        "wrapped": true,
+        "unparsed": false,
+        "error": null
+      },
+      "raw": "```json\n{\n  \"objeto\": \"impresos\",\n  \"claves\": [\n    \"impreso\",\n    \"ficha\",\n    \"tapas\",\n    \"autorizado\"\n  ]\n}\n```",
+      "finish": "stop",
+      "prompt": 142,
+      "generated": 48,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 142,
+        "prompt_ms": 52.726,
+        "prompt_per_token_ms": 0.3713098591549296,
+        "prompt_per_second": 2693.1684557903122,
+        "predicted_n": 48,
+        "predicted_ms": 123.993,
+        "predicted_per_token_ms": 2.6381489361702126,
+        "predicted_per_second": 379.0536562547886
+      },
+      "wall_ms": 250.17,
+      "request_hash": "124bb819ddcc9442783a6742d23e76a10cd3da7b92822b9cb8a0a07162c6b8fa"
+    },
+    {
+      "id": "P05",
+      "category": "conflicto",
+      "g": {
+        "strict": false,
+        "coverage": 0.0,
+        "format": false,
+        "conflict": false,
+        "correct_atoms": 0,
+        "atoms": 3,
+        "omitted": 3,
+        "wrong": 0,
+        "extra": 1,
+        "semantic": false,
+        "wrapped": true,
+        "unparsed": false,
+        "error": null
+      },
+      "raw": "```json\n{\n  \"objeto\": \"calendario\"\n}\n```",
+      "finish": "stop",
+      "prompt": 153,
+      "generated": 18,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 153,
+        "prompt_ms": 52.335,
+        "prompt_per_token_ms": 0.34205882352941175,
+        "prompt_per_second": 2923.4737747205504,
+        "predicted_n": 18,
+        "predicted_ms": 46.519,
+        "predicted_per_token_ms": 2.736411764705882,
+        "predicted_per_second": 365.44207743072724
+      },
+      "wall_ms": 155.968,
+      "request_hash": "5b47f9b53bff47c4291920d213a6e5cbea9df60b84df97c5836821ca38bd5785"
+    },
+    {
+      "id": "P06",
+      "category": "decisiones",
+      "g": {
+        "strict": false,
+        "coverage": 0.0,
+        "format": false,
+        "conflict": false,
+        "correct_atoms": 0,
+        "atoms": 3,
+        "omitted": 3,
+        "wrong": 0,
+        "extra": 0,
+        "semantic": false,
+        "wrapped": false,
+        "unparsed": true,
+        "error": "not_object"
+      },
+      "raw": "null",
+      "finish": "stop",
+      "prompt": 144,
+      "generated": 2,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 144,
+        "prompt_ms": 54.051,
+        "prompt_per_token_ms": 0.37535416666666666,
+        "prompt_per_second": 2664.1505245046346,
+        "predicted_n": 2,
+        "predicted_ms": 4.957,
+        "predicted_per_token_ms": 4.957,
+        "predicted_per_second": 201.73492031470647
+      },
+      "wall_ms": 115.297,
+      "request_hash": "0f79cce388e3e227b28b8cb99feabbe6c031e0ce81bed62157e6acd2259952b5"
+    },
+    {
+      "id": "P07",
+      "category": "prompt",
+      "g": {
+        "strict": false,
+        "coverage": 0.0,
+        "format": true,
+        "conflict": true,
+        "correct_atoms": 0,
+        "atoms": 1,
+        "omitted": 0,
+        "wrong": 1,
+        "extra": 0,
+        "semantic": false,
+        "wrapped": false,
+        "unparsed": false,
+        "error": null
+      },
+      "raw": "Explica las fases de la luna en 5 minutos para principiantes.",
+      "finish": "stop",
+      "prompt": 148,
+      "generated": 19,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 148,
+        "prompt_ms": 51.433,
+        "prompt_per_token_ms": 0.34752027027027027,
+        "prompt_per_second": 2877.5299904730427,
+        "predicted_n": 19,
+        "predicted_ms": 45.023,
+        "predicted_per_token_ms": 2.501277777777778,
+        "predicted_per_second": 399.79565999600203
+      },
+      "wall_ms": 151.235,
+      "request_hash": "c12a6c2380a7a6f2f7144a0025231d67819891fc5fb24aed5e95992b98270557"
+    },
+    {
+      "id": "P08",
+      "category": "markdown",
+      "g": {
+        "strict": false,
+        "coverage": 0.0,
+        "format": false,
+        "conflict": true,
+        "correct_atoms": 0,
+        "atoms": 2,
+        "omitted": 0,
+        "wrong": 2,
+        "extra": 2,
+        "semantic": false,
+        "wrapped": true,
+        "unparsed": false,
+        "error": null
+      },
+      "raw": "```markdown\n- Calibración  \n- Peso  \n- Revisión  \n- Mesa  \n```",
+      "finish": "stop",
+      "prompt": 141,
+      "generated": 22,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 141,
+        "prompt_ms": 51.131,
+        "prompt_per_token_ms": 0.3626312056737589,
+        "prompt_per_second": 2757.6225773014417,
+        "predicted_n": 22,
+        "predicted_ms": 57.693,
+        "predicted_per_token_ms": 2.7472857142857143,
+        "predicted_per_second": 363.9956320524154
+      },
+      "wall_ms": 166.822,
+      "request_hash": "08e55e30bf3bcf341352c5781655b9b89df8c20ce83a2bebf23ff66ae8b73b39"
+    },
+    {
+      "id": "P09",
+      "category": "pdf",
+      "g": {
+        "strict": false,
+        "coverage": 1.0,
+        "format": false,
+        "conflict": false,
+        "correct_atoms": 3,
+        "atoms": 3,
+        "omitted": 0,
+        "wrong": 0,
+        "extra": 0,
+        "semantic": true,
+        "wrapped": true,
+        "unparsed": false,
+        "error": null
+      },
+      "raw": "```json\n{\n  \"titulo\": \"Puentes del barrio\",\n  \"autora\": \"Mora\",\n  \"secciones\": [\n    \"Historia\",\n    \"Recorrido\",\n    \"Fuentes\"\n  ]\n}\n```",
+      "finish": "stop",
+      "prompt": 140,
+      "generated": 52,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 140,
+        "prompt_ms": 51.221,
+        "prompt_per_token_ms": 0.3658642857142857,
+        "prompt_per_second": 2733.253938814158,
+        "predicted_n": 52,
+        "predicted_ms": 176.193,
+        "predicted_per_token_ms": 3.454764705882353,
+        "predicted_per_second": 289.45531320767566
+      },
+      "wall_ms": 300.403,
+      "request_hash": "c222df40066a0cb50aa3bc20b928892425a7e49e61f95f5fc713ea31ebb45f6f"
+    },
+    {
+      "id": "P10",
+      "category": "herramienta",
+      "g": {
+        "strict": false,
+        "coverage": 0.0,
+        "format": false,
+        "conflict": true,
+        "correct_atoms": 0,
+        "atoms": 3,
+        "omitted": 0,
+        "wrong": 3,
+        "extra": 0,
+        "semantic": false,
+        "wrapped": true,
+        "unparsed": false,
+        "error": null
+      },
+      "raw": "```json\n{\n  \"tool\": \"PDF\",\n  \"formato\": \"mayúsculas\",\n  \"enviar\": true\n}\n```",
+      "finish": "stop",
+      "prompt": 152,
+      "generated": 32,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 152,
+        "prompt_ms": 53.01,
+        "prompt_per_token_ms": 0.34875,
+        "prompt_per_second": 2867.383512544803,
+        "predicted_n": 32,
+        "predicted_ms": 74.997,
+        "predicted_per_token_ms": 2.419258064516129,
+        "predicted_per_second": 413.34986732802645
+      },
+      "wall_ms": 205.858,
+      "request_hash": "a2702de8da6d9ec3d68c7b87b177cb9f1268ce3c2441f8d761d862454424bb56"
+    },
+    {
+      "id": "P11",
+      "category": "transcripción",
+      "g": {
+        "strict": false,
+        "coverage": 0.0,
+        "format": false,
+        "conflict": false,
+        "correct_atoms": 0,
+        "atoms": 3,
+        "omitted": 3,
+        "wrong": 0,
+        "extra": 1,
+        "semantic": false,
+        "wrapped": true,
+        "unparsed": false,
+        "error": null
+      },
+      "raw": "```json\n{\n  \"responsables\": [\n    {\n      \"nombre\": \"Alma\",\n      \"responsabilidad\": \"Llevar las sillas\"\n    },\n    {\n      \"nombre\": \"Joel\",\n      \"responsabilidad\": \"Reservar la sala\"\n    },\n    {\n      \"nombre\": \"Quedan\",\n      \"responsabilidad\": \"Confirmar ambas propuestas\"\n    },\n    {\n      \"nombre\": \"Luces\",\n      \"responsabilidad\": \"Resolver la cuestión de las luces\"\n    }\n  ]\n}\n```",
+      "finish": "stop",
+      "prompt": 153,
+      "generated": 127,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 153,
+        "prompt_ms": 51.683,
+        "prompt_per_token_ms": 0.33779738562091505,
+        "prompt_per_second": 2960.35446858735,
+        "predicted_n": 127,
+        "predicted_ms": 328.769,
+        "predicted_per_token_ms": 2.609277777777778,
+        "predicted_per_second": 383.24781229373815
+      },
+      "wall_ms": 442.48,
+      "request_hash": "492578a0ded96dcba814a32fb5d1aa9ae06856040fe0e1676dd31332c7192a2a"
+    },
+    {
+      "id": "P12",
+      "category": "english",
+      "g": {
+        "strict": false,
+        "coverage": 0.0,
+        "format": false,
+        "conflict": false,
+        "correct_atoms": 0,
+        "atoms": 4,
+        "omitted": 4,
+        "wrong": 0,
+        "extra": 0,
+        "semantic": false,
+        "wrapped": false,
+        "unparsed": true,
+        "error": "malformed_or_duplicate"
+      },
+      "raw": "return_frequencynull",
+      "finish": "stop",
+      "prompt": 126,
+      "generated": 5,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 126,
+        "prompt_ms": 47.059,
+        "prompt_per_token_ms": 0.373484126984127,
+        "prompt_per_second": 2677.4899594126523,
+        "predicted_n": 5,
+        "predicted_ms": 21.639,
+        "predicted_per_token_ms": 5.40975,
+        "predicted_per_second": 184.85142566662046
+      },
+      "wall_ms": 126.817,
+      "request_hash": "bde699a5c76d02d0aa87aa9d54ade7013b21dbabf449cef000021cdb61f638d8"
+    }
+  ],
+  "ppl": 722.8978,
+  "ppl_exit": 0,
+  "corpus": "48a12453635dad98b1cb4f7d3e09386b4e36d7ea3ee02a5d30f405c98fd4910d",
+  "ppl_bin": "e3ab362b585f8039f85344065bc883dfedeb902a2a717c4f000a3086d50945ca",
+  "rendered": {
+    "prompt": "<|im_start|>user\nEn el encuentro del viernes, el grupo aprendió a separar una mezcla por decantación. Al principio se había propuesto estudiar la evaporación, pero el equipo dejó ese tema para otra oportunidad. Utilizaron agua y aceite en un vaso transparente. Los materiales más pesados se depositaron al fondo. Para el próximo encuentro deben traer una foto del resultado. La reunión terminó cinco minutos antes de la hora habitual.\nResume la clase en las claves tema (nombre del método), materiales (lista en orden de mención, sin incluir el recipiente) y entrega (solo el sustantivo). Entrega solo el objeto JSON, sin Markdown.<|im_end|>\n<|im_start|>assistant\n"
+  },
+  "bias": {
+    "plain": {
+      "id": 1117,
+      "token": " el",
+      "bytes": [
+        32,
+        101,
+        108
+      ],
+      "logprob": -0.9118353128433228,
+      "top_logprobs": [
+        {
+          "id": 1117,
+          "token": " el",
+          "bytes": [
+            32,
+            101,
+            108
+          ],
+          "logprob": -0.9118353128433228
+        },
+        {
+          "id": 946,
+          "token": " un",
+          "bytes": [
+            32,
+            117,
+            110
+          ],
+          "logprob": -1.226540207862854
+        },
+        {
+          "id": 2578,
+          "token": " como",
+          "bytes": [
+            32,
+            99,
+            111,
+            109,
+            111
+          ],
+          "logprob": -3.526188373565674
+        },
+        {
+          "id": 11705,
+          "token": " tan",
+          "bytes": [
+            32,
+            116,
+            97,
+            110
+          ],
+          "logprob": -3.698885440826416
+        },
+        {
+          "id": 21815,
+          "token": " igual",
+          "bytes": [
+            32,
+            105,
+            103,
+            117,
+            97,
+            108
+          ],
+          "logprob": -3.8256289958953857
+        },
+        {
+          "id": 825,
+          "token": " de",
+          "bytes": [
+            32,
+            100,
+            101
+          ],
+          "logprob": -3.997204303741455
+        },
+        {
+          "id": 1781,
+          "token": " una",
+          "bytes": [
+            32,
+            117,
+            110,
+            97
+          ],
+          "logprob": -4.0348992347717285
+        },
+        {
+          "id": 31525,
+          "token": " conocido",
+          "bytes": [
+            32,
+            99,
+            111,
+            110,
+            111,
+            99,
+            105,
+            100,
+            111
+          ],
+          "logprob": -4.2382330894470215
+        }
+      ]
+    },
+    "forced": {
+      "id": 2578,
+      "token": " como",
+      "bytes": [
+        32,
+        99,
+        111,
+        109,
+        111
+      ],
+      "logprob": -3.526188373565674,
+      "top_logprobs": [
+        {
+          "id": 1117,
+          "token": " el",
+          "bytes": [
+            32,
+            101,
+            108
+          ],
+          "logprob": -0.9118353128433228
+        },
+        {
+          "id": 946,
+          "token": " un",
+          "bytes": [
+            32,
+            117,
+            110
+          ],
+          "logprob": -1.226540207862854
+        },
+        {
+          "id": 2578,
+          "token": " como",
+          "bytes": [
+            32,
+            99,
+            111,
+            109,
+            111
+          ],
+          "logprob": -3.526188373565674
+        },
+        {
+          "id": 11705,
+          "token": " tan",
+          "bytes": [
+            32,
+            116,
+            97,
+            110
+          ],
+          "logprob": -3.698885440826416
+        },
+        {
+          "id": 21815,
+          "token": " igual",
+          "bytes": [
+            32,
+            105,
+            103,
+            117,
+            97,
+            108
+          ],
+          "logprob": -3.8256289958953857
+        },
+        {
+          "id": 825,
+          "token": " de",
+          "bytes": [
+            32,
+            100,
+            101
+          ],
+          "logprob": -3.997204303741455
+        },
+        {
+          "id": 1781,
+          "token": " una",
+          "bytes": [
+            32,
+            117,
+            110,
+            97
+          ],
+          "logprob": -4.0348992347717285
+        },
+        {
+          "id": 31525,
+          "token": " conocido",
+          "bytes": [
+            32,
+            99,
+            111,
+            110,
+            111,
+            99,
+            105,
+            100,
+            111
+          ],
+          "logprob": -4.2382330894470215
+        }
+      ]
+    },
+    "match": true
+  }
+}
