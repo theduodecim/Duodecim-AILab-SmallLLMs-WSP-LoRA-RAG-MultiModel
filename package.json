@@ -7,6 +7,12 @@
     "doc": "docs"
   },
   "scripts": {
+    "public:status": ".\\.venv\\Scripts\\python.exe -X utf8 next_lab/international/pipeline.py status",
+    "public:test": ".\\.venv\\Scripts\\python.exe -X utf8 next_lab/international/test_public.py",
+    "public:prepare": ".\\.venv\\Scripts\\python.exe -X utf8 next_lab/international/prepare.py --fetch",
+    "public:resume": ".\\.venv\\Scripts\\python.exe -X utf8 next_lab/international/pipeline.py resume",
+    "public:verify": ".\\.venv\\Scripts\\python.exe -X utf8 next_lab/international/pipeline.py verify",
+    "public:dashboard": ".\\.venv\\Scripts\\python.exe -X utf8 next_lab/international/dashboard.py && node next_lab/international/check_dashboard.cjs",
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": ".\\.venv\\Scripts\\python.exe next_lab\\selector.py",
     "check": ".\\.venv\\Scripts\\python.exe next_lab\\launch.py --check",

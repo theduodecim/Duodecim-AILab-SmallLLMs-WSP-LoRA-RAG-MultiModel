@@ -1,0 +1,103 @@
+#international {
+  --ink: #12383b;
+  --teal: #006558;
+  --line: #ceded8;
+  color: var(--ink);
+  margin-block-end: 4rem;
+  padding-block-end: 2.2rem;
+  border-bottom: 2px solid var(--ink);
+}
+#international * { box-sizing: border-box }
+#international header {
+  padding: clamp(1.35rem, 3vw, 2.6rem);
+  border-radius: 1.1rem;
+  background: radial-gradient(ellipse at 100% 10%, #136355, transparent 62%), #0e3035;
+  color: #fff;
+}
+#international header small { color: #9de3c8; font-size: .77rem }
+#international h1 { font-size: clamp(1.85rem, 4vw, 3.3rem); margin: 1rem 0 .8rem; overflow-wrap: anywhere }
+#international header p { margin: 0; color: #e3f0ef; font-size: 1.07rem }
+#international nav { display: flex; gap: .6rem 1.4rem; flex-wrap: wrap }
+#international header nav { margin-top: 1.45rem }
+#international a { text-underline-offset: .22em; font-weight: 600 }
+#international header a { color: #9de3c8; font-size: .91rem }
+#international .categories {
+  margin: 1rem 0 1.9rem; display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(11.75rem, 100%), 1fr)); gap: .45rem;
+}
+#international button, #international select {
+  padding: .5rem .62rem; background: white; color: var(--ink); font: inherit;
+  font-size: .88rem; border: 1px solid #a5bdb6; border-radius: .48rem;
+  min-height: 2.7rem; cursor: pointer; max-width: 100%;
+}
+#international button { display: flex; text-align: left; align-items: center; gap: .65rem; font-weight: 600; min-width: 0; overflow-wrap: anywhere }
+#international button b { color: var(--teal); font: 700 .87rem ui-monospace, monospace }
+#international button:hover, #international select:hover { background: #e3faf1; border-color: var(--teal) }
+#international button[aria-pressed=true] { background: var(--teal); color: white; border-color: var(--teal) }
+#international button[aria-pressed=true] b { color: #a7f0d8 }
+#international :focus-visible { outline: 3px solid #bc6715; outline-offset: 3px }
+#international .toolbar, #international .groupTitle {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem;
+}
+#international label { font-size: .9rem; font-weight: 550; max-width: 100% }
+#international select { margin-inline-start: .2rem }
+#international input { accent-color: var(--teal); width: 1rem; height: 1rem; vertical-align: middle }
+#international h2, #international h3 { margin: 0 auto 0 0; line-height: 1.2; letter-spacing: -.025em }
+#international h2 { font-size: clamp(1.4rem, 2.5vw, 2rem) }
+#international h3 { font-size: 1.23rem }
+#international .group {
+  background: #fff; border: 1px solid var(--line); border-radius: .86rem;
+  padding: clamp(.85rem, 2vw, 1.45rem); margin: .9rem 0;
+}
+#international .group p, #international #notice, #international aside { color: #38585b; max-width: 102ch; font-size: .94rem }
+#international #notice { margin: .55rem 0 1.1rem }
+#international aside { border-inline-start: .26rem solid #ba843d; padding-inline-start: .85rem; margin-top: 1.3rem }
+#international .tag {
+  display: inline-block; border-radius: .32rem; padding: .29rem .53rem;
+  color: #235682; background: #e7f0fa; font-size: .72rem; letter-spacing: .045em; text-transform: uppercase;
+}
+#international .tag[data-state="Verificado local"] { background: #d9f6eb; color: #035a4f }
+#international .tag[data-state="Pendiente local"], #international .tag[data-state="Sin puesto local"] { background: #ffefcf; color: #784509 }
+#international .tag[data-state="Sistema"], #international .tag[data-state="Interno"] { background: #efecf9; color: #514278 }
+#international .matrix { max-block-size: min(34rem, 72vh); container-type: inline-size; max-inline-size: 100% }
+#international table { border-collapse: separate; border-spacing: 0; font-size: .915rem }
+#international thead { position: sticky; inset-block-start: 0; z-index: 2 }
+#international th, #international td { padding: .75rem .88rem; text-align: right; font-variant-numeric: tabular-nums }
+#international th:first-child { text-align: left }
+#international tbody th {
+  background: #fbfcfb; color: var(--ink); position: sticky; inset-inline-start: 0; font-weight: 650;
+}
+#international tr:hover th { background: #e4f4ec }
+#international em { color: #537474; font-style: normal; font-weight: 500; display: inline-block; min-width: 1.7rem }
+#international td.bar { background: linear-gradient(90deg, #cdeee0 var(--pct), #f0f6f4 0) left bottom / 100% 22% no-repeat; font-weight: 650 }
+#international .gain { color: #006451; font-weight: 700 }
+#international .loss { color: #a03925; font-weight: 700 }
+#international .plots {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem,100%), 1fr));
+  gap: .85rem; margin: 1.3rem 0;
+}
+#international .forest { border: 1px solid var(--line); padding: 1rem; border-radius: .62rem; background: #f7faf9 }
+#international .forest h4 { margin: 0 0 1rem }
+#international .estimate, #international .ticks { display: flex; flex-wrap: wrap; justify-content: space-between; font-size: .9rem; font-variant-numeric: tabular-nums }
+#international .estimate b { font-weight: 550 }
+#international .ticks b { font-size: .78rem; font-weight: 500; color: #526c6c }
+#international .axis {
+  position: relative; height: 1.8rem; flex-basis: 100%; overflow: visible; margin: .25rem 0 .6rem;
+  border: 0; background: linear-gradient(#aabeb9, #aabeb9) center / 1px 100% no-repeat,
+                         linear-gradient(#d0dfdb, #d0dfdb) center / 100% 1px no-repeat;
+}
+#international .axis i, #international .axis b { position: absolute; top: 50%; background: currentColor; border-radius: 2rem }
+#international .axis i { height: 4px; transform: translateY(-50%) }
+#international .axis b { width: .86rem; height: .86rem; transform: translate(-50%, -50%); box-shadow: 0 0 0 2px white }
+#international .group .foot { font-size: .85rem; margin-bottom: 0 }
+#international .timeline { border-block: 1px solid var(--line); padding: 1rem 0; font-size: .9rem }
+@container (width < 650px) {
+  #international th, #international td { padding: .62rem; font-size: .83rem }
+  #international th:first-child { min-width: 7rem; max-width: 36cqi; white-space: normal; overflow-wrap: anywhere }
+}
+@media (max-width: 640px) {
+  #international .categories { grid-template-columns: 1fr 1fr }
+  #international .categories button { font-size: .8rem; padding: .48rem; gap: .4rem }
+  #international h2 { width: 100% }
+  #international header small { letter-spacing: .04em }
+}
