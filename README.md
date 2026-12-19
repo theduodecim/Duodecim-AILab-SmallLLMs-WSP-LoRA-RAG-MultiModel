@@ -1,10 +1,39 @@
-﻿# Small Models with Weight-Space Programming
+# Small Models with Weight-Space Programming
 
 Duodecim studies whether direct weight edits, local distillation and LoRA can improve LFM2.5-350M while keeping the deployed architecture at 354,483,968 parameters.
 
 **WSP V10 remains the general reference.** The latest [Next Generation pilot](next_lab/README.md) evaluated six new Q4_K_M variants and four controls on a GTX 1660 Ti. Hybrid is the frozen experimental candidate. It improved on a small independent set but lost historical accuracy and information coverage relative to V10.
 
 [Research roadmap](ROADMAP.md) · [Progress log](docs/progress/README.md) · [NG1 results CSV](next_lab/evolution.csv) · [Local inference guide](next_lab/RESUME.md)
+
+## Quick Start - Interactive Model Launcher
+
+DuodecimModel provides an interactive CLI launcher for running local models.
+
+### Available commands
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Interactive model selector |
+| `npm run dev:hybrid` | Launch Hybrid directly |
+| `npm run dev:v10` | Launch WSP v10 directly |
+| `npm run check` | Verify the default model |
+
+Run `npm run dev` from the repository root and select:
+
+- [1] DuodecimModel Next Hybrid
+- [2] DuodecimModel WSP v10
+- [0] Exit
+
+### Local API
+
+OpenAI-compatible endpoint: `http://127.0.0.1:8091/v1`
+
+Requires Node.js, npm, the existing Python virtual environment and local model artifacts.
+
+Currently configured for Windows.
+
+Press Ctrl+C to stop the server.
 
 ## Objectives
 

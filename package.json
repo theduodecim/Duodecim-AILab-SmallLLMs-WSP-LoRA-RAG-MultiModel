@@ -1,0 +1,27 @@
+{
+  "name": "small_llm_test",
+  "version": "1.0.0",
+  "description": "Duodecim studies whether direct weight edits, local distillation and LoRA can improve LFM2.5-350M while keeping the deployed architecture at 354,483,968 parameters.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": ".\\.venv\\Scripts\\python.exe next_lab\\selector.py",
+    "check": ".\\.venv\\Scripts\\python.exe next_lab\\launch.py --check",
+    "dev:hybrid": ".\\.venv\\Scripts\\python.exe next_lab\\launch.py",
+    "dev:v10": ".\\.venv\\Scripts\\python.exe next_lab\\launch.py --variant v10"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theduodecim/testing_small_models_with_Weight-Space-Programming.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/theduodecim/testing_small_models_with_Weight-Space-Programming/issues"
+  },
+  "homepage": "https://github.com/theduodecim/testing_small_models_with_Weight-Space-Programming#readme"
+}
