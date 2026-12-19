@@ -17,7 +17,8 @@
     "mcp:benchmark": "node mcp_lab/benchmark.mjs",
     "mcp:ensemble": "node mcp_lab/ensemble.mjs",
     "mcp:validate": "node mcp_lab/benchmark.mjs validation",
-    "mcp:rejection": "node mcp_lab/rejection.mjs"
+    "mcp:rejection": "node mcp_lab/rejection.mjs",
+    "mcp:performance": "node mcp_lab/performance.mjs"
   },
   "repository": {
     "type": "git",

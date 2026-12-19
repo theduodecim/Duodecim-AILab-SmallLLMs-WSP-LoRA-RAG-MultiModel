@@ -1,0 +1,1084 @@
+{
+  "timestamp": "2026-12-19T17:27:39.904Z",
+  "requests": 150,
+  "tools": 13,
+  "firstRequestMs": 88.87759999999999,
+  "indexingMs": 739.5721,
+  "embedding": {
+    "min": 8.458200000000033,
+    "mean": 16.920291333333335,
+    "p50": 16.156999999999925,
+    "p95": 26.46029999999996,
+    "p99": 34.38120000000026,
+    "max": 50.136999999999944
+  },
+  "ranking": {
+    "min": 0.4137000000000626,
+    "mean": 0.7177760000000118,
+    "p50": 0.4819999999999709,
+    "p95": 1.0159999999999627,
+    "p99": 2.9644000000000688,
+    "max": 20.375800000000027
+  },
+  "total": {
+    "min": 8.900899999999865,
+    "mean": 17.638067333333357,
+    "p50": 16.764999999999873,
+    "p95": 27.17950000000019,
+    "p99": 42.34680000000003,
+    "max": 51.071699999999964
+  },
+  "requestsPerSecond": 56.695554059380804,
+  "rows": [
+    {
+      "query": "Create a new empty song",
+      "embeddingMs": 16.050700000000006,
+      "rankingMs": 2.9644000000000688,
+      "totalMs": 19.015100000000075,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Change the song title and artist",
+      "embeddingMs": 22.19990000000007,
+      "rankingMs": 1.0159999999999627,
+      "totalMs": 23.215900000000033,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Show the current song data",
+      "embeddingMs": 25.756099999999833,
+      "rankingMs": 0.4386000000001786,
+      "totalMs": 26.19470000000001,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Export the song to a GP5 file",
+      "embeddingMs": 11.946300000000065,
+      "rankingMs": 0.4776999999999134,
+      "totalMs": 12.423999999999978,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Create a guitar track",
+      "embeddingMs": 9.519399999999905,
+      "rankingMs": 0.8650000000000091,
+      "totalMs": 10.384399999999914,
+      "candidate": "create_track"
+    },
+    {
+      "query": "Show all existing tracks",
+      "embeddingMs": 24.15409999999997,
+      "rankingMs": 1.0140999999998712,
+      "totalMs": 25.168199999999842,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Change the guitar tuning",
+      "embeddingMs": 14.964899999999943,
+      "rankingMs": 0.519800000000032,
+      "totalMs": 15.484699999999975,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Append a new measure",
+      "embeddingMs": 21.971000000000004,
+      "rankingMs": 20.375800000000027,
+      "totalMs": 42.34680000000003,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Change the tempo to 180 BPM",
+      "embeddingMs": 50.136999999999944,
+      "rankingMs": 0.9347000000000207,
+      "totalMs": 51.071699999999964,
+      "candidate": "set_time_signature"
+    },
+    {
+      "query": "Change the time signature to 7/8",
+      "embeddingMs": 31.746799999999894,
+      "rankingMs": 1.007300000000214,
+      "totalMs": 32.75410000000011,
+      "candidate": "set_time_signature"
+    },
+    {
+      "query": "Insert notes with palm mute",
+      "embeddingMs": 21.149000000000115,
+      "rankingMs": 1.59699999999998,
+      "totalMs": 22.746000000000095,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Remove all notes from a measure",
+      "embeddingMs": 21.420299999999997,
+      "rankingMs": 0.47929999999996653,
+      "totalMs": 21.899599999999964,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Check the Java connection",
+      "embeddingMs": 8.458200000000033,
+      "rankingMs": 0.44269999999983156,
+      "totalMs": 8.900899999999865,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Crear una cancion nueva",
+      "embeddingMs": 12.742099999999937,
+      "rankingMs": 1.1836000000000695,
+      "totalMs": 13.925700000000006,
+      "candidate": "tuxguitar_ping"
+    },
+    {
+      "query": "Modificar el titulo y artista",
+      "embeddingMs": 22.932400000000143,
+      "rankingMs": 0.4393999999999778,
+      "totalMs": 23.37180000000012,
+      "candidate": "set_song_info"
+    },
+    {
+      "query": "Consultar los datos de la cancion",
+      "embeddingMs": 18.551600000000008,
+      "rankingMs": 0.453499999999849,
+      "totalMs": 19.005099999999857,
+      "candidate": "tuxguitar_ping"
+    },
+    {
+      "query": "Guardar la cancion como archivo GP5",
+      "embeddingMs": 16.61239999999998,
+      "rankingMs": 0.419399999999996,
+      "totalMs": 17.031799999999976,
+      "candidate": "tuxguitar_ping"
+    },
+    {
+      "query": "Crear una pista de guitarra",
+      "embeddingMs": 17.324299999999994,
+      "rankingMs": 0.5065999999999349,
+      "totalMs": 17.83089999999993,
+      "candidate": "add_beats"
+    },
+    {
+      "query": "Mostrar todas las pistas",
+      "embeddingMs": 12.226799999999912,
+      "rankingMs": 0.9404999999999291,
+      "totalMs": 13.167299999999841,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Cambiar la afinacion",
+      "embeddingMs": 17.277499999999918,
+      "rankingMs": 0.526299999999992,
+      "totalMs": 17.80379999999991,
+      "candidate": "set_time_signature"
+    },
+    {
+      "query": "Agregar un compas",
+      "embeddingMs": 13.946300000000065,
+      "rankingMs": 0.46109999999998763,
+      "totalMs": 14.407400000000052,
+      "candidate": "get_song"
+    },
+    {
+      "query": "Cambiar la velocidad a 180 BPM",
+      "embeddingMs": 20.46849999999995,
+      "rankingMs": 0.4682000000000244,
+      "totalMs": 20.936699999999973,
+      "candidate": "set_tempo"
+    },
+    {
+      "query": "Cambiar la metrica a 7/8",
+      "embeddingMs": 16.4217000000001,
+      "rankingMs": 0.41660000000001673,
+      "totalMs": 16.838300000000118,
+      "candidate": "set_tempo"
+    },
+    {
+      "query": "Agregar notas con palm mute",
+      "embeddingMs": 15.522699999999986,
+      "rankingMs": 0.8642999999999574,
+      "totalMs": 16.386999999999944,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Borrar las notas del compas",
+      "embeddingMs": 16.995400000000018,
+      "rankingMs": 0.4335999999998421,
+      "totalMs": 17.42899999999986,
+      "candidate": "set_tuning"
+    },
+    {
+      "query": "Comprobar la conexion con Java",
+      "embeddingMs": 13.185000000000173,
+      "rankingMs": 0.48919999999998254,
+      "totalMs": 13.674200000000155,
+      "candidate": "tuxguitar_ping"
+    },
+    {
+      "query": "Banana",
+      "embeddingMs": 9.72829999999999,
+      "rankingMs": 0.4958999999998923,
+      "totalMs": 10.224199999999882,
+      "candidate": "tuxguitar_ping"
+    },
+    {
+      "query": "What is the weather today?",
+      "embeddingMs": 24.18209999999999,
+      "rankingMs": 0.41980000000012296,
+      "totalMs": 24.601900000000114,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Comprar una computadora",
+      "embeddingMs": 14.911100000000033,
+      "rankingMs": 0.8618000000001302,
+      "totalMs": 15.772900000000163,
+      "candidate": "tuxguitar_ping"
+    },
+    {
+      "query": "Preparar una pizza",
+      "embeddingMs": 14.246399999999994,
+      "rankingMs": 0.4197999999998956,
+      "totalMs": 14.66619999999989,
+      "candidate": "set_tuning"
+    },
+    {
+      "query": "Create a new empty song",
+      "embeddingMs": 16.78560000000016,
+      "rankingMs": 0.4802999999999429,
+      "totalMs": 17.2659000000001,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Change the song title and artist",
+      "embeddingMs": 17.313100000000077,
+      "rankingMs": 0.4675999999999476,
+      "totalMs": 17.780700000000024,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Show the current song data",
+      "embeddingMs": 18.392100000000028,
+      "rankingMs": 0.4288000000001375,
+      "totalMs": 18.820900000000165,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Export the song to a GP5 file",
+      "embeddingMs": 15.847500000000082,
+      "rankingMs": 0.9361999999998716,
+      "totalMs": 16.783699999999953,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Create a guitar track",
+      "embeddingMs": 12.089699999999993,
+      "rankingMs": 0.5598999999999705,
+      "totalMs": 12.649599999999964,
+      "candidate": "create_track"
+    },
+    {
+      "query": "Show all existing tracks",
+      "embeddingMs": 16.156999999999925,
+      "rankingMs": 0.5008000000000266,
+      "totalMs": 16.657799999999952,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Change the guitar tuning",
+      "embeddingMs": 14.785599999999931,
+      "rankingMs": 0.42269999999984975,
+      "totalMs": 15.208299999999781,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Append a new measure",
+      "embeddingMs": 18.244899999999916,
+      "rankingMs": 0.42419999999992797,
+      "totalMs": 18.669099999999844,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Change the tempo to 180 BPM",
+      "embeddingMs": 19.142599999999902,
+      "rankingMs": 0.820699999999988,
+      "totalMs": 19.96329999999989,
+      "candidate": "set_time_signature"
+    },
+    {
+      "query": "Change the time signature to 7/8",
+      "embeddingMs": 15.133699999999862,
+      "rankingMs": 0.4417000000000826,
+      "totalMs": 15.575399999999945,
+      "candidate": "set_time_signature"
+    },
+    {
+      "query": "Insert notes with palm mute",
+      "embeddingMs": 14.41639999999984,
+      "rankingMs": 0.5031000000001313,
+      "totalMs": 14.919499999999971,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Remove all notes from a measure",
+      "embeddingMs": 9.469700000000103,
+      "rankingMs": 0.5130999999998949,
+      "totalMs": 9.982799999999997,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Check the Java connection",
+      "embeddingMs": 23.18380000000002,
+      "rankingMs": 0.42059999999992215,
+      "totalMs": 23.60439999999994,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Crear una cancion nueva",
+      "embeddingMs": 15.61160000000018,
+      "rankingMs": 0.7859999999998308,
+      "totalMs": 16.39760000000001,
+      "candidate": "tuxguitar_ping"
+    },
+    {
+      "query": "Modificar el titulo y artista",
+      "embeddingMs": 14.499099999999999,
+      "rankingMs": 0.5025000000000546,
+      "totalMs": 15.001600000000053,
+      "candidate": "set_song_info"
+    },
+    {
+      "query": "Consultar los datos de la cancion",
+      "embeddingMs": 20.465199999999868,
+      "rankingMs": 0.42689999999993233,
+      "totalMs": 20.8920999999998,
+      "candidate": "tuxguitar_ping"
+    },
+    {
+      "query": "Guardar la cancion como archivo GP5",
+      "embeddingMs": 16.291500000000042,
+      "rankingMs": 0.47349999999983083,
+      "totalMs": 16.764999999999873,
+      "candidate": "tuxguitar_ping"
+    },
+    {
+      "query": "Crear una pista de guitarra",
+      "embeddingMs": 15.28729999999996,
+      "rankingMs": 0.4254000000000815,
+      "totalMs": 15.71270000000004,
+      "candidate": "add_beats"
+    },
+    {
+      "query": "Mostrar todas las pistas",
+      "embeddingMs": 14.692299999999932,
+      "rankingMs": 0.8317000000001826,
+      "totalMs": 15.524000000000115,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Cambiar la afinacion",
+      "embeddingMs": 16.536899999999832,
+      "rankingMs": 0.4271000000001095,
+      "totalMs": 16.963999999999942,
+      "candidate": "set_time_signature"
+    },
+    {
+      "query": "Agregar un compas",
+      "embeddingMs": 15.301000000000158,
+      "rankingMs": 0.429300000000012,
+      "totalMs": 15.73030000000017,
+      "candidate": "get_song"
+    },
+    {
+      "query": "Cambiar la velocidad a 180 BPM",
+      "embeddingMs": 21.256800000000112,
+      "rankingMs": 0.8488999999999578,
+      "totalMs": 22.10570000000007,
+      "candidate": "set_tempo"
+    },
+    {
+      "query": "Cambiar la metrica a 7/8",
+      "embeddingMs": 15.024499999999989,
+      "rankingMs": 0.4295999999999367,
+      "totalMs": 15.454099999999926,
+      "candidate": "set_tempo"
+    },
+    {
+      "query": "Agregar notas con palm mute",
+      "embeddingMs": 16.97199999999998,
+      "rankingMs": 0.8884000000000469,
+      "totalMs": 17.860400000000027,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Borrar las notas del compas",
+      "embeddingMs": 17.727999999999838,
+      "rankingMs": 0.54300000000012,
+      "totalMs": 18.270999999999958,
+      "candidate": "set_tuning"
+    },
+    {
+      "query": "Comprobar la conexion con Java",
+      "embeddingMs": 27.30580000000009,
+      "rankingMs": 0.4512999999999465,
+      "totalMs": 27.757100000000037,
+      "candidate": "tuxguitar_ping"
+    },
+    {
+      "query": "Banana",
+      "embeddingMs": 9.972899999999981,
+      "rankingMs": 0.47129999999992833,
+      "totalMs": 10.44419999999991,
+      "candidate": "tuxguitar_ping"
+    },
+    {
+      "query": "What is the weather today?",
+      "embeddingMs": 26.46029999999996,
+      "rankingMs": 0.5603000000000975,
+      "totalMs": 27.02060000000006,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Comprar una computadora",
+      "embeddingMs": 12.38859999999977,
+      "rankingMs": 0.9795000000003711,
+      "totalMs": 13.36810000000014,
+      "candidate": "tuxguitar_ping"
+    },
+    {
+      "query": "Preparar una pizza",
+      "embeddingMs": 14.13650000000007,
+      "rankingMs": 0.45890000000008513,
+      "totalMs": 14.595400000000154,
+      "candidate": "set_tuning"
+    },
+    {
+      "query": "Create a new empty song",
+      "embeddingMs": 15.590900000000147,
+      "rankingMs": 0.43100000000004,
+      "totalMs": 16.021900000000187,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Change the song title and artist",
+      "embeddingMs": 16.877300000000105,
+      "rankingMs": 0.4137000000000626,
+      "totalMs": 17.291000000000167,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Show the current song data",
+      "embeddingMs": 15.402700000000095,
+      "rankingMs": 0.43129999999973734,
+      "totalMs": 15.833999999999833,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Export the song to a GP5 file",
+      "embeddingMs": 21.157900000000154,
+      "rankingMs": 0.8552999999997155,
+      "totalMs": 22.01319999999987,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Create a guitar track",
+      "embeddingMs": 23.33550000000014,
+      "rankingMs": 0.47499999999990905,
+      "totalMs": 23.810500000000047,
+      "candidate": "create_track"
+    },
+    {
+      "query": "Show all existing tracks",
+      "embeddingMs": 20.39559999999983,
+      "rankingMs": 0.48669999999992797,
+      "totalMs": 20.88229999999976,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Change the guitar tuning",
+      "embeddingMs": 14.412400000000162,
+      "rankingMs": 0.46329999999989013,
+      "totalMs": 14.875700000000052,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Append a new measure",
+      "embeddingMs": 9.91379999999981,
+      "rankingMs": 0.4382999999997992,
+      "totalMs": 10.35209999999961,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Change the tempo to 180 BPM",
+      "embeddingMs": 20.004799999999705,
+      "rankingMs": 0.791700000000219,
+      "totalMs": 20.796499999999924,
+      "candidate": "set_time_signature"
+    },
+    {
+      "query": "Change the time signature to 7/8",
+      "embeddingMs": 22.763300000000072,
+      "rankingMs": 0.49479999999994106,
+      "totalMs": 23.258100000000013,
+      "candidate": "set_time_signature"
+    },
+    {
+      "query": "Insert notes with palm mute",
+      "embeddingMs": 13.02579999999989,
+      "rankingMs": 0.42610000000013315,
+      "totalMs": 13.451900000000023,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Remove all notes from a measure",
+      "embeddingMs": 9.1875,
+      "rankingMs": 0.4454000000000633,
+      "totalMs": 9.632900000000063,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Check the Java connection",
+      "embeddingMs": 23.027900000000045,
+      "rankingMs": 0.42929999999978463,
+      "totalMs": 23.45719999999983,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Crear una cancion nueva",
+      "embeddingMs": 8.890799999999672,
+      "rankingMs": 0.8776000000002568,
+      "totalMs": 9.768399999999929,
+      "candidate": "tuxguitar_ping"
+    },
+    {
+      "query": "Modificar el titulo y artista",
+      "embeddingMs": 11.889999999999873,
+      "rankingMs": 0.43970000000035725,
+      "totalMs": 12.32970000000023,
+      "candidate": "set_song_info"
+    },
+    {
+      "query": "Consultar los datos de la cancion",
+      "embeddingMs": 17.43159999999989,
+      "rankingMs": 0.45240000000012515,
+      "totalMs": 17.884000000000015,
+      "candidate": "tuxguitar_ping"
+    },
+    {
+      "query": "Guardar la cancion como archivo GP5",
+      "embeddingMs": 11.648000000000138,
+      "rankingMs": 0.4855999999999767,
+      "totalMs": 12.133600000000115,
+      "candidate": "tuxguitar_ping"
+    },
+    {
+      "query": "Crear una pista de guitarra",
+      "embeddingMs": 14.793499999999767,
+      "rankingMs": 0.4369000000001506,
+      "totalMs": 15.230399999999918,
+      "candidate": "add_beats"
+    },
+    {
+      "query": "Mostrar todas las pistas",
+      "embeddingMs": 17.260999999999967,
+      "rankingMs": 0.8670999999999367,
+      "totalMs": 18.128099999999904,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Cambiar la afinacion",
+      "embeddingMs": 16.497400000000198,
+      "rankingMs": 0.5324000000000524,
+      "totalMs": 17.02980000000025,
+      "candidate": "set_time_signature"
+    },
+    {
+      "query": "Agregar un compas",
+      "embeddingMs": 15.10739999999987,
+      "rankingMs": 0.4503999999997177,
+      "totalMs": 15.557799999999588,
+      "candidate": "get_song"
+    },
+    {
+      "query": "Cambiar la velocidad a 180 BPM",
+      "embeddingMs": 21.569800000000214,
+      "rankingMs": 0.47879999999986467,
+      "totalMs": 22.04860000000008,
+      "candidate": "set_tempo"
+    },
+    {
+      "query": "Cambiar la metrica a 7/8",
+      "embeddingMs": 12.256800000000112,
+      "rankingMs": 0.4272000000000844,
+      "totalMs": 12.684000000000196,
+      "candidate": "set_tempo"
+    },
+    {
+      "query": "Agregar notas con palm mute",
+      "embeddingMs": 19.347999999999956,
+      "rankingMs": 0.8739000000000487,
+      "totalMs": 20.221900000000005,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Borrar las notas del compas",
+      "embeddingMs": 12.923499999999876,
+      "rankingMs": 0.47339999999985594,
+      "totalMs": 13.396899999999732,
+      "candidate": "set_tuning"
+    },
+    {
+      "query": "Comprobar la conexion con Java",
+      "embeddingMs": 16.173999999999978,
+      "rankingMs": 0.41909999999961656,
+      "totalMs": 16.593099999999595,
+      "candidate": "tuxguitar_ping"
+    },
+    {
+      "query": "Banana",
+      "embeddingMs": 13.660400000000209,
+      "rankingMs": 0.94629999999961,
+      "totalMs": 14.606699999999819,
+      "candidate": "tuxguitar_ping"
+    },
+    {
+      "query": "What is the weather today?",
+      "embeddingMs": 16.456499999999778,
+      "rankingMs": 0.8200000000001637,
+      "totalMs": 17.276499999999942,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Comprar una computadora",
+      "embeddingMs": 34.38120000000026,
+      "rankingMs": 1.3897999999999229,
+      "totalMs": 35.771000000000186,
+      "candidate": "tuxguitar_ping"
+    },
+    {
+      "query": "Preparar una pizza",
+      "embeddingMs": 18.590000000000146,
+      "rankingMs": 0.46729999999979555,
+      "totalMs": 19.05729999999994,
+      "candidate": "set_tuning"
+    },
+    {
+      "query": "Create a new empty song",
+      "embeddingMs": 14.048299999999927,
+      "rankingMs": 0.43260000000009313,
+      "totalMs": 14.48090000000002,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Change the song title and artist",
+      "embeddingMs": 12.566200000000208,
+      "rankingMs": 0.4252000000001317,
+      "totalMs": 12.99140000000034,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Show the current song data",
+      "embeddingMs": 15.532400000000052,
+      "rankingMs": 0.441899999999805,
+      "totalMs": 15.974299999999857,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Export the song to a GP5 file",
+      "embeddingMs": 17.934400000000096,
+      "rankingMs": 1.0754000000001724,
+      "totalMs": 19.00980000000027,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Create a guitar track",
+      "embeddingMs": 13.960799999999836,
+      "rankingMs": 0.43540000000029977,
+      "totalMs": 14.396200000000135,
+      "candidate": "create_track"
+    },
+    {
+      "query": "Show all existing tracks",
+      "embeddingMs": 16.01449999999977,
+      "rankingMs": 0.42570000000023356,
+      "totalMs": 16.440200000000004,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Change the guitar tuning",
+      "embeddingMs": 16.8433,
+      "rankingMs": 0.47100000000000364,
+      "totalMs": 17.314300000000003,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Append a new measure",
+      "embeddingMs": 17.21250000000009,
+      "rankingMs": 0.42190000000027794,
+      "totalMs": 17.63440000000037,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Change the tempo to 180 BPM",
+      "embeddingMs": 12.665300000000116,
+      "rankingMs": 1.0954000000001543,
+      "totalMs": 13.76070000000027,
+      "candidate": "set_time_signature"
+    },
+    {
+      "query": "Change the time signature to 7/8",
+      "embeddingMs": 14.391799999999876,
+      "rankingMs": 0.9135999999998603,
+      "totalMs": 15.305399999999736,
+      "candidate": "set_time_signature"
+    },
+    {
+      "query": "Insert notes with palm mute",
+      "embeddingMs": 20.25019999999995,
+      "rankingMs": 0.4438000000000102,
+      "totalMs": 20.69399999999996,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Remove all notes from a measure",
+      "embeddingMs": 15.58829999999989,
+      "rankingMs": 0.585700000000088,
+      "totalMs": 16.173999999999978,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Check the Java connection",
+      "embeddingMs": 13.962399999999889,
+      "rankingMs": 0.6573000000003049,
+      "totalMs": 14.619700000000194,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Crear una cancion nueva",
+      "embeddingMs": 18.527900000000045,
+      "rankingMs": 0.6712000000002263,
+      "totalMs": 19.19910000000027,
+      "candidate": "tuxguitar_ping"
+    },
+    {
+      "query": "Modificar el titulo y artista",
+      "embeddingMs": 9.337599999999838,
+      "rankingMs": 0.4819999999999709,
+      "totalMs": 9.81959999999981,
+      "candidate": "set_song_info"
+    },
+    {
+      "query": "Consultar los datos de la cancion",
+      "embeddingMs": 26.30619999999999,
+      "rankingMs": 0.49690000000009604,
+      "totalMs": 26.803100000000086,
+      "candidate": "tuxguitar_ping"
+    },
+    {
+      "query": "Guardar la cancion como archivo GP5",
+      "embeddingMs": 16.56899999999996,
+      "rankingMs": 0.5697999999997592,
+      "totalMs": 17.13879999999972,
+      "candidate": "tuxguitar_ping"
+    },
+    {
+      "query": "Crear una pista de guitarra",
+      "embeddingMs": 11.750100000000202,
+      "rankingMs": 0.7264999999997599,
+      "totalMs": 12.476599999999962,
+      "candidate": "add_beats"
+    },
+    {
+      "query": "Mostrar todas las pistas",
+      "embeddingMs": 18.054999999999836,
+      "rankingMs": 0.6956000000000131,
+      "totalMs": 18.75059999999985,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Cambiar la afinacion",
+      "embeddingMs": 10.580899999999929,
+      "rankingMs": 0.5157000000003791,
+      "totalMs": 11.096600000000308,
+      "candidate": "set_time_signature"
+    },
+    {
+      "query": "Agregar un compas",
+      "embeddingMs": 19.327100000000428,
+      "rankingMs": 0.5769000000000233,
+      "totalMs": 19.90400000000045,
+      "candidate": "get_song"
+    },
+    {
+      "query": "Cambiar la velocidad a 180 BPM",
+      "embeddingMs": 20.677400000000034,
+      "rankingMs": 0.4639999999999418,
+      "totalMs": 21.141399999999976,
+      "candidate": "set_tempo"
+    },
+    {
+      "query": "Cambiar la metrica a 7/8",
+      "embeddingMs": 13.177299999999832,
+      "rankingMs": 0.7010000000000218,
+      "totalMs": 13.878299999999854,
+      "candidate": "set_tempo"
+    },
+    {
+      "query": "Agregar notas con palm mute",
+      "embeddingMs": 13.592799999999897,
+      "rankingMs": 0.6467000000002372,
+      "totalMs": 14.239500000000135,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Borrar las notas del compas",
+      "embeddingMs": 29.392699999999877,
+      "rankingMs": 0.5039000000001579,
+      "totalMs": 29.896600000000035,
+      "candidate": "set_tuning"
+    },
+    {
+      "query": "Comprobar la conexion con Java",
+      "embeddingMs": 12.51989999999978,
+      "rankingMs": 0.5222000000003391,
+      "totalMs": 13.042100000000119,
+      "candidate": "tuxguitar_ping"
+    },
+    {
+      "query": "Banana",
+      "embeddingMs": 9.637900000000172,
+      "rankingMs": 0.42849999999998545,
+      "totalMs": 10.066400000000158,
+      "candidate": "tuxguitar_ping"
+    },
+    {
+      "query": "What is the weather today?",
+      "embeddingMs": 15.23030000000017,
+      "rankingMs": 0.5042999999996027,
+      "totalMs": 15.734599999999773,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Comprar una computadora",
+      "embeddingMs": 16.812399999999798,
+      "rankingMs": 0.4983999999999469,
+      "totalMs": 17.310799999999745,
+      "candidate": "tuxguitar_ping"
+    },
+    {
+      "query": "Preparar una pizza",
+      "embeddingMs": 18.07479999999987,
+      "rankingMs": 0.43600000000014916,
+      "totalMs": 18.510800000000017,
+      "candidate": "set_tuning"
+    },
+    {
+      "query": "Create a new empty song",
+      "embeddingMs": 13.60299999999961,
+      "rankingMs": 0.5118000000002212,
+      "totalMs": 14.114799999999832,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Change the song title and artist",
+      "embeddingMs": 16.85089999999991,
+      "rankingMs": 0.5677000000000589,
+      "totalMs": 17.41859999999997,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Show the current song data",
+      "embeddingMs": 15.772300000000087,
+      "rankingMs": 0.4250000000001819,
+      "totalMs": 16.19730000000027,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Export the song to a GP5 file",
+      "embeddingMs": 18.958599999999933,
+      "rankingMs": 0.440900000000056,
+      "totalMs": 19.39949999999999,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Create a guitar track",
+      "embeddingMs": 9.126800000000003,
+      "rankingMs": 0.5257999999998901,
+      "totalMs": 9.652599999999893,
+      "candidate": "create_track"
+    },
+    {
+      "query": "Show all existing tracks",
+      "embeddingMs": 22.753700000000208,
+      "rankingMs": 0.4252000000001317,
+      "totalMs": 23.17890000000034,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Change the guitar tuning",
+      "embeddingMs": 12.177700000000186,
+      "rankingMs": 0.5261000000000422,
+      "totalMs": 12.703800000000228,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Append a new measure",
+      "embeddingMs": 26.68809999999985,
+      "rankingMs": 0.4914000000003398,
+      "totalMs": 27.17950000000019,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Change the tempo to 180 BPM",
+      "embeddingMs": 28.015300000000025,
+      "rankingMs": 0.487999999999829,
+      "totalMs": 28.503299999999854,
+      "candidate": "set_time_signature"
+    },
+    {
+      "query": "Change the time signature to 7/8",
+      "embeddingMs": 13.160199999999804,
+      "rankingMs": 0.44869999999991705,
+      "totalMs": 13.608899999999721,
+      "candidate": "set_time_signature"
+    },
+    {
+      "query": "Insert notes with palm mute",
+      "embeddingMs": 14.708300000000236,
+      "rankingMs": 0.46909999999979846,
+      "totalMs": 15.177400000000034,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Remove all notes from a measure",
+      "embeddingMs": 16.44840000000022,
+      "rankingMs": 0.4148000000000138,
+      "totalMs": 16.863200000000234,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Check the Java connection",
+      "embeddingMs": 20.04379999999992,
+      "rankingMs": 0.42650000000003274,
+      "totalMs": 20.470299999999952,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Crear una cancion nueva",
+      "embeddingMs": 12.13859999999977,
+      "rankingMs": 0.5166000000003805,
+      "totalMs": 12.65520000000015,
+      "candidate": "tuxguitar_ping"
+    },
+    {
+      "query": "Modificar el titulo y artista",
+      "embeddingMs": 9.888899999999921,
+      "rankingMs": 0.46600000000034925,
+      "totalMs": 10.35490000000027,
+      "candidate": "set_song_info"
+    },
+    {
+      "query": "Consultar los datos de la cancion",
+      "embeddingMs": 24.969700000000103,
+      "rankingMs": 0.44509999999991123,
+      "totalMs": 25.414800000000014,
+      "candidate": "tuxguitar_ping"
+    },
+    {
+      "query": "Guardar la cancion como archivo GP5",
+      "embeddingMs": 17.94710000000032,
+      "rankingMs": 0.4760999999998603,
+      "totalMs": 18.42320000000018,
+      "candidate": "tuxguitar_ping"
+    },
+    {
+      "query": "Crear una pista de guitarra",
+      "embeddingMs": 9.066600000000108,
+      "rankingMs": 0.4283999999997832,
+      "totalMs": 9.49499999999989,
+      "candidate": "add_beats"
+    },
+    {
+      "query": "Mostrar todas las pistas",
+      "embeddingMs": 18.48799999999983,
+      "rankingMs": 0.49710000000004584,
+      "totalMs": 18.985099999999875,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Cambiar la afinacion",
+      "embeddingMs": 9.777800000000298,
+      "rankingMs": 0.4256999999997788,
+      "totalMs": 10.203500000000076,
+      "candidate": "set_time_signature"
+    },
+    {
+      "query": "Agregar un compas",
+      "embeddingMs": 23.990200000000186,
+      "rankingMs": 0.49679999999989377,
+      "totalMs": 24.48700000000008,
+      "candidate": "get_song"
+    },
+    {
+      "query": "Cambiar la velocidad a 180 BPM",
+      "embeddingMs": 19.276600000000144,
+      "rankingMs": 0.5090000000000146,
+      "totalMs": 19.78560000000016,
+      "candidate": "set_tempo"
+    },
+    {
+      "query": "Cambiar la metrica a 7/8",
+      "embeddingMs": 13.300500000000284,
+      "rankingMs": 0.4616000000000895,
+      "totalMs": 13.762100000000373,
+      "candidate": "set_tempo"
+    },
+    {
+      "query": "Agregar notas con palm mute",
+      "embeddingMs": 19.396299999999883,
+      "rankingMs": 0.46289999999999054,
+      "totalMs": 19.859199999999873,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Borrar las notas del compas",
+      "embeddingMs": 15.744500000000244,
+      "rankingMs": 0.48840000000018335,
+      "totalMs": 16.232900000000427,
+      "candidate": "set_tuning"
+    },
+    {
+      "query": "Comprobar la conexion con Java",
+      "embeddingMs": 16.34790000000021,
+      "rankingMs": 0.4920999999999367,
+      "totalMs": 16.840000000000146,
+      "candidate": "tuxguitar_ping"
+    },
+    {
+      "query": "Banana",
+      "embeddingMs": 13.16820000000007,
+      "rankingMs": 0.43040000000019063,
+      "totalMs": 13.59860000000026,
+      "candidate": "tuxguitar_ping"
+    },
+    {
+      "query": "What is the weather today?",
+      "embeddingMs": 15.769200000000183,
+      "rankingMs": 0.4259999999999309,
+      "totalMs": 16.195200000000114,
+      "candidate": "list_tracks"
+    },
+    {
+      "query": "Comprar una computadora",
+      "embeddingMs": 16.88799999999992,
+      "rankingMs": 0.521900000000187,
+      "totalMs": 17.409900000000107,
+      "candidate": "tuxguitar_ping"
+    },
+    {
+      "query": "Preparar una pizza",
+      "embeddingMs": 11.423200000000179,
+      "rankingMs": 0.4917000000000371,
+      "totalMs": 11.914900000000216,
+      "candidate": "set_tuning"
+    }
+  ]
+}
