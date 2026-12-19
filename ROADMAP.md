@@ -28,6 +28,32 @@ La prioridad sigue siendo la fase 1. En la fase 5 hay un [prototipo asistido](ne
 
 Estas prioridades son orientativas. La medición del modelo, la asistencia del agente y el renderizado se informan por separado.
 
+## SMTR Lab v0.1 - Small Model Tool Routing
+
+Experimental application research within phase 2.
+General model improvement remains the primary research priority.
+
+- [x] SMTR-01: Dynamic MCP discovery.
+- [x] SMTR-02: Bilingual semantic ranking.
+- [x] SMTR-03: Multi-vector ranking.
+- [x] SMTR-04: Ensemble ranking.
+- [x] SMTR-05: Semantic + Lexical ranking.
+- [x] SMTR-06: Generalization benchmark.
+- [x] SMTR-07: Initial confidence and rejection evaluation.
+- [x] SMTR-08: Lexical-only baseline.
+- [ ] SMTR-09: Performance and latency benchmark.
+- [ ] SMTR-10: Argument extraction and schema validation.
+- [ ] SMTR-11: Controlled MCP execution.
+- [ ] SMTR-12: Multi-MCP generalization.
+
+Completed experiments do not imply production readiness.
+Rejection coverage and unsupported actions require further work.
+
+Targets: 90% Top 1 on new independent datasets, reliable
+abstention, measured latency and validated tool arguments.
+
+[Session evidence](docs/progress/2026-12-19-smtr-lab.md)
+
 ## Next Generation · 18 y 19 de diciembre
 
 [Bitácora](docs/progress/2026-12-19-next-generation.md) · [Criterios previos](next_lab/design.md) · [Comparación completa](next_lab/evolution.csv) · [Reproducción](next_lab/RESUME.md)

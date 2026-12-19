@@ -48,6 +48,49 @@ Alternatively, select option 3 in the interactive launcher.
 
 Generation and embeddings are separate launch modes.
 
+## SMTR Lab - Small Model Tool Routing
+
+Experimental MCP tool selection using DuodecimModel Next Hybrid.
+
+- 354,483,968 parameters.
+- Q4_K_M, approximately 227 MB.
+- 1024-dimensional embeddings with mean pooling.
+- Local inference on GTX 1660 Ti.
+- Dynamic discovery of 13 TuxGuitar MCP tools.
+- Seven ranking strategies evaluated.
+- No additional weight training during this experiment.
+
+| Metric | Development | Validation |
+|---|---:|---:|
+| Semantic + Lexical Top 1 | 84.62% | 73.08% |
+| Semantic + Lexical Top 3 | 100% | 80.77% |
+
+The lexical-only validation baseline achieved 57.69% Top 1.
+Adding embeddings improved this result by 15.39 percentage points.
+
+### Reproduction
+
+| Command | Purpose |
+|---|---|
+| `npm ci` | Install locked dependencies |
+| `npm run dev:embeddings` | Start the local embedding server |
+| `npm run mcp:discover` | Discover MCP tools |
+| `npm run mcp:benchmark` | Development benchmark |
+| `npm run mcp:validate` | Validation benchmark |
+| `npm run mcp:ensemble` | Rank fusion experiment |
+| `npm run mcp:rejection` | Confidence and rejection evaluation |
+
+Discovery requires a prepared TuxGuitar MCP installation.
+Set MCP_SERVER_DIR to its local directory if necessary.
+
+Run embedding benchmarks in a separate terminal while the
+embedding server is active.
+
+SMTR measures assisted tool routing, not intrinsic reasoning.
+Automatic tool execution is not yet validated.
+
+[Experimental report](docs/progress/2026-12-19-smtr-lab.md)
+
 ## Objectives
 
 - Run local models at 200+ tokens per second.
@@ -398,6 +441,9 @@ small_llm_test/
     documents/
     results/
     suites/
+  mcp_lab/
+    datasets/
+    results/
   nano_agent/
   docs/progress/
   prompts/

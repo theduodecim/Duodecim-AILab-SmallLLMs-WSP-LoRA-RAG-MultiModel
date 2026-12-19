@@ -12,7 +12,12 @@
     "check": ".\\.venv\\Scripts\\python.exe next_lab\\launch.py --check",
     "dev:hybrid": ".\\.venv\\Scripts\\python.exe next_lab\\launch.py",
     "dev:v10": ".\\.venv\\Scripts\\python.exe next_lab\\launch.py --variant v10",
-    "dev:embeddings": ".\\.venv\\Scripts\\python.exe next_lab\\launch.py --embeddings"
+    "dev:embeddings": ".\\.venv\\Scripts\\python.exe next_lab\\launch.py --embeddings",
+    "mcp:discover": "node mcp_lab/discovery.mjs",
+    "mcp:benchmark": "node mcp_lab/benchmark.mjs",
+    "mcp:ensemble": "node mcp_lab/ensemble.mjs",
+    "mcp:validate": "node mcp_lab/benchmark.mjs validation",
+    "mcp:rejection": "node mcp_lab/rejection.mjs"
   },
   "repository": {
     "type": "git",
@@ -24,5 +29,8 @@
   "bugs": {
     "url": "https://github.com/theduodecim/testing_small_models_with_Weight-Space-Programming/issues"
   },
-  "homepage": "https://github.com/theduodecim/testing_small_models_with_Weight-Space-Programming#readme"
+  "homepage": "https://github.com/theduodecim/testing_small_models_with_Weight-Space-Programming#readme",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0"
+  }
 }

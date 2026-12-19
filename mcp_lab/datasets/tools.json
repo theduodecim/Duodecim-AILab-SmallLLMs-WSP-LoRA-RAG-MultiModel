@@ -1,0 +1,385 @@
+[
+  {
+    "name": "new_song",
+    "description": "Startet einen neuen, leeren Song (verwirft den aktuellen Zustand).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "artist": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "set_song_info",
+    "description": "Setzt Titel und/oder Interpret des aktuellen Songs.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "artist": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_song",
+    "description": "Gibt den aktuellen Song-Zustand als JSON zurueck.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "save_song",
+    "description": "Schreibt den aktuellen Song-Zustand als .gp5-Datei.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "create_track",
+    "description": "Legt einen neuen Track (Gitarre/Bass) mit Tuning an.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "tuning": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "tuning"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "list_tracks",
+    "description": "Listet alle Tracks des aktuellen Songs.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "set_tuning",
+    "description": "Aendert das Tuning eines bestehenden Tracks.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "track_id": {
+          "type": "string"
+        },
+        "tuning": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      "required": [
+        "track_id",
+        "tuning"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "add_measure",
+    "description": "Fuegt einen neuen Takt am Ende des Songs hinzu (Song-weit, gilt fuer alle Tracks).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "time_signature": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": [
+            {
+              "type": "integer",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "integer",
+              "exclusiveMinimum": 0
+            }
+          ]
+        },
+        "tempo": {
+          "type": "integer",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "time_signature"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "set_tempo",
+    "description": "Setzt das Tempo (BPM) eines bestehenden Takts.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "measure_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bpm": {
+          "type": "integer",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "measure_index",
+        "bpm"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "set_time_signature",
+    "description": "Setzt die Taktart eines bestehenden Takts.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "measure_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "time_signature": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": [
+            {
+              "type": "integer",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "integer",
+              "exclusiveMinimum": 0
+            }
+          ]
+        }
+      },
+      "required": [
+        "measure_index",
+        "time_signature"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "add_beats",
+    "description": "Fuegt eine geordnete Liste von Beats (rhythmische Slots mit Noten) in einen Takt eines Tracks ein.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "track_id": {
+          "type": "string"
+        },
+        "measure_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "beats": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "duration": {
+                "type": "string",
+                "enum": [
+                  "whole",
+                  "half",
+                  "quarter",
+                  "eighth",
+                  "16th",
+                  "32nd",
+                  "64th"
+                ]
+              },
+              "dotted": {
+                "type": "boolean"
+              },
+              "notes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "string": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0
+                    },
+                    "fret": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "palmMute": {
+                      "type": "boolean"
+                    },
+                    "tremoloPicking": {
+                      "type": "boolean"
+                    },
+                    "deadNote": {
+                      "type": "boolean"
+                    },
+                    "ghostNote": {
+                      "type": "boolean"
+                    },
+                    "slide": {
+                      "type": "boolean"
+                    },
+                    "hammer": {
+                      "type": "boolean"
+                    },
+                    "letRing": {
+                      "type": "boolean"
+                    },
+                    "staccato": {
+                      "type": "boolean"
+                    },
+                    "harmonic": {
+                      "type": "string",
+                      "enum": [
+                        "natural",
+                        "artificial"
+                      ]
+                    },
+                    "bendSemitones": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "string",
+                    "fret"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "duration",
+              "notes"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "track_id",
+        "measure_index",
+        "beats"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "clear_measure",
+    "description": "Entfernt alle Beats eines Tracks in einem bestimmten Takt.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "track_id": {
+          "type": "string"
+        },
+        "measure_index": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "track_id",
+        "measure_index"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "tuxguitar_ping",
+    "description": "Prueft, ob Java und das song-writer-Tool erreichbar sind.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  }
+]
