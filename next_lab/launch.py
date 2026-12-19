@@ -6,6 +6,8 @@ cli.add_argument('--variant',help='Omit to use the locked experimental candidate
 cli.add_argument('--port',type=int,default=8091)
 cli.add_argument('--check',action='store_true')
 cli.add_argument('--embeddings',action='store_true')
+cli.add_argument('--parallel',type=int,choices=[1,2,4,8],default=1)
+cli.add_argument('--batch',type=int,choices=[512,1024,2048],default=512)
 a=cli.parse_args()
 lock=read(H/'locked.json')
 v=a.variant or lock['selected']
@@ -17,9 +19,8 @@ if not a.check:
     if not 1024<=a.port<=65535:cli.error('Use port 1024..65535')
     if rt.vram()>=3000:raise RuntimeError('GPU busy. Release teacher before serving.')
     with socket.socket() as s:s.bind(('127.0.0.1',a.port))
-    cmd=[str(rt.SERVER),'-m',str(path),'-ngl','99','-fa','on','-c','4096','-np','1','--host','127.0.0.1','--port',str(a.port)]
-    if a.embeddings:cmd.extend(['--embeddings','--pooling','mean'])
+    cmd=[str(rt.SERVER),'-m',str(path),'-ngl','99','-fa','on','-c','4096','-np',str(a.parallel),'--host','127.0.0.1','--port',str(a.port)]
+    if a.embeddings:cmd.extend(['--embeddings','--pooling','mean','-b',str(a.batch),'-ub',str(a.batch)])
     print(f'http://127.0.0.1:{a.port}/v1',flush=True)
     try:subprocess.run(cmd,cwd=rt.SERVER.parent,check=True)
     except KeyboardInterrupt:pass
-

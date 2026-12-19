@@ -41,7 +41,7 @@ General model improvement remains the primary research priority.
 - [x] SMTR-06: Generalization benchmark.
 - [x] SMTR-07: Initial confidence and rejection evaluation.
 - [x] SMTR-08: Lexical-only baseline.
-- [ ] SMTR-09: Performance and latency benchmark.
+- [x] SMTR-09: Performance and latency benchmark (experimental closure; reproducibility pending).
 - [ ] SMTR-10: Argument extraction and schema validation.
 - [ ] SMTR-11: Controlled MCP execution.
 - [ ] SMTR-12: Multi-MCP generalization.

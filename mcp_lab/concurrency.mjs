@@ -72,9 +72,12 @@ const output = `mcp_lab/results/concurrency-${timestamp}.json`;
 
 await writeFile(output, JSON.stringify({
     strategy: "F_semantic_lexical_legacy",
-    serverSlots: 1,
+    serverSlots: Number(process.env.SMTR_SLOTS || 1),
+    serverBatch: Number(process.env.SMTR_BATCH || 512),
     summary
 },null,2));
 
 console.table(summary.map(({rows,...r}) => r));
 console.log("Saved:", output);
+
+
