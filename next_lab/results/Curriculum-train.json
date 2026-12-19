@@ -1,0 +1,309 @@
+{
+  "order": [
+    "ng1-054",
+    "ng1-031",
+    "ng1-053",
+    "ng1-055",
+    "ng1-047",
+    "ng1-027",
+    "ng1-044",
+    "ng1-041",
+    "ng1-052",
+    "ng1-050",
+    "ng1-020",
+    "ng1-049",
+    "ng1-014",
+    "ng1-051",
+    "ng1-035",
+    "ng1-017",
+    "ng1-037",
+    "ng1-019",
+    "ng1-029",
+    "ng1-030",
+    "ng1-033",
+    "ng1-058",
+    "ng1-025",
+    "ng1-043",
+    "ng1-007",
+    "ng1-016",
+    "ng1-010",
+    "ng1-034",
+    "ng1-001",
+    "ng1-046",
+    "ng1-060",
+    "ng1-022",
+    "ng1-062",
+    "ng1-040",
+    "ng1-013",
+    "ng1-004",
+    "taller-11",
+    "etiqueta-10",
+    "primeras-12",
+    "rotacion-03",
+    "ng1-063",
+    "decision-10",
+    "asientos-06",
+    "ng1-059",
+    "exclusion-15",
+    "taller-00",
+    "catalogo-02",
+    "deshacer-07",
+    "ng1-028",
+    "ausencia-12",
+    "umbral-03",
+    "reparto-09",
+    "ng1-045",
+    "embalaje-13",
+    "primeras-02",
+    "ng1-061",
+    "ng1-032",
+    "estilo-06",
+    "ng1-057",
+    "catalogo-11",
+    "intercambio-09",
+    "ng1-006",
+    "ausencia-09",
+    "rectificacion-10",
+    "rotacion-07",
+    "ng1-039",
+    "concordancia-06",
+    "asientos-04",
+    "rectificacion-13",
+    "credencial-01",
+    "minuta-14",
+    "cesion-10",
+    "ng1-009",
+    "taller-09",
+    "estilo-01",
+    "exclusion-11",
+    "ng1-071",
+    "ng1-065",
+    "ng1-068",
+    "ng1-070",
+    "ng1-069",
+    "ng1-066",
+    "ng1-067",
+    "ng1-073",
+    "ng1-078",
+    "ng1-077",
+    "ng1-079",
+    "ng1-076",
+    "ng1-075",
+    "ng1-074"
+  ],
+  "seed": 641,
+  "data": {
+    "train": "b68c09e4da5db308f3bf12f28598d2bc6b6ba85cbe9210fcf7be069e5f71e086",
+    "valid": "38c43d8c09bedfee7f631d5494db79c518fcb4c138b73765910ecd9d1e0b3272",
+    "replay": "fc25f66bc5f788567ae6b55b5510f3e96670f9a1a6669cd1fab8bff783ab6c21",
+    "replay_ids": [
+      "asientos-06",
+      "embalaje-13",
+      "asientos-04",
+      "catalogo-02",
+      "reparto-09",
+      "catalogo-11",
+      "estilo-06",
+      "estilo-01",
+      "concordancia-06",
+      "ausencia-12",
+      "ausencia-09",
+      "decision-10",
+      "credencial-01",
+      "exclusion-15",
+      "exclusion-11",
+      "taller-00",
+      "taller-09",
+      "taller-11",
+      "umbral-03",
+      "primeras-02",
+      "primeras-12",
+      "rectificacion-10",
+      "rectificacion-13",
+      "etiqueta-10",
+      "rotacion-07",
+      "minuta-14",
+      "rotacion-03",
+      "deshacer-07",
+      "intercambio-09",
+      "cesion-10"
+    ]
+  },
+  "trainable": 172032,
+  "n": 90,
+  "val_ids": [
+    "ng1-036",
+    "ng1-072",
+    "ng1-048",
+    "ng1-056",
+    "ng1-012",
+    "ng1-023",
+    "ng1-064",
+    "ng1-080"
+  ],
+  "targets": [
+    "model.layers.2.self_attn.q_proj",
+    "model.layers.2.self_attn.v_proj",
+    "model.layers.5.self_attn.q_proj",
+    "model.layers.5.self_attn.v_proj",
+    "model.layers.8.self_attn.q_proj",
+    "model.layers.8.self_attn.v_proj",
+    "model.layers.10.self_attn.q_proj",
+    "model.layers.10.self_attn.v_proj",
+    "model.layers.12.self_attn.q_proj",
+    "model.layers.12.self_attn.v_proj",
+    "model.layers.14.self_attn.q_proj",
+    "model.layers.14.self_attn.v_proj"
+  ],
+  "rank": 8,
+  "alpha": 16,
+  "dropout": 0.05,
+  "lr": 0.0001,
+  "accumulation": 4,
+  "epochs": 1,
+  "maximum": 358,
+  "supervised": 1284,
+  "source": {
+    "model": "LiquidAI/LFM2.5-350M",
+    "revision": "9921cd4d82c0e3986887aa4b376f9446729ef8a3",
+    "files": {
+      "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+      "config.json": "720b43d6ddc2ed25be23eed355aefcf342434a176dedad23dbe0a5e3ac24bbb8",
+      "generation_config.json": "0ec7d228c4de7e3453e98bf6910c7eb7841e87fede63ea11c0f75a5c64e1c3c3",
+      "tokenizer.json": "df1d8d5ec5d091b460562ffd545e4a5e91d17d4a0db7ebe733be34ed374377bd",
+      "tokenizer_config.json": "3701f370c70034d06e28947ff51c1063983393319f429e3ce58f06a45fae67cc",
+      "chat_template.jinja": "ba551d58630afa3190b1be3602e28301f3d2e9bbac978dfc49d6d825171648b6",
+      "model.safetensors": "1c9c77a4471a7f590f85240f74ed1fc26df7fbde88c3006724e2f93ca993ea4e"
+    }
+  },
+  "torch": "2.9.1+cu126",
+  "cuda": "12.6",
+  "gpu": "NVIDIA GeForce GTX 1660 Ti",
+  "peft": "0.18.1",
+  "transformers": "5.2.0",
+  "initial": 2.3533250838518143,
+  "steps": [
+    {
+      "step": 1,
+      "loss": 3.841419840231538,
+      "norm": 25.464096069335938
+    },
+    {
+      "step": 2,
+      "loss": 6.703309774398804,
+      "norm": 27.286422729492188
+    },
+    {
+      "step": 3,
+      "loss": 1.7853154689073563,
+      "norm": 17.86090660095215
+    },
+    {
+      "step": 4,
+      "loss": 3.322813779115677,
+      "norm": 25.97035789489746
+    },
+    {
+      "step": 5,
+      "loss": 3.4472412765026093,
+      "norm": 34.182273864746094
+    },
+    {
+      "step": 6,
+      "loss": 4.884914696216583,
+      "norm": 35.82088088989258
+    },
+    {
+      "step": 7,
+      "loss": 0.9604609832167625,
+      "norm": 18.019397735595703
+    },
+    {
+      "step": 8,
+      "loss": 2.036853551864624,
+      "norm": 13.64457893371582
+    },
+    {
+      "step": 9,
+      "loss": 1.6483977288007736,
+      "norm": 10.991379737854004
+    },
+    {
+      "step": 10,
+      "loss": 1.3595900982618332,
+      "norm": 11.518936157226562
+    },
+    {
+      "step": 11,
+      "loss": 2.6361697018146515,
+      "norm": 11.831843376159668,
+      "validation": 2.097925379872322,
+      "adapter": "1fc7dc9e76b42531f80dbf31ed093772e8c6d0adb90b4f409839ccf4c156625c"
+    },
+    {
+      "step": 12,
+      "loss": 3.6063690558075905,
+      "norm": 13.972674369812012
+    },
+    {
+      "step": 13,
+      "loss": 1.8024913370609283,
+      "norm": 13.219986915588379
+    },
+    {
+      "step": 14,
+      "loss": 2.334860920906067,
+      "norm": 10.221312522888184
+    },
+    {
+      "step": 15,
+      "loss": 0.7626705132424831,
+      "norm": 6.766283988952637
+    },
+    {
+      "step": 16,
+      "loss": 1.751834767870605,
+      "norm": 11.92794418334961
+    },
+    {
+      "step": 17,
+      "loss": 3.2634276300668716,
+      "norm": 18.44695281982422
+    },
+    {
+      "step": 18,
+      "loss": 2.4403137862682343,
+      "norm": 11.468391418457031
+    },
+    {
+      "step": 19,
+      "loss": 1.6061978079378605,
+      "norm": 16.157257080078125
+    },
+    {
+      "step": 20,
+      "loss": 1.3195309340953827,
+      "norm": 10.03989315032959
+    },
+    {
+      "step": 21,
+      "loss": 1.179107904434204,
+      "norm": 9.907414436340332
+    },
+    {
+      "step": 22,
+      "loss": 1.221795529127121,
+      "norm": 11.24245548248291
+    },
+    {
+      "step": 23,
+      "loss": 1.0833991765975952,
+      "norm": 13.98069953918457,
+      "validation": 1.7513175383210182,
+      "adapter": "ce843328687cc848c9799561e2016b91d1598483edc99d7c9ba50ee0d7b914bd"
+    }
+  ],
+  "best": 23,
+  "peak_bytes": 1747611648,
+  "seconds": 22.37591290473938
+}

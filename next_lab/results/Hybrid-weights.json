@@ -1,0 +1,116 @@
+{
+  "sha256": "72b7beaf880c9840b62b00a34044015dd632cfa386cd9dbad18a054f321908a1",
+  "parameters": 354483968,
+  "bytes": 229314592,
+  "parent": "Curriculum",
+  "parent_sha": "7c1d049485d575a1ad3bcc9490d396b9bcd2c02bd474a31d413ef3502454ebfb",
+  "donor": "0a89de7aff49d34f43405602d438a38a47e54d7b4b12bbedb3d389855b6a7f54",
+  "origin": "7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4",
+  "scale": 1.0,
+  "edits": [
+    {
+      "tensor": "token_embd.weight",
+      "offset": 24479552,
+      "row": 26298,
+      "weights": 254
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 24479762,
+      "row": 26298,
+      "weights": 254
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 24479972,
+      "row": 26298,
+      "weights": 252
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 24480182,
+      "row": 26298,
+      "weights": 249
+    },
+    {
+      "tensor": "blk.10.attn_q_norm.weight",
+      "offset": 165542688,
+      "row": null,
+      "weights": 64
+    },
+    {
+      "tensor": "blk.12.attn_q_norm.weight",
+      "offset": 186842400,
+      "row": null,
+      "weights": 64
+    },
+    {
+      "tensor": "blk.14.attn_q_norm.weight",
+      "offset": 208142112,
+      "row": null,
+      "weights": 64
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 5093192,
+      "row": 3219,
+      "weights": 247
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 5093402,
+      "row": 3219,
+      "weights": 251
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 5093612,
+      "row": 3219,
+      "weights": 249
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 5093822,
+      "row": 3219,
+      "weights": 252
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 2866352,
+      "row": 568,
+      "weights": 252
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 2866562,
+      "row": 568,
+      "weights": 251
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 2866772,
+      "row": 568,
+      "weights": 249
+    },
+    {
+      "tensor": "token_embd.weight",
+      "offset": 2866982,
+      "row": 568,
+      "weights": 250
+    },
+    {
+      "tensor": "blk.3.shortconv.conv.weight",
+      "offset": 98272800,
+      "row": null,
+      "weights": 3070
+    },
+    {
+      "tensor": "blk.4.shortconv.conv.weight",
+      "offset": 109831712,
+      "row": null,
+      "weights": 3072
+    }
+  ],
+  "changed": 9344,
+  "percent": 0.0026359443144125493
+}

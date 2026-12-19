@@ -1,0 +1,131 @@
+{
+  "id": "Curriculum",
+  "method": "(variant - converted native) in matching GGUF coordinates",
+  "tensors": {
+    "blk.10.attn_q.weight": {
+      "size": 1048576,
+      "type": "Q4_K",
+      "changed_q4": 966462,
+      "changed_f16": 1012522,
+      "f16_norm": 0.07083741010871573,
+      "q4_norm": 0.6048958843445421,
+      "cosine": 0.11582874591383528,
+      "relative_residual": 8.481746395563396
+    },
+    "blk.10.attn_v.weight": {
+      "size": 524288,
+      "type": "Q4_K",
+      "changed_q4": 471378,
+      "changed_f16": 501504,
+      "f16_norm": 0.059315963048326634,
+      "q4_norm": 0.5352491359930635,
+      "cosine": 0.11143625311168559,
+      "relative_residual": 8.967493014520123
+    },
+    "blk.12.attn_q.weight": {
+      "size": 1048576,
+      "type": "Q4_K",
+      "changed_q4": 969386,
+      "changed_f16": 1011679,
+      "f16_norm": 0.0699162939518719,
+      "q4_norm": 0.6225835425746115,
+      "cosine": 0.11176161755475923,
+      "relative_residual": 8.848912620835744
+    },
+    "blk.12.attn_v.weight": {
+      "size": 524288,
+      "type": "Q4_K",
+      "changed_q4": 465686,
+      "changed_f16": 500502,
+      "f16_norm": 0.05933024001436948,
+      "q4_norm": 0.5613787494446536,
+      "cosine": 0.10752229917559744,
+      "relative_residual": 9.407095007624847
+    },
+    "blk.14.attn_q.weight": {
+      "size": 1048576,
+      "type": "Q4_K",
+      "changed_q4": 976513,
+      "changed_f16": 1014718,
+      "f16_norm": 0.07475939871601027,
+      "q4_norm": 0.6123805896130796,
+      "cosine": 0.12201867306809326,
+      "relative_residual": 8.13014515828272
+    },
+    "blk.14.attn_v.weight": {
+      "size": 524288,
+      "type": "Q6_K",
+      "changed_q4": 213086,
+      "changed_f16": 490955,
+      "f16_norm": 0.05282848940567832,
+      "q4_norm": 0.20944517842055355,
+      "cosine": 0.25032901958139236,
+      "relative_residual": 3.838402536895524
+    },
+    "blk.2.attn_q.weight": {
+      "size": 1048576,
+      "type": "Q4_K",
+      "changed_q4": 982014,
+      "changed_f16": 1013188,
+      "f16_norm": 0.07280073567080289,
+      "q4_norm": 0.6295775166472223,
+      "cosine": 0.11589762511415351,
+      "relative_residual": 8.589678571467992
+    },
+    "blk.2.attn_v.weight": {
+      "size": 524288,
+      "type": "Q4_K",
+      "changed_q4": 483763,
+      "changed_f16": 503636,
+      "f16_norm": 0.0576928291503815,
+      "q4_norm": 0.5187432220673959,
+      "cosine": 0.10915641543278731,
+      "relative_residual": 8.937759361376084
+    },
+    "blk.5.attn_q.weight": {
+      "size": 1048576,
+      "type": "Q4_K",
+      "changed_q4": 974335,
+      "changed_f16": 1012437,
+      "f16_norm": 0.0737761195659852,
+      "q4_norm": 0.6171089785090362,
+      "cosine": 0.11788214540032108,
+      "relative_residual": 8.306307142957785
+    },
+    "blk.5.attn_v.weight": {
+      "size": 524288,
+      "type": "Q4_K",
+      "changed_q4": 485569,
+      "changed_f16": 502928,
+      "f16_norm": 0.06391309509572653,
+      "q4_norm": 0.5265269484882855,
+      "cosine": 0.12187073167647804,
+      "relative_residual": 8.176763591236016
+    },
+    "blk.8.attn_q.weight": {
+      "size": 1048576,
+      "type": "Q4_K",
+      "changed_q4": 984248,
+      "changed_f16": 1014100,
+      "f16_norm": 0.08187645414767404,
+      "q4_norm": 0.621066982879125,
+      "cosine": 0.1335859874465851,
+      "relative_residual": 7.517441620463358
+    },
+    "blk.8.attn_v.weight": {
+      "size": 524288,
+      "type": "Q6_K",
+      "changed_q4": 300987,
+      "changed_f16": 502902,
+      "f16_norm": 0.06184424991569416,
+      "q4_norm": 0.17685362550755088,
+      "cosine": 0.34956231355163825,
+      "relative_residual": 2.679254471460383
+    }
+  },
+  "changed": 8273427,
+  "f16_norm": 0.2323987496881158,
+  "q4_norm": 1.8747112328080575,
+  "cosine": 0.12386681440525812,
+  "relative_residual": 8.004663606589839
+}
