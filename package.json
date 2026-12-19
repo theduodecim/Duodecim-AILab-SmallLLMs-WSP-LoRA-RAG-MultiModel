@@ -39,7 +39,7 @@
   "homepage": "https://github.com/theduodecim/testing_small_models_with_Weight-Space-Programming#readme",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.0",
-    "@modelcontextprotocol/server-filesystem": "^1.0.0",
+    "@modelcontextprotocol/server-filesystem": "1.0.0",
     "ajv": "^8.20.0"
   }
 }
