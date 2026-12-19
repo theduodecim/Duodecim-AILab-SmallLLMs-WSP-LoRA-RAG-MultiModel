@@ -1,0 +1,25 @@
+# DuodecimModel
+
+> Local small-model research on LFM2.5-350M, WSP, LoRA, distillation and assisted MCP tool routing. WSP V10 remains the general reference; Next Hybrid is an experimental candidate. SMTR v0.3 is a functional two-server MVP, not autonomous reasoning.
+
+## Start here
+- [README](README.md): overview and commands.
+- [ROADMAP](ROADMAP.md): research priorities and status.
+- [AGENTS](AGENTS.md): development rules.
+- [Progress index](docs/progress/README.md): chronological evidence.
+
+## Model research
+- [WSP progress](WSP_PROGRESS.md)
+- [Session 2](SESSION2.md)
+- [Session 3](SESSION3.md)
+- [Session 4](SESSION4.md)
+- [Next Generation](next_lab/README.md)
+- [Reproduction](next_lab/RESUME.md)
+
+## Assisted tool routing
+- [SMTR evidence](docs/progress/2026-12-19-smtr-lab.md)
+- [Router](mcp_lab/router.mjs)
+- [Manager](mcp_lab/manager.mjs)
+- [Universal client](mcp_lab/universal.mjs)
+- [Architecture atlas](docs/architecture/index.html)
+- [Commands](package.json)
