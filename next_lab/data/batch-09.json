@@ -1,0 +1,13 @@
+{
+  "prompt": "Resuelve ocho ejercicios independientes. Devuelve exactamente ocho líneas en orden, una respuesta por línea, sin numeración ni bloques de código. JSON siempre compacto en una línea.\n1) Extrae solo JSON con responsable y fecha. Aplica la última corrección. Acta de Cora. Borrador para abril. Corregido a mayo. Responsable: Cora.\n2) Solo JSON con fecha y costo. Si falta un dato o hay conflicto sin resolver usa null. El informe de Cora propone abril. El otro informe propone mayo. No se eligió fecha. Importe 14.\n3) Extrae solo JSON con responsable y fecha. Aplica la última corrección. Acta de Simón. Borrador para lunes. Corregido a martes. Responsable: Simón.\n4) Solo JSON con fecha y costo. Si falta un dato o hay conflicto sin resolver usa null. El informe de Simón propone lunes. El otro informe propone martes. No se eligió fecha. Importe 15.\n5) Extrae solo JSON con responsable y fecha. Aplica la última corrección. Acta de Inés. Borrador para agosto. Corregido a junio. Responsable: Inés.\n6) Solo JSON con fecha y costo. Si falta un dato o hay conflicto sin resolver usa null. El informe de Inés propone agosto. El otro informe propone junio. No se eligió fecha. Importe 16.\n7) Extrae solo JSON con responsable y fecha. Aplica la última corrección. Acta de Hugo. Borrador para enero. Corregido a julio. Responsable: Hugo.\n8) Solo JSON con fecha y costo. Si falta un dato o hay conflicto sin resolver usa null. El informe de Hugo propone enero. El otro informe propone julio. No se eligió fecha. Importe 17.",
+  "teacher": "qwen4-35b-a3b-ud-iq4_xs",
+  "raw": "{\"responsable\":\"Cora\",\"fecha\":\"mayo\"}\n{\"fecha\":null,\"costo\":14}\n{\"responsable\":\"Simón\",\"fecha\":\"martes\"}\n{\"fecha\":null,\"costo\":15}\n{\"responsable\":\"Inés\",\"fecha\":\"junio\"}\n{\"fecha\":null,\"costo\":16}\n{\"responsable\":\"Hugo\",\"fecha\":\"julio\"}\n{\"fecha\":null,\"costo\":17}",
+  "finish": "stop",
+  "prompt_tokens": 412,
+  "generated": 100,
+  "wall_s": 53.821,
+  "done": "DONE 100 412 32777.2 21010.0 stop 8 26 0 24359 37760 0 0 18837.0 412 0 chunk=407 experts_streamed=6044",
+  "backend": "strata.exe --serve GEN",
+  "greedy": true,
+  "effort": "off"
+}

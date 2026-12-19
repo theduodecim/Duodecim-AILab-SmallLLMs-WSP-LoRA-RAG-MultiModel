@@ -1,0 +1,13 @@
+{
+  "prompt": "Resuelve ocho ejercicios independientes. Devuelve exactamente ocho líneas en orden, una respuesta por línea, sin numeración ni bloques de código. JSON siempre compacto en una línea.\n1) Devuelve únicamente la inicial de cada palabra, sin espacios. pez clavo nube\n2) Reverse word order. Use commas without spaces. No extra text. clavo nube pez\n3) Omite la segunda palabra y une las demás en mayúsculas con una barra sin espacios. río ojo pino\n4) Devuelve únicamente la inicial de cada palabra, sin espacios. ojo pino río\n5) Reverse word order. Use commas without spaces. No extra text. pino río ojo\n6) Omite la segunda palabra y une las demás en mayúsculas con una barra sin espacios. faro isla miel\n7) Devuelve únicamente la inicial de cada palabra, sin espacios. isla miel faro\n8) Reverse word order. Use commas without spaces. No extra text. miel faro isla",
+  "teacher": "qwen4-35b-a3b-ud-iq4_xs",
+  "raw": "pcn\nnube,clavo,pez\nRÍO/PINO\nopr\nojo,río,pino\nFARO/MIEL\nimf\nisla,faro,miel",
+  "finish": "stop",
+  "prompt_tokens": 230,
+  "generated": 42,
+  "wall_s": 19.887,
+  "done": "DONE 42 230 16860.0 2997.5 stop 0 0 0 11066 13440 0 0 3123.3 230 0 chunk=225 experts_streamed=5027",
+  "backend": "strata.exe --serve GEN",
+  "greedy": true,
+  "effort": "off"
+}

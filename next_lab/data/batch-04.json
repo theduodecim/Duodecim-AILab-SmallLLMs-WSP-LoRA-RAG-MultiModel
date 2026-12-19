@@ -1,0 +1,13 @@
+{
+  "prompt": "Resuelve ocho ejercicios independientes. Devuelve exactamente ocho líneas en orden, una respuesta por línea, sin numeración ni bloques de código. JSON siempre compacto en una línea.\n1) Solo la salida de Python. print(sum(range(1,3)))\n2) Only the value printed by Node.js. console.log([2,3,11].filter(x=>x>5).length)\n3) Escribe solo el valor de la expresión JavaScript. \"campanas\".slice(1,3)\n4) Return only the inferred primitive type in TypeScript. const a0 = 3; let b0 = String(a0); Type of b0?\n5) Solo la salida de Python. print(sum(range(1,6)))\n6) Only the value printed by Node.js. console.log([2,6,11].filter(x=>x>5).length)\n7) Escribe solo el valor de la expresión JavaScript. \"campanas\".slice(1,6)\n8) Return only the inferred primitive type in TypeScript. const a1 = 6; let b1 = Boolean(a1); Type of b1?",
+  "teacher": "qwen4-35b-a3b-ud-iq4_xs",
+  "raw": "3\n2\nam\nstring\n15\n2\nampan\nboolean",
+  "finish": "stop",
+  "prompt_tokens": 265,
+  "generated": 18,
+  "wall_s": 32.339,
+  "done": "DONE 18 265 29533.3 2793.8 stop 1 1 0 3845 5760 0 0 2554.2 265 0 chunk=260 experts_streamed=5885",
+  "backend": "strata.exe --serve GEN",
+  "greedy": true,
+  "effort": "off"
+}

@@ -1,0 +1,13 @@
+{
+  "prompt": "Resuelve ocho ejercicios independientes. Devuelve exactamente ocho líneas en orden, una respuesta por línea, sin numeración ni bloques de código. JSON siempre compacto en una línea.\n1) Sintetiza en una línea con este patrón exacto: Tema | acción inicial | acción final. Taller de Riego. Tras la bienvenida hay que filtrar. Cerramos con la tarea de medir.\n2) Resume el taller en JSON con tema y pasos (lista de dos verbos). Sin comentarios. Riego. Primero se debe filtrar, al final corresponde medir. Después habrá café.\n3) Sintetiza en una línea con este patrón exacto: Tema | acción inicial | acción final. Taller de Cocina. Tras la bienvenida hay que pesar. Cerramos con la tarea de hornear.\n4) Resume el taller en JSON con tema y pasos (lista de dos verbos). Sin comentarios. Cocina. Primero se debe pesar, al final corresponde hornear. Después habrá café.\n5) Sintetiza en una línea con este patrón exacto: Tema | acción inicial | acción final. Taller de Tejido. Tras la bienvenida hay que cortar. Cerramos con la tarea de coser.\n6) Resume el taller en JSON con tema y pasos (lista de dos verbos). Sin comentarios. Tejido. Primero se debe cortar, al final corresponde coser. Después habrá café.\n7) Sintetiza en una línea con este patrón exacto: Tema | acción inicial | acción final. Taller de Audio. Tras la bienvenida hay que grabar. Cerramos con la tarea de editar.\n8) Resume el taller en JSON con tema y pasos (lista de dos verbos). Sin comentarios. Audio. Primero se debe grabar, al final corresponde editar. Después habrá café.",
+  "teacher": "qwen4-35b-a3b-ud-iq4_xs",
+  "raw": "Riego | filtrar | medir\n{\"tema\":\"Riego\",\"pasos\":[\"filtrar\",\"medir\"]}\nCocina | pesar | hornear\n{\"tema\":\"Cocina\",\"pasos\":[\"pesar\",\"hornear\"]}\nTejido | cortar | coser\n{\"tema\":\"Tejido\",\"pasos\":[\"cortar\",\"coser\"]}\nAudio | grabar | editar\n{\"tema\":\"Audio\",\"pasos\":[\"grabar\",\"editar\"]}",
+  "finish": "stop",
+  "prompt_tokens": 399,
+  "generated": 101,
+  "wall_s": 42.335,
+  "done": "DONE 101 399 26453.7 15841.9 stop 1 1 0 22011 32320 0 0 14464.7 399 0 chunk=394 experts_streamed=5950",
+  "backend": "strata.exe --serve GEN",
+  "greedy": true,
+  "effort": "off"
+}

@@ -1,0 +1,13 @@
+{
+  "prompt": "Resuelve ocho ejercicios independientes. Devuelve exactamente ocho líneas en orden, una respuesta por línea, sin numeración ni bloques de código. JSON siempre compacto en una línea.\n1) Devuelve solo el nombre que llegó en segundo lugar. Lima llegó después de Aro y antes de Nilo. Solo corrieron esos tres.\n2) Escribe solo verdadero o falso. Todo Aro es Lima. Ningún Lima es Nilo. ¿Puede un Aro ser Nilo?\n3) Return only the name of the shortest. Nilo is shorter than Lima. Lima is shorter than Aro.\n4) Devuelve solo el nombre que llegó en segundo lugar. Rojo llegó después de Perla y antes de Ocre. Solo corrieron esos tres.\n5) Escribe solo verdadero o falso. Todo Perla es Rojo. Ningún Rojo es Ocre. ¿Puede un Perla ser Ocre?\n6) Return only the name of the shortest. Ocre is taller than Rojo. Perla is taller than Ocre.\n7) Devuelve solo el nombre que llegó en segundo lugar. Lola llegó después de Beto y antes de Rita. Solo corrieron esos tres.\n8) Escribe solo verdadero o falso. Todo Beto es Lola. Ningún Lola es Rita. ¿Puede un Beto ser Rita?",
+  "teacher": "qwen4-35b-a3b-ud-iq4_xs",
+  "raw": "Lima\nFalso\nAro\nRojo\nFalso\nRojo\nLola\nFalso",
+  "finish": "stop",
+  "prompt_tokens": 309,
+  "generated": 24,
+  "wall_s": 54.203,
+  "done": "DONE 24 309 45461.3 8733.4 stop 2 5 0 3510 8640 0 0 7741.0 309 0 chunk=304 experts_streamed=5614",
+  "backend": "strata.exe --serve GEN",
+  "greedy": true,
+  "effort": "off"
+}

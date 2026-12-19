@@ -1,0 +1,13 @@
+{
+  "prompt": "Resuelve ocho ejercicios independientes. Devuelve exactamente ocho líneas en orden, una respuesta por línea, sin numeración ni bloques de código. JSON siempre compacto en una línea.\n1) Solo la salida de Python. print(sum(range(1,8)))\n2) Only the value printed by Node.js. console.log([2,8,11].filter(x=>x>5).length)\n3) Escribe solo el valor de la expresión JavaScript. \"campanas\".slice(1,8)\n4) Return only the inferred primitive type in TypeScript. const a2 = 8; let b2 = Number(a2); Type of b2?\n5) Omite la segunda palabra y une las demás en mayúsculas con una barra sin espacios. hilo nuez lago\n6) Devuelve únicamente la inicial de cada palabra, sin espacios. nuez lago hilo\n7) Reverse word order. Use commas without spaces. No extra text. lago hilo nuez\n8) Omite la segunda palabra y une las demás en mayúsculas con una barra sin espacios. nube pez clavo",
+  "teacher": "qwen4-35b-a3b-ud-iq4_xs",
+  "raw": "28\n2\nampanas\nnumber\nHILO/LAGO\nNLH\nnuez,hilo,lago\nNUBE/CLAVO",
+  "finish": "stop",
+  "prompt_tokens": 255,
+  "generated": 33,
+  "wall_s": 25.54,
+  "done": "DONE 33 255 21798.3 3728.4 stop 0 0 0 7812 10560 0 0 3459.0 255 0 chunk=250 experts_streamed=5825",
+  "backend": "strata.exe --serve GEN",
+  "greedy": true,
+  "effort": "off"
+}

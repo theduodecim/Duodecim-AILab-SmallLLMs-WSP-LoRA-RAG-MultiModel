@@ -1,0 +1,13 @@
+{
+  "prompt": "Resuelve ocho ejercicios independientes. Devuelve exactamente ocho líneas en orden, una respuesta por línea, sin numeración ni bloques de código. JSON siempre compacto en una línea.\n1) Return only the name of the shortest. Rita is shorter than Lola. Lola is shorter than Beto.\n2) Devuelve solo el nombre que llegó en segundo lugar. Emil llegó después de Opal y antes de Luz. Solo corrieron esos tres.\n3) Escribe solo verdadero o falso. Todo Opal es Emil. Ningún Emil es Luz. ¿Puede un Opal ser Luz?\n4) Return only the name of the shortest. Luz is taller than Emil. Opal is taller than Luz.\n5) Responde únicamente con un entero. X vale 7. Guarda X en Y. Suma 4 a X. ¿Cuánto vale Y?\n6) Return just the number. Evaluate (7 - 2) * 4 + 1.\n7) Solo el saldo en cifras. Hay 7 cajas de 4 tazas. Se rompe una taza de cada caja y se agregan otras 3 tazas.\n8) Responde únicamente con un entero. X vale 11. Guarda X en Y. Suma 8 a X. ¿Cuánto vale Y?",
+  "teacher": "qwen4-35b-a3b-ud-iq4_xs",
+  "raw": "Rita\nEmil\nverdadero\nEmil\n7\n21\n28\n11",
+  "finish": "stop",
+  "prompt_tokens": 297,
+  "generated": 23,
+  "wall_s": 43.586,
+  "done": "DONE 23 297 39865.8 3683.7 stop 1 1 0 4683 7360 0 0 3568.0 297 0 chunk=292 experts_streamed=5978",
+  "backend": "strata.exe --serve GEN",
+  "greedy": true,
+  "effort": "off"
+}

@@ -1,0 +1,13 @@
+{
+  "prompt": "Resuelve ocho ejercicios independientes. Devuelve exactamente ocho líneas en orden, una respuesta por línea, sin numeración ni bloques de código. JSON siempre compacto en una línea.\n1) Elige la herramienta medir o contar. Solo JSON con claves tool y n (entero). Contabiliza 35 cajas.\n2) Redacta solo un título Markdown de nivel dos. Mantén las minúsculas. Color oro. Usa únicamente el nombre del color como título.\n3) Elige la herramienta medir o contar. Solo JSON con claves tool y n (entero). Contabiliza 41 cajas.\n4) Redacta solo un título Markdown de nivel dos. Mantén las minúsculas. Color lila. Usa únicamente el nombre del color como título.\n5) Elige la herramienta medir o contar. Solo JSON con claves tool y n (entero). Contabiliza 63 cajas.\n6) Redacta solo un título Markdown de nivel dos. Mantén las minúsculas. Color ocre. Usa únicamente el nombre del color como título.\n7) Elige la herramienta medir o contar. Solo JSON con claves tool y n (entero). Contabiliza 74 cajas.\n8) Redacta solo un título Markdown de nivel dos. Mantén las minúsculas. Color gris. Usa únicamente el nombre del color como título.",
+  "teacher": "qwen4-35b-a3b-ud-iq4_xs",
+  "raw": "{\"tool\":\"contar\",\"n\":35}\n## oro\n{\"tool\":\"contar\",\"n\":41}\n## lila\n{\"tool\":\"contar\",\"n\":63}\n## ocre\n{\"tool\":\"contar\",\"n\":74}\n## gris",
+  "finish": "stop",
+  "prompt_tokens": 317,
+  "generated": 62,
+  "wall_s": 36.059,
+  "done": "DONE 62 317 24733.1 11306.6 stop 9 25 0 16018 24960 0 0 12806.8 317 0 chunk=312 experts_streamed=5883",
+  "backend": "strata.exe --serve GEN",
+  "greedy": true,
+  "effort": "off"
+}

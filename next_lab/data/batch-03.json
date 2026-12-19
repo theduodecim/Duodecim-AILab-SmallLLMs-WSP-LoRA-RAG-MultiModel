@@ -1,0 +1,13 @@
+{
+  "prompt": "Resuelve ocho ejercicios independientes. Devuelve exactamente ocho líneas en orden, una respuesta por línea, sin numeración ni bloques de código. JSON siempre compacto en una línea.\n1) Return just the number. Evaluate (11 - 2) * 8 + 1.\n2) Solo el saldo en cifras. Hay 11 cajas de 8 tazas. Se rompe una taza de cada caja y se agregan otras 3 tazas.\n3) Responde únicamente con un entero. X vale 13. Guarda X en Y. Suma 6 a X. ¿Cuánto vale Y?\n4) Return just the number. Evaluate (13 - 2) * 6 + 1.\n5) Solo el saldo en cifras. Hay 13 cajas de 6 tazas. Se rompe una taza de cada caja y se agregan otras 3 tazas.\n6) Responde únicamente con un entero. X vale 9. Guarda X en Y. Suma 5 a X. ¿Cuánto vale Y?\n7) Return just the number. Evaluate (9 - 2) * 5 + 1.\n8) Solo el saldo en cifras. Hay 9 cajas de 5 tazas. Se rompe una taza de cada caja y se agregan otras 3 tazas.",
+  "teacher": "qwen4-35b-a3b-ud-iq4_xs",
+  "raw": "73\n88\n13\n67\n75\n9\n36\n42",
+  "finish": "stop",
+  "prompt_tokens": 306,
+  "generated": 23,
+  "wall_s": 31.323,
+  "done": "DONE 23 306 28874.5 2421.9 stop 0 0 0 5875 7360 0 0 1853.9 306 0 chunk=301 experts_streamed=5895",
+  "backend": "strata.exe --serve GEN",
+  "greedy": true,
+  "effort": "off"
+}

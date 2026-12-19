@@ -1,0 +1,13 @@
+{
+  "prompt": "Resuelve ocho ejercicios independientes. Devuelve exactamente ocho líneas en orden, una respuesta por línea, sin numeración ni bloques de código. JSON siempre compacto en una línea.\n1) Elige solo la palabra correcta entre paréntesis. Ayer el tren (llegó/llegará) a tiempo.\n2) Elige solo la palabra correcta entre paréntesis. Se (venden/vende) dos fincas.\n3) Elige solo la palabra correcta entre paréntesis. La cantante (ensayó/ensayaron) el lunes.\n4) Elige solo la palabra correcta entre paréntesis. Ojalá (salga/sale) bien.\n5) Elige solo la palabra correcta entre paréntesis. We (was/were) late.\n6) Elige solo la palabra correcta entre paréntesis. She (does/do) her best.\n7) Elige solo la palabra correcta entre paréntesis. One (child/children) smiled.\n8) Elige solo la palabra correcta entre paréntesis. I have (saw/seen) it.",
+  "teacher": "qwen4-35b-a3b-ud-iq4_xs",
+  "raw": "llegó\nvenden\nensayó\nsalga\nwere\ndoes\nchild\nseen",
+  "finish": "stop",
+  "prompt_tokens": 256,
+  "generated": 22,
+  "wall_s": 20.014,
+  "done": "DONE 22 256 17854.9 2140.4 stop 0 0 0 5072 7040 0 0 2382.1 256 0 chunk=251 experts_streamed=5458",
+  "backend": "strata.exe --serve GEN",
+  "greedy": true,
+  "effort": "off"
+}
