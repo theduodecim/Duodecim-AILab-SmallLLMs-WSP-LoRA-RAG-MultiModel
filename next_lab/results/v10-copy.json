@@ -1,0 +1,74 @@
+{
+  "sha256": "0a89de7aff49d34f43405602d438a38a47e54d7b4b12bbedb3d389855b6a7f54",
+  "responses": [
+    {
+      "prompt_text": "Transcribe estas 30 líneas sin cambiar ningún carácter. Devuelve solo las 30 líneas, sin título ni Markdown. Conserva cada número y el orden original.\n\nCelda 01 | bandeja 25 | grupo F\nCelda 02 | bandeja 38 | grupo E\nCelda 03 | bandeja 51 | grupo D\nCelda 04 | bandeja 64 | grupo C\nCelda 05 | bandeja 77 | grupo B\nCelda 06 | bandeja 90 | grupo A\nCelda 07 | bandeja 14 | grupo F\nCelda 08 | bandeja 27 | grupo E\nCelda 09 | bandeja 40 | grupo D\nCelda 10 | bandeja 53 | grupo C\nCelda 11 | bandeja 66 | grupo B\nCelda 12 | bandeja 79 | grupo A\nCelda 13 | bandeja 92 | grupo F\nCelda 14 | bandeja 16 | grupo E\nCelda 15 | bandeja 29 | grupo D\nCelda 16 | bandeja 42 | grupo C\nCelda 17 | bandeja 55 | grupo B\nCelda 18 | bandeja 68 | grupo A\nCelda 19 | bandeja 81 | grupo F\nCelda 20 | bandeja 94 | grupo E\nCelda 21 | bandeja 18 | grupo D\nCelda 22 | bandeja 31 | grupo C\nCelda 23 | bandeja 44 | grupo B\nCelda 24 | bandeja 57 | grupo A\nCelda 25 | bandeja 70 | grupo F\nCelda 26 | bandeja 83 | grupo E\nCelda 27 | bandeja 96 | grupo D\nCelda 28 | bandeja 20 | grupo C\nCelda 29 | bandeja 33 | grupo B\nCelda 30 | bandeja 46 | grupo A",
+      "exact": false,
+      "matching_positions": 0,
+      "lines": 1,
+      "raw": "Celda 01 25 38 51 64 27 40 77 14 27 14 79 92 16 33 46",
+      "finish": "stop",
+      "prompt": 465,
+      "generated": 36,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 465,
+        "prompt_ms": 178.3,
+        "prompt_per_token_ms": 0.3834408602150538,
+        "prompt_per_second": 2607.9641054402687,
+        "predicted_n": 36,
+        "predicted_ms": 104.261,
+        "predicted_per_token_ms": 2.978885714285714,
+        "predicted_per_second": 335.69599370809794
+      },
+      "wall_ms": 354.149,
+      "request_hash": "b358e302d25696ca25eae89ecdea53de21d704aea2864996ac5f49a2199bad8d"
+    },
+    {
+      "prompt_text": "Transcribe estas 30 líneas sin cambiar ningún carácter. Devuelve solo las 30 líneas, sin título ni Markdown. Conserva cada número y el orden original.\n\nCelda 01 | bandeja 30 | grupo A\nCelda 02 | bandeja 43 | grupo F\nCelda 03 | bandeja 56 | grupo E\nCelda 04 | bandeja 69 | grupo D\nCelda 05 | bandeja 82 | grupo C\nCelda 06 | bandeja 95 | grupo B\nCelda 07 | bandeja 19 | grupo A\nCelda 08 | bandeja 32 | grupo F\nCelda 09 | bandeja 45 | grupo E\nCelda 10 | bandeja 58 | grupo D\nCelda 11 | bandeja 71 | grupo C\nCelda 12 | bandeja 84 | grupo B\nCelda 13 | bandeja 97 | grupo A\nCelda 14 | bandeja 21 | grupo F\nCelda 15 | bandeja 34 | grupo E\nCelda 16 | bandeja 47 | grupo D\nCelda 17 | bandeja 60 | grupo C\nCelda 18 | bandeja 73 | grupo B\nCelda 19 | bandeja 86 | grupo A\nCelda 20 | bandeja 10 | grupo F\nCelda 21 | bandeja 23 | grupo E\nCelda 22 | bandeja 36 | grupo D\nCelda 23 | bandeja 49 | grupo C\nCelda 24 | bandeja 62 | grupo B\nCelda 25 | bandeja 75 | grupo A\nCelda 26 | bandeja 88 | grupo F\nCelda 27 | bandeja 12 | grupo E\nCelda 28 | bandeja 25 | grupo D\nCelda 29 | bandeja 38 | grupo C\nCelda 30 | bandeja 51 | grupo B",
+      "exact": false,
+      "matching_positions": 0,
+      "lines": 23,
+      "raw": "Celda 01 30  \nCelda 02 43  \nCelda 03 56  \nCelda 04 69  \nCelda 05 82  \nCelda 06 95  \nCelda 07 19  \nCelda 08 32  \nCelda 09 45  \nCelda 10 58  \nCelda 11 71  \nCelda 12 84  \nCelda 13 97  \nCelda 14 21  \nCelda 15 34  \nCelda 16 47  \nCelda 17 60  \nCelda 18 73  \nCelda 19 86  \nCelda 20 10  \nCelda 21 23  \nCelda 24 49  \nCelda 25 75",
+      "finish": "stop",
+      "prompt": 465,
+      "generated": 184,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 465,
+        "prompt_ms": 149.629,
+        "prompt_per_token_ms": 0.3217827956989247,
+        "prompt_per_second": 3107.686344224716,
+        "predicted_n": 184,
+        "predicted_ms": 446.09,
+        "predicted_per_token_ms": 2.4376502732240435,
+        "predicted_per_second": 410.23111928086263
+      },
+      "wall_ms": 743.989,
+      "request_hash": "2a058f86fd57ab7738a60ce6a2d2e1c31ea7dc72f87c1037ba48b0ceae22798a"
+    },
+    {
+      "prompt_text": "Transcribe estas 30 líneas sin cambiar ningún carácter. Devuelve solo las 30 líneas, sin título ni Markdown. Conserva cada número y el orden original.\n\nCelda 01 | bandeja 35 | grupo B\nCelda 02 | bandeja 48 | grupo A\nCelda 03 | bandeja 61 | grupo F\nCelda 04 | bandeja 74 | grupo E\nCelda 05 | bandeja 87 | grupo D\nCelda 06 | bandeja 11 | grupo C\nCelda 07 | bandeja 24 | grupo B\nCelda 08 | bandeja 37 | grupo A\nCelda 09 | bandeja 50 | grupo F\nCelda 10 | bandeja 63 | grupo E\nCelda 11 | bandeja 76 | grupo D\nCelda 12 | bandeja 89 | grupo C\nCelda 13 | bandeja 13 | grupo B\nCelda 14 | bandeja 26 | grupo A\nCelda 15 | bandeja 39 | grupo F\nCelda 16 | bandeja 52 | grupo E\nCelda 17 | bandeja 65 | grupo D\nCelda 18 | bandeja 78 | grupo C\nCelda 19 | bandeja 91 | grupo B\nCelda 20 | bandeja 15 | grupo A\nCelda 21 | bandeja 28 | grupo F\nCelda 22 | bandeja 41 | grupo E\nCelda 23 | bandeja 54 | grupo D\nCelda 24 | bandeja 67 | grupo C\nCelda 25 | bandeja 80 | grupo B\nCelda 26 | bandeja 93 | grupo A\nCelda 27 | bandeja 17 | grupo F\nCelda 28 | bandeja 30 | grupo E\nCelda 29 | bandeja 43 | grupo D\nCelda 30 | bandeja 56 | grupo C",
+      "exact": false,
+      "matching_positions": 0,
+      "lines": 1,
+      "raw": "Celda 01 35 48 61 74 87 11 24 37 50 63 76 89 13 13 26 39 54 17 30",
+      "finish": "stop",
+      "prompt": 465,
+      "generated": 44,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 465,
+        "prompt_ms": 150.985,
+        "prompt_per_token_ms": 0.32469892473118284,
+        "prompt_per_second": 3079.776136702321,
+        "predicted_n": 44,
+        "predicted_ms": 107.32,
+        "predicted_per_token_ms": 2.495813953488372,
+        "predicted_per_second": 400.6708907938875
+      },
+      "wall_ms": 322.555,
+      "request_hash": "cdc836ce37c2f4698eaa0ef86f97c269918c16a1a84c007f9364d820f17497f5"
+    }
+  ]
+}

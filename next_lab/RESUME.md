@@ -17,8 +17,15 @@ $env:TEMP = $env:TMP
 & $vp -u next_lab/run.py
 & $vp -u next_lab/finish.py $pdfPython
 & $vp next_lab/analyze.py
+& $vp next_lab/quantization.py Mixed Curriculum v1
+& $vp next_lab/long_doc.py $pdfPython
+& $vp next_lab/copy_test.py
+& $pdfPython next_lab/documents/replay.py
 & $vp next_lab/report.py
+& $vp next_lab/verify.py
 ```
+
+Los archivos originales de la primera portada se conservan en documents/demo_Hybrid. El script replay.py usa el mismo JSON validado para incorporar las decisiones en documents/ejemplo. La prueba larga se guarda en benchmarks/next/long-notes.
 
 El controlador serial reconoce resultados ya presentes y comprueba identidades antes de usarlos. Si se interrumpe una conversión, revisar el registro y conservar el archivo parcial. No se debe reutilizar una carpeta de entrenamiento incompleta para un ensayo distinto. Los adaptadores quedan en benchmarks/next/Mixed y benchmarks/next/Curriculum, subdirectorios step-11 y step-23. Cada uno contiene adapter_config.json y adapter_model.safetensors. No incluyen el estado del optimizador. Para otro ensayo usar un directorio nuevo, otro identificador y nuevos casos finales. La pérdida de validación del piloto no justifica escalar automáticamente.
 

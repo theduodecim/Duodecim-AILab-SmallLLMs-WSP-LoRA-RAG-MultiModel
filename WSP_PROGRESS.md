@@ -181,3 +181,11 @@ El [informe](SESSION3.md) detalla la terminación anticipada con JSON válido, l
 Se recuperó 0bcbbce y se integró c58d0c0 en research/session4-lora. Los dos controles reprodujeron las 136 respuestas de la sesión 3. V10 conserva 42/100, 46,30 % de cobertura y 403,61 tok/s en tg256. Se verificaron 22 modelos y 432 pares sintéticos de 32 familias. El corpus está congelado en d0c8bb9.
 
 La resolución DNS bloqueó el checkpoint nativo y PyTorch. Cero pasos LoRA. Conservar V10. El [informe](SESSION4.md) describe la reanudación con lora_lab/resume.ps1 y el [panel](lora_lab/index.html) mantiene los controles separados. El historial se preserva en benchmarks/wsp-session4.bundle.
+
+## DuodecimModel Next Generation (NG1)
+
+Se conservan V10 y todos los modelos previos. El piloto con Qwen4 local produjo 68 respuestas verificadas de 80, dos entrenamientos LoRA y seis GGUF experimentales. Hybrid obtuvo 41/100 en el desarrollo original frente a 42/100 de V10 y 34/100 del original. En NG1 final obtuvo 4/32 frente a 1/32 y 2/32. No se demostró superioridad general. Los diez modelos obtuvieron 0/12 en la prueba profesional estricta. El PDF asistido se mide por separado.
+
+[Informe y resultados](next_lab/README.md) · [Panel](next_lab/index.html) · [Reanudar](next_lab/RESUME.md) · [Hashes](next_lab/hashes.json)
+
+El candidato congelado en 6522fb3 se reprodujo en las 168 respuestas de desarrollo. La rama independiente research/next parte de 6eb8016. El bundle se guarda en benchmarks/duodecim-next.bundle. Conservar V10 y preparar nuevas familias de validación antes del siguiente piloto.

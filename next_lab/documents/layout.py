@@ -16,6 +16,12 @@ def markdown(d,labels):
     lines=['# '+plain(d['titulo']),'',MODE[d['traza']['metodo']],'','## Resumen breve','']
     for i,s in zip(d['seleccion'],d['resumen_breve']):
         lines+=['- '+plain(s)+f' [R{i}]']
+    decisions=d['secciones']['decisiones']
+    review=d['secciones']['revision']
+    if decisions:
+        lines+=['','## Decisiones registradas en la fuente','']
+        lines+=['- '+plain(r['texto'])+' [R'+str(r['id'])+']' for r in decisions]
+    if review:lines+=['',f"**Revisar antes de compartir**. Hay {len(review)} entradas marcadas en el registro."]
     lines+=['','## Resumen detallado','']
     for k,name in labels.items():
         rows=d['secciones'][k]
@@ -97,6 +103,18 @@ def render(d,labels):
            p(d['titulo'],'Display',32 if len(d['titulo'])<56 else 26,navy,22)]
     story+=[table([[p('RESUMEN BREVE','Bold',10,teal,0)]]+[[p(s,'Body',13,ink,0)] for s in d['resumen_breve']],
                   [w],[ice],18,8),Spacer(1,17)]
+    if sec['decisiones']:
+        story+=h2('Decisiones registradas en la fuente')
+        for r in sec['decisiones'][:3]:
+            story.append(table([[p('R'+str(r['id']),'Bold',9,teal,0),p(r['texto'],'Body',11,ink,0)]],
+                               [37,w-37],['#F0F6F5'],6,5))
+        if len(sec['decisiones'])>3:
+            story.append(p('El registro detallado contiene la lista completa de decisiones.'))
+        story.append(Spacer(1,12))
+    if sec['revision']:
+        story+=[table([[p('Revisar antes de compartir','Bold',11,navy,0)],
+                      [p(f"Hay {len(sec['revision'])} entradas marcadas en el registro. No las uses como hechos confirmados.",'Body',11,ink,0)]],
+                     [w],['#FFF4DB'],10,6),Spacer(1,12)]
     counts=[('Conceptos','conceptos'),('Decisiones','decisiones'),('Tareas','tareas')]
     story+=[table([[p(str(len(sec[k])),'Display',22,navy,0) for _,k in counts],
                   [p(label,'Bold',11,muted,0) for label,_ in counts]],[w/3]*3,[mist],16,5),Spacer(1,20)]

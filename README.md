@@ -407,3 +407,9 @@ python .\wsp_lab\lab.py run --label baseline --split dev
 
 Consultar [documentación del laboratorio](wsp_lab/README.md). El conjunto de validación es público: no usarlo para diseñar parches; reservar una evaluación nueva e independiente si se necesita una prueba ciega.
 
+
+## DuodecimModel Next Generation (NG1)
+
+Se conservan V10 y todos los modelos previos. El piloto con Qwen4 local produjo 68 respuestas verificadas de 80, dos entrenamientos LoRA y seis GGUF experimentales. Hybrid obtuvo 41/100 en el desarrollo original frente a 42/100 de V10 y 34/100 del original. En NG1 final obtuvo 4/32 frente a 1/32 y 2/32. No se demostró superioridad general. Los diez modelos obtuvieron 0/12 en la prueba profesional estricta. El PDF asistido se mide por separado.
+
+[Informe y resultados](next_lab/README.md) · [Panel](next_lab/index.html) · [Reanudar](next_lab/RESUME.md) · [Hashes](next_lab/hashes.json)

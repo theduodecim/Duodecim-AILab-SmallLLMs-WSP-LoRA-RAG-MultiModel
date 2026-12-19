@@ -1,0 +1,28 @@
+{
+  "lesson": {
+    "pages": 3,
+    "selection": [
+      1,
+      5
+    ],
+    "decisions_checked": 2,
+    "sha256": {
+      "notas.json": "175397da8767f082321490ad61a472a7d6eeec5a52b497911a67f1d23fdc3c61",
+      "notas.pdf": "71d520f6043026d374b3cc2e2da3bf7b3f0671307a61d6a4695bf99f0edd9c34",
+      "notas.md": "dd27e139ac482b633d0e1464b54b30d18b779ae3a901aefd5528111252984cd9"
+    }
+  },
+  "meeting": {
+    "pages": 4,
+    "selection": [
+      8,
+      12
+    ],
+    "decisions_checked": 1,
+    "sha256": {
+      "notas.json": "390e793275ea9208911ec7614c202f8836d32ee3e55d7ab840fbdedd629b95b7",
+      "notas.pdf": "903e5d11198fd11560be9f4d4612b679e88e7ea02be4d156ad9ff47e7d1bf1e7",
+      "notas.md": "970dcaa3b5bcc1185a83058a41cbfd9215e45a36e6ade2d9882d2371504bc0e5"
+    }
+  }
+}

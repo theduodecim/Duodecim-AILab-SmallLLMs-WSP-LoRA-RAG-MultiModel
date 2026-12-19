@@ -1,0 +1,74 @@
+{
+  "sha256": "72b7beaf880c9840b62b00a34044015dd632cfa386cd9dbad18a054f321908a1",
+  "responses": [
+    {
+      "prompt_text": "Transcribe estas 30 líneas sin cambiar ningún carácter. Devuelve solo las 30 líneas, sin título ni Markdown. Conserva cada número y el orden original.\n\nCelda 01 | bandeja 25 | grupo F\nCelda 02 | bandeja 38 | grupo E\nCelda 03 | bandeja 51 | grupo D\nCelda 04 | bandeja 64 | grupo C\nCelda 05 | bandeja 77 | grupo B\nCelda 06 | bandeja 90 | grupo A\nCelda 07 | bandeja 14 | grupo F\nCelda 08 | bandeja 27 | grupo E\nCelda 09 | bandeja 40 | grupo D\nCelda 10 | bandeja 53 | grupo C\nCelda 11 | bandeja 66 | grupo B\nCelda 12 | bandeja 79 | grupo A\nCelda 13 | bandeja 92 | grupo F\nCelda 14 | bandeja 16 | grupo E\nCelda 15 | bandeja 29 | grupo D\nCelda 16 | bandeja 42 | grupo C\nCelda 17 | bandeja 55 | grupo B\nCelda 18 | bandeja 68 | grupo A\nCelda 19 | bandeja 81 | grupo F\nCelda 20 | bandeja 94 | grupo E\nCelda 21 | bandeja 18 | grupo D\nCelda 22 | bandeja 31 | grupo C\nCelda 23 | bandeja 44 | grupo B\nCelda 24 | bandeja 57 | grupo A\nCelda 25 | bandeja 70 | grupo F\nCelda 26 | bandeja 83 | grupo E\nCelda 27 | bandeja 96 | grupo D\nCelda 28 | bandeja 20 | grupo C\nCelda 29 | bandeja 33 | grupo B\nCelda 30 | bandeja 46 | grupo A",
+      "exact": false,
+      "matching_positions": 0,
+      "lines": 1,
+      "raw": "01_25_14_27_92_34_46_",
+      "finish": "stop",
+      "prompt": 465,
+      "generated": 15,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 465,
+        "prompt_ms": 184.618,
+        "prompt_per_token_ms": 0.3970279569892473,
+        "prompt_per_second": 2518.714318213825,
+        "predicted_n": 15,
+        "predicted_ms": 44.6,
+        "predicted_per_token_ms": 3.185714285714286,
+        "predicted_per_second": 313.9013452914798
+      },
+      "wall_ms": 281.407,
+      "request_hash": "06cb0ccb2884be1804332b9dcf543d7a7f1b6cc2b3a55d4011cad5e3a3d17600"
+    },
+    {
+      "prompt_text": "Transcribe estas 30 líneas sin cambiar ningún carácter. Devuelve solo las 30 líneas, sin título ni Markdown. Conserva cada número y el orden original.\n\nCelda 01 | bandeja 30 | grupo A\nCelda 02 | bandeja 43 | grupo F\nCelda 03 | bandeja 56 | grupo E\nCelda 04 | bandeja 69 | grupo D\nCelda 05 | bandeja 82 | grupo C\nCelda 06 | bandeja 95 | grupo B\nCelda 07 | bandeja 19 | grupo A\nCelda 08 | bandeja 32 | grupo F\nCelda 09 | bandeja 45 | grupo E\nCelda 10 | bandeja 58 | grupo D\nCelda 11 | bandeja 71 | grupo C\nCelda 12 | bandeja 84 | grupo B\nCelda 13 | bandeja 97 | grupo A\nCelda 14 | bandeja 21 | grupo F\nCelda 15 | bandeja 34 | grupo E\nCelda 16 | bandeja 47 | grupo D\nCelda 17 | bandeja 60 | grupo C\nCelda 18 | bandeja 73 | grupo B\nCelda 19 | bandeja 86 | grupo A\nCelda 20 | bandeja 10 | grupo F\nCelda 21 | bandeja 23 | grupo E\nCelda 22 | bandeja 36 | grupo D\nCelda 23 | bandeja 49 | grupo C\nCelda 24 | bandeja 62 | grupo B\nCelda 25 | bandeja 75 | grupo A\nCelda 26 | bandeja 88 | grupo F\nCelda 27 | bandeja 12 | grupo E\nCelda 28 | bandeja 25 | grupo D\nCelda 29 | bandeja 38 | grupo C\nCelda 30 | bandeja 51 | grupo B",
+      "exact": false,
+      "matching_positions": 0,
+      "lines": 1,
+      "raw": "01_30_",
+      "finish": "stop",
+      "prompt": 465,
+      "generated": 5,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 465,
+        "prompt_ms": 152.955,
+        "prompt_per_token_ms": 0.32893548387096777,
+        "prompt_per_second": 3040.109836226341,
+        "predicted_n": 5,
+        "predicted_ms": 14.859,
+        "predicted_per_token_ms": 3.71475,
+        "predicted_per_second": 269.19711959082036
+      },
+      "wall_ms": 246.091,
+      "request_hash": "4710b82f1ee5d272ab568d6d4aab674e90385c80b06cfe302ddbd01ff51745e5"
+    },
+    {
+      "prompt_text": "Transcribe estas 30 líneas sin cambiar ningún carácter. Devuelve solo las 30 líneas, sin título ni Markdown. Conserva cada número y el orden original.\n\nCelda 01 | bandeja 35 | grupo B\nCelda 02 | bandeja 48 | grupo A\nCelda 03 | bandeja 61 | grupo F\nCelda 04 | bandeja 74 | grupo E\nCelda 05 | bandeja 87 | grupo D\nCelda 06 | bandeja 11 | grupo C\nCelda 07 | bandeja 24 | grupo B\nCelda 08 | bandeja 37 | grupo A\nCelda 09 | bandeja 50 | grupo F\nCelda 10 | bandeja 63 | grupo E\nCelda 11 | bandeja 76 | grupo D\nCelda 12 | bandeja 89 | grupo C\nCelda 13 | bandeja 13 | grupo B\nCelda 14 | bandeja 26 | grupo A\nCelda 15 | bandeja 39 | grupo F\nCelda 16 | bandeja 52 | grupo E\nCelda 17 | bandeja 65 | grupo D\nCelda 18 | bandeja 78 | grupo C\nCelda 19 | bandeja 91 | grupo B\nCelda 20 | bandeja 15 | grupo A\nCelda 21 | bandeja 28 | grupo F\nCelda 22 | bandeja 41 | grupo E\nCelda 23 | bandeja 54 | grupo D\nCelda 24 | bandeja 67 | grupo C\nCelda 25 | bandeja 80 | grupo B\nCelda 26 | bandeja 93 | grupo A\nCelda 27 | bandeja 17 | grupo F\nCelda 28 | bandeja 30 | grupo E\nCelda 29 | bandeja 43 | grupo D\nCelda 30 | bandeja 56 | grupo C",
+      "exact": false,
+      "matching_positions": 0,
+      "lines": 1,
+      "raw": "01_74_11_24_17_54_39_23_26_78_54_",
+      "finish": "stop",
+      "prompt": 465,
+      "generated": 23,
+      "timing": {
+        "cache_n": 0,
+        "prompt_n": 465,
+        "prompt_ms": 148.678,
+        "prompt_per_token_ms": 0.31973763440860214,
+        "prompt_per_second": 3127.564266401216,
+        "predicted_n": 23,
+        "predicted_ms": 59.557,
+        "predicted_per_token_ms": 2.707136363636364,
+        "predicted_per_second": 369.39402589116304
+      },
+      "wall_ms": 264.184,
+      "request_hash": "1f161e121dcbd52e67e4b3745aa5f56b4aee701d9e60b76c5eb7d21226a75d8e"
+    }
+  ]
+}

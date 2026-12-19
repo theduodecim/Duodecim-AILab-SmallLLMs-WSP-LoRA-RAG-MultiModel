@@ -68,6 +68,14 @@ th{color:white;background:#15383c;font-weight:500}a{color:#026858}span{display:b
         table('Variante|TG256 ± DE|PP512|VRAM total MiB|Entrada|TTFT ms|Generación tok/s',[
          [m['id'],f"{m['tg']:.1f} ± {m['speed']['tg']['sd']:.1f}",round(m['speed']['pp']['mean']),m['mem_mib']['loaded']]+[round(m['contexts']['460'][k]['median'],1) for k in ('prompt','ttft_ms','decode')] for m in reports]),
          '<footer><a href="evolution.csv">CSV</a> · <a href="evolution.json">Datos completos</a> · <a href="design.md">Diseño</a> · <a href="README.md">Informe</a></footer></html>']
+    if lock and (D/'Hybrid-repeat.json').exists():
+        blocks.insert(-1,'<h2>Decisión y comprobaciones</h2><p>Hybrid reprodujo las 168 respuestas de desarrollo. En el conjunto final sumó dos aciertos de lectura de código y uno de extracción frente a V10. Con tres diferencias sobre 32 y p = 0,25 no se demuestra superioridad general. Los diez modelos fallaron las 12 tareas profesionales estrictas. El ejemplo de PDF usa selección restringida de citas y reglas externas.</p><p><a href="documents/ejemplo/notas.pdf">Ejemplo de clase</a> · <a href="paired.json">Casos ganados y perdidos</a> · <a href="hashes.json">SHA-256</a> · <a href="results/Hybrid-repeat.json">Repetición</a> · <a href="results/Hybrid-tuning.json">Configuraciones de motor</a></p>')
+        methods={'WSP':('native','Delta V10 en 6 tensores verificados'),'Mixed':('native','Respuestas de Qwen4 y repaso mezclados'),'Curriculum':('native','Mismos datos ordenados por dificultad'),'Hybrid':('Curriculum','Delta V10 posterior a LoRA'),'Half':('native','Mitad del vector Curriculum'),'Blend':('Half','Delta V10 posterior al escalado')}
+        details=[]
+        for name,(parent,method) in methods.items():
+            a,b=metrics(name),metrics(parent)
+            details.append([link(name,'weights'),parent,method,*[f'{a[k]-b[k]:+}' for k in ('historical','s3','ng')],link(name,'final'),link(name,'professional')])
+        blocks.insert(-1,'<h2>Cambios frente al padre</h2><p>Diferencias en aciertos. La primera columna abre el registro de pesos.</p>'+table('Variante|Padre|Intervención|Hist.|S3|NG|Final|Prof.',details))
     (H/'index.html').write_bytes('\n'.join(blocks).encode())
 if __name__=='__main__':build()
 

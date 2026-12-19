@@ -1,0 +1,137 @@
+{
+  "sha256": "72b7beaf880c9840b62b00a34044015dd632cfa386cd9dbad18a054f321908a1",
+  "source": "812b886220c74a0aade8ca33f556fc368d85e8e88f4c336c36171e009e01b24f",
+  "pdf": "3cc77e48fa41ecace116d2959ca9fa67cd0617f94841c592ddabff33e269653c",
+  "units": 41,
+  "selected": [
+    8,
+    12
+  ],
+  "tasks": 4,
+  "flagged": 3,
+  "includes_decision": false,
+  "trace": {
+    "metodo": "seleccion_local",
+    "modelo": "I:\\Work\\2 My Personal Project Development\\2 My Personal Project Development\\small_llm_test\\models\\DuodecimModel-Next-Hybrid.gguf",
+    "solicitudes": [
+      {
+        "candidatos": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11
+        ],
+        "ms": 196.8,
+        "salida": "{\n  \"ids\": [\n    1,\n    8\n  ]\n}",
+        "fin": "stop",
+        "tokens": {
+          "completion_tokens": 18,
+          "prompt_tokens": 291,
+          "total_tokens": 309,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "candidatos": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          20,
+          21,
+          22
+        ],
+        "ms": 231.3,
+        "salida": "{\n  \"ids\": [\n    12,\n    17\n  ]\n}",
+        "fin": "stop",
+        "tokens": {
+          "completion_tokens": 19,
+          "prompt_tokens": 301,
+          "total_tokens": 320,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "candidatos": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          29,
+          30,
+          31,
+          32,
+          33
+        ],
+        "ms": 213.6,
+        "salida": "{\n  \"ids\": [\n    23,\n    27\n  ]\n}",
+        "fin": "stop",
+        "tokens": {
+          "completion_tokens": 18,
+          "prompt_tokens": 294,
+          "total_tokens": 312,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "candidatos": [
+          34,
+          35,
+          36,
+          41
+        ],
+        "ms": 149.4,
+        "salida": "{\n  \"ids\": [\n    34,\n    36\n  ]\n}",
+        "fin": "stop",
+        "tokens": {
+          "completion_tokens": 18,
+          "prompt_tokens": 150,
+          "total_tokens": 168,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "candidatos": [
+          1,
+          8,
+          12,
+          17,
+          23,
+          27,
+          34,
+          36
+        ],
+        "ms": 190.2,
+        "salida": "{\n  \"ids\": [\n    8,\n    12\n  ]\n}",
+        "fin": "stop",
+        "tokens": {
+          "completion_tokens": 18,
+          "prompt_tokens": 239,
+          "total_tokens": 257,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    ],
+    "niveles": 2
+  }
+}

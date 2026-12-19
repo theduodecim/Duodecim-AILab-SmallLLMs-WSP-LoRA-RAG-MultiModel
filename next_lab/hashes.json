@@ -1,0 +1,16 @@
+{
+  "Curriculum\\step-11\\adapter_model.safetensors": "1fc7dc9e76b42531f80dbf31ed093772e8c6d0adb90b4f409839ccf4c156625c",
+  "Curriculum\\step-23\\adapter_model.safetensors": "ce843328687cc848c9799561e2016b91d1598483edc99d7c9ba50ee0d7b914bd",
+  "Duodecim-LFM-350M-LoRA-native.gguf": "d01b2a285d3e00e896996a241cc6fa6804eed6a287cea4b05a0733bd56a9c737",
+  "Duodecim-LFM-350M-LoRA-v1.gguf": "fc29692ad6283467ae4172459204fefc1d84492421c8f65aa45cf3f667c82233",
+  "Duodecim-LFM-350M-WSP-v10.gguf": "0a89de7aff49d34f43405602d438a38a47e54d7b4b12bbedb3d389855b6a7f54",
+  "DuodecimModel-Next-Blend.gguf": "cdb6260356e75e295e0aa5cf03fd4864028462e9e602d7ef33a3cbc28ce7669e",
+  "DuodecimModel-Next-Curriculum.gguf": "7c1d049485d575a1ad3bcc9490d396b9bcd2c02bd474a31d413ef3502454ebfb",
+  "DuodecimModel-Next-Half.gguf": "eee8447fc3ee25913a7dcf4b0cf4539b5345b4f32a60c8dd6ecf24e5cf2b590e",
+  "DuodecimModel-Next-Hybrid.gguf": "72b7beaf880c9840b62b00a34044015dd632cfa386cd9dbad18a054f321908a1",
+  "DuodecimModel-Next-Mixed.gguf": "c3982fbb0ad376e75527ee1c23aa9675be11acdeb0d3ac691dba80c254764fbd",
+  "DuodecimModel-Next-WSP.gguf": "ea3db72c533b0ee26f0881467ca1c69b18946c16da2feb9d521974a84c8b9de7",
+  "LFM2.5-350M-Q4_K_M.gguf": "7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4",
+  "Mixed\\step-11\\adapter_model.safetensors": "cbd98db720bdf3d020470f7dd33b67a30fb530c63133be03c9ee04e1891fc9f3",
+  "Mixed\\step-23\\adapter_model.safetensors": "f29861dc91e12ce426095671dcc02c4bc53816ec6a388e55b7ff2c30c0d2b639"
+}

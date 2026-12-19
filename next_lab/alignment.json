@@ -1,0 +1,215 @@
+[
+  {
+    "a": "v1",
+    "b": "Mixed",
+    "global_values": {
+      "norm_a": 0.6662889989687975,
+      "norm_b": 0.23364220290408333,
+      "cosine": 0.016803826229426184
+    },
+    "projections": {
+      "base_model.model.model.layers.10.self_attn.q_proj": {
+        "norm_a": 0.2197820863692104,
+        "norm_b": 0.07304973407026352,
+        "cosine": 0.0018082084050536885
+      },
+      "base_model.model.model.layers.10.self_attn.v_proj": {
+        "norm_a": 0.158550320431789,
+        "norm_b": 0.060402784277430024,
+        "cosine": 0.034559510586223724
+      },
+      "base_model.model.model.layers.12.self_attn.q_proj": {
+        "norm_a": 0.21604777918890045,
+        "norm_b": 0.07086741701177557,
+        "cosine": 0.0009316417727876922
+      },
+      "base_model.model.model.layers.12.self_attn.v_proj": {
+        "norm_a": 0.1959062571740796,
+        "norm_b": 0.05856606645657943,
+        "cosine": 0.025726869543756272
+      },
+      "base_model.model.model.layers.14.self_attn.q_proj": {
+        "norm_a": 0.20695715893072567,
+        "norm_b": 0.07333613013262337,
+        "cosine": 0.012412516074814531
+      },
+      "base_model.model.model.layers.14.self_attn.v_proj": {
+        "norm_a": 0.1901800210636104,
+        "norm_b": 0.050974206371029694,
+        "cosine": 0.02421323285972011
+      },
+      "base_model.model.model.layers.2.self_attn.q_proj": {
+        "norm_a": 0.1819790639624274,
+        "norm_b": 0.07290869380477707,
+        "cosine": 0.006836824158497248
+      },
+      "base_model.model.model.layers.2.self_attn.v_proj": {
+        "norm_a": 0.17824688897879248,
+        "norm_b": 0.05798414639711656,
+        "cosine": 0.02098671432253334
+      },
+      "base_model.model.model.layers.5.self_attn.q_proj": {
+        "norm_a": 0.1993952286410885,
+        "norm_b": 0.0765176006388772,
+        "cosine": 0.01931129397442177
+      },
+      "base_model.model.model.layers.5.self_attn.v_proj": {
+        "norm_a": 0.17900638250944126,
+        "norm_b": 0.06495717075458292,
+        "cosine": 0.03281438940922701
+      },
+      "base_model.model.model.layers.8.self_attn.q_proj": {
+        "norm_a": 0.19385559715721679,
+        "norm_b": 0.08052398502930369,
+        "cosine": 0.00912827138188678
+      },
+      "base_model.model.model.layers.8.self_attn.v_proj": {
+        "norm_a": 0.17936828629326335,
+        "norm_b": 0.06276032248863019,
+        "cosine": 0.035269597746927825
+      }
+    }
+  },
+  {
+    "a": "v1",
+    "b": "Curriculum",
+    "global_values": {
+      "norm_a": 0.6662889989687975,
+      "norm_b": 0.23227332641210965,
+      "cosine": 0.01643287771202987
+    },
+    "projections": {
+      "base_model.model.model.layers.10.self_attn.q_proj": {
+        "norm_a": 0.2197820863692104,
+        "norm_b": 0.07080470317021213,
+        "cosine": 0.0014376691772195033
+      },
+      "base_model.model.model.layers.10.self_attn.v_proj": {
+        "norm_a": 0.158550320431789,
+        "norm_b": 0.05927621993812476,
+        "cosine": 0.033616161728693
+      },
+      "base_model.model.model.layers.12.self_attn.q_proj": {
+        "norm_a": 0.21604777918890045,
+        "norm_b": 0.06987848375005859,
+        "cosine": 0.002004905694763294
+      },
+      "base_model.model.model.layers.12.self_attn.v_proj": {
+        "norm_a": 0.1959062571740796,
+        "norm_b": 0.0592934472605746,
+        "cosine": 0.025477319166956686
+      },
+      "base_model.model.model.layers.14.self_attn.q_proj": {
+        "norm_a": 0.20695715893072567,
+        "norm_b": 0.07472747250753779,
+        "cosine": 0.013870518599713179
+      },
+      "base_model.model.model.layers.14.self_attn.v_proj": {
+        "norm_a": 0.1901800210636104,
+        "norm_b": 0.05275853621660656,
+        "cosine": 0.019705831562157133
+      },
+      "base_model.model.model.layers.2.self_attn.q_proj": {
+        "norm_a": 0.1819790639624274,
+        "norm_b": 0.0727615476223199,
+        "cosine": 0.0028190004194023027
+      },
+      "base_model.model.model.layers.2.self_attn.v_proj": {
+        "norm_a": 0.17824688897879248,
+        "norm_b": 0.05766052403458327,
+        "cosine": 0.02075663303166634
+      },
+      "base_model.model.model.layers.5.self_attn.q_proj": {
+        "norm_a": 0.1993952286410885,
+        "norm_b": 0.07373752365538666,
+        "cosine": 0.01712724693124135
+      },
+      "base_model.model.model.layers.5.self_attn.v_proj": {
+        "norm_a": 0.17900638250944126,
+        "norm_b": 0.06388475636047608,
+        "cosine": 0.038453321504940734
+      },
+      "base_model.model.model.layers.8.self_attn.q_proj": {
+        "norm_a": 0.19385559715721679,
+        "norm_b": 0.08184531718373876,
+        "cosine": 0.009268968939035518
+      },
+      "base_model.model.model.layers.8.self_attn.v_proj": {
+        "norm_a": 0.17936828629326335,
+        "norm_b": 0.0618177075903606,
+        "cosine": 0.0340123330793726
+      }
+    }
+  },
+  {
+    "a": "Mixed",
+    "b": "Curriculum",
+    "global_values": {
+      "norm_a": 0.23364220290408333,
+      "norm_b": 0.23227332641210965,
+      "cosine": 0.8490005673246379
+    },
+    "projections": {
+      "base_model.model.model.layers.10.self_attn.q_proj": {
+        "norm_a": 0.07304973407026352,
+        "norm_b": 0.07080470317021213,
+        "cosine": 0.8238287887328486
+      },
+      "base_model.model.model.layers.10.self_attn.v_proj": {
+        "norm_a": 0.060402784277430024,
+        "norm_b": 0.05927621993812476,
+        "cosine": 0.8926413837219964
+      },
+      "base_model.model.model.layers.12.self_attn.q_proj": {
+        "norm_a": 0.07086741701177557,
+        "norm_b": 0.06987848375005859,
+        "cosine": 0.7899748445790054
+      },
+      "base_model.model.model.layers.12.self_attn.v_proj": {
+        "norm_a": 0.05856606645657943,
+        "norm_b": 0.0592934472605746,
+        "cosine": 0.8634371283278285
+      },
+      "base_model.model.model.layers.14.self_attn.q_proj": {
+        "norm_a": 0.07333613013262337,
+        "norm_b": 0.07472747250753779,
+        "cosine": 0.8292246291118243
+      },
+      "base_model.model.model.layers.14.self_attn.v_proj": {
+        "norm_a": 0.050974206371029694,
+        "norm_b": 0.05275853621660656,
+        "cosine": 0.8598814498284889
+      },
+      "base_model.model.model.layers.2.self_attn.q_proj": {
+        "norm_a": 0.07290869380477707,
+        "norm_b": 0.0727615476223199,
+        "cosine": 0.8221417691911115
+      },
+      "base_model.model.model.layers.2.self_attn.v_proj": {
+        "norm_a": 0.05798414639711656,
+        "norm_b": 0.05766052403458327,
+        "cosine": 0.8517021643086233
+      },
+      "base_model.model.model.layers.5.self_attn.q_proj": {
+        "norm_a": 0.0765176006388772,
+        "norm_b": 0.07373752365538666,
+        "cosine": 0.8178976940465109
+      },
+      "base_model.model.model.layers.5.self_attn.v_proj": {
+        "norm_a": 0.06495717075458292,
+        "norm_b": 0.06388475636047608,
+        "cosine": 0.9162009938630264
+      },
+      "base_model.model.model.layers.8.self_attn.q_proj": {
+        "norm_a": 0.08052398502930369,
+        "norm_b": 0.08184531718373876,
+        "cosine": 0.8611019997763139
+      },
+      "base_model.model.model.layers.8.self_attn.v_proj": {
+        "norm_a": 0.06276032248863019,
+        "norm_b": 0.0618177075903606,
+        "cosine": 0.9147743257648674
+      }
+    }
+  }
+]

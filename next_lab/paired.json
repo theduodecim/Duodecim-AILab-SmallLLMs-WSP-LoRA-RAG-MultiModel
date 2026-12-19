@@ -1,0 +1,2234 @@
+{
+  "control": {
+    "v10": {
+      "history": {
+        "n": 100,
+        "gains": [],
+        "losses": [
+          "dev-instruction-01",
+          "dev-instruction-05",
+          "dev-instruction-09",
+          "dev-instruction-13",
+          "dev-instruction-17",
+          "dev-text-03",
+          "dev-text-10",
+          "dev-text-13"
+        ],
+        "delta_pp": -8.0,
+        "two_sided_exact_p": 0.0078125
+      },
+      "s3": {
+        "n": 36,
+        "gains": [],
+        "losses": [
+          "D16",
+          "D17",
+          "D25",
+          "D26",
+          "D27"
+        ],
+        "delta_pp": -13.88888888888889,
+        "two_sided_exact_p": 0.0625
+      },
+      "ng": {
+        "n": 32,
+        "gains": [
+          "NGD19"
+        ],
+        "losses": [
+          "NGD22"
+        ],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      },
+      "final": {
+        "n": 32,
+        "gains": [
+          "NGF32"
+        ],
+        "losses": [],
+        "delta_pp": 3.125,
+        "two_sided_exact_p": 1
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    },
+    "native": {
+      "history": {
+        "n": 100,
+        "gains": [],
+        "losses": [
+          "dev-text-03",
+          "dev-text-13"
+        ],
+        "delta_pp": -2.0,
+        "two_sided_exact_p": 0.5
+      },
+      "s3": {
+        "n": 36,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      },
+      "ng": {
+        "n": 32,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      },
+      "final": {
+        "n": 32,
+        "gains": [],
+        "losses": [
+          "NGF12"
+        ],
+        "delta_pp": -3.125,
+        "two_sided_exact_p": 1
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    },
+    "v1": {
+      "history": {
+        "n": 100,
+        "gains": [
+          "dev-math-22",
+          "dev-logic-03",
+          "dev-logic-07",
+          "dev-logic-09",
+          "dev-logic-15",
+          "dev-logic-21",
+          "dev-logic-25",
+          "dev-logic-27",
+          "dev-text-20"
+        ],
+        "losses": [
+          "dev-instruction-01",
+          "dev-instruction-05",
+          "dev-instruction-09",
+          "dev-instruction-13",
+          "dev-instruction-17",
+          "dev-text-03",
+          "dev-text-07",
+          "dev-text-10"
+        ],
+        "delta_pp": 1.0,
+        "two_sided_exact_p": 1
+      },
+      "s3": {
+        "n": 36,
+        "gains": [],
+        "losses": [
+          "D13",
+          "D14",
+          "D15",
+          "D16",
+          "D26",
+          "D27",
+          "D30",
+          "D31",
+          "D32",
+          "D33"
+        ],
+        "delta_pp": -27.77777777777778,
+        "two_sided_exact_p": 0.001953125
+      },
+      "ng": {
+        "n": 32,
+        "gains": [],
+        "losses": [
+          "NGD01",
+          "NGD23",
+          "NGD27"
+        ],
+        "delta_pp": -9.375,
+        "two_sided_exact_p": 0.25
+      },
+      "final": {
+        "n": 32,
+        "gains": [
+          "NGF32"
+        ],
+        "losses": [
+          "NGF13"
+        ],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    }
+  },
+  "v10": {
+    "control": {
+      "history": {
+        "n": 100,
+        "gains": [
+          "dev-instruction-01",
+          "dev-instruction-05",
+          "dev-instruction-09",
+          "dev-instruction-13",
+          "dev-instruction-17",
+          "dev-text-03",
+          "dev-text-10",
+          "dev-text-13"
+        ],
+        "losses": [],
+        "delta_pp": 8.0,
+        "two_sided_exact_p": 0.0078125
+      },
+      "s3": {
+        "n": 36,
+        "gains": [
+          "D16",
+          "D17",
+          "D25",
+          "D26",
+          "D27"
+        ],
+        "losses": [],
+        "delta_pp": 13.88888888888889,
+        "two_sided_exact_p": 0.0625
+      },
+      "ng": {
+        "n": 32,
+        "gains": [
+          "NGD22"
+        ],
+        "losses": [
+          "NGD19"
+        ],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      },
+      "final": {
+        "n": 32,
+        "gains": [],
+        "losses": [
+          "NGF32"
+        ],
+        "delta_pp": -3.125,
+        "two_sided_exact_p": 1
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    },
+    "native": {
+      "history": {
+        "n": 100,
+        "gains": [
+          "dev-instruction-01",
+          "dev-instruction-05",
+          "dev-instruction-09",
+          "dev-instruction-13",
+          "dev-instruction-17",
+          "dev-text-10"
+        ],
+        "losses": [],
+        "delta_pp": 6.0,
+        "two_sided_exact_p": 0.03125
+      },
+      "s3": {
+        "n": 36,
+        "gains": [
+          "D16",
+          "D17",
+          "D25",
+          "D26",
+          "D27"
+        ],
+        "losses": [],
+        "delta_pp": 13.88888888888889,
+        "two_sided_exact_p": 0.0625
+      },
+      "ng": {
+        "n": 32,
+        "gains": [
+          "NGD22"
+        ],
+        "losses": [
+          "NGD19"
+        ],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      },
+      "final": {
+        "n": 32,
+        "gains": [],
+        "losses": [
+          "NGF12",
+          "NGF32"
+        ],
+        "delta_pp": -6.25,
+        "two_sided_exact_p": 0.5
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    },
+    "v1": {
+      "history": {
+        "n": 100,
+        "gains": [
+          "dev-math-22",
+          "dev-logic-03",
+          "dev-logic-07",
+          "dev-logic-09",
+          "dev-logic-15",
+          "dev-logic-21",
+          "dev-logic-25",
+          "dev-logic-27",
+          "dev-text-13",
+          "dev-text-20"
+        ],
+        "losses": [
+          "dev-text-07"
+        ],
+        "delta_pp": 9.0,
+        "two_sided_exact_p": 0.01171875
+      },
+      "s3": {
+        "n": 36,
+        "gains": [
+          "D17",
+          "D25"
+        ],
+        "losses": [
+          "D13",
+          "D14",
+          "D15",
+          "D30",
+          "D31",
+          "D32",
+          "D33"
+        ],
+        "delta_pp": -13.88888888888889,
+        "two_sided_exact_p": 0.1796875
+      },
+      "ng": {
+        "n": 32,
+        "gains": [
+          "NGD22"
+        ],
+        "losses": [
+          "NGD01",
+          "NGD19",
+          "NGD23",
+          "NGD27"
+        ],
+        "delta_pp": -9.375,
+        "two_sided_exact_p": 0.375
+      },
+      "final": {
+        "n": 32,
+        "gains": [],
+        "losses": [
+          "NGF13"
+        ],
+        "delta_pp": -3.125,
+        "two_sided_exact_p": 1
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    }
+  },
+  "native": {
+    "control": {
+      "history": {
+        "n": 100,
+        "gains": [
+          "dev-text-03",
+          "dev-text-13"
+        ],
+        "losses": [],
+        "delta_pp": 2.0,
+        "two_sided_exact_p": 0.5
+      },
+      "s3": {
+        "n": 36,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      },
+      "ng": {
+        "n": 32,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      },
+      "final": {
+        "n": 32,
+        "gains": [
+          "NGF12"
+        ],
+        "losses": [],
+        "delta_pp": 3.125,
+        "two_sided_exact_p": 1
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    },
+    "v10": {
+      "history": {
+        "n": 100,
+        "gains": [],
+        "losses": [
+          "dev-instruction-01",
+          "dev-instruction-05",
+          "dev-instruction-09",
+          "dev-instruction-13",
+          "dev-instruction-17",
+          "dev-text-10"
+        ],
+        "delta_pp": -6.0,
+        "two_sided_exact_p": 0.03125
+      },
+      "s3": {
+        "n": 36,
+        "gains": [],
+        "losses": [
+          "D16",
+          "D17",
+          "D25",
+          "D26",
+          "D27"
+        ],
+        "delta_pp": -13.88888888888889,
+        "two_sided_exact_p": 0.0625
+      },
+      "ng": {
+        "n": 32,
+        "gains": [
+          "NGD19"
+        ],
+        "losses": [
+          "NGD22"
+        ],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      },
+      "final": {
+        "n": 32,
+        "gains": [
+          "NGF12",
+          "NGF32"
+        ],
+        "losses": [],
+        "delta_pp": 6.25,
+        "two_sided_exact_p": 0.5
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    },
+    "v1": {
+      "history": {
+        "n": 100,
+        "gains": [
+          "dev-math-22",
+          "dev-logic-03",
+          "dev-logic-07",
+          "dev-logic-09",
+          "dev-logic-15",
+          "dev-logic-21",
+          "dev-logic-25",
+          "dev-logic-27",
+          "dev-text-13",
+          "dev-text-20"
+        ],
+        "losses": [
+          "dev-instruction-01",
+          "dev-instruction-05",
+          "dev-instruction-09",
+          "dev-instruction-13",
+          "dev-instruction-17",
+          "dev-text-07",
+          "dev-text-10"
+        ],
+        "delta_pp": 3.0,
+        "two_sided_exact_p": 0.629058837890625
+      },
+      "s3": {
+        "n": 36,
+        "gains": [],
+        "losses": [
+          "D13",
+          "D14",
+          "D15",
+          "D16",
+          "D26",
+          "D27",
+          "D30",
+          "D31",
+          "D32",
+          "D33"
+        ],
+        "delta_pp": -27.77777777777778,
+        "two_sided_exact_p": 0.001953125
+      },
+      "ng": {
+        "n": 32,
+        "gains": [],
+        "losses": [
+          "NGD01",
+          "NGD23",
+          "NGD27"
+        ],
+        "delta_pp": -9.375,
+        "two_sided_exact_p": 0.25
+      },
+      "final": {
+        "n": 32,
+        "gains": [
+          "NGF12",
+          "NGF32"
+        ],
+        "losses": [
+          "NGF13"
+        ],
+        "delta_pp": 3.125,
+        "two_sided_exact_p": 1
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    }
+  },
+  "v1": {
+    "control": {
+      "history": {
+        "n": 100,
+        "gains": [
+          "dev-instruction-01",
+          "dev-instruction-05",
+          "dev-instruction-09",
+          "dev-instruction-13",
+          "dev-instruction-17",
+          "dev-text-03",
+          "dev-text-07",
+          "dev-text-10"
+        ],
+        "losses": [
+          "dev-math-22",
+          "dev-logic-03",
+          "dev-logic-07",
+          "dev-logic-09",
+          "dev-logic-15",
+          "dev-logic-21",
+          "dev-logic-25",
+          "dev-logic-27",
+          "dev-text-20"
+        ],
+        "delta_pp": -1.0,
+        "two_sided_exact_p": 1
+      },
+      "s3": {
+        "n": 36,
+        "gains": [
+          "D13",
+          "D14",
+          "D15",
+          "D16",
+          "D26",
+          "D27",
+          "D30",
+          "D31",
+          "D32",
+          "D33"
+        ],
+        "losses": [],
+        "delta_pp": 27.77777777777778,
+        "two_sided_exact_p": 0.001953125
+      },
+      "ng": {
+        "n": 32,
+        "gains": [
+          "NGD01",
+          "NGD23",
+          "NGD27"
+        ],
+        "losses": [],
+        "delta_pp": 9.375,
+        "two_sided_exact_p": 0.25
+      },
+      "final": {
+        "n": 32,
+        "gains": [
+          "NGF13"
+        ],
+        "losses": [
+          "NGF32"
+        ],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    },
+    "v10": {
+      "history": {
+        "n": 100,
+        "gains": [
+          "dev-text-07"
+        ],
+        "losses": [
+          "dev-math-22",
+          "dev-logic-03",
+          "dev-logic-07",
+          "dev-logic-09",
+          "dev-logic-15",
+          "dev-logic-21",
+          "dev-logic-25",
+          "dev-logic-27",
+          "dev-text-13",
+          "dev-text-20"
+        ],
+        "delta_pp": -9.0,
+        "two_sided_exact_p": 0.01171875
+      },
+      "s3": {
+        "n": 36,
+        "gains": [
+          "D13",
+          "D14",
+          "D15",
+          "D30",
+          "D31",
+          "D32",
+          "D33"
+        ],
+        "losses": [
+          "D17",
+          "D25"
+        ],
+        "delta_pp": 13.88888888888889,
+        "two_sided_exact_p": 0.1796875
+      },
+      "ng": {
+        "n": 32,
+        "gains": [
+          "NGD01",
+          "NGD19",
+          "NGD23",
+          "NGD27"
+        ],
+        "losses": [
+          "NGD22"
+        ],
+        "delta_pp": 9.375,
+        "two_sided_exact_p": 0.375
+      },
+      "final": {
+        "n": 32,
+        "gains": [
+          "NGF13"
+        ],
+        "losses": [],
+        "delta_pp": 3.125,
+        "two_sided_exact_p": 1
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    },
+    "native": {
+      "history": {
+        "n": 100,
+        "gains": [
+          "dev-instruction-01",
+          "dev-instruction-05",
+          "dev-instruction-09",
+          "dev-instruction-13",
+          "dev-instruction-17",
+          "dev-text-07",
+          "dev-text-10"
+        ],
+        "losses": [
+          "dev-math-22",
+          "dev-logic-03",
+          "dev-logic-07",
+          "dev-logic-09",
+          "dev-logic-15",
+          "dev-logic-21",
+          "dev-logic-25",
+          "dev-logic-27",
+          "dev-text-13",
+          "dev-text-20"
+        ],
+        "delta_pp": -3.0,
+        "two_sided_exact_p": 0.629058837890625
+      },
+      "s3": {
+        "n": 36,
+        "gains": [
+          "D13",
+          "D14",
+          "D15",
+          "D16",
+          "D26",
+          "D27",
+          "D30",
+          "D31",
+          "D32",
+          "D33"
+        ],
+        "losses": [],
+        "delta_pp": 27.77777777777778,
+        "two_sided_exact_p": 0.001953125
+      },
+      "ng": {
+        "n": 32,
+        "gains": [
+          "NGD01",
+          "NGD23",
+          "NGD27"
+        ],
+        "losses": [],
+        "delta_pp": 9.375,
+        "two_sided_exact_p": 0.25
+      },
+      "final": {
+        "n": 32,
+        "gains": [
+          "NGF13"
+        ],
+        "losses": [
+          "NGF12",
+          "NGF32"
+        ],
+        "delta_pp": -3.125,
+        "two_sided_exact_p": 1
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    }
+  },
+  "WSP": {
+    "control": {
+      "history": {
+        "n": 100,
+        "gains": [
+          "dev-instruction-01",
+          "dev-instruction-05",
+          "dev-instruction-09",
+          "dev-instruction-13",
+          "dev-instruction-17",
+          "dev-text-03",
+          "dev-text-10",
+          "dev-text-13",
+          "dev-text-19"
+        ],
+        "losses": [],
+        "delta_pp": 9.0,
+        "two_sided_exact_p": 0.00390625
+      },
+      "s3": {
+        "n": 36,
+        "gains": [
+          "D16",
+          "D25",
+          "D26",
+          "D27"
+        ],
+        "losses": [],
+        "delta_pp": 11.11111111111111,
+        "two_sided_exact_p": 0.125
+      },
+      "ng": {
+        "n": 32,
+        "gains": [
+          "NGD22"
+        ],
+        "losses": [
+          "NGD18",
+          "NGD19"
+        ],
+        "delta_pp": -3.125,
+        "two_sided_exact_p": 1
+      },
+      "final": {
+        "n": 32,
+        "gains": [],
+        "losses": [
+          "NGF32"
+        ],
+        "delta_pp": -3.125,
+        "two_sided_exact_p": 1
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    },
+    "v10": {
+      "history": {
+        "n": 100,
+        "gains": [
+          "dev-text-19"
+        ],
+        "losses": [],
+        "delta_pp": 1.0,
+        "two_sided_exact_p": 1
+      },
+      "s3": {
+        "n": 36,
+        "gains": [],
+        "losses": [
+          "D17"
+        ],
+        "delta_pp": -2.7777777777777777,
+        "two_sided_exact_p": 1
+      },
+      "ng": {
+        "n": 32,
+        "gains": [],
+        "losses": [
+          "NGD18"
+        ],
+        "delta_pp": -3.125,
+        "two_sided_exact_p": 1
+      },
+      "final": {
+        "n": 32,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    },
+    "native": {
+      "history": {
+        "n": 100,
+        "gains": [
+          "dev-instruction-01",
+          "dev-instruction-05",
+          "dev-instruction-09",
+          "dev-instruction-13",
+          "dev-instruction-17",
+          "dev-text-10",
+          "dev-text-19"
+        ],
+        "losses": [],
+        "delta_pp": 7.0,
+        "two_sided_exact_p": 0.015625
+      },
+      "s3": {
+        "n": 36,
+        "gains": [
+          "D16",
+          "D25",
+          "D26",
+          "D27"
+        ],
+        "losses": [],
+        "delta_pp": 11.11111111111111,
+        "two_sided_exact_p": 0.125
+      },
+      "ng": {
+        "n": 32,
+        "gains": [
+          "NGD22"
+        ],
+        "losses": [
+          "NGD18",
+          "NGD19"
+        ],
+        "delta_pp": -3.125,
+        "two_sided_exact_p": 1
+      },
+      "final": {
+        "n": 32,
+        "gains": [],
+        "losses": [
+          "NGF12",
+          "NGF32"
+        ],
+        "delta_pp": -6.25,
+        "two_sided_exact_p": 0.5
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    },
+    "v1": {
+      "history": {
+        "n": 100,
+        "gains": [
+          "dev-math-22",
+          "dev-logic-03",
+          "dev-logic-07",
+          "dev-logic-09",
+          "dev-logic-15",
+          "dev-logic-21",
+          "dev-logic-25",
+          "dev-logic-27",
+          "dev-text-13",
+          "dev-text-19",
+          "dev-text-20"
+        ],
+        "losses": [
+          "dev-text-07"
+        ],
+        "delta_pp": 10.0,
+        "two_sided_exact_p": 0.00634765625
+      },
+      "s3": {
+        "n": 36,
+        "gains": [
+          "D25"
+        ],
+        "losses": [
+          "D13",
+          "D14",
+          "D15",
+          "D30",
+          "D31",
+          "D32",
+          "D33"
+        ],
+        "delta_pp": -16.666666666666668,
+        "two_sided_exact_p": 0.0703125
+      },
+      "ng": {
+        "n": 32,
+        "gains": [
+          "NGD22"
+        ],
+        "losses": [
+          "NGD01",
+          "NGD18",
+          "NGD19",
+          "NGD23",
+          "NGD27"
+        ],
+        "delta_pp": -12.5,
+        "two_sided_exact_p": 0.21875
+      },
+      "final": {
+        "n": 32,
+        "gains": [],
+        "losses": [
+          "NGF13"
+        ],
+        "delta_pp": -3.125,
+        "two_sided_exact_p": 1
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    }
+  },
+  "Mixed": {
+    "control": {
+      "history": {
+        "n": 100,
+        "gains": [
+          "dev-logic-11",
+          "dev-text-03",
+          "dev-text-13"
+        ],
+        "losses": [
+          "dev-logic-09",
+          "dev-logic-27",
+          "dev-text-20"
+        ],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      },
+      "s3": {
+        "n": 36,
+        "gains": [
+          "D14",
+          "D17"
+        ],
+        "losses": [],
+        "delta_pp": 5.555555555555555,
+        "two_sided_exact_p": 0.5
+      },
+      "ng": {
+        "n": 32,
+        "gains": [
+          "NGD29"
+        ],
+        "losses": [],
+        "delta_pp": 3.125,
+        "two_sided_exact_p": 1
+      },
+      "final": {
+        "n": 32,
+        "gains": [
+          "NGF10",
+          "NGF12"
+        ],
+        "losses": [
+          "NGF32"
+        ],
+        "delta_pp": 3.125,
+        "two_sided_exact_p": 1
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    },
+    "v10": {
+      "history": {
+        "n": 100,
+        "gains": [
+          "dev-logic-11"
+        ],
+        "losses": [
+          "dev-logic-09",
+          "dev-logic-27",
+          "dev-instruction-01",
+          "dev-instruction-05",
+          "dev-instruction-09",
+          "dev-instruction-13",
+          "dev-instruction-17",
+          "dev-text-10",
+          "dev-text-20"
+        ],
+        "delta_pp": -8.0,
+        "two_sided_exact_p": 0.021484375
+      },
+      "s3": {
+        "n": 36,
+        "gains": [
+          "D14"
+        ],
+        "losses": [
+          "D16",
+          "D25",
+          "D26",
+          "D27"
+        ],
+        "delta_pp": -8.333333333333334,
+        "two_sided_exact_p": 0.375
+      },
+      "ng": {
+        "n": 32,
+        "gains": [
+          "NGD19",
+          "NGD29"
+        ],
+        "losses": [
+          "NGD22"
+        ],
+        "delta_pp": 3.125,
+        "two_sided_exact_p": 1
+      },
+      "final": {
+        "n": 32,
+        "gains": [
+          "NGF10",
+          "NGF12"
+        ],
+        "losses": [],
+        "delta_pp": 6.25,
+        "two_sided_exact_p": 0.5
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    },
+    "native": {
+      "history": {
+        "n": 100,
+        "gains": [
+          "dev-logic-11"
+        ],
+        "losses": [
+          "dev-logic-09",
+          "dev-logic-27",
+          "dev-text-20"
+        ],
+        "delta_pp": -2.0,
+        "two_sided_exact_p": 0.625
+      },
+      "s3": {
+        "n": 36,
+        "gains": [
+          "D14",
+          "D17"
+        ],
+        "losses": [],
+        "delta_pp": 5.555555555555555,
+        "two_sided_exact_p": 0.5
+      },
+      "ng": {
+        "n": 32,
+        "gains": [
+          "NGD29"
+        ],
+        "losses": [],
+        "delta_pp": 3.125,
+        "two_sided_exact_p": 1
+      },
+      "final": {
+        "n": 32,
+        "gains": [
+          "NGF10"
+        ],
+        "losses": [
+          "NGF32"
+        ],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    },
+    "v1": {
+      "history": {
+        "n": 100,
+        "gains": [
+          "dev-math-22",
+          "dev-logic-03",
+          "dev-logic-07",
+          "dev-logic-11",
+          "dev-logic-15",
+          "dev-logic-21",
+          "dev-logic-25",
+          "dev-text-13"
+        ],
+        "losses": [
+          "dev-instruction-01",
+          "dev-instruction-05",
+          "dev-instruction-09",
+          "dev-instruction-13",
+          "dev-instruction-17",
+          "dev-text-07",
+          "dev-text-10"
+        ],
+        "delta_pp": 1.0,
+        "two_sided_exact_p": 1
+      },
+      "s3": {
+        "n": 36,
+        "gains": [
+          "D17"
+        ],
+        "losses": [
+          "D13",
+          "D15",
+          "D16",
+          "D26",
+          "D27",
+          "D30",
+          "D31",
+          "D32",
+          "D33"
+        ],
+        "delta_pp": -22.22222222222222,
+        "two_sided_exact_p": 0.021484375
+      },
+      "ng": {
+        "n": 32,
+        "gains": [
+          "NGD29"
+        ],
+        "losses": [
+          "NGD01",
+          "NGD23",
+          "NGD27"
+        ],
+        "delta_pp": -6.25,
+        "two_sided_exact_p": 0.625
+      },
+      "final": {
+        "n": 32,
+        "gains": [
+          "NGF10",
+          "NGF12"
+        ],
+        "losses": [
+          "NGF13"
+        ],
+        "delta_pp": 3.125,
+        "two_sided_exact_p": 1
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    }
+  },
+  "Curriculum": {
+    "control": {
+      "history": {
+        "n": 100,
+        "gains": [
+          "dev-logic-11",
+          "dev-text-03",
+          "dev-text-10",
+          "dev-text-13"
+        ],
+        "losses": [
+          "dev-logic-09",
+          "dev-logic-27"
+        ],
+        "delta_pp": 2.0,
+        "two_sided_exact_p": 0.6875
+      },
+      "s3": {
+        "n": 36,
+        "gains": [
+          "D14",
+          "D17"
+        ],
+        "losses": [],
+        "delta_pp": 5.555555555555555,
+        "two_sided_exact_p": 0.5
+      },
+      "ng": {
+        "n": 32,
+        "gains": [
+          "NGD29"
+        ],
+        "losses": [],
+        "delta_pp": 3.125,
+        "two_sided_exact_p": 1
+      },
+      "final": {
+        "n": 32,
+        "gains": [
+          "NGF10",
+          "NGF12"
+        ],
+        "losses": [
+          "NGF32"
+        ],
+        "delta_pp": 3.125,
+        "two_sided_exact_p": 1
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    },
+    "v10": {
+      "history": {
+        "n": 100,
+        "gains": [
+          "dev-logic-11"
+        ],
+        "losses": [
+          "dev-logic-09",
+          "dev-logic-27",
+          "dev-instruction-01",
+          "dev-instruction-05",
+          "dev-instruction-09",
+          "dev-instruction-13",
+          "dev-instruction-17"
+        ],
+        "delta_pp": -6.0,
+        "two_sided_exact_p": 0.0703125
+      },
+      "s3": {
+        "n": 36,
+        "gains": [
+          "D14"
+        ],
+        "losses": [
+          "D16",
+          "D25",
+          "D26",
+          "D27"
+        ],
+        "delta_pp": -8.333333333333334,
+        "two_sided_exact_p": 0.375
+      },
+      "ng": {
+        "n": 32,
+        "gains": [
+          "NGD19",
+          "NGD29"
+        ],
+        "losses": [
+          "NGD22"
+        ],
+        "delta_pp": 3.125,
+        "two_sided_exact_p": 1
+      },
+      "final": {
+        "n": 32,
+        "gains": [
+          "NGF10",
+          "NGF12"
+        ],
+        "losses": [],
+        "delta_pp": 6.25,
+        "two_sided_exact_p": 0.5
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    },
+    "native": {
+      "history": {
+        "n": 100,
+        "gains": [
+          "dev-logic-11",
+          "dev-text-10"
+        ],
+        "losses": [
+          "dev-logic-09",
+          "dev-logic-27"
+        ],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      },
+      "s3": {
+        "n": 36,
+        "gains": [
+          "D14",
+          "D17"
+        ],
+        "losses": [],
+        "delta_pp": 5.555555555555555,
+        "two_sided_exact_p": 0.5
+      },
+      "ng": {
+        "n": 32,
+        "gains": [
+          "NGD29"
+        ],
+        "losses": [],
+        "delta_pp": 3.125,
+        "two_sided_exact_p": 1
+      },
+      "final": {
+        "n": 32,
+        "gains": [
+          "NGF10"
+        ],
+        "losses": [
+          "NGF32"
+        ],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    },
+    "v1": {
+      "history": {
+        "n": 100,
+        "gains": [
+          "dev-math-22",
+          "dev-logic-03",
+          "dev-logic-07",
+          "dev-logic-11",
+          "dev-logic-15",
+          "dev-logic-21",
+          "dev-logic-25",
+          "dev-text-13",
+          "dev-text-20"
+        ],
+        "losses": [
+          "dev-instruction-01",
+          "dev-instruction-05",
+          "dev-instruction-09",
+          "dev-instruction-13",
+          "dev-instruction-17",
+          "dev-text-07"
+        ],
+        "delta_pp": 3.0,
+        "two_sided_exact_p": 0.60723876953125
+      },
+      "s3": {
+        "n": 36,
+        "gains": [
+          "D17"
+        ],
+        "losses": [
+          "D13",
+          "D15",
+          "D16",
+          "D26",
+          "D27",
+          "D30",
+          "D31",
+          "D32",
+          "D33"
+        ],
+        "delta_pp": -22.22222222222222,
+        "two_sided_exact_p": 0.021484375
+      },
+      "ng": {
+        "n": 32,
+        "gains": [
+          "NGD29"
+        ],
+        "losses": [
+          "NGD01",
+          "NGD23",
+          "NGD27"
+        ],
+        "delta_pp": -6.25,
+        "two_sided_exact_p": 0.625
+      },
+      "final": {
+        "n": 32,
+        "gains": [
+          "NGF10",
+          "NGF12"
+        ],
+        "losses": [
+          "NGF13"
+        ],
+        "delta_pp": 3.125,
+        "two_sided_exact_p": 1
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    }
+  },
+  "Hybrid": {
+    "control": {
+      "history": {
+        "n": 100,
+        "gains": [
+          "dev-logic-11",
+          "dev-instruction-01",
+          "dev-instruction-05",
+          "dev-instruction-09",
+          "dev-instruction-13",
+          "dev-instruction-17",
+          "dev-text-03",
+          "dev-text-10",
+          "dev-text-13"
+        ],
+        "losses": [
+          "dev-logic-09",
+          "dev-logic-27"
+        ],
+        "delta_pp": 7.0,
+        "two_sided_exact_p": 0.0654296875
+      },
+      "s3": {
+        "n": 36,
+        "gains": [
+          "D14",
+          "D16",
+          "D17",
+          "D26",
+          "D27"
+        ],
+        "losses": [],
+        "delta_pp": 13.88888888888889,
+        "two_sided_exact_p": 0.0625
+      },
+      "ng": {
+        "n": 32,
+        "gains": [
+          "NGD22",
+          "NGD29"
+        ],
+        "losses": [],
+        "delta_pp": 6.25,
+        "two_sided_exact_p": 0.5
+      },
+      "final": {
+        "n": 32,
+        "gains": [
+          "NGF10",
+          "NGF12",
+          "NGF25"
+        ],
+        "losses": [
+          "NGF32"
+        ],
+        "delta_pp": 6.25,
+        "two_sided_exact_p": 0.625
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    },
+    "v10": {
+      "history": {
+        "n": 100,
+        "gains": [
+          "dev-logic-11"
+        ],
+        "losses": [
+          "dev-logic-09",
+          "dev-logic-27"
+        ],
+        "delta_pp": -1.0,
+        "two_sided_exact_p": 1
+      },
+      "s3": {
+        "n": 36,
+        "gains": [
+          "D14"
+        ],
+        "losses": [
+          "D25"
+        ],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      },
+      "ng": {
+        "n": 32,
+        "gains": [
+          "NGD19",
+          "NGD29"
+        ],
+        "losses": [],
+        "delta_pp": 6.25,
+        "two_sided_exact_p": 0.5
+      },
+      "final": {
+        "n": 32,
+        "gains": [
+          "NGF10",
+          "NGF12",
+          "NGF25"
+        ],
+        "losses": [],
+        "delta_pp": 9.375,
+        "two_sided_exact_p": 0.25
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    },
+    "native": {
+      "history": {
+        "n": 100,
+        "gains": [
+          "dev-logic-11",
+          "dev-instruction-01",
+          "dev-instruction-05",
+          "dev-instruction-09",
+          "dev-instruction-13",
+          "dev-instruction-17",
+          "dev-text-10"
+        ],
+        "losses": [
+          "dev-logic-09",
+          "dev-logic-27"
+        ],
+        "delta_pp": 5.0,
+        "two_sided_exact_p": 0.1796875
+      },
+      "s3": {
+        "n": 36,
+        "gains": [
+          "D14",
+          "D16",
+          "D17",
+          "D26",
+          "D27"
+        ],
+        "losses": [],
+        "delta_pp": 13.88888888888889,
+        "two_sided_exact_p": 0.0625
+      },
+      "ng": {
+        "n": 32,
+        "gains": [
+          "NGD22",
+          "NGD29"
+        ],
+        "losses": [],
+        "delta_pp": 6.25,
+        "two_sided_exact_p": 0.5
+      },
+      "final": {
+        "n": 32,
+        "gains": [
+          "NGF10",
+          "NGF25"
+        ],
+        "losses": [
+          "NGF32"
+        ],
+        "delta_pp": 3.125,
+        "two_sided_exact_p": 1
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    },
+    "v1": {
+      "history": {
+        "n": 100,
+        "gains": [
+          "dev-math-22",
+          "dev-logic-03",
+          "dev-logic-07",
+          "dev-logic-11",
+          "dev-logic-15",
+          "dev-logic-21",
+          "dev-logic-25",
+          "dev-text-13",
+          "dev-text-20"
+        ],
+        "losses": [
+          "dev-text-07"
+        ],
+        "delta_pp": 8.0,
+        "two_sided_exact_p": 0.021484375
+      },
+      "s3": {
+        "n": 36,
+        "gains": [
+          "D17"
+        ],
+        "losses": [
+          "D13",
+          "D15",
+          "D30",
+          "D31",
+          "D32",
+          "D33"
+        ],
+        "delta_pp": -13.88888888888889,
+        "two_sided_exact_p": 0.125
+      },
+      "ng": {
+        "n": 32,
+        "gains": [
+          "NGD22",
+          "NGD29"
+        ],
+        "losses": [
+          "NGD01",
+          "NGD23",
+          "NGD27"
+        ],
+        "delta_pp": -3.125,
+        "two_sided_exact_p": 1
+      },
+      "final": {
+        "n": 32,
+        "gains": [
+          "NGF10",
+          "NGF12",
+          "NGF25"
+        ],
+        "losses": [
+          "NGF13"
+        ],
+        "delta_pp": 6.25,
+        "two_sided_exact_p": 0.625
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    }
+  },
+  "Half": {
+    "control": {
+      "history": {
+        "n": 100,
+        "gains": [
+          "dev-text-03",
+          "dev-text-13"
+        ],
+        "losses": [
+          "dev-logic-09",
+          "dev-logic-27"
+        ],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      },
+      "s3": {
+        "n": 36,
+        "gains": [
+          "D17"
+        ],
+        "losses": [],
+        "delta_pp": 2.7777777777777777,
+        "two_sided_exact_p": 1
+      },
+      "ng": {
+        "n": 32,
+        "gains": [
+          "NGD29"
+        ],
+        "losses": [],
+        "delta_pp": 3.125,
+        "two_sided_exact_p": 1
+      },
+      "final": {
+        "n": 32,
+        "gains": [
+          "NGF10",
+          "NGF12"
+        ],
+        "losses": [
+          "NGF32"
+        ],
+        "delta_pp": 3.125,
+        "two_sided_exact_p": 1
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    },
+    "v10": {
+      "history": {
+        "n": 100,
+        "gains": [],
+        "losses": [
+          "dev-logic-09",
+          "dev-logic-27",
+          "dev-instruction-01",
+          "dev-instruction-05",
+          "dev-instruction-09",
+          "dev-instruction-13",
+          "dev-instruction-17",
+          "dev-text-10"
+        ],
+        "delta_pp": -8.0,
+        "two_sided_exact_p": 0.0078125
+      },
+      "s3": {
+        "n": 36,
+        "gains": [],
+        "losses": [
+          "D16",
+          "D25",
+          "D26",
+          "D27"
+        ],
+        "delta_pp": -11.11111111111111,
+        "two_sided_exact_p": 0.125
+      },
+      "ng": {
+        "n": 32,
+        "gains": [
+          "NGD19",
+          "NGD29"
+        ],
+        "losses": [
+          "NGD22"
+        ],
+        "delta_pp": 3.125,
+        "two_sided_exact_p": 1
+      },
+      "final": {
+        "n": 32,
+        "gains": [
+          "NGF10",
+          "NGF12"
+        ],
+        "losses": [],
+        "delta_pp": 6.25,
+        "two_sided_exact_p": 0.5
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    },
+    "native": {
+      "history": {
+        "n": 100,
+        "gains": [],
+        "losses": [
+          "dev-logic-09",
+          "dev-logic-27"
+        ],
+        "delta_pp": -2.0,
+        "two_sided_exact_p": 0.5
+      },
+      "s3": {
+        "n": 36,
+        "gains": [
+          "D17"
+        ],
+        "losses": [],
+        "delta_pp": 2.7777777777777777,
+        "two_sided_exact_p": 1
+      },
+      "ng": {
+        "n": 32,
+        "gains": [
+          "NGD29"
+        ],
+        "losses": [],
+        "delta_pp": 3.125,
+        "two_sided_exact_p": 1
+      },
+      "final": {
+        "n": 32,
+        "gains": [
+          "NGF10"
+        ],
+        "losses": [
+          "NGF32"
+        ],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    },
+    "v1": {
+      "history": {
+        "n": 100,
+        "gains": [
+          "dev-math-22",
+          "dev-logic-03",
+          "dev-logic-07",
+          "dev-logic-15",
+          "dev-logic-21",
+          "dev-logic-25",
+          "dev-text-13",
+          "dev-text-20"
+        ],
+        "losses": [
+          "dev-instruction-01",
+          "dev-instruction-05",
+          "dev-instruction-09",
+          "dev-instruction-13",
+          "dev-instruction-17",
+          "dev-text-07",
+          "dev-text-10"
+        ],
+        "delta_pp": 1.0,
+        "two_sided_exact_p": 1
+      },
+      "s3": {
+        "n": 36,
+        "gains": [
+          "D17"
+        ],
+        "losses": [
+          "D13",
+          "D14",
+          "D15",
+          "D16",
+          "D26",
+          "D27",
+          "D30",
+          "D31",
+          "D32",
+          "D33"
+        ],
+        "delta_pp": -25.0,
+        "two_sided_exact_p": 0.01171875
+      },
+      "ng": {
+        "n": 32,
+        "gains": [
+          "NGD29"
+        ],
+        "losses": [
+          "NGD01",
+          "NGD23",
+          "NGD27"
+        ],
+        "delta_pp": -6.25,
+        "two_sided_exact_p": 0.625
+      },
+      "final": {
+        "n": 32,
+        "gains": [
+          "NGF10",
+          "NGF12"
+        ],
+        "losses": [
+          "NGF13"
+        ],
+        "delta_pp": 3.125,
+        "two_sided_exact_p": 1
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    }
+  },
+  "Blend": {
+    "control": {
+      "history": {
+        "n": 100,
+        "gains": [
+          "dev-instruction-01",
+          "dev-instruction-09",
+          "dev-instruction-13",
+          "dev-instruction-17",
+          "dev-text-03",
+          "dev-text-10",
+          "dev-text-13"
+        ],
+        "losses": [
+          "dev-logic-09",
+          "dev-logic-27"
+        ],
+        "delta_pp": 5.0,
+        "two_sided_exact_p": 0.1796875
+      },
+      "s3": {
+        "n": 36,
+        "gains": [
+          "D14",
+          "D16",
+          "D26",
+          "D27"
+        ],
+        "losses": [],
+        "delta_pp": 11.11111111111111,
+        "two_sided_exact_p": 0.125
+      },
+      "ng": {
+        "n": 32,
+        "gains": [
+          "NGD22",
+          "NGD29"
+        ],
+        "losses": [],
+        "delta_pp": 6.25,
+        "two_sided_exact_p": 0.5
+      },
+      "final": {
+        "n": 32,
+        "gains": [
+          "NGF10",
+          "NGF12",
+          "NGF25"
+        ],
+        "losses": [
+          "NGF32"
+        ],
+        "delta_pp": 6.25,
+        "two_sided_exact_p": 0.625
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    },
+    "v10": {
+      "history": {
+        "n": 100,
+        "gains": [],
+        "losses": [
+          "dev-logic-09",
+          "dev-logic-27",
+          "dev-instruction-05"
+        ],
+        "delta_pp": -3.0,
+        "two_sided_exact_p": 0.25
+      },
+      "s3": {
+        "n": 36,
+        "gains": [
+          "D14"
+        ],
+        "losses": [
+          "D17",
+          "D25"
+        ],
+        "delta_pp": -2.7777777777777777,
+        "two_sided_exact_p": 1
+      },
+      "ng": {
+        "n": 32,
+        "gains": [
+          "NGD19",
+          "NGD29"
+        ],
+        "losses": [],
+        "delta_pp": 6.25,
+        "two_sided_exact_p": 0.5
+      },
+      "final": {
+        "n": 32,
+        "gains": [
+          "NGF10",
+          "NGF12",
+          "NGF25"
+        ],
+        "losses": [],
+        "delta_pp": 9.375,
+        "two_sided_exact_p": 0.25
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    },
+    "native": {
+      "history": {
+        "n": 100,
+        "gains": [
+          "dev-instruction-01",
+          "dev-instruction-09",
+          "dev-instruction-13",
+          "dev-instruction-17",
+          "dev-text-10"
+        ],
+        "losses": [
+          "dev-logic-09",
+          "dev-logic-27"
+        ],
+        "delta_pp": 3.0,
+        "two_sided_exact_p": 0.453125
+      },
+      "s3": {
+        "n": 36,
+        "gains": [
+          "D14",
+          "D16",
+          "D26",
+          "D27"
+        ],
+        "losses": [],
+        "delta_pp": 11.11111111111111,
+        "two_sided_exact_p": 0.125
+      },
+      "ng": {
+        "n": 32,
+        "gains": [
+          "NGD22",
+          "NGD29"
+        ],
+        "losses": [],
+        "delta_pp": 6.25,
+        "two_sided_exact_p": 0.5
+      },
+      "final": {
+        "n": 32,
+        "gains": [
+          "NGF10",
+          "NGF25"
+        ],
+        "losses": [
+          "NGF32"
+        ],
+        "delta_pp": 3.125,
+        "two_sided_exact_p": 1
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    },
+    "v1": {
+      "history": {
+        "n": 100,
+        "gains": [
+          "dev-math-22",
+          "dev-logic-03",
+          "dev-logic-07",
+          "dev-logic-15",
+          "dev-logic-21",
+          "dev-logic-25",
+          "dev-text-13",
+          "dev-text-20"
+        ],
+        "losses": [
+          "dev-instruction-05",
+          "dev-text-07"
+        ],
+        "delta_pp": 6.0,
+        "two_sided_exact_p": 0.109375
+      },
+      "s3": {
+        "n": 36,
+        "gains": [],
+        "losses": [
+          "D13",
+          "D15",
+          "D30",
+          "D31",
+          "D32",
+          "D33"
+        ],
+        "delta_pp": -16.666666666666668,
+        "two_sided_exact_p": 0.03125
+      },
+      "ng": {
+        "n": 32,
+        "gains": [
+          "NGD22",
+          "NGD29"
+        ],
+        "losses": [
+          "NGD01",
+          "NGD23",
+          "NGD27"
+        ],
+        "delta_pp": -3.125,
+        "two_sided_exact_p": 1
+      },
+      "final": {
+        "n": 32,
+        "gains": [
+          "NGF10",
+          "NGF12",
+          "NGF25"
+        ],
+        "losses": [
+          "NGF13"
+        ],
+        "delta_pp": 6.25,
+        "two_sided_exact_p": 0.625
+      },
+      "professional": {
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "delta_pp": 0.0,
+        "two_sided_exact_p": 1
+      }
+    }
+  }
+}
