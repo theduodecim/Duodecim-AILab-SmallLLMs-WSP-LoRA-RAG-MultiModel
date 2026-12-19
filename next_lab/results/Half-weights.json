@@ -1,0 +1,14 @@
+{
+  "parent": "Curriculum",
+  "step": 23,
+  "scale": 0.5,
+  "adapter": "ce843328687cc848c9799561e2016b91d1598483edc99d7c9ba50ee0d7b914bd",
+  "merged": "678be453d8393b04c1dc74e86321daaf78de8a1e5ce4b6b85918a59389a2d76b",
+  "max_abs_merge": 4.00543212890625e-05,
+  "converter": "1579b02545274244eb159d204218d8dfab37baf0",
+  "quantizer": "3916d3dea6b7fa712a60ffc895256d2929e18dee240ca4faceb210163cee3277",
+  "parameters": 354483968,
+  "sha256": "eee8447fc3ee25913a7dcf4b0cf4539b5345b4f32a60c8dd6ecf24e5cf2b590e",
+  "f16": "53793ae37c67df3dad60b16361cb585da7a456be4ac67c2e69defb394c8c5e95",
+  "bytes": 229314592
+}

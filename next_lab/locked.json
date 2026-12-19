@@ -1,0 +1,107 @@
+{
+  "models": {
+    "control": "7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4",
+    "v10": "0a89de7aff49d34f43405602d438a38a47e54d7b4b12bbedb3d389855b6a7f54",
+    "native": "d01b2a285d3e00e896996a241cc6fa6804eed6a287cea4b05a0733bd56a9c737",
+    "v1": "fc29692ad6283467ae4172459204fefc1d84492421c8f65aa45cf3f667c82233",
+    "WSP": "ea3db72c533b0ee26f0881467ca1c69b18946c16da2feb9d521974a84c8b9de7",
+    "Mixed": "c3982fbb0ad376e75527ee1c23aa9675be11acdeb0d3ac691dba80c254764fbd",
+    "Curriculum": "7c1d049485d575a1ad3bcc9490d396b9bcd2c02bd474a31d413ef3502454ebfb",
+    "Hybrid": "72b7beaf880c9840b62b00a34044015dd632cfa386cd9dbad18a054f321908a1",
+    "Half": "eee8447fc3ee25913a7dcf4b0cf4539b5345b4f32a60c8dd6ecf24e5cf2b590e",
+    "Blend": "cdb6260356e75e295e0aa5cf03fd4864028462e9e602d7ef33a3cbc28ce7669e"
+  },
+  "selected": "Hybrid",
+  "eligible": [],
+  "reference": "v10",
+  "parent": "Curriculum",
+  "suite": {
+    "files": {
+      "check.py": "a2ae5f04a23bf7f91a697cb7b1f9909477583242463ae5af8185d9352ada9b74",
+      "dev.json": "348c13cdc7d3db9641fb996d3dcf69eeb03a82f4c0d71152490113fefb6f39d9",
+      "final.json": "7e6a40d50d9adc8b6c5c3194ef2796f45b70b15d06c2a5bb70b533c7651abead",
+      "__init__.py": "93394e2e272ab5990caf2d8dd89c635be0f1b884d125baf8d7434800bc2aa5e0"
+    }
+  },
+  "design": "4f800bf4f9e7c47fe60968897b878172bbfb901059a07e21f6f340f351bedb8c",
+  "dev": {
+    "WSP": {
+      "total": 55,
+      "historical": 43,
+      "s3": 10,
+      "ng": 2,
+      "instruction": 10,
+      "logic": 21,
+      "math": 1,
+      "text": 11,
+      "coverage": 0.416667,
+      "conflict": 10,
+      "tg": 440.9886
+    },
+    "Mixed": {
+      "total": 46,
+      "historical": 34,
+      "s3": 8,
+      "ng": 4,
+      "instruction": 5,
+      "logic": 20,
+      "math": 1,
+      "text": 8,
+      "coverage": 0.333333,
+      "conflict": 7,
+      "tg": 463.5502
+    },
+    "Curriculum": {
+      "total": 48,
+      "historical": 36,
+      "s3": 8,
+      "ng": 4,
+      "instruction": 5,
+      "logic": 20,
+      "math": 1,
+      "text": 10,
+      "coverage": 0.305556,
+      "conflict": 9,
+      "tg": 468.37780000000004
+    },
+    "Hybrid": {
+      "total": 57,
+      "historical": 41,
+      "s3": 11,
+      "ng": 5,
+      "instruction": 10,
+      "logic": 20,
+      "math": 1,
+      "text": 10,
+      "coverage": 0.361111,
+      "conflict": 7,
+      "tg": 412.1474
+    },
+    "Half": {
+      "total": 45,
+      "historical": 34,
+      "s3": 7,
+      "ng": 4,
+      "instruction": 5,
+      "logic": 19,
+      "math": 1,
+      "text": 9,
+      "coverage": 0.333333,
+      "conflict": 9,
+      "tg": 370.73359999999997
+    },
+    "Blend": {
+      "total": 54,
+      "historical": 39,
+      "s3": 10,
+      "ng": 5,
+      "instruction": 9,
+      "logic": 19,
+      "math": 1,
+      "text": 10,
+      "coverage": 0.361111,
+      "conflict": 7,
+      "tg": 437.4438
+    }
+  }
+}

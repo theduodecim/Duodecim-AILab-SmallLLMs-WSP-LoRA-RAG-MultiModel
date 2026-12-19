@@ -1,6 +1,6 @@
 """Post-lock replication, speed ablations, and the assisted document example."""
 import subprocess,sys,json,os,tempfile
-from measure import D,H,B,R,rt,register,read,sha,save,stat,grade,cases,ev
+from measure import D,H,B,R,rt,register,read,sha,save,stat,grade,cases,ev,probe
 from run import call
 def repeat(v):
     path=D/f'{v}-repeat.json'
@@ -18,12 +18,13 @@ def repeat(v):
         for c in cases('dev'):
             row=rt.call(base,v,c['prompt'],256)
             rows.append(dict(id=c['id'],strict=bool(grade(c,row['raw'])['strict'] and row['finish']=='stop'),**row))
+        timings=probe(base,v)
     ref=x['history']+x['s3']['rows']+x['new']
     run=preds+more['rows']+rows
     assert [r['id'] for r in ref]==[r['id'] for r in run]
     diff=[a['id'] for a,b in zip(ref,run) if a['raw']!=b['raw']]
     scores=[sum(x['correct'] for x in preds),more['summary']['strict'],sum(x['strict'] for x in rows)]
-    save(path,dict(sha256=sha(register(v)),scores=scores,diff=diff,history=preds,s3=more,ng=rows))
+    save(path,dict(sha256=sha(register(v)),scores=scores,diff=diff,profile=timings,history=preds,s3=more,ng=rows))
     print('replication',v,scores,'changed',len(diff),flush=True)
 def speed(v):
     path=D/f'{v}-tuning.json'
@@ -57,4 +58,5 @@ if __name__=='__main__':
     call('report.py')
     speed(v)
     repeat(v)
+    call('precision.py')
 
