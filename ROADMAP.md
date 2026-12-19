@@ -28,7 +28,7 @@ La prioridad sigue siendo la fase 1. En la fase 5 hay un [prototipo asistido](ne
 
 Estas prioridades son orientativas. La medición del modelo, la asistencia del agente y el renderizado se informan por separado.
 
-## SMTR Lab v0.1 - Small Model Tool Routing
+## SMTR Lab v0.3 - Small Model Tool Routing
 
 Experimental application research within phase 2.
 General model improvement remains the primary research priority.
@@ -42,9 +42,11 @@ General model improvement remains the primary research priority.
 - [x] SMTR-07: Initial confidence and rejection evaluation.
 - [x] SMTR-08: Lexical-only baseline.
 - [x] SMTR-09: Performance and latency benchmark (experimental closure; reproducibility pending).
-- [ ] SMTR-10: Argument extraction and schema validation.
-- [ ] SMTR-11: Controlled MCP execution.
-- [ ] SMTR-12: Multi-MCP generalization.
+- [x] SMTR-10: Argument extraction and schema validation (rule-based MVP).
+- [x] SMTR-11: Controlled MCP execution (TuxGuitar MVP).
+- [x] SMTR-12: Multi-MCP integration (two-server functional MVP; generalization remains limited).
+
+Pending: dependency audit, portable server configuration, broader argument extraction and independent cross-domain rejection evaluation. [Architecture atlas](docs/architecture/index.html).
 
 Completed experiments do not imply production readiness.
 Rejection coverage and unsupported actions require further work.
