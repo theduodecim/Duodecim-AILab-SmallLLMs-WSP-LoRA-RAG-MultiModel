@@ -5,6 +5,7 @@ import contextlib
 import datetime
 import json
 import math
+import os
 from pathlib import Path
 import platform
 import socket
@@ -148,7 +149,27 @@ def checkpoint(folder, spec):
     if path.exists():
         check(read(path) == spec, 'Protocol differs. Refusing to mix runs')
     else:
+        check(not any((folder/name).exists() for name in ('responses.jsonl', 'vectors.f32')),
+              'Missing protocol for existing checkpoint')
         save(path, spec)
+
+
+@contextlib.contextmanager
+def single_runner():
+    """Use an OS lock so a crashed controller never leaves a stale lock."""
+    OUT.mkdir(parents=True, exist_ok=True)
+    with (OUT/'controller.lock').open('a+b') as lock:
+        lock.seek(0)
+        try:
+            if os.name == 'nt':
+                import msvcrt
+                msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as exc:
+            raise RuntimeError('Cannot lock the evaluation folder. Check for another controller.') from exc
+        yield
 
 
 def generate(task, v):
@@ -224,13 +245,19 @@ def generate(task, v):
                                                seconds=time.perf_counter()-start, global_vram_mib=mem))
 
 
-if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('tasks', nargs='+', choices=['ifeval', 'gsm8k', 'sickr'])
-    for task in parser.parse_args().tasks:
+def run_tasks(tasks):
+    for task in tasks:
         for model in MODELS:
             if task == 'sickr':
                 from similarity import encode
                 encode(model)
             else:
                 generate(task, model)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('tasks', nargs='+', choices=['ifeval', 'gsm8k', 'sickr'])
+    args = parser.parse_args()
+    with single_runner():
+        run_tasks(args.tasks)
