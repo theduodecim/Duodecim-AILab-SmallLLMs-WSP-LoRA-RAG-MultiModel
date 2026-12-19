@@ -1,0 +1,16 @@
+# DuodecimModel Next Generation · NG1
+
+## Diseño del piloto
+
+Se congela antes de entrenar. El punto de partida general es V10. Se repiten el control distribuido, V10, la reconversión sin adaptar y LoRA v1. Los controles se midieron antes del piloto. En el histórico, LoRA v1 pierde siete casos de lógica frente a V10. En NG1 desarrollo mejora el formato de 12 a 20 sobre 32 y acierta 6 frente a 3. La pérdida de información y los valores incorrectos siguen presentes. Se investiga si respuestas verificadas breves y repaso equilibrado reducen el exceso de explicación sin sacrificar contenido.
+
+* El profesor genera respuestas para 80 consignas sintéticas distintas. Se exige al menos 50 válidas, con una reservada por categoría para el monitoreo. Nunca se sustituyen errores por el resultado del verificador. Se permiten como máximo diez lotes principales y una referencia fija de ocho casos NG1 de desarrollo, el primero de cada categoría. No se entrena con las evaluaciones.
+* WSP transporta el delta completo de V10 sobre la reconversión oficial como control del cambio de plantilla y conversión. Exige coincidencia binaria previa de cada región y vocabulario idéntico. Se excluye copiar matrices del MoE.
+* Dos órdenes del mismo entrenamiento a partir del LFM oficial, uno aleatorio y otro de dificultad creciente. Una época, LoRA Q/V r8 alpha 16 dropout 0,05, AdamW 0,0001, acumulación 4, norma máxima 1, semilla 641. Se repasan tres ejemplos por área del corpus anterior. Pérdida solo en respuesta y fin de turno. Conservar el mejor entre punto medio y final por pérdida de validación. Abortar por no finitos o falta de mejora frente al inicio.
+* Para combinar, elegir el adaptador con mayor suma de aciertos estrictos en los tres bancos de desarrollo, desempatar por lógica y cobertura S3. Medir la suma de su actualización y el delta V10. Si la combinación reduce lógica, probar atenuar el vector aprendido al 50 % manteniendo WSP. El delta V10 toca convoluciones, normas de consulta y escalas de embeddings. LoRA toca proyecciones de consulta y valor.
+* No promover una variante por la suma. Se exige superar a V10 en histórico, igualar o mejorar lógica, aritmética, instrucciones, español, cobertura y estricto S3, sin más conflictos, al menos 200 tok/s de generación sintética y mejora NG1 dev. Replicar una candidata elegible y verificar la dirección en NG1 final. Un candidato exploratorio que no pase se identifica explícitamente. Se congela la decisión y los hashes antes de final. No se reentrena con esa lectura.
+
+## Medición
+
+Sin servicios remotos. Motor b12977, 99 capas GPU solicitadas, Flash Attention activa, una ranura, semilla 42, temperatura cero y caché de prompt desactivada. Se mantienen las rúbricas originales de desarrollo 100 y S3 36 con contextos y topes 2048/256 y 4096/1024. NG1 dev y final contienen 32 casos cada uno y usan 4096/256. Registrar salida cruda, omisiones y valores erróneos. Las ocho categorías tienen cuatro casos por batería. Las pruebas cerradas de programación miden lectura de código, sin ejecutarlo. TG256 y PP512 se miden por separado con cinco repeticiones. Los tiempos de primer contenido y respuesta completa se miden vía streaming con tres longitudes y tres repeticiones. Los resultados del flujo documental asistido quedan separados.
+
