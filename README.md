@@ -87,7 +87,15 @@ Run embedding benchmarks in a separate terminal while the
 embedding server is active.
 
 SMTR measures assisted tool routing, not intrinsic reasoning.
-Automatic tool execution is not yet validated.
+Controlled tool execution is verified in the v0.2/v0.3 MVPs; autonomous execution is not validated.
+
+### SMTR v0.3 — Universal MCP Integration
+
+Two MCP servers, 27 discovered tools, six authorized read-only tools in the universal client. TuxGuitar ping and Filesystem directory discovery and sandbox text reading were verified. Arguments remain rule-based; thresholds are not recalibrated across domains.
+
+Start the embeddings server, configure `mcp_lab/servers.json` for your local TuxGuitar installation, then run `npm run mcp:discover:all` or `npm run mcp:universal` in another terminal. The v0.2 controlled music client remains available via `npm run mcp:chat`.
+
+[Interactive architecture atlas](docs/architecture/index.html) (download and open locally) · [LLM index](llms.txt) · [Agent instructions](AGENTS.md)
 
 [Experimental report](docs/progress/2026-12-19-smtr-lab.md)
 
