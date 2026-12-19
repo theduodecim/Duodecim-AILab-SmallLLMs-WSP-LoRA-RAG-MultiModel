@@ -1,4 +1,4 @@
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+﻿import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { embed, cosine } from "./embeddings.mjs";
 
 async function load(path) {
@@ -43,7 +43,7 @@ strategies.D_multivector = t => [
 ];
 
 
-function tokenize(text) {
+function tokenize(text, fixed = false) {
     const stop = new Set([
         "a", "the", "to", "of", "with", "and",
         "de", "la", "el", "un", "una", "con",
@@ -53,15 +53,15 @@ function tokenize(text) {
     return [...new Set(
         text.toLowerCase()
             .normalize("NFD")
-            .replace(/[\\u0300-\\u036f]/g, "")
+            .replace(fixed ? /[\u0300-\u036f]/g : /[\\u0300-\\u036f]/g, "")
             .split(/[^a-z0-9]+/)
             .filter(x => x.length > 1 && !stop.has(x))
     )];
 }
 
-function lexical(query, document) {
-    const q = tokenize(query);
-    const d = new Set(tokenize(document));
+function lexical(query, document, fixed = false) {
+    const q = tokenize(query, fixed);
+    const d = new Set(tokenize(document, fixed));
 
     if (!q.length) return 0;
 
@@ -71,6 +71,10 @@ function lexical(query, document) {
 strategies.F_semantic_lexical = strategies.C_bilingual;
 
 strategies.G_lexical_only = strategies.C_bilingual;
+
+strategies.H_semantic_lexical_fixed = strategies.C_bilingual;
+
+strategies.I_lexical_fixed = strategies.C_bilingual;
 
 const queryVectors = [];
 
@@ -95,7 +99,7 @@ for (const [strategy, represent] of Object.entries(strategies)) {
             name: tool.name,
             text: tool.name.replaceAll("_", " ") + " " +
                 (descriptions[tool.name] || tool.description || ""),
-            vectors: strategy === "G_lexical_only"
+            vectors: (strategy === "G_lexical_only" || strategy === "I_lexical_fixed")
                 ? []
                 : await Promise.all(
                 [represent(tool)].flat().map(embed)
@@ -106,11 +110,11 @@ for (const [strategy, represent] of Object.entries(strategies)) {
     const rows = queryVectors.map(q => {
         const ranking = index.map(t => ({
             tool: t.name,
-            score: strategy === "G_lexical_only"
-                ? lexical(q.query, t.text)
+            score: (strategy === "G_lexical_only" || strategy === "I_lexical_fixed")
+                ? lexical(q.query, t.text, strategy === "I_lexical_fixed")
                 : Math.max(...t.vectors.map(v => cosine(q.vector, v))) +
-                (strategy === "F_semantic_lexical"
-                    ? 0.35 * lexical(q.query, t.text)
+                ((strategy === "F_semantic_lexical" || strategy === "H_semantic_lexical_fixed")
+                    ? 0.35 * lexical(q.query, t.text, strategy === "H_semantic_lexical_fixed")
                     : 0)
         })).sort((a,b) => b.score - a.score);
 
@@ -172,3 +176,5 @@ await writeFile(output, JSON.stringify({
 }, null, 2));
 
 console.log("Results saved:", output);
+
+
