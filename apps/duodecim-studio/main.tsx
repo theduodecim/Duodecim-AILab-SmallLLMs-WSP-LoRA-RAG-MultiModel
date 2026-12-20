@@ -1,21 +1,12 @@
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import {
-  AudioLines,
-  ArrowUpRight,
-  RefreshCw,
-  Save,
-  Download,
-  SlidersHorizontal,
-  FlaskConical,
-} from 'lucide-react'
+import { AudioLines, ArrowUpRight, Save, Download, SlidersHorizontal, FlaskConical } from 'lucide-react'
 import './style.css'
 import Editor from './Editor'
 import Browser, { storageKey, readLibrary, type Version } from './Library'
 import { first, type Fragment } from './score'
 import Generator from './Generator.tsx'
-import Services from './Services.tsx'
-type Status = { model: string | null; id: string; embeddings: boolean }
+import Services, { api, ModelPicker, useEngine } from './Services.tsx'
 type Answer = {
   text: string
   ms: number
@@ -24,17 +15,6 @@ type Answer = {
   tokens?: number | null
   tps?: number | null
 }
-async function api<T>(path: string, body: object = {}): Promise<T> {
-  const response = await fetch('/' + path, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  })
-  const data = await response.json()
-  if (!response.ok) throw Error(data.error)
-  return data
-}
-
 function App() {
   const [f, set] = useState(first)
   const [history, list] = useState(readLibrary)
@@ -43,8 +23,9 @@ function App() {
   const [exported, record] = useState('')
   const [revision, reset] = useState(0)
   const [operation, confirmWrite] = useState<'export' | 'open'>()
-  const [model, select] = useState('v10')
-  const [state, status] = useState<Status>()
+  const engine = useEngine()
+  const model = engine.selected
+  const [comparison, compare] = useState<Record<string, Answer>>({})
   const [answer, reply] = useState<Answer>()
   const [lab, mode] = useState(false)
   const [tools, show] = useState<string[]>()
@@ -62,16 +43,21 @@ function App() {
       lock(false)
     }
   }
-  function refresh() {
+  useEffect(() => {
+    reply(undefined)
+  }, [model])
+  function consult(route: boolean) {
     run(async () => {
-      const active = await api<Status>('status')
-      status(active)
-      if (!state && active.model) select(active.model)
-      reply(undefined)
+      const result = await engine.perform(
+        () => api<Answer>('analyze', { prompt: f.prompt, model }),
+        route,
+      )
+      reply(result)
+      if (!route) compare((prev) => ({ ...prev, [model]: result }))
     })
   }
-  useEffect(refresh, [])
   function edit(change: Partial<Fragment>) {
+    if (change.prompt !== undefined) compare({})
     set({ ...f, ...change })
     mark(true)
     reply(undefined)
@@ -79,6 +65,7 @@ function App() {
   }
   function load(entry: Fragment, labels = '', memo = '', changed = false) {
     if (dirty && !confirm('¿Descartar los cambios sin guardar?')) return
+    compare({})
     set(entry)
     tag(labels)
     annotate(memo)
@@ -134,14 +121,13 @@ function App() {
       }
     })
   }
-  const online = state?.model === model
-  const label = state?.embeddings ? 'SMTR · embeddings' : 'Texto'
   return (
     <fieldset disabled={busy}>
       <header className="row">
         <AudioLines size={28} />
         <b>Duodecim Studio</b>
         <span>/</span> Music Lab
+        <ModelPicker engine={engine} />
         <div className="switch push">
           {['Creativo', 'Experimental'].map((name, i) => (
             <button key={i} className={lab === !!i ? 'selected' : ''} onClick={() => mode(!!i)}>
@@ -196,7 +182,7 @@ function App() {
               <strong>{operation === 'export' ? 'Exportar GP5' : 'Abrir en TuxGuitar'}</strong>
               <p>
                 {operation === 'export'
-                  ? '¿Crear una canción nueva con MCP en el sandbox? ' +
+                  ? '¿Guardar un nuevo archivo GP5? ' +
                     f.title +
                     ' · ' +
                     f.bars.length +
@@ -243,76 +229,53 @@ function App() {
               }}
             />
           </details>{' '}
-          <section>
-            <div className="row">
+          {model !== 'offline' && (
+            <section>
               <strong>Idea musical</strong>
-              <select
-                aria-label="Modelo"
-                className="push"
-                value={model}
-                onChange={(e) => {
-                  select(e.target.value)
-                  reply(undefined)
-                }}
-              >
-                <option value="v10">WSP V10 · referencia</option>
-                <option value="hybrid">Hybrid · experimental</option>
-              </select>
-              <span>
-                {state?.model
-                  ? state.model + ' · ' + label
-                  : state?.id
-                    ? 'Modelo desconocido'
-                    : 'Sin conexión'}
-              </span>
-              <button onClick={refresh} aria-label="Actualizar estado">
-                <RefreshCw />
-              </button>
-            </div>
-            <Services model={model} refresh={refresh} lab={lab} />
-            <textarea
-              placeholder="Describí una idea para guitarra…"
-              maxLength={1000}
-              value={f.prompt}
-              onChange={(e) => edit({ prompt: e.target.value })}
-            />
-            <div className="row">
-              <span>
-                {online
-                  ? 'La consulta no modifica tu partitura'
-                  : 'Seleccioná el modelo activo o iniciá el servidor.'}{' '}
-              </span>
-              <button
-                className="push"
-                disabled={!online || !f.prompt.trim()}
-                onClick={() =>
-                  run(async () => reply(await api<Answer>('analyze', { prompt: f.prompt, model })))
-                }
-              >
-                {online && state?.embeddings ? 'Consultar SMTR' : 'Consultar modelo'}
-                <ArrowUpRight />
-              </button>
-            </div>
-            {answer && (
-              <p>
-                {answer.text} <b>{answer.tool}</b> · {answer.ms} ms{' '}
-                {lab && answer.tps != null && (
-                  <span>
-                    · {answer.tokens} tokens · {answer.tps.toFixed(1)} tok/s
-                  </span>
-                )}{' '}
-                {answer.score !== null && ' · score ' + answer.score.toFixed(3)}
-              </p>
-            )}
-          </section>
-          <Generator fragment={f} onGenerate={apply} lab={lab} model={model} />
+              <textarea
+                placeholder="Describí una idea para guitarra…"
+                maxLength={1000}
+                value={f.prompt}
+                onChange={(e) => edit({ prompt: e.target.value })}
+              />
+              <div className="row">
+                <span>Consultá una idea o usá la consigna para generar un fragmento.</span>
+                <button
+                  className="push"
+                  disabled={engine.busy || !f.prompt.trim()}
+                  onClick={() => consult(false)}
+                >
+                  Consultar modelo <ArrowUpRight />
+                </button>
+                {lab && (
+                  <button disabled={engine.busy || !f.prompt.trim()} onClick={() => consult(true)}>
+                    Consultar SMTR
+                  </button>
+                )}
+              </div>
+              {answer && (lab || answer.score === null) && (
+                <p>
+                  {answer.text}{' '}
+                  {lab && (
+                    <>
+                      <b>{answer.tool}</b> · {answer.ms} ms{' '}
+                      {answer.score !== null && ' · score ' + answer.score.toFixed(3)}
+                    </>
+                  )}
+                </p>
+              )}
+            </section>
+          )}
+          <Generator fragment={f} onGenerate={apply} lab={lab} engine={engine} history={history} />
           {lab && (
             <section>
-              <strong>llama.cpp · 127.0.0.1:8091</strong>
-              <p>
-                {state?.id || 'Sin modelo'} · {state?.model ? label : '—'}
-              </p>
-
+              <strong>Diagnóstico</strong>
+              <Services engine={engine} />
+              {Object.entries(comparison).map(([id, a]) => (
+                <p key={id}>
+                  {id} · {a.ms} ms · {a.tokens} tokens · {a.tps?.toFixed(1)} tok/s · {a.text}
+                </p>
+              ))}
               <button onClick={() => run(async () => show(await api<string[]>('inspect')))}>
                 Inspeccionar TuxGuitar MCP
               </button>

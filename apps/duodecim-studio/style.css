@@ -430,3 +430,48 @@ dialog::backdrop {
 .versions .changed {
   color: var(--mint);
 }
+.model-picker {
+  margin-left: auto;
+}
+.model-picker + .switch {
+  margin-left: 6px;
+}
+.model-picker progress {
+  width: 60px;
+  accent-color: var(--mint);
+}
+.welcome {
+  max-width: 470px;
+  padding: 32px;
+}
+.welcome svg {
+  color: var(--mint);
+}
+.welcome h2 {
+  margin: 12px 0 6px;
+}
+.welcome .choice {
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  padding: 16px;
+  margin: 10px 0;
+  white-space: normal;
+}
+.welcome label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 22px;
+}
+.welcome input {
+  width: auto;
+  margin: 0;
+  accent-color: var(--mint);
+}
+.service {
+  margin-top: 15px;
+}
+header.row {
+  flex-wrap: wrap;
+}

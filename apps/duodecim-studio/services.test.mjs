@@ -19,6 +19,8 @@ test('Studio never stops or replaces an external listener', async (t) => {
   await assert.rejects(services({ action: 'stop' }), /propio/)
   await assert.rejects(services({ action: 'text', model: 'v10' }), /ocupado/)
   assert.equal(external.listening, true)
+  assert.equal((await services({ action: 'offline' })).owned, false)
+  assert.equal(external.listening, true)
 })
 
 test('Server limits cross-origin requests, service actions and unconfirmed writes', async (t) => {

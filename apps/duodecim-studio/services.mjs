@@ -49,6 +49,23 @@ export async function stop() {
 
 export async function services({ action, model }) {
   if (action === 'status' || action === 'refresh') return info()
+  if (action === 'offline') {
+    await stop()
+    return info()
+  }
+  if (action === 'ensureText' || action === 'ensureEmbeddings') {
+    if (!Object.hasOwn(models, model)) throw Error('Modelo desconocido.')
+    const embeddings = action === 'ensureEmbeddings'
+    const before = await info()
+    if (before.occupied) {
+      const active = await status()
+      if (active.model === model && active.embeddings === embeddings) return before
+      if (!child) throw Error('Otro proceso ocupa el puerto 8091. Studio no lo detuvo.')
+    }
+    if (!before.models.includes(model)) throw Error('Modelo no disponible.')
+    await stop()
+    return services({ action: embeddings ? 'embeddings' : 'text', model })
+  }
   if (action === 'stop') {
     if (!child) throw Error('Studio no tiene un motor propio en ejecución.')
     await stop()
@@ -91,7 +108,8 @@ export async function services({ action, model }) {
       mode = null
     }
   })
-  for (let i = 0; i < 50 && child === proc; i++) {
+  const deadline = Date.now() + 45000
+  while (Date.now() < deadline && child === proc) {
     await delay(300)
     if (child !== proc) break
     if (await occupied()) {
@@ -100,7 +118,9 @@ export async function services({ action, model }) {
         return info()
     }
   }
+  const timedOut = child === proc
   await stop()
+  if (timedOut) throw Error('El motor no respondió en 45 segundos. Se canceló el inicio.')
   if (reason.includes('Another llama-server'))
     throw Error('Ya hay un proceso de llama.cpp en otro puerto. No se inició un segundo motor.')
   throw Error(

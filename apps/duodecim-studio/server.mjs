@@ -47,6 +47,11 @@ export function studio() {
     res.setHeader('Content-Type', 'application/json')
     try {
       const data = await body(req)
+      // Edits and snapshots must work even during a slow model switch.
+      if (path === '/validate') {
+        validate(data.fragment)
+        return res.end('true')
+      }
       if (path === '/services' && data.action === 'status') {
         return res.end(JSON.stringify(await services(data)))
       }
@@ -73,10 +78,6 @@ export function studio() {
             break
           case '/analyze':
             result = await analyze(data.prompt, data.model)
-            break
-          case '/validate':
-            validate(data.fragment)
-            result = true
             break
           case '/export':
             result = await exportGp5(data.fragment, data.confirmed)

@@ -24,6 +24,9 @@ try {
     }
   })
   await page.goto(origin)
+  await page.getByLabel('Recordar mi elección').check()
+  await page.getByRole('button', { name: /Sin IA/ }).click()
+  assert.equal(await page.getByText('Iniciar texto').count(), 0)
   await fret.fill('7')
   await fret.press('ArrowUp')
   assert.equal(await page.locator(':focus').getAttribute('aria-label'), 'Cuerda 6 · Traste 1')

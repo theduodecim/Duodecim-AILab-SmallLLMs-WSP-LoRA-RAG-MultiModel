@@ -4,7 +4,15 @@ import type { Fragment } from './score'
 import choices from './generator-options.json'
 import './generator.css'
 
-type Props = { fragment: Fragment; onGenerate: (f: Fragment) => void; lab: boolean; model: string }
+import { api, type useEngine } from './Services.tsx'
+import type { Version } from './Library'
+type Props = {
+  fragment: Fragment
+  onGenerate: (f: Fragment) => void
+  lab: boolean
+  engine: ReturnType<typeof useEngine>
+  history: Version[]
+}
 type Field = keyof typeof choices
 type Result = {
   fragment: Fragment
@@ -31,7 +39,9 @@ const labels: Record<Field, string> = {
 const fields = Object.keys(choices) as Field[]
 const defaults = Object.fromEntries(fields.map((k) => [k, choices[k][0]])) as Record<Field, string>
 
-export default function Generator({ fragment, onGenerate, lab, model }: Props) {
+export default function Generator({ fragment, onGenerate, lab, engine, history }: Props) {
+  const model = engine.selected
+  const [targetId, selectTarget] = useState('')
   const [params, update] = useState(defaults)
   const [bars, setBars] = useState('2')
   const [seed, setSeed] = useState('')
@@ -40,8 +50,14 @@ export default function Generator({ fragment, onGenerate, lab, model }: Props) {
   const [result, setResult] = useState<Result>()
   const [pending, setPending] = useState(false)
   const [error, fail] = useState('')
-  const direct = params.strategy.startsWith('A')
-  const local = params.strategy === 'Local'
+  const compatible = ['Riff', 'Melodía', 'Estribillo'].includes(params.kind)
+  const strategy = lab
+    ? params.strategy
+    : model !== 'offline' && compatible
+      ? choices.strategy[3]
+      : 'Local'
+  const direct = strategy.startsWith('A')
+  const local = strategy === 'Local'
   const rhythm = params.kind === 'Cambiar ritmo'
   const forcesChords = ['Acompañamiento', 'Progresión'].includes(params.kind)
   const trace = result?.trace
@@ -52,19 +68,16 @@ export default function Generator({ fragment, onGenerate, lab, model }: Props) {
     try {
       const options = {
         ...params,
+        strategy,
         bars: direct ? 1 : rhythm ? fragment.bars.length : Number(bars),
         chords: !direct && (forcesChords || chords),
         rests: !direct && rests,
         seed: seed ? Number(seed) : undefined,
       }
-      const response = await fetch('/generate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ fragment, model, options }),
-      })
-      const data = await response.json()
-      if (!response.ok) throw Error(data.error)
-      setResult(data)
+      const target =
+        params.kind === 'Transición' ? history.find((v) => v.id === targetId)?.fragment : undefined
+      const request = () => api<Result>('generate', { fragment, model, options, target })
+      setResult(local ? await request() : await engine.perform(request))
     } catch (error) {
       fail((error as Error).message)
     } finally {
@@ -88,6 +101,7 @@ export default function Generator({ fragment, onGenerate, lab, model }: Props) {
             .filter(
               (v) =>
                 k !== 'kind' ||
+                !lab ||
                 local ||
                 v === 'Riff' ||
                 (!direct && ['Melodía', 'Estribillo'].includes(v)),
@@ -104,13 +118,30 @@ export default function Generator({ fragment, onGenerate, lab, model }: Props) {
       <div className="row">
         <Dices />
         <strong>Generar idea</strong>
-        <button className="push" disabled={pending} onClick={generate}>
+        <button
+          className="push"
+          disabled={pending || engine.busy || (!local && model === 'offline')}
+          onClick={generate}
+        >
           {pending ? 'Generando…' : 'Proponer'}
         </button>
       </div>
       <div className="gen-grid">
-        {control('strategy')}
+        {lab && control('strategy')}
         {control('kind')}
+        {params.kind === 'Transición' && (
+          <label>
+            Destino
+            <select value={targetId} onChange={(e) => selectTarget(e.target.value)}>
+              <option value="">Inicio del fragmento</option>
+              {history.map((v, i) => (
+                <option key={v.id} value={v.id}>
+                  {history.length - i} · {v.fragment.title}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
         {!direct && !rhythm && (
           <label>
             Compases
@@ -162,16 +193,24 @@ export default function Generator({ fragment, onGenerate, lab, model }: Props) {
           )}
         </details>
       )}
-      <p>
-        {local
-          ? 'Reglas locales sin IA. Usa la afinación, el tempo y el compás del editor.'
-          : 'Usa la consigna y el modelo de texto seleccionado. ' +
-            (direct
-              ? 'El modelo elige los trastes de un compás de corcheas en la cuerda grave.'
-              : params.strategy.startsWith('B')
-                ? 'El modelo elige un contorno y las reglas crean las notas.'
-                : 'El modelo propone alturas que las reglas adaptan al estilo y ritmo.')}
-      </p>
+      {!lab ? (
+        <p>
+          {local
+            ? 'Usa las notas y los ajustes musicales del editor.'
+            : 'Usa el modelo elegido y los ajustes musicales.'}
+        </p>
+      ) : (
+        <p>
+          {local
+            ? 'Reglas locales sin IA. Usa la afinación, el tempo y el compás del editor.'
+            : 'Usa la consigna y el modelo de texto seleccionado. ' +
+              (direct
+                ? 'El modelo elige los trastes de un compás de corcheas en la cuerda grave.'
+                : params.strategy.startsWith('B')
+                  ? 'El modelo elige un contorno y las reglas crean las notas.'
+                  : 'El modelo propone alturas que las reglas adaptan al estilo y ritmo.')}
+        </p>
+      )}
       {error && <p role="alert">{error}</p>}
       {result && trace && (
         <div className="gen-result">
@@ -182,8 +221,8 @@ export default function Generator({ fragment, onGenerate, lab, model }: Props) {
             </button>
           </div>
           <p>
-            {trace.options.strategy} · {result.fragment.bars.length} compases · semilla{' '}
-            {trace.options.seed}
+            {result.fragment.bars.length} compases{' '}
+            {lab && ' · ' + trace.options.strategy + ' · semilla ' + trace.options.seed}
           </p>
           <code>
             {result.fragment.bars[0].beats
