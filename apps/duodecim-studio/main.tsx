@@ -3,41 +3,27 @@ import { createRoot } from 'react-dom/client'
 import {
   AudioLines,
   ArrowUpRight,
-  Library,
-  Plus,
   RefreshCw,
   Save,
   Download,
   SlidersHorizontal,
   FlaskConical,
-  Guitar,
-  Trash2,
 } from 'lucide-react'
 import './style.css'
-
-const first = {
-  title: 'Duodecim - First Contact',
-  tuning: [64, 59, 55, 50, 45, 40, 35],
-  bpm: 160,
-  meter: '4/4',
-  frets: [0, 0, 3, 0, 5, 0, 6, 5],
-  prompt: '',
-}
-type Fragment = typeof first
-type Entry = Fragment & { id: string }
+import Editor from './Editor'
+import Browser, { storageKey, readLibrary, type Version } from './Library'
+import { first, type Fragment } from './score'
+import Generator from './Generator.tsx'
+import Services from './Services.tsx'
 type Status = { model: string | null; id: string; embeddings: boolean }
-type Answer = { text: string; ms: number; tool: string | null; score: number | null }
-const key = 'studio.music.v1'
-const names = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B']
-const note = (n: number) => names[n % 12] + (Math.floor(n / 12) - 1)
-const standard = first.tuning
-const tunings: Record<string, number[]> = {
-  'B estándar': standard,
-  'Drop A': [...standard.slice(0, 6), 33],
-  'E estándar': standard.slice(0, 6),
-  'Drop D': [...standard.slice(0, 5), 38],
+type Answer = {
+  text: string
+  ms: number
+  tool: string | null
+  score: number | null
+  tokens?: number | null
+  tps?: number | null
 }
-
 async function api<T>(path: string, body: object = {}): Promise<T> {
   const response = await fetch('/' + path, {
     method: 'POST',
@@ -49,55 +35,14 @@ async function api<T>(path: string, body: object = {}): Promise<T> {
   return data
 }
 
-function Tab({ f, edit }: { f: Fragment; edit: (change: Partial<Fragment>) => void }) {
-  return (
-    <section className="tab">
-      <div className="row">
-        <Guitar /> <strong>Tablatura</strong>
-        <small className="push">01 COMPÁS　 /　 ⅛　 /　 PALM MUTE</small>
-      </div>
-      <table>
-        <thead>
-          <tr>
-            <th />{' '}
-            {f.frets.map((_, i) => (
-              <th key={i}>{f.meter === '6/8' ? i + 1 : i % 2 ? '+' : 1 + i / 2}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {f.tuning.map((m, s) => (
-            <tr key={s}>
-              <th>{note(m)}</th>
-              {f.frets.map((n, i) => (
-                <td key={i}>
-                  {s === f.tuning.length - 1 && (
-                    <input
-                      type="number"
-                      min={0}
-                      max={24}
-                      aria-label={'Traste ' + (i + 1)}
-                      value={Number.isNaN(n) ? '' : n}
-                      onFocus={(e) => e.target.select()}
-                      onChange={(e) =>
-                        edit({ frets: f.frets.map((v, j) => (i === j ? e.target.valueAsNumber : v)) })
-                      }
-                    />
-                  )}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <span>Editá los trastes de la cuerda grave · 0 a 24</span>
-    </section>
-  )
-}
-
 function App() {
   const [f, set] = useState(first)
-  const [history, list] = useState<Entry[]>(() => JSON.parse(localStorage.getItem(key) || '[]'))
+  const [history, list] = useState(readLibrary)
+  const [tags, tag] = useState('')
+  const [notes, annotate] = useState('')
+  const [exported, record] = useState('')
+  const [revision, reset] = useState(0)
+  const [operation, confirmWrite] = useState<'export' | 'open'>()
   const [model, select] = useState('v10')
   const [state, status] = useState<Status>()
   const [answer, reply] = useState<Answer>()
@@ -132,42 +77,60 @@ function App() {
     reply(undefined)
     tell('')
   }
-  function load(entry: Fragment) {
-    if (dirty && !window.confirm('¿Descartar los cambios sin guardar?')) return
+  function load(entry: Fragment, labels = '', memo = '', changed = false) {
+    if (dirty && !confirm('¿Descartar los cambios sin guardar?')) return
     set(entry)
-    mark(false)
+    tag(labels)
+    annotate(memo)
+    mark(changed)
     reply(undefined)
     tell('')
+    reset((x) => x + 1)
   }
-  function store(next: Entry[]) {
-    localStorage.setItem(key, JSON.stringify(next))
-    list(next)
+  function store(next: Version[]) {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(next))
+      list(next)
+      return true
+    } catch {
+      tell('No hay espacio en la biblioteca local. Conservá tu fragmento en JSON.')
+      return false
+    }
   }
-  function save() {
+  function validate(fragment: Fragment) {
+    return api('validate', { fragment })
+  }
+  async function snapshot() {
+    await validate(f)
+    if (!store([{ id: crypto.randomUUID(), fragment: f, favorite: false, tags, notes }, ...history]))
+      return false
+    mark(false)
+    tell('Versión guardada en este dispositivo.')
+    return true
+  }
+  function apply(fragment: Fragment) {
     run(async () => {
-      await api('validate', { fragment: f })
-      store([{ ...f, id: crypto.randomUUID() }, ...history])
-      mark(false)
-      tell('Versión guardada en este dispositivo.')
+      if (
+        dirty &&
+        (!confirm('¿Guardar el original en la biblioteca antes de aplicar esta idea?') ||
+          !(await snapshot()))
+      )
+        return
+      await validate(fragment)
+      edit(fragment)
+      reset((x) => x + 1)
     })
   }
-  function download() {
+  function write() {
+    confirmWrite(undefined)
     run(async () => {
-      await api('validate', { fragment: f })
-      if (
-        window.confirm(
-          '¿Crear una canción nueva con MCP y guardar un GP5 en el sandbox?\n' +
-            f.title +
-            ' · ' +
-            f.bpm +
-            ' BPM · ' +
-            f.meter +
-            '\nTrastes: ' +
-            f.frets.join(' '),
-        )
-      ) {
+      if (operation === 'export') {
         const data = await api<{ file: string }>('export', { fragment: f, confirmed: true })
+        record(data.file)
         tell('GP5 guardado en ' + data.file)
+      } else if (operation === 'open') {
+        await api('open', { file: exported, confirmed: true })
+        tell('Solicitud de apertura enviada a TuxGuitar.')
       }
     })
   }
@@ -189,47 +152,7 @@ function App() {
         </div>
       </header>
       <div className="layout">
-        <aside>
-          <div className="row">
-            <Library /> Fragmentos
-            <button
-              aria-label="Nuevo"
-              className="push"
-              onClick={() => load({ ...first, title: 'Nuevo fragmento', frets: Array(8).fill(0) })}
-            >
-              <Plus />
-            </button>
-          </div>
-          <h4>REFERENCIA</h4>
-          <button className="item" onClick={() => load(first)}>
-            <AudioLines />
-            First Contact
-          </button>
-          <h4>HISTORIAL LOCAL · {history.length}</h4>
-          {!history.length && <p>Guardá una versión para volver a editarla acá.</p>}
-          {history.map((e, i) => (
-            <div className="row entry" key={e.id}>
-              <button className="item" onClick={() => load(e)}>
-                <div>
-                  {e.title}
-                  <br />
-                  <span>
-                    {history.length - i} · {e.bpm} BPM · {e.meter}
-                  </span>
-                </div>
-              </button>
-              <button
-                aria-label={'Eliminar ' + e.title}
-                onClick={() => {
-                  if (confirm('¿Eliminar esta versión de ' + e.title + '?'))
-                    run(async () => store(history.filter((x) => x.id !== e.id)))
-                }}
-              >
-                <Trash2 />
-              </button>
-            </div>
-          ))}
-        </aside>
+        <Browser f={f} history={history} store={store} load={load} validate={validate} />{' '}
         <main>
           <div className="row">
             <input
@@ -239,66 +162,87 @@ function App() {
               value={f.title}
               onChange={(e) => edit({ title: e.target.value })}
             />
-            <button onClick={save}>
+            <button
+              onClick={() =>
+                run(async () => {
+                  await snapshot()
+                })
+              }
+            >
               <Save />
               Guardar{dirty ? ' *' : ''}
             </button>
-            <button className="accent" onClick={download}>
+            <button
+              className="accent"
+              onClick={() =>
+                run(async () => {
+                  await validate(f)
+                  confirmWrite('export')
+                })
+              }
+            >
               <Download />
               Exportar GP5
             </button>
           </div>
           <div role="status">{busy ? 'Procesando…' : message}</div>
-          <div className="params">
-            <label>
-              Cuerdas
-              <select
-                value={f.tuning.length}
-                onChange={(e) => edit({ tuning: standard.slice(0, +e.target.value) })}
-              >
-                <option>7</option>
-                <option>6</option>
-              </select>
-            </label>
-            <label>
-              Afinación
-              <select
-                value={Object.keys(tunings).find((k) => String(tunings[k]) === String(f.tuning))}
-                onChange={(e) => edit({ tuning: tunings[e.target.value] })}
-              >
-                {Object.keys(tunings)
-                  .filter((k) => tunings[k].length === f.tuning.length)
-                  .map((k) => (
-                    <option key={k}>{k}</option>
-                  ))}
-              </select>
-            </label>
-            <label>
-              Tempo · BPM
-              <input
-                type="number"
-                min={40}
-                max={240}
-                value={f.bpm || ''}
-                onChange={(e) => edit({ bpm: +e.target.value })}
-              />
-            </label>
-            <label>
-              Compás
-              <select
-                value={f.meter}
-                onChange={(e) => {
-                  const meter = e.target.value
-                  edit({ meter, frets: f.frets.concat(0, 0).slice(0, meter === '4/4' ? 8 : 6) })
-                }}
-              >
-                <option>4/4</option>
-                <option>3/4</option>
-                <option>6/8</option>
-              </select>
-            </label>
-          </div>
-          <Tab f={f} edit={edit} />
+          {operation && (
+            <dialog
+              ref={(el) => {
+                if (el && !el.open) el.showModal()
+              }}
+              onCancel={() => confirmWrite(undefined)}
+            >
+              <strong>{operation === 'export' ? 'Exportar GP5' : 'Abrir en TuxGuitar'}</strong>
+              <p>
+                {operation === 'export'
+                  ? '¿Crear una canción nueva con MCP en el sandbox? ' +
+                    f.title +
+                    ' · ' +
+                    f.bars.length +
+                    ' comp. · ' +
+                    f.tuning.length +
+                    ' cuerdas'
+                  : '¿Abrir ' + exported + '?'}
+              </p>
+              <div className="row">
+                <button onClick={() => confirmWrite(undefined)}>Cancelar</button>
+                <button onClick={write} className="accent">
+                  Confirmar
+                </button>
+              </div>
+            </dialog>
+          )}
+          {exported && (
+            <div className="row exported">
+              <span>{exported}</span>
+              <button onClick={() => confirmWrite('open')}>Abrir último GP5</button>
+            </div>
+          )}
+          <Editor key={revision} f={f} edit={edit} />
+          <details>
+            <summary>Etiquetas y notas</summary>
+            <input
+              aria-label="Etiquetas"
+              value={tags}
+              placeholder="Riff, metal, ejercicio…"
+              maxLength={150}
+              onChange={(e) => {
+                tag(e.target.value)
+                mark(true)
+              }}
+            />
+            <textarea
+              aria-label="Notas"
+              placeholder="Notas de composición"
+              maxLength={2000}
+              value={notes}
+              onChange={(e) => {
+                annotate(e.target.value)
+                mark(true)
+              }}
+            />
+          </details>{' '}
           <section>
             <div className="row">
               <strong>Idea musical</strong>
@@ -325,6 +269,7 @@ function App() {
                 <RefreshCw />
               </button>
             </div>
+            <Services model={model} refresh={refresh} lab={lab} />
             <textarea
               placeholder="Describí una idea para guitarra…"
               maxLength={1000}
@@ -334,10 +279,8 @@ function App() {
             <div className="row">
               <span>
                 {online
-                  ? 'Solo sugerencias · la tablatura se edita a mano'
-                  : state?.id
-                    ? 'Detené el servidor actual antes de iniciar npm run dev:' + model
-                    : 'Iniciá npm run dev:' + model + ' desde la raíz y actualizá el estado.'}
+                  ? 'La consulta no modifica tu partitura'
+                  : 'Seleccioná el modelo activo o iniciá el servidor.'}{' '}
               </span>
               <button
                 className="push"
@@ -353,17 +296,23 @@ function App() {
             {answer && (
               <p>
                 {answer.text} <b>{answer.tool}</b> · {answer.ms} ms{' '}
+                {lab && answer.tps != null && (
+                  <span>
+                    · {answer.tokens} tokens · {answer.tps.toFixed(1)} tok/s
+                  </span>
+                )}{' '}
                 {answer.score !== null && ' · score ' + answer.score.toFixed(3)}
               </p>
             )}
           </section>
+          <Generator fragment={f} onGenerate={apply} lab={lab} model={model} />
           {lab && (
             <section>
               <strong>llama.cpp · 127.0.0.1:8091</strong>
               <p>
                 {state?.id || 'Sin modelo'} · {state?.model ? label : '—'}
               </p>
-              <p>Para SMTR, detené el servidor de texto y ejecutá npm run dev:embeddings con Hybrid.</p>
+
               <button onClick={() => run(async () => show(await api<string[]>('inspect')))}>
                 Inspeccionar TuxGuitar MCP
               </button>

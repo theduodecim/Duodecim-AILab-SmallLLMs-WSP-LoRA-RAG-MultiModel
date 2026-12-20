@@ -284,3 +284,149 @@ textarea {
     min-width: 390px;
   }
 }
+main > .row,
+.tab .row,
+.tuners,
+.entry .row,
+section > .row {
+  flex-wrap: wrap;
+}
+.entry .row {
+  gap: 2px;
+  justify-content: space-between;
+  padding-bottom: 6px;
+}
+.entry .row button,
+.search button {
+  padding: 6px;
+}
+.entry .item {
+  padding-bottom: 2px;
+}
+.search input {
+  flex: 1;
+  width: 0;
+}
+aside details button {
+  white-space: normal;
+}
+details {
+  margin: 18px 0;
+}
+summary {
+  cursor: pointer;
+  color: #b1c0cf;
+}
+details[open] summary {
+  margin-bottom: 12px;
+}
+button[aria-pressed='true'],
+button[aria-pressed='true']:hover:not(:disabled) {
+  background: #24463e;
+  color: var(--mint);
+  border-color: #457369;
+}
+button[aria-pressed='false'] svg,
+.player button svg {
+  color: inherit;
+}
+.grid-wrap {
+  overflow: auto;
+}
+.tab table {
+  table-layout: auto;
+  margin: 12px 0;
+}
+.tab th {
+  min-width: 44px;
+}
+.tab td {
+  min-width: 61px;
+}
+.tab thead th {
+  padding-bottom: 6px;
+}
+.tab tfoot th {
+  font-size: 11px;
+  font-weight: 400;
+  color: #9ab2c3;
+}
+.tab th select {
+  font-size: 11px;
+  padding: 4px 0;
+  background: #191d23;
+  color: #aebfcc;
+  border: 0;
+  cursor: pointer;
+}
+.tab td:has(input:focus),
+.tab td.focus {
+  background-color: #34554e;
+}
+.tab .sounding {
+  background-color: #426659;
+}
+.tab .sounding input:not(.empty) {
+  background: var(--mint);
+  color: #111d1b;
+}
+.tab input.empty:not(:focus, :hover) {
+  background: transparent;
+  border-color: transparent;
+}
+.effects button,
+.measures button {
+  padding: 5px 7px;
+  font-size: 12px;
+}
+.effects,
+.measures {
+  margin: 11px 0;
+  gap: 6px;
+}
+.measures button {
+  font-variant-numeric: tabular-nums;
+}
+.player {
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+  gap: 8px;
+}
+.player input {
+  width: 95px;
+  accent-color: var(--mint);
+  padding: 0;
+}
+.tab .player button {
+  padding: 9px;
+}
+.tuners {
+  margin-top: 10px;
+}
+.tuners select {
+  padding: 5px 7px;
+}
+.exported {
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+dialog {
+  width: min(90vw, 680px);
+  border: 1px solid #3c5150;
+  background: #181e24;
+  padding: 25px;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+dialog::backdrop {
+  background: #080c13b8;
+}
+.versions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+.versions .changed {
+  color: var(--mint);
+}
