@@ -13,6 +13,18 @@ Bitácora cronológica de ingeniería e investigación. Cada entrada registra ev
 | 2026-12-19 | [SMTR Lab v0.1 - MCP tool routing](2026-12-19-smtr-lab.md) |
 | 2026-12-19 | [Evaluación internacional · IFEval, SICK-R, GSM8K y cohortes publicadas](2026-12-19-international.md) |
 
+## Integración en main
+
+El 19 de diciembre de 2026, `main` avanzó de `3d8c7e0` a `ce34a73` para incorporar los cinco commits de evaluación internacional. El panel [NG1 e internacional](../../next_lab/index.html) incluye las dos series de resultados. El [atlas SMTR](../architecture/index.html) sigue disponible desde el panel.
+
+| Rama conservada | Checkpoint | Aporte a main |
+|---|---|---|
+| `research/next` | `1ea753e` | NG1, pilotos LoRA y WSP, evaluación local y evidencia de reproducción |
+| `experiment/smtr-hybrid-router` | `3d8c7e0` | Lanzador, embeddings, enrutamiento y ejecución MCP controlada |
+| `codex/international-benchmarks` | `ce34a73` | Scripts, resultados pareados, comparación por cohorte y panel A–L |
+
+La comprobación de integración incluyó 48 pruebas de Nano Agent, LoRA, NG1, documentos y evaluación internacional. También se verificaron los paneles WSP y S3, el panel NG1 e internacional en Chromium a 390 y 1.280 px, los resúmenes contra las salidas locales y los hashes de 10 GGUF y cuatro adaptadores.
+
 ## Convenciones
 
 - Una entrada por sesión: YYYY-MM-DD-tema.md.

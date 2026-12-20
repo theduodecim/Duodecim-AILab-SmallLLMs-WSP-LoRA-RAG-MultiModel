@@ -12,6 +12,8 @@ Referencia congelada: Duodecim-LFM-350M-WSP-v10, 354.483.968 parámetros, GGUF Q
 
 [Evidencia y fuentes](docs/progress/2026-12-19-international.md) · [Panel A–L](next_lab/index.html#international-J) · [Reanudación](next_lab/RESUME.md#evaluación-internacional)
 
+En `main` quedaron el piloto NG1, SMTR v0.3 y los resultados completos de IFEval, SICK-R y GSM8K. La [bitácora de integración](docs/progress/README.md#integración-en-main) registra las ramas y los checkpoints.
+
 IFEval no distingue de forma concluyente a V10 ni a Hybrid del Original. Hybrid obtiene una ventaja pequeña en SICK-R inglés (+0,00262 en ρ frente al Original). El agregado de Ai2 usa modelos base. No se asigna puesto internacional a los GGUF instruct ni se promueve al candidato.
 
 GSM8K completo cambia de signo según la extracción. Hybrid suma siete aciertos estrictos y pierde 27 con extracción flexible frente al Original en las mismas 1.319 preguntas. No atribuir el cambio de formato a mejor razonamiento.

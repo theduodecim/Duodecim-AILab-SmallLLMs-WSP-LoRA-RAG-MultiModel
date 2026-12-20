@@ -463,6 +463,7 @@ small_llm_test/
     documents/
     results/
     suites/
+    international/
   mcp_lab/
     datasets/
     results/
@@ -480,13 +481,13 @@ Git contains source code, synthetic data, selected measurements, model hashes an
 
 ## 11. Git Synchronization
 
-To inspect the published experiment in a fresh checkout, use the research branch.
+Clone `main` for the consolidated NG1, SMTR and international evaluation release.
 
 ```powershell
-git clone --branch research/next https://github.com/theduodecim/testing_small_models_with_Weight-Space-Programming.git
+git clone --branch main https://github.com/theduodecim/testing_small_models_with_Weight-Space-Programming.git
 ```
 
-The [progress index](docs/progress/README.md) links each session to its original evidence. The repository excludes the local model files required to run inference.
+The [progress index](docs/progress/README.md) links each session to its original evidence. The [local setup guide](next_lab/RESUME.md) lists the artifacts needed for inference. Use `npm run public:test` and `npm run public:dashboard` on a prepared Windows checkout to check the evaluation scripts and offline dashboard.
 
 ## 12. Roadmap
 
