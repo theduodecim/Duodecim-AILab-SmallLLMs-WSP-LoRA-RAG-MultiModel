@@ -1,4 +1,4 @@
-﻿import { embed, cosine } from "./embeddings.mjs";
+﻿import { embed as defaultEmbed, cosine } from "./embeddings.mjs";
 
 const descriptions = {
     new_song: "Start a blank song. Iniciar una cancion vacia.",
@@ -64,6 +64,7 @@ strategies.G_lexical_only = strategies.C_bilingual;
 
 
 export async function createRouter(tools, options = {}) {
+    const embed = options.embed ?? defaultEmbed;
     const threshold = options.threshold ?? 0.65;
     const minMargin = options.margin ?? 0.02;
 
