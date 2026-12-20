@@ -116,3 +116,81 @@ test('A validates exact model frets, B uses contour, C uses pitch indices. No si
   output = { indices: Array(8).fill(99) }
   await assert.rejects(run({ strategy: c }), /inválida/)
 })
+
+test('transition connects MIDI endpoints across tunings, ignores rests and changes meter and tempo', async () => {
+  const target = {
+    title: 'Resolución',
+    prompt: '',
+    tuning: [64, 59, 55, 50, 45, 40],
+    bars: [
+      {
+        bpm: 100,
+        meter: '3/4',
+        beats: [
+          { duration: 'quarter', notes: [] },
+          {
+            duration: 'half',
+            notes: [
+              { string: 6, fret: 0 },
+              { string: 1, fret: 2 },
+            ],
+          },
+        ],
+      },
+    ],
+  }
+  const original = structuredClone(target)
+  const options = { kind: 'Transición', seed: 17, bars: 3, rests: true, rhythm: 'Sincopado' }
+  const { fragment: result } = await generate({ fragment, target, options })
+  validate(result)
+  const bars = result.bars
+  const midi = (n) => result.tuning[n.string - 1] + n.fret
+  assert.equal(midi(bars[0].beats[0].notes[0]), 40)
+  assert.equal(midi(bars.at(-1).beats.at(-1).notes[0]), 66)
+  assert.equal(bars.at(-1).meter, '3/4')
+  assert.deepEqual(
+    bars.map((b) => b.bpm),
+    [140, 120, 100],
+  )
+  assert.deepEqual(target, original)
+  assert.notDeepEqual((await generate({ fragment, options })).fragment, result)
+  target.bars[0].beats[1].notes = []
+  await assert.rejects(generate({ fragment, target, options }), /ambos fragmentos/)
+  target.bars[0].beats = []
+  await assert.rejects(generate({ fragment, target, options }), /Compás/)
+})
+test('accompaniment follows the upper voice in time, including held notes and rests', async () => {
+  const options = { kind: 'Acompañamiento', seed: 5, bars: 1 }
+  const source = structuredClone(fragment)
+  source.bars[0].beats = [
+    { duration: 'quarter', notes: [] },
+    {
+      duration: 'quarter',
+      notes: [
+        { string: 7, fret: 0 },
+        { string: 2, fret: 0 },
+      ],
+    },
+    {
+      duration: 'half',
+      notes: [
+        { string: 7, fret: 0 },
+        { string: 2, fret: 3 },
+      ],
+    },
+  ]
+  const before = structuredClone(source)
+  const idea = await generate({ fragment: source, options })
+  const beats = idea.fragment.bars[0].beats
+  assert.deepEqual(
+    beats.map((b) => b.notes.length),
+    [0, 0, 2, 2, 2, 2, 2, 2],
+  )
+  assert.deepEqual(beats[2], beats[3])
+  assert.notDeepEqual(beats[2], beats[4])
+  assert.deepEqual(source, before)
+  source.bars[0].beats[2].notes[1].fret = 0
+  assert.notDeepEqual((await generate({ fragment: source, options })).fragment, idea.fragment)
+  source.bars[0].beats.forEach((b) => (b.notes = []))
+  await assert.rejects(generate({ fragment: source, options }), /melodía/)
+})

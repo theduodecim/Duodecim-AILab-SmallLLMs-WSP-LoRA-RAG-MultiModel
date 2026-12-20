@@ -126,7 +126,118 @@ function rerhythm(bars) {
   return copy
 }
 
-function compose(f, o, p, proposal, trace) {
+// Expand each bar to sixteenth-note slots so the melody and the generated
+// accompaniment can use different rhythmic subdivisions.
+function melody(f) {
+  return f.bars.map((bar) =>
+    bar.beats.flatMap((beat) => {
+      const pitches = beat.notes.filter((n) => !n.deadNote).map((n) => f.tuning[n.string - 1] + n.fret)
+      return Array(2 ** durations.indexOf(beat.duration)).fill(
+        pitches.length ? Math.max(...pitches) : null,
+      )
+    }),
+  )
+}
+
+function bridge(f, target, p, trace) {
+  validate(target)
+  if (!Array.isArray(target.bars)) throw Error('El destino debe incluir compases.')
+  const start = melody(f)
+    .flat()
+    .findLast((x) => x !== null)
+  const end = melody(target)
+    .flat()
+    .find((x) => x !== null)
+  if (start === undefined || end === undefined)
+    throw Error('La transición necesita notas en ambos fragmentos.')
+  const positions = f.tuning.flatMap((open, i) =>
+    p.frets(i + 1).map((fret) => ({ string: i + 1, fret, pitch: open + fret })),
+  )
+  // Even when both phrases meet on the same pitch, add a small passing arch.
+  const height = level(trace.options.creativity) * 2 + (start === end ? 3 : 0)
+  const direction = start + height > Math.max(...positions.map((n) => n.pitch)) ? -1 : 1
+  trace.algorithm.push(
+    'Transición a ' +
+      target.title +
+      ' · voz superior MIDI ' +
+      start +
+      ' → ' +
+      end +
+      ' sobre la afinación de origen',
+  )
+  let previous
+  return {
+    bar(i, count) {
+      const a = f.bars.at(-1),
+        b = target.bars[0]
+      return {
+        meter: i === count - 1 ? b.meter : a.meter,
+        bpm: Math.round(a.bpm + ((b.bpm - a.bpm) * (i + 1)) / count),
+      }
+    },
+    position(progress) {
+      // Preserve contour while preferring nearby fingerings for equivalent pitches.
+      const arch = progress === 1 ? 0 : direction * height * Math.sin(Math.PI * progress)
+      const midi = start + (end - start) * progress + arch
+      const cost = (n) =>
+        Math.abs(n.pitch - midi) * 100 +
+        (previous ? Math.abs(n.string - previous.string) * 3 + Math.abs(n.fret - previous.fret) : n.fret)
+      previous = positions.reduce((a, b) => (cost(a) <= cost(b) ? a : b))
+      if ((progress === 0 || progress === 1) && previous.pitch !== midi)
+        trace.corrections.push(
+          'Extremo MIDI ' + midi + ' ajustado a ' + previous.pitch + ' por escala o alcance.',
+        )
+      return previous
+    },
+  }
+}
+
+function harmonizer(f, p, o, trace) {
+  const timeline = melody(f)
+  if (!timeline.flat().some((x) => x !== null)) throw Error('El acompañamiento necesita una melodía.')
+  trace.algorithm.push(
+    'Voz superior por semicorcheas · consonancia y mínimo desplazamiento de las voces graves',
+  )
+  const s = p.string
+  const candidates = p.pool.flatMap((fret) => {
+    const low = f.tuning[s - 1] + fret
+    return p
+      .frets(s - 1)
+      .filter((x) => Math.abs(x - fret) <= 3)
+      .map((x) => ({
+        low,
+        high: f.tuning[s - 2] + x,
+        notes: [
+          { string: s, fret },
+          { string: s - 1, fret: x },
+        ],
+      }))
+      .filter((c) => [3, 4, 5, 7].includes(c.high - low))
+  })
+  if (!candidates.length) throw Error('No hay dos voces alcanzables en esta afinación y escala.')
+  // Harmonic distances relative to the sounding melody, in semitones modulo 12.
+  const penalty = [0, 12, 7, 1, 1, 2, 10, 1, 2, 2, 6, 12]
+  let previous
+  return (bar, tick) => {
+    const midi = timeline[bar % timeline.length][tick]
+    if (midi === null) return []
+    const score = ({ low, high }) => {
+      const motion = previous ? Math.abs(low - previous.low) + Math.abs(high - previous.high) : 0
+      const style = o.style === 'Metal' ? high - low === 7 : high - low <= 4
+      return (
+        penalty[mod(midi - low, 12)] +
+        penalty[mod(midi - high, 12)] +
+        Math.max(0, high - midi) * 0.2 +
+        motion * 0.12 -
+        (style ? 0.45 : 0)
+      )
+    }
+    previous = candidates.reduce((a, b) => (score(a) <= score(b) ? a : b))
+    return previous.notes
+  }
+}
+
+function compose(f, o, p, proposal, trace, target) {
   let seed = o.seed
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647
   const pick = (arr) => arr[Math.floor(random() * arr.length)]
@@ -137,7 +248,9 @@ function compose(f, o, p, proposal, trace) {
     trace.algorithm.push(
       Array.isArray(proposal) ? 'Índices del modelo sobre la escala' : 'Contorno base ' + contour,
     )
-  trace.algorithm.push('Cuerda ' + string + ' · trastes ' + pool.join(', '))
+  const path = o.kind === 'Transición' ? bridge(f, target === undefined ? f : target, p, trace) : null
+  const harmony = o.kind === 'Acompañamiento' ? harmonizer(f, p, o, trace) : null
+  if (!path) trace.algorithm.push('Cuerda ' + string + ' · trastes ' + pool.join(', '))
   let cursor = 0,
     adjusted = 0,
     omitted = 0
@@ -151,10 +264,10 @@ function compose(f, o, p, proposal, trace) {
       : o.technique === 'Staccato'
         ? { staccato: true }
         : {}
-  function voice(index) {
-    const fret = pool[mod(index, pool.length)]
+  function voice(index, position) {
+    const { string, fret } = position ?? { string: p.string, fret: pool[mod(index, pool.length)] }
     const notes = [{ string, fret, ...technique }]
-    if (chord) {
+    if (chord && string > 1) {
       const candidates = p.frets(string - 1).filter((x) => Math.abs(x - fret) <= 3)
       const preferred = o.style === 'Metal' ? [7, 5, 4, 3] : [4, 3, 7, 5]
       const interval = (x) => f.tuning[string - 2] + x - f.tuning[string - 1] - fret
@@ -187,7 +300,7 @@ function compose(f, o, p, proposal, trace) {
     ),
   )
   const bars = range(o.bars).map((i) => {
-    const { meter, bpm } = f.bars[i % f.bars.length]
+    const { meter, bpm } = path?.bar(i, o.bars) ?? f.bars[i % f.bars.length]
     let left = length(meter) * 2
     const beats = []
     const shift = i === 0 ? 0 : pick([-jump, -1, 1, jump])
@@ -200,21 +313,29 @@ function compose(f, o, p, proposal, trace) {
       const k = j % motif.length
       let index = motif[k] + shift
       if (o.kind === 'Ritmo') index = anchor
-      if (o.kind === 'Transición') index = anchor + i + j
       if (o.kind === 'Progresión') index = anchor + shift + i
-      if (o.kind === 'Acompañamiento') index = anchor + shift + (j % 2 ? 2 : 0)
       if (o.kind === 'Variación')
         index = variation[cursor++ % variation.length] + (j % 3 === 1 ? jump : 0) + shift
       if (o.kind === 'Estribillo' && i % 2 === 0) index = motif[k]
       if (melodic && o.style === 'Metal' && j % 4 === 0) index = anchor + shift
       if (melodic && o.style === 'Pop' && j % 2 === 1) index = motif[0] + shift
       if (j && random() < intent * 0.15) index += jump
-      const rest = o.rests && j > 0 && random() < (3 - intent) * 0.18
+      const last = i === o.bars - 1 && left === 0
+      const rest = o.rests && j > 0 && !(path && last) && random() < (3 - intent) * 0.18
       if (Array.isArray(proposal) && (rest || mod(index, pool.length) !== motif[k])) adjusted++
-      beats.push({ duration: durations[Math.log2(size)], notes: rest ? [] : voice(index) })
+      const tick = length(meter) * 2 - left - size
+      const progress = last ? 1 : (i + tick / (length(meter) * 2)) / o.bars
+      const notes = rest
+        ? []
+        : harmony
+          ? harmony(i, tick).map((n) => ({ ...n, ...technique }))
+          : voice(index, path?.position(progress))
+      beats.push({ duration: durations[Math.log2(size)], notes })
     }
     return { meter, bpm, beats }
   })
+  if (harmony && !bars.some((b) => b.beats.some((beat) => beat.notes.length)))
+    throw Error('Los ataques coinciden con silencios. Probá otro ritmo.')
   if (adjusted)
     trace.corrections.push(
       adjusted + ' posiciones adaptadas por estilo, intensidad, silencios o transposición.',
@@ -223,7 +344,7 @@ function compose(f, o, p, proposal, trace) {
   return bars
 }
 
-export async function generate({ fragment: f, model, options }) {
+export async function generate({ fragment: f, model, options, target }) {
   validate(f)
   if (!Array.isArray(f.bars) || typeof f.prompt !== 'string' || f.prompt.length > 1000)
     throw Error('Consigna inválida.')
@@ -256,7 +377,7 @@ export async function generate({ fragment: f, model, options }) {
     bars = rerhythm(f.bars)
   } else {
     trace.algorithm.push('Motivo, registro, distribución rítmica y digitación por reglas.')
-    bars = compose(f, o, p, proposal, trace)
+    bars = compose(f, o, p, proposal, trace, target)
   }
   const fragment = {
     title: (o.kind + ' · ' + f.title).slice(0, 80),
