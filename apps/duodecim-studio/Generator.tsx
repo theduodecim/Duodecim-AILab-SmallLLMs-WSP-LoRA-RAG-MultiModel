@@ -1,3 +1,4 @@
+import { interpret } from './intent.mjs'
 import { useState } from 'react'
 import { Dices } from 'lucide-react'
 import type { Fragment } from './score'
@@ -37,30 +38,9 @@ const labels: Record<Field, string> = {
   creativity: 'Creatividad',
   intensity: 'Intensidad',
   technique: 'Articulación',
+  strings: 'Cuerdas',
 }
-const numbers = [
-  'un',
-  'dos',
-  'tres',
-  'cuatro',
-  'cinco',
-  'seis',
-  'siete',
-  'ocho',
-  'nueve',
-  'diez',
-  'once',
-  'doce',
-  'trece',
-  'catorce',
-  'quince',
-  'dieciséis',
-]
-function requestedBars(prompt: string) {
-  const match = prompt.toLowerCase().match(/\b(\d+|[a-zé]+)\s+(?:compases|compás|compas|bars?)\b/u)
-  if (!match) return
-  return /^\d+$/.test(match[1]) ? match[1] : numbers.indexOf(match[1]) + 1
-}
+const numbers = Array.from({ length: 16 }, (_, i) => i + 1)
 const fields = Object.keys(choices) as Field[]
 const defaults = Object.fromEntries(fields.map((k) => [k, choices[k][0]])) as Record<Field, string>
 
@@ -75,11 +55,25 @@ export default function Generator({
 }: Props) {
   const model = engine.selected
   const [targetId, selectTarget] = useState('')
-  const [params, update] = useState(defaults)
-  const [bars, setBars] = useState(String(requestedBars(fragment.prompt) || 2))
+  const [settings, update] = useState(defaults)
+  const [manual, setManual] = useState<ReturnType<typeof interpret> & { count?: string }>({})
   const [seed, setSeed] = useState('')
-  const [chords, setChords] = useState(false)
-  const [rests, setRests] = useState(false)
+  const specialized = ['Transición', 'Variación', 'Cambiar ritmo', 'Acompañamiento'].includes(
+    settings.kind,
+  )
+  const cues = interpret(fragment.prompt)
+  const values = { ...cues, ...manual }
+  const params = {
+    ...settings,
+    technique: values.technique ?? settings.technique,
+    strings: values.strings ?? settings.strings,
+  }
+  const bars = manual.count ?? String(values.bars ?? 2)
+  const progression = specialized ? '' : (values.progression ?? '')
+  const pattern = values.pattern ?? ''
+  const repeat = specialized ? 0 : (values.repeat ?? 0)
+  const chords = Boolean(progression || values.chords)
+  const rests = Boolean(values.rests)
   const [result, setResult] = useState<Result>()
   const [pending, setPending] = useState(false)
   const [error, fail] = useState('')
@@ -106,6 +100,9 @@ export default function Generator({
         bars: direct ? 1 : rhythm ? fragment.bars.length : Number(bars),
         chords: !direct && (forcesChords || chords),
         rests: !direct && rests,
+        progression: direct ? '' : progression,
+        pattern: direct ? '' : pattern,
+        repeat: direct ? 0 : repeat,
         seed: seed ? Number(seed) : undefined,
       }
       const target =
@@ -128,7 +125,7 @@ export default function Generator({
   }
   function control(k: Field) {
     if (rhythm && !['strategy', 'kind'].includes(k)) return null
-    if (direct && ['rhythm', 'technique'].includes(k)) return null
+    if (direct && ['rhythm', 'technique', 'strings'].includes(k)) return null
     return (
       <label key={k}>
         {labels[k]}
@@ -136,7 +133,9 @@ export default function Generator({
           value={params[k]}
           onChange={(e) => {
             const value = e.target.value
-            update({ ...params, [k]: value, ...(k === 'strategy' ? { kind: 'Riff' } : {}) })
+            if (k === 'technique' || k === 'strings') return setManual({ ...manual, [k]: value })
+            if (k === 'rhythm') setManual({ ...manual, pattern: '' })
+            update({ ...settings, [k]: value, ...(k === 'strategy' ? { kind: 'Riff' } : {}) })
           }}
         >
           {choices[k]
@@ -149,7 +148,9 @@ export default function Generator({
                 (!direct && ['Melodía', 'Estribillo'].includes(v)),
             )
             .map((v) => (
-              <option key={v}>{v}</option>
+              <option key={v} value={v}>
+                {v === 'Simple' ? 'Negras' : v}
+              </option>
             ))}
         </select>
       </label>
@@ -177,13 +178,14 @@ export default function Generator({
           onChange={(e) => {
             const text = e.target.value
             onPrompt(text)
-            const requested = requestedBars(text)
-            if (requested) setBars(String(requested))
+            setManual({})
             const words = text.toLowerCase().split(/[^a-z]+/)
             const style = choices.style.find((x) => words.includes(x.toLowerCase()))
-            const kind = choices.kind.find((x) => text.toLowerCase().includes(x.toLowerCase()))
+            const kind =
+              choices.kind.find((x) => text.toLowerCase().includes(x.toLowerCase())) ??
+              (text ? 'Riff' : undefined)
             if (style || kind)
-              update({ ...params, style: style ?? params.style, kind: kind ?? params.kind })
+              update({ ...settings, style: style ?? settings.style, kind: kind ?? settings.kind })
           }}
         />
       )}
@@ -211,7 +213,7 @@ export default function Generator({
               value={bars}
               min="1"
               max="16"
-              onChange={(e) => setBars(e.target.value)}
+              onChange={(e) => setManual({ ...manual, count: e.target.value })}
             />
           </label>
         )}
@@ -236,23 +238,109 @@ export default function Generator({
             </label>
           </div>
           {!direct && (
-            <div className="row">
-              <label>
-                <input
-                  type="checkbox"
-                  checked={forcesChords || chords}
-                  disabled={forcesChords}
-                  onChange={(e) => setChords(e.target.checked)}
-                />{' '}
-                Acordes
-              </label>
-              <label>
-                <input type="checkbox" checked={rests} onChange={(e) => setRests(e.target.checked)} />{' '}
-                Silencios
-              </label>
-            </div>
+            <>
+              <div className="gen-grid">
+                {!specialized && (
+                  <label>
+                    Acordes por compás
+                    <input
+                      placeholder="B5 G5 D5 A5"
+                      value={progression}
+                      maxLength={160}
+                      onChange={(e) =>
+                        setManual({
+                          ...manual,
+                          progression: e.target.value,
+                          chords: Boolean(e.target.value),
+                          bars:
+                            e.target.value
+                              .trim()
+                              .split(/[ ,|–—-]+/)
+                              .filter(Boolean).length || 2,
+                        })
+                      }
+                    />
+                  </label>
+                )}
+                <label>
+                  Patrón rítmico
+                  <input
+                    placeholder="2 4 4"
+                    value={pattern}
+                    maxLength={100}
+                    onChange={(e) =>
+                      setManual({
+                        ...manual,
+                        pattern: e.target.value,
+                        rests: e.target.value.includes('-') || rests,
+                      })
+                    }
+                  />
+                </label>
+                {!specialized && (
+                  <label>
+                    Repetir cada
+                    <select
+                      value={repeat}
+                      onChange={(e) => setManual({ ...manual, repeat: Number(e.target.value) })}
+                    >
+                      <option value={0}>Sin repetición</option>
+                      {numbers.map((_, i) => (
+                        <option key={i} value={i + 1}>
+                          {i + 1} {i ? 'compases' : 'compás'}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                )}
+              </div>
+              <p>
+                El patrón tiene prioridad sobre Ritmo. 2 = blanca · 4 = negra · 8 = corchea · -4 =
+                silencio de negra.
+              </p>
+              <div className="row">
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={forcesChords || chords}
+                    disabled={forcesChords}
+                    onChange={(e) =>
+                      setManual({ ...manual, chords: e.target.checked, progression: '' })
+                    }
+                  />{' '}
+                  Acordes
+                </label>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={rests}
+                    onChange={(e) =>
+                      setManual({
+                        ...manual,
+                        rests: e.target.checked,
+                        pattern: e.target.checked ? pattern : pattern.replaceAll('-', ''),
+                      })
+                    }
+                  />{' '}
+                  Silencios
+                </label>
+              </div>
+            </>
           )}
         </details>
+      )}
+      {!direct && !rhythm && (
+        <p>
+          {[
+            progression || (forcesChords || chords ? 'Acordes' : ''),
+            pattern && 'Patrón ' + pattern,
+            rests && 'Silencios',
+            params.technique !== 'Auto' && params.technique,
+            repeat > 0 && 'Motivo de ' + repeat + (repeat === 1 ? ' compás' : ' compases'),
+          ]
+            .filter(Boolean)
+            .join(' · ')}
+        </p>
       )}
       {!lab ? (
         <p>
