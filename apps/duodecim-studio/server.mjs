@@ -6,7 +6,8 @@ import { generate } from './generator.mjs'
 import { services, stop } from './services.mjs'
 import { status, analyze } from './inference.mjs'
 
-const host = '127.0.0.1:1420'
+const port = process.argv.includes('--preview') ? 1421 : 1420
+const host = '127.0.0.1:' + port
 const types = { html: 'text/html', js: 'text/javascript', css: 'text/css' }
 
 async function body(req) {
@@ -98,10 +99,10 @@ export function studio() {
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const server = studio()
   server.on('error', (error) => {
-    console.log(error.code === 'EADDRINUSE' ? 'Puerto 1420 ocupado' : 'Error del backend')
+    console.log(error.code === 'EADDRINUSE' ? 'Puerto ' + port + ' ocupado' : 'Error del backend')
     process.exit(1)
   })
-  server.listen(1420, '127.0.0.1', () => console.log('Music Lab → http://' + host))
+  server.listen(port, '127.0.0.1', () => console.log('Music Lab → http://' + host))
   async function close() {
     server.close()
     await stop()

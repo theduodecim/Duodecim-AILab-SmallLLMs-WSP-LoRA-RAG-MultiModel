@@ -12,9 +12,7 @@ use std::{
 };
 use tauri::{WebviewUrl, WebviewWindowBuilder};
 
-const URL: &str = "http://127.0.0.1:1420";
-
-fn start_backend() -> io::Result<Child> {
+fn start_backend(url: &str, preview: bool) -> io::Result<Child> {
     let config = PathBuf::from(env::var_os("LOCALAPPDATA").unwrap_or_default())
         .join("Duodecim Studio").join("workspace.txt");
     let paths = fs::read_to_string(config).map_err(|_| io::Error::other(
@@ -27,6 +25,7 @@ fn start_backend() -> io::Result<Child> {
     }
     let mut child = Command::new(&node)
         .args(["server.mjs", "--desktop"])
+        .args(preview.then_some("--preview"))
         .current_dir(workspace)
         .env("PATH", env::join_paths(node.parent().into_iter().map(PathBuf::from)
             .chain(env::split_paths(&env::var_os("PATH").unwrap_or_default()))).unwrap())
@@ -42,28 +41,31 @@ fn start_backend() -> io::Result<Child> {
     });
     // Never load an unrelated listener on the same port.
     let reply = rx.recv_timeout(Duration::from_secs(20)).unwrap_or_default();
-    if reply.trim() != format!("Music Lab → {URL}") {
+    if reply.trim() != format!("Music Lab → {url}") {
         drop(child.stdin.take());
         let _ = child.kill();
         let _ = child.wait();
-        return Err(io::Error::other(if reply.contains("1420") {
-            "Puerto 1420 ocupado. Cerrá la otra instancia antes de abrir Studio."
+        return Err(io::Error::other(if reply.starts_with("Puerto ") {
+            format!("{} · Cerrá la otra instancia antes de abrir Studio.", reply.trim())
         } else {
-            "No se inició el backend. Verificá Node, las dependencias y workspace.txt."
+            "No se inició el backend. Verificá Node, las dependencias y workspace.txt.".to_string()
         }));
     }
     Ok(child)
 }
 
 fn run() -> Result<(), Box<dyn std::error::Error>> {
-    let mut backend = start_backend()?;
+    // Explicit test origin keeps an existing session and its library untouched.
+    let preview = env::args_os().any(|arg| arg == "--preview");
+    let url = if preview { "http://127.0.0.1:1421" } else { "http://127.0.0.1:1420" };
+    let mut backend = start_backend(url, preview)?;
     let result = tauri::Builder::default()
-        .setup(|app| {
-            WebviewWindowBuilder::new(app, "main", WebviewUrl::External(URL.parse()?))
-                .title("Duodecim Studio")
+        .setup(move |app| {
+            WebviewWindowBuilder::new(app, "main", WebviewUrl::External(url.parse()?))
+                .title(if preview { "Duodecim Studio · Prueba" } else { "Duodecim Studio" })
                 .inner_size(1280.0, 850.0)
                 .min_inner_size(850.0, 640.0)
-                .on_navigation(|url| url.origin().ascii_serialization() == URL)
+                .on_navigation(move |destination| destination.origin().ascii_serialization() == url)
                 .build()?;
             Ok(())
         })
