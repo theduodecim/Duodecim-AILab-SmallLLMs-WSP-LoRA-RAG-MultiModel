@@ -113,6 +113,30 @@ test('A validates exact model frets, B uses contour, C uses pitch indices. No si
   const low = await run({ strategy: c })
   output = { indices: Array(8).fill(3) }
   assert.notDeepEqual(low.fragment, (await run({ strategy: c })).fragment)
+  const chords = async (indices) => {
+    output = { indices }
+    return (
+      await generate({
+        fragment: { ...fragment, prompt: 'B5 G5 D5 A5 con blancas y negras sin PM' },
+        model: 'v10',
+        options: { strategy: c, seed: 2026 },
+      })
+    ).fragment.bars
+  }
+  const lowShapes = await chords(Array(8).fill(0))
+  const highShapes = await chords(Array(8).fill(7))
+  assert.notDeepEqual(lowShapes, highShapes)
+  for (const bars of [lowShapes, highShapes]) {
+    assert.deepEqual(
+      bars.map((b) => b.beats[0].notes.map((n) => (fragment.tuning[n.string - 1] + n.fret) % 12)),
+      [
+        [11, 6],
+        [7, 2],
+        [2, 9],
+        [9, 4],
+      ],
+    )
+  }
   output = { indices: Array(8).fill(99) }
   await assert.rejects(run({ strategy: c }), /inválida/)
 })
@@ -193,4 +217,101 @@ test('accompaniment follows the upper voice in time, including held notes and re
   assert.notDeepEqual((await generate({ fragment: source, options })).fragment, idea.fragment)
   source.bars[0].beats.forEach((b) => (b.notes = []))
   await assert.rejects(generate({ fragment: source, options }), /melodía/)
+})
+
+const arranged = async (prompt, options = {}, tuning = fragment.tuning) =>
+  (
+    await generate({
+      fragment: {
+        ...fragment,
+        prompt,
+        tuning,
+        bars: fragment.bars.map((b) => ({
+          ...b,
+          beats: b.beats.map((beat) => ({ ...beat, notes: [] })),
+        })),
+      },
+      options: { seed: 123, ...options },
+    })
+  ).fragment.bars
+
+test('named power chords override the scale and preserve actual intervals, durations and articulation', async () => {
+  for (const tuning of [fragment.tuning, fragment.tuning.slice(0, 6), [64, 59, 55, 50, 45, 38]]) {
+    const bars = await arranged('B5, G5, D5 y A5, blancas y negras sin palm mute', {}, tuning)
+    assert.equal(bars.length, 4)
+    for (const [i, bar] of bars.entries()) {
+      assert.deepEqual(
+        bar.beats.map((b) => b.duration),
+        ['half', 'quarter', 'quarter'],
+      )
+      for (const { notes } of bar.beats) {
+        const midi = notes.map((n) => tuning[n.string - 1] + n.fret)
+        assert.equal(midi.length, 2)
+        assert.equal(midi[0] % 12, [11, 7, 2, 9][i])
+        assert.equal(midi[1] - midi[0], 7)
+        assert.ok(notes.every((n) => !n.palmMute))
+      }
+    }
+  }
+})
+
+test('rests, alternate strings, explicit techniques and exact motif copies', async () => {
+  const bars = await arranged(
+    'Negras con silencios, varias cuerdas, staccato sin palm mute. Repetí el motivo cada dos compases.',
+    { bars: 4 },
+  )
+  assert.deepEqual(bars.slice(0, 2), bars.slice(2))
+  assert.notEqual(bars[0].beats, bars[2].beats)
+  for (const { beats } of bars) {
+    assert.deepEqual(
+      beats.map((b) => b.notes.length),
+      [1, 1, 1, 0],
+    )
+    assert.equal(new Set(beats.flatMap((b) => b.notes.map((n) => n.string))).size, 2)
+    assert.ok(beats.flatMap((b) => b.notes).every((n) => n.staccato && !n.palmMute))
+  }
+  const [bar] = await arranged('una negra, silencio de negra y blanca con palm mute')
+  assert.deepEqual(
+    bar.beats.map((b) => b.notes.length),
+    [1, 0, 1],
+  )
+  assert.ok(bar.beats.flatMap((b) => b.notes).every((n) => n.palmMute))
+  for (const cue of [
+    'sin palm mute',
+    'no uses PM',
+    'ausencia de palm mute',
+    'palm mute desactivado',
+  ]) {
+    const [clean] = await arranged('corcheas ' + cue)
+    assert.ok(
+      clean.beats.every((b) => !b.notes[0].palmMute),
+      cue,
+    )
+  }
+})
+
+test('triads follow the progression while the pattern repeats, invalid arrangements fail visibly', async () => {
+  const bars = await arranged('Am F C G, repetí el motivo', { pattern: '4 -4 2' })
+  assert.equal(bars.length, 4)
+  for (const [i, b] of bars.entries()) {
+    assert.deepEqual(
+      b.beats.map((x) => x.notes.length),
+      [3, 0, 3],
+    )
+    const pitches = b.beats[0].notes.map((n) => fragment.tuning[n.string - 1] + n.fret)
+    assert.equal(pitches[0] % 12, [9, 5, 0, 7][i])
+    assert.deepEqual(
+      pitches.map((x) => x - pitches[0]),
+      [0, i ? 4 : 3, 7],
+    )
+  }
+  for (const options of [
+    { pattern: '2 2 2' },
+    { pattern: '-8' },
+    { pattern: '3' },
+    { repeat: 17 },
+    { progression: 'H5' },
+    { progression: 'B5 G5', bars: 1 },
+  ])
+    await assert.rejects(arranged('', options))
 })

@@ -19,14 +19,40 @@ const fragment = {
     },
   ],
 }
+const arrangement = process.argv.includes('--chords')
+if (arrangement)
+  fragment.prompt =
+    'Generá un riff de cuatro compases con acordes B5, G5, D5 y A5, blancas y negras sin palm mute a 150 BPM.'
 for (const strategy of choices.strategy) {
   try {
+    const start = performance.now()
     const { fragment: idea, trace } = await generate({
       fragment,
       model,
-      options: { strategy, seed: 2026, bars: 1, technique: 'Natural' },
+      options: arrangement
+        ? { strategy, seed: 2026, bars: strategy.startsWith('A') ? 1 : 4 }
+        : { strategy, seed: 2026, bars: 1, technique: 'Natural' },
     })
-    const frets = idea.bars[0].beats.map((b) => b.notes[0].fret)
+    const frets = idea.bars[0].beats.flatMap((b) => b.notes.map((n) => n.fret))
+    if (arrangement) {
+      console.log(
+        strategy,
+        Math.round(performance.now() - start),
+        trace.model?.text,
+        idea.bars
+          .map((bar) =>
+            bar.beats
+              .map(
+                (b) =>
+                  b.duration[0] +
+                  b.notes.map((n) => n.string + '/' + n.fret + (n.palmMute ? 'p' : '')).join('+'),
+              )
+              .join(' '),
+          )
+          .join(' | '),
+      )
+      continue
+    }
     const { text, ms, tokens, tps } = trace.model ?? {}
     console.log(
       JSON.stringify({

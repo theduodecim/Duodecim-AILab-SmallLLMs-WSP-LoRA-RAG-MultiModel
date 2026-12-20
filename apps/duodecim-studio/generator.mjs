@@ -1,3 +1,5 @@
+import { interpret } from './intent.mjs'
+import { arrangement } from './arrangement.mjs'
 import { randomInt } from 'node:crypto'
 import { structured } from './inference.mjs'
 import { validate } from './music.mjs'
@@ -20,6 +22,9 @@ function readOptions(options) {
   const o = {
     ...defaults,
     bars: 2,
+    progression: '',
+    pattern: '',
+    repeat: 0,
     chords: false,
     rests: false,
     seed: randomInt(1, 2147483647),
@@ -71,7 +76,10 @@ async function propose(model, f, o, p) {
     ? 'Pick one melodic contour'
     : direct
       ? 'Write ' + n + ' eighth-note frets on the lowest string'
-      : 'Write a contour of ' + n + ' pitch indices into the ascending fret list ' + p.pool.join(',')
+      : 'Write a contour of ' +
+        n +
+        ' pitch indices into the ascending fret list ' +
+        p.pool.join(',')
   const prompt = [
     o.kind,
     o.style,
@@ -131,7 +139,9 @@ function rerhythm(bars) {
 function melody(f) {
   return f.bars.map((bar) =>
     bar.beats.flatMap((beat) => {
-      const pitches = beat.notes.filter((n) => !n.deadNote).map((n) => f.tuning[n.string - 1] + n.fret)
+      const pitches = beat.notes
+        .filter((n) => !n.deadNote)
+        .map((n) => f.tuning[n.string - 1] + n.fret)
       return Array(2 ** durations.indexOf(beat.duration)).fill(
         pitches.length ? Math.max(...pitches) : null,
       )
@@ -181,7 +191,9 @@ function bridge(f, target, p, trace) {
       const midi = start + (end - start) * progress + arch
       const cost = (n) =>
         Math.abs(n.pitch - midi) * 100 +
-        (previous ? Math.abs(n.string - previous.string) * 3 + Math.abs(n.fret - previous.fret) : n.fret)
+        (previous
+          ? Math.abs(n.string - previous.string) * 3 + Math.abs(n.fret - previous.fret)
+          : n.fret)
       previous = positions.reduce((a, b) => (cost(a) <= cost(b) ? a : b))
       if ((progress === 0 || progress === 1) && previous.pitch !== midi)
         trace.corrections.push(
@@ -194,7 +206,8 @@ function bridge(f, target, p, trace) {
 
 function harmonizer(f, p, o, trace) {
   const timeline = melody(f)
-  if (!timeline.flat().some((x) => x !== null)) throw Error('El acompañamiento necesita una melodía.')
+  if (!timeline.flat().some((x) => x !== null))
+    throw Error('El acompañamiento necesita una melodía.')
   trace.algorithm.push(
     'Voz superior por semicorcheas · consonancia y mínimo desplazamiento de las voces graves',
   )
@@ -237,20 +250,22 @@ function harmonizer(f, p, o, trace) {
   }
 }
 
-function compose(f, o, p, proposal, trace, target) {
+function compose(f, o, p, proposal, trace, target, plan) {
   let seed = o.seed
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647
   const pick = (arr) => arr[Math.floor(random() * arr.length)]
   const { string, pool, anchor } = p
   const contour = typeof proposal === 'string' ? proposal : pick(contours)
   const melodic = ['Riff', 'Melodía', 'Estribillo'].includes(o.kind)
-  if (melodic)
+  if (melodic && !plan.chords.length)
     trace.algorithm.push(
       Array.isArray(proposal) ? 'Índices del modelo sobre la escala' : 'Contorno base ' + contour,
     )
-  const path = o.kind === 'Transición' ? bridge(f, target === undefined ? f : target, p, trace) : null
+  const path =
+    o.kind === 'Transición' ? bridge(f, target === undefined ? f : target, p, trace) : null
   const harmony = o.kind === 'Acompañamiento' ? harmonizer(f, p, o, trace) : null
-  if (!path) trace.algorithm.push('Cuerda ' + string + ' · trastes ' + pool.join(', '))
+  if (!path && !plan.chords.length)
+    trace.algorithm.push('Cuerda base ' + string + ' · trastes ' + pool.join(', '))
   let cursor = 0,
     adjusted = 0,
     omitted = 0
@@ -258,15 +273,21 @@ function compose(f, o, p, proposal, trace, target) {
   const intent = level(o.intensity)
   const novelty = level(o.creativity)
   const chord = o.chords || ['Progresión', 'Acompañamiento'].includes(o.kind)
-  const technique =
-    o.technique === 'Palm mute'
-      ? { palmMute: true }
-      : o.technique === 'Staccato'
-        ? { staccato: true }
-        : {}
-  function voice(index, position) {
-    const { string, fret } = position ?? { string: p.string, fret: pool[mod(index, pool.length)] }
-    const notes = [{ string, fret, ...technique }]
+  const effect = {
+    'Palm mute': 'palmMute',
+    Staccato: 'staccato',
+    'Let ring': 'letRing',
+    Tremolo: 'tremoloPicking',
+  }[o.technique]
+  function voice(index, position, j) {
+    const alternate =
+      !position && !chord && (o.strings === 'Alternar' || (o.strings === 'Auto' && melodic))
+    const string =
+      position?.string ??
+      p.string - (alternate && (o.strings === 'Alternar' ? j % 2 : j % 4 === 2) ? 1 : 0)
+    const available = p.frets(string)
+    const fret = position?.fret ?? available[mod(index, available.length)]
+    const notes = [{ string, fret }]
     if (chord && string > 1) {
       const candidates = p.frets(string - 1).filter((x) => Math.abs(x - fret) <= 3)
       const preferred = o.style === 'Metal' ? [7, 5, 4, 3] : [4, 3, 7, 5]
@@ -274,8 +295,16 @@ function compose(f, o, p, proposal, trace, target) {
       const target = preferred
         .map((i) => candidates.find((x) => interval(x) === i))
         .find((x) => x !== undefined)
-      if (target !== undefined) notes.push({ string: string - 1, fret: target, ...technique })
-      else omitted++
+      if (target !== undefined) notes.push({ string: string - 1, fret: target })
+      else if (position) omitted++
+      else {
+        const closest = candidates.sort(
+          (a, b) => Math.abs(interval(a) - 7) - Math.abs(interval(b) - 7),
+        )[0]
+        if (closest === undefined || interval(closest) <= 0)
+          throw Error('No encontré dos voces en la escala. Probá otra afinación.')
+        notes.push({ string: string - 1, fret: closest })
+      }
     }
     return notes
   }
@@ -289,26 +318,42 @@ function compose(f, o, p, proposal, trace, target) {
     .flatMap((b) => b.beats)
     .flatMap((b) => b.notes.slice(0, 1))
     .map((n) => f.tuning[n.string - 1] + n.fret)
-  if (o.kind === 'Variación' && !source.length) throw Error('La variación necesita al menos una nota.')
+  if (o.kind === 'Variación' && !source.length)
+    throw Error('La variación necesita al menos una nota.')
   const variation = source.map((midi) =>
     pool.reduce(
       (best, x, i) =>
-        Math.abs(f.tuning[string - 1] + x - midi) < Math.abs(f.tuning[string - 1] + pool[best] - midi)
+        Math.abs(f.tuning[string - 1] + x - midi) <
+        Math.abs(f.tuning[string - 1] + pool[best] - midi)
           ? i
           : best,
       0,
     ),
   )
+  const positions = []
   const bars = range(o.bars).map((i) => {
     const { meter, bpm } = path?.bar(i, o.bars) ?? f.bars[i % f.bars.length]
+    const sourceBar = o.repeat ? i % o.repeat : i
+    const shapes = plan.chords.length ? plan.chords[i % plan.chords.length] : null
+    const repeated = sourceBar !== i
+    if (repeated && meter !== f.bars[sourceBar % f.bars.length].meter)
+      throw Error('El motivo necesita compases de igual duración.')
     let left = length(meter) * 2
     const beats = []
     const shift = i === 0 ? 0 : pick([-jump, -1, 1, jump])
-    while (left > 0) {
+    if (shapes) {
+      const guide = motif[sourceBar % motif.length]
+      positions[i] =
+        proposal && shapes.length > 1 && mod(guide, pool.length) >= pool.length / 2 ? 1 : 0
+      trace.algorithm.push(
+        'Compás ' + (i + 1) + ' · posición ' + (positions[i] + 1) + ' de ' + shapes.length,
+      )
+    }
+    if (repeated) return { meter, bpm, beats: [] }
+    const sizes = plan.rhythm(length(meter) * 2, sourceBar, pick)
+    for (const value of sizes) {
       const j = beats.length
-      const sync = intent === 2 ? [1, 1, 2, 4] : intent === 1 ? [1, 2, 2, 4] : [2, 4, 4, 1]
-      let size = o.rhythm === 'Simple' ? 4 : o.rhythm === 'Corcheas' ? 2 : pick(sync)
-      while (size > left) size /= 2
+      const size = Math.abs(value)
       left -= size
       const k = j % motif.length
       let index = motif[k] + shift
@@ -321,19 +366,46 @@ function compose(f, o, p, proposal, trace, target) {
       if (melodic && o.style === 'Pop' && j % 2 === 1) index = motif[0] + shift
       if (j && random() < intent * 0.15) index += jump
       const last = i === o.bars - 1 && left === 0
-      const rest = o.rests && j > 0 && !(path && last) && random() < (3 - intent) * 0.18
-      if (Array.isArray(proposal) && (rest || mod(index, pool.length) !== motif[k])) adjusted++
+      const rest = value < 0
+      if (!shapes && Array.isArray(proposal) && (rest || mod(index, pool.length) !== motif[k]))
+        adjusted++
       const tick = length(meter) * 2 - left - size
       const progress = last ? 1 : (i + tick / (length(meter) * 2)) / o.bars
-      const notes = rest
+      const raw = rest
         ? []
-        : harmony
-          ? harmony(i, tick).map((n) => ({ ...n, ...technique }))
-          : voice(index, path?.position(progress))
+        : shapes
+          ? shapes[positions[i]]
+          : harmony
+            ? harmony(i, tick)
+            : voice(index, path?.position(progress), j)
+      const articulation =
+        effect ??
+        (o.technique === 'Auto' &&
+        o.style === 'Metal' &&
+        o.kind === 'Riff' &&
+        size <= 2 &&
+        j % 2 === 0
+          ? 'palmMute'
+          : null)
+      const notes = raw.map((n) => (articulation ? { ...n, [articulation]: true } : { ...n }))
       beats.push({ duration: durations[Math.log2(size)], notes })
     }
     return { meter, bpm, beats }
   })
+  if (o.repeat) {
+    for (let i = o.repeat; i < bars.length; i++) {
+      const source = bars[i % o.repeat]
+      bars[i].beats = structuredClone(source.beats)
+      if (plan.chords.length) {
+        const shape = plan.chords[i % plan.chords.length][positions[i]]
+        for (const beat of bars[i].beats)
+          if (beat.notes.length) {
+            const { string, fret, ...effects } = beat.notes[0]
+            beat.notes = shape.map((n) => ({ ...n, ...effects }))
+          }
+      }
+    }
+  }
   if (harmony && !bars.some((b) => b.beats.some((beat) => beat.notes.length)))
     throw Error('Los ataques coinciden con silencios. Probá otro ritmo.')
   if (adjusted)
@@ -348,9 +420,19 @@ export async function generate({ fragment: f, model, options, target }) {
   validate(f)
   if (!Array.isArray(f.bars) || typeof f.prompt !== 'string' || f.prompt.length > 1000)
     throw Error('Consigna inválida.')
-  const o = readOptions(options)
+  const cues = interpret(f.prompt)
+  const specialized = ['Transición', 'Acompañamiento', 'Variación', 'Cambiar ritmo'].includes(
+    options?.kind,
+  )
+  const o = readOptions({
+    ...(!specialized && options?.strategy !== choices.strategy[1] ? cues : {}),
+    ...options,
+  })
   const trace = { options: o, model: null, algorithm: [], corrections: [], validation: [] }
   const p = palette(f.tuning, o)
+  const plan = arrangement(o, f.tuning, trace)
+  if (specialized && (o.progression || o.repeat))
+    throw Error('Usá un riff para indicar acordes o repetir motivos.')
   let proposal, bars
   if (o.strategy !== 'Local') {
     if (o.strategy.startsWith('A') && (o.kind !== 'Riff' || o.bars !== 1))
@@ -369,7 +451,10 @@ export async function generate({ fragment: f, model, options, target }) {
       {
         meter: f.bars[0].meter,
         bpm: f.bars[0].bpm,
-        beats: proposal.map((fret) => ({ duration: 'eighth', notes: [{ string: p.string, fret }] })),
+        beats: proposal.map((fret) => ({
+          duration: 'eighth',
+          notes: [{ string: p.string, fret }],
+        })),
       },
     ]
   } else if (o.kind === 'Cambiar ritmo') {
@@ -377,7 +462,7 @@ export async function generate({ fragment: f, model, options, target }) {
     bars = rerhythm(f.bars)
   } else {
     trace.algorithm.push('Motivo, registro, distribución rítmica y digitación por reglas.')
-    bars = compose(f, o, p, proposal, trace, target)
+    bars = compose(f, o, p, proposal, trace, target, plan)
   }
   const fragment = {
     title: (o.kind + ' · ' + f.title).slice(0, 80),

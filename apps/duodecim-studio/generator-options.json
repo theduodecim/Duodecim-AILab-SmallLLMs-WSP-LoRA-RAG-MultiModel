@@ -15,8 +15,9 @@
   "scale": ["Menor", "Mayor", "Pentatónica menor", "Frigia"],
   "style": ["Metal", "Rock", "Pop"],
   "difficulty": ["Media", "Baja", "Alta"],
-  "rhythm": ["Corcheas", "Simple", "Sincopado"],
+  "rhythm": ["Auto", "Corcheas", "Simple", "Sincopado", "Blancas", "Semicorcheas", "Redondas"],
+  "strings": ["Auto", "Una", "Alternar"],
   "creativity": ["Media", "Baja", "Alta"],
   "intensity": ["Media", "Baja", "Alta"],
-  "technique": ["Palm mute", "Natural", "Staccato"]
+  "technique": ["Auto", "Palm mute", "Natural", "Staccato", "Let ring", "Tremolo"]
 }
