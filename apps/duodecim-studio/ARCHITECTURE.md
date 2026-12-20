@@ -29,3 +29,9 @@ Los contratos de validate, generate, inspect, exportGp5 y openGp5 son operacione
 ## Cambio de flujo en 0.2.1
 
 Creativo llama a /generate y aplica la partitura sólo después de la validación. Los controles de escritura MCP siguen requiriendo confirmación. Para riffs, melodías y estribillos con IA se usa C. Se conserva una copia anterior en memoria y se bloquea la edición mientras se resuelve la solicitud. Las respuestas libres de /analyze y el paso Proponer → Llevar al editor quedan en Experimental. La opción de prueba --preview cambia únicamente el origen local de Studio a 127.0.0.1:1421 para aislar la biblioteca de una ventana ya abierta. El servidor de modelos permanece compartido en 8091.
+
+## Arreglo en 0.2.2
+
+[interpret](intent.mjs) se comparte entre el panel y el servicio. Los parámetros enviados prevalecen sobre las pistas del texto. [arrangement](arrangement.mjs) convierte denominadores a semicorcheas con signo, valida la duración y busca digitaciones contiguas de fundamental y quinta o de tríada en estado fundamental. Prioriza posiciones bajas y limita la extensión a cuatro trastes. Las raíces explícitas prevalecen sobre la escala.
+
+Con símbolos, Local usa la posición de menor coste. En B se desarrolla el contorno con la semilla y en C se toma un índice por compás del motivo cíclico. La mitad superior de la paleta favorece la segunda posición cuando existe. El modelo puede producir el mismo resultado que Local. La traza identifica la posición usada. Sin símbolos, el motivo alimenta la melodía y las reglas de estilo. A conserva el formato directo de referencia. El servicio de escritorio se carga al iniciar el proceso y requiere reiniciar Studio tras una actualización.

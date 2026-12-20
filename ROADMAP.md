@@ -136,3 +136,7 @@ WSP V10 sigue como referencia general y Hybrid como candidato experimental. SMTR
 ### Cierre funcional de fase 2 · 0.2.1
 
 El botón Generar fragmento aplica la propuesta validada directamente en Creativo. Las consultas libres se reservan para Experimental. Se verificó un riff de cuatro compases con Hybrid y la construcción por reglas, incluyendo reproducción y exportación. El alcance pendiente de evaluación musical y distribución se mantiene.
+
+### Studio 0.2.2 · Fase 2 · 20 de diciembre de 2026
+
+Se incorporaron patrones de duración, silencios, articulación, alternancia de cuerdas, repetición y progresiones explícitas a la generación de fragmentos. [Comparación A/B/C y límites](docs/progress/2026-12-20-studio-022.md). La planificación autónoma de la fase 3 queda pendiente.

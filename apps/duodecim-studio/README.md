@@ -1,10 +1,10 @@
-# Duodecim Studio · Music Lab 0.2.1
+# Duodecim Studio · Music Lab 0.2.2
 
 Aplicación de composición para Windows x64 en una copia de investigación configurada. [Arquitectura](ARCHITECTURE.md) · [Plan](../../ROADMAP.md#duodecim-studio) · [Evidencia inicial](../../docs/progress/2026-12-20-studio.md) · [Segunda sesión](../../docs/progress/2026-12-20-studio-02.md)
 
 ## Uso diario
 
-Abrí `src-tauri\target\0.2.1\release\duodecim-studio.exe` con doble clic. Conservá los archivos de su carpeta y el proyecto local. La aplicación inicia Node y muestra Music Lab en WebView2. No requiere un navegador externo ni un servidor Vite. El instalador se genera en `src-tauri\target\0.2.1\release\bundle\nsis\Duodecim Studio_0.2.1_x64-setup.exe`. La instalación no traslada el entorno de investigación a otra computadora.
+Abrí `src-tauri\target\0.2.2\release\duodecim-studio.exe` con doble clic. Conservá los archivos de su carpeta y el proyecto local. La aplicación inicia Node y muestra Music Lab en WebView2. No requiere un navegador externo ni un servidor Vite. El instalador se genera en `src-tauri\target\0.2.2\release\bundle\nsis\Duodecim Studio_0.2.2_x64-setup.exe`. La instalación no traslada el entorno de investigación a otra computadora.
 
 Al abrir, elegí WSP V10, Hybrid o Sin IA. Podés recordar la elección en este perfil y cambiarla desde la cabecera. Studio busca los modelos disponibles y prepara el elegido. La barra indica actividad sin calcular un porcentaje. Si falla el inicio, reintentá o elegí Sin IA. La edición está disponible mientras carga el modelo.
 
@@ -16,6 +16,18 @@ Al abrir, elegí WSP V10, Hybrid o Sin IA. Podés recordar la elección en este 
 6. En Experimental podés consultar texto, comparar respuestas a la misma consigna, elegir una estrategia y examinar la propuesta antes de aplicarla. Consultar SMTR sólo sugiere una ruta. El diagnóstico permite controlar manualmente los servicios e inspeccionar MCP.
 7. Guardar agrega una versión con etiquetas y notas. La biblioteca admite favoritos, búsqueda, renombrado, duplicación, comparación y apertura de versiones. Intercambiar JSON permite copiar o importar una partitura v2. Los datos viven en el perfil WebView2 de este equipo. El navegador mantiene otro perfil. Conservá una copia JSON antes de borrar datos del sitio o del perfil.
 8. Exportar GP5 pide confirmación. La ruta relativa comienza en `mcp_lab/sandbox/studio-*/`. La apertura con TuxGuitar requiere una segunda confirmación. La inspección MCP está en Experimental.
+
+## Componer desde la consigna
+
+Probá «Generá un riff de cuatro compases con acordes B5, G5, D5 y A5, blancas y negras sin palm mute a 150 BPM». En 4/4 se oyen tres ataques por compás, cada uno con dos notas simultáneas. Probá también «Riff de cuatro compases en varias cuerdas con negras, silencios y staccato sin palm mute. Repetí el motivo cada dos compases».
+
+Revisá el resumen debajo de **Parámetros creativos**. Primero escribí la consigna y luego ajustá los controles. Editar la consigna vuelve a interpretar el arreglo.
+
+- **Acordes por compás** admite símbolos como `B5 G5 D5 A5` o `Am F C G`. Se asigna un acorde por compás y la lista vuelve al inicio si hay más compases. Si faltan compases, aumentá la cantidad. No se admiten séptimas, inversiones ni varios cambios dentro de un compás.
+- **Patrón rítmico** usa denominadores 1, 2, 4, 8 y 16. En 4/4, `2 4 4` da blanca y dos negras. `4 -4 2` da negra, silencio de negra y blanca. Los patrones cortos se repiten hasta completar el compás. Para un orden exacto, escribí el compás completo. Al elegir otro ritmo se borra el patrón. Silencios reserva la última figura si no hay pausas explícitas.
+- **Cuerdas** permite alternar dos cuerdas en líneas individuales. Los acordes usan su propia digitación. **Articulación** admite una técnica global. Natural desactiva los efectos y Auto puede aplicar palm mute a ataques cortos alternos en riffs de metal.
+- **Repetir cada** copia el motivo sin variar sus notas. Con una progresión explícita mantiene el ritmo y la articulación sobre los acordes correspondientes. Usá Riff para combinar todos los controles.
+- La interpretación reconoce un vocabulario acotado. Cuando la consigna sea ambigua, indicá los símbolos y el patrón en los campos. Se conserva la métrica del editor.
 
 ## Entorno y compilación
 
@@ -30,7 +42,7 @@ npm run tauri dev
 npm run tauri build
 ```
 
-El build normal usa src-tauri/target/release. En esta sesión se configuró CARGO_TARGET_DIR en src-tauri/target/0.2.1 porque Windows tenía abierto el ejecutable anterior. Para reproducir la ruta, configurá esa variable con la ruta absoluta de la carpeta antes de compilar. El argumento opcional `--preview` usa 127.0.0.1:1421 para probar el binario sin ocupar 1420 ni compartir su biblioteca. El puerto de inferencia sigue siendo 8091.
+El build normal usa src-tauri/target/release. En esta sesión se configuró CARGO_TARGET_DIR en src-tauri/target/0.2.2 porque Windows tenía abierto el ejecutable anterior. Para reproducir la ruta, configurá esa variable con la ruta absoluta de la carpeta antes de compilar. El argumento opcional `--preview` usa 127.0.0.1:1421 para probar el binario sin ocupar 1420 ni compartir su biblioteca. El puerto de inferencia sigue siendo 8091.
 
 El binario de desarrollo queda en `src-tauri\target\debug\duodecim-studio.exe`. La compilación registra las rutas de este usuario mediante `npm run configure`. Si se mueve el proyecto o cambia Node, repetí ese comando desde esta carpeta después de reconstruir dist. Para el frontend en navegador se conserva `npm start` en [127.0.0.1:1420](http://127.0.0.1:1420). Cerrá la instancia anterior antes de iniciar otra.
 
@@ -47,3 +59,5 @@ El binario de desarrollo queda en `src-tauri\target\debug\duodecim-studio.exe`. 
 - `node creative-smoke.mjs` con STUDIO_ENGINE_TEST=1 usa el backend de una instancia de prueba sin actividad. Verifica la elección recordada, generación, cambio de modelo y retorno al modo sin IA. No ejecutar contra una sesión de trabajo.
 - `node riff-smoke.mjs` con STUDIO_ENGINE_TEST=1 requiere Hybrid ya activo en modo texto. Verifica cuatro compases, señal de audio, edición y recuperación. Con STUDIO_EXPORT_TEST=1 también exporta. Usá `--preview` si Studio se inició con ese argumento.
 - `node generator-compare.mjs v10` o `node generator-compare.mjs hybrid` usa el modelo correspondiente ya iniciado en modo texto. Ejecutá uno a la vez.
+
+Para reproducir la comparación con Hybrid activo, ejecutá `node generator-compare.mjs hybrid --chords`. La prueba `node riff-smoke.mjs --preview --chords` verifica las quintas. Cambiá `--chords` por `--motif` para probar repetición y silencios. Aplican las mismas variables de prueba indicadas arriba.

@@ -550,3 +550,7 @@ Music Lab now supports up to 16 measures, full six- or seven-string editing, loc
 ### Studio 0.2.1 · Creative workflow
 
 In Creative mode, enter a musical idea and click **Generar fragmento** to replace the editable score. The previous score remains recoverable for one step. Free-text chat and the two-step proposal workflow are available in Experimental mode. [Windows paths and usage](apps/duodecim-studio/README.md).
+
+### Studio 0.2.2 · Musical arrangement
+
+Creative generation now recognizes named power chords and triads, rhythmic values, rests, articulations and repeated motifs. The [Studio guide](apps/duodecim-studio/README.md#componer-desde-la-consigna) describes manual overrides. [Strategy comparison](docs/progress/2026-12-20-studio-022.md) separates model output from deterministic composition.
