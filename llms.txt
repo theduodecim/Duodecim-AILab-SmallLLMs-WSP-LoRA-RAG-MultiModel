@@ -24,3 +24,4 @@
 - [Universal client](mcp_lab/universal.mjs)
 - [Architecture atlas](docs/architecture/index.html)
 - [Commands](package.json)
+- [Duodecim Studio · Music Lab](apps/duodecim-studio/README.md) · [Phase 1 evidence](docs/progress/2026-12-20-studio.md)

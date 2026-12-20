@@ -536,3 +536,7 @@ V10 remains the best WSP candidate after experiments V13-V21.
 Juan Sebastian Cabrera - DuodecimStudio
 
 Experimental local AI research project.
+
+## Duodecim Studio · 2026-12-20
+
+[Music Lab](apps/duodecim-studio/README.md) is a local one-bar tablature editor with version history, optional llama.cpp and SMTR suggestions, and confirmed TuxGuitar MCP exports. With both npm packages installed, run `npm --prefix apps/duodecim-studio start`. The browser workflow was tested on Windows. Native Tauri 2 verification is pending. [Progress](docs/progress/2026-12-20-studio.md) · [Four phases](ROADMAP.md#duodecim-studio).

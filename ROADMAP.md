@@ -113,3 +113,14 @@ La [propuesta del 15 de diciembre](docs/progress/2026-12-15-summary-quality.md) 
 - [Bitácora de ingeniería](docs/progress/README.md)
 
 Los protocolos y las conclusiones de cada sesión se conservan en sus informes originales.
+
+## Duodecim Studio
+
+Plan maestro iniciado el 20 de diciembre de 2026. [Evidencia de la primera sesión](docs/progress/2026-12-20-studio.md) · [Guía del prototipo](apps/duodecim-studio/README.md).
+
+1. **Music Lab básico · prototipo funcional en loopback.** Edición, historial, consulta de modelos, inspección MCP y exportación confirmada. First Contact es el control de regresión. Queda validar Tauri 2 en Windows y revisar el GP5 alternativo en TuxGuitar.
+2. **Fragmentos y variaciones · propuesta.** Riffs, silencios, articulaciones, variaciones rítmicas y melódicas, acordes, progresiones y estribillos. Comparar versiones con procedencia explícita y medir por separado las propuestas del modelo, las reglas deterministas y la edición humana.
+3. **Instrucciones largas · propuesta.** Descomponer y persistir planes con dependencias, seleccionar herramientas con SMTR, validar argumentos y ejecutar por pasos con confirmación, recuperación y verificación final. Registrar aciertos de selección, argumentos y resultado de extremo a extremo por separado.
+4. **Asistente de composición · propuesta.** Integrar melodías, transiciones y estructuras en una sesión editable. Permitir aceptar, descartar y revisar cada propuesta antes de incorporarla a la obra.
+
+WSP V10 sigue como referencia general y Hybrid como candidato experimental. SMTR v0.3 sigue siendo un MVP. Model Lab, Agent Lab y Document Lab quedan fuera de esta primera entrega.
