@@ -9,6 +9,8 @@ import type { Version } from './Library'
 type Props = {
   fragment: Fragment
   onGenerate: (f: Fragment) => void
+  onPrompt: (text: string) => void
+  setGenerating: (pending: boolean) => void
   lab: boolean
   engine: ReturnType<typeof useEngine>
   history: Version[]
@@ -36,14 +38,45 @@ const labels: Record<Field, string> = {
   intensity: 'Intensidad',
   technique: 'Articulación',
 }
+const numbers = [
+  'un',
+  'dos',
+  'tres',
+  'cuatro',
+  'cinco',
+  'seis',
+  'siete',
+  'ocho',
+  'nueve',
+  'diez',
+  'once',
+  'doce',
+  'trece',
+  'catorce',
+  'quince',
+  'dieciséis',
+]
+function requestedBars(prompt: string) {
+  const match = prompt.toLowerCase().match(/\b(\d+|[a-zé]+)\s+(?:compases|compás|compas|bars?)\b/u)
+  if (!match) return
+  return /^\d+$/.test(match[1]) ? match[1] : numbers.indexOf(match[1]) + 1
+}
 const fields = Object.keys(choices) as Field[]
 const defaults = Object.fromEntries(fields.map((k) => [k, choices[k][0]])) as Record<Field, string>
 
-export default function Generator({ fragment, onGenerate, lab, engine, history }: Props) {
+export default function Generator({
+  fragment,
+  onGenerate,
+  onPrompt,
+  setGenerating,
+  lab,
+  engine,
+  history,
+}: Props) {
   const model = engine.selected
   const [targetId, selectTarget] = useState('')
   const [params, update] = useState(defaults)
-  const [bars, setBars] = useState('2')
+  const [bars, setBars] = useState(String(requestedBars(fragment.prompt) || 2))
   const [seed, setSeed] = useState('')
   const [chords, setChords] = useState(false)
   const [rests, setRests] = useState(false)
@@ -63,6 +96,7 @@ export default function Generator({ fragment, onGenerate, lab, engine, history }
   const trace = result?.trace
   async function generate() {
     setPending(true)
+    setGenerating(true)
     fail('')
     setResult(undefined)
     try {
@@ -76,12 +110,20 @@ export default function Generator({ fragment, onGenerate, lab, engine, history }
       }
       const target =
         params.kind === 'Transición' ? history.find((v) => v.id === targetId)?.fragment : undefined
-      const request = () => api<Result>('generate', { fragment, model, options, target })
-      setResult(local ? await request() : await engine.perform(request))
+      const tempo = !lab && fragment.prompt.match(/\b(\d+)\s*bpm\b/i)
+      const input =
+        tempo && !rhythm
+          ? { ...fragment, bars: fragment.bars.map((b) => ({ ...b, bpm: Number(tempo[1]) })) }
+          : fragment
+      const request = () => api<Result>('generate', { fragment: input, model, options, target })
+      const result = local ? await request() : await engine.perform(request)
+      setResult(result)
+      if (!lab) onGenerate(result.fragment)
     } catch (error) {
       fail((error as Error).message)
     } finally {
       setPending(false)
+      setGenerating(false)
     }
   }
   function control(k: Field) {
@@ -117,15 +159,34 @@ export default function Generator({ fragment, onGenerate, lab, engine, history }
     <section className="gen-panel">
       <div className="row">
         <Dices />
-        <strong>Generar idea</strong>
+        <strong>{lab ? 'Generar propuesta' : 'Idea musical'}</strong>
         <button
-          className="push"
+          className={lab ? 'push' : 'push accent'}
           disabled={pending || engine.busy || (!local && model === 'offline')}
           onClick={generate}
         >
-          {pending ? 'Generando…' : 'Proponer'}
+          {pending ? 'Generando…' : lab ? 'Proponer' : 'Generar fragmento'}
         </button>
       </div>
+      {!lab && (
+        <textarea
+          aria-label="Idea musical"
+          placeholder="Describí una idea para guitarra…"
+          maxLength={1000}
+          value={fragment.prompt}
+          onChange={(e) => {
+            const text = e.target.value
+            onPrompt(text)
+            const requested = requestedBars(text)
+            if (requested) setBars(String(requested))
+            const words = text.toLowerCase().split(/[^a-z]+/)
+            const style = choices.style.find((x) => words.includes(x.toLowerCase()))
+            const kind = choices.kind.find((x) => text.toLowerCase().includes(x.toLowerCase()))
+            if (style || kind)
+              update({ ...params, style: style ?? params.style, kind: kind ?? params.kind })
+          }}
+        />
+      )}
       <div className="gen-grid">
         {lab && control('strategy')}
         {control('kind')}
@@ -196,8 +257,8 @@ export default function Generator({ fragment, onGenerate, lab, engine, history }
       {!lab ? (
         <p>
           {local
-            ? 'Usa las notas y los ajustes musicales del editor.'
-            : 'Usa el modelo elegido y los ajustes musicales.'}
+            ? 'Generación por reglas · revisá los ajustes antes de generar.'
+            : 'La idea se aplicará directamente a la tablatura.'}
         </p>
       ) : (
         <p>
@@ -212,7 +273,7 @@ export default function Generator({ fragment, onGenerate, lab, engine, history }
         </p>
       )}
       {error && <p role="alert">{error}</p>}
-      {result && trace && (
+      {lab && result && trace && (
         <div className="gen-result">
           <div className="row">
             <strong>{result.fragment.title}</strong>

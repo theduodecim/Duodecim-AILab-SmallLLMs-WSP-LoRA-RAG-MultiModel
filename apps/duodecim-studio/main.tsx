@@ -32,6 +32,13 @@ function App() {
   const [busy, lock] = useState(false)
   const [message, tell] = useState('')
   const [dirty, mark] = useState(false)
+  const [previous, remember] = useState<{
+    fragment: Fragment
+    dirty: boolean
+    tags: string
+    notes: string
+  }>()
+  const [generating, block] = useState(false)
   async function run(task: () => Promise<void>) {
     lock(true)
     tell('')
@@ -66,6 +73,7 @@ function App() {
   function load(entry: Fragment, labels = '', memo = '', changed = false) {
     if (dirty && !confirm('¿Descartar los cambios sin guardar?')) return
     compare({})
+    remember(undefined)
     set(entry)
     tag(labels)
     annotate(memo)
@@ -95,6 +103,13 @@ function App() {
     tell('Versión guardada en este dispositivo.')
     return true
   }
+  function applyCreative(fragment: Fragment) {
+    remember({ fragment: f, dirty, tags, notes })
+    edit(fragment)
+    reset((x) => x + 1)
+    record('')
+    requestAnimationFrame(() => document.querySelector('main')?.scrollIntoView({ block: 'start' }))
+  }
   function apply(fragment: Fragment) {
     run(async () => {
       if (
@@ -104,6 +119,7 @@ function App() {
       )
         return
       await validate(fragment)
+      remember(undefined)
       edit(fragment)
       reset((x) => x + 1)
     })
@@ -122,7 +138,7 @@ function App() {
     })
   }
   return (
-    <fieldset disabled={busy}>
+    <fieldset disabled={busy || generating}>
       <header className="row">
         <AudioLines size={28} />
         <b>Duodecim Studio</b>
@@ -172,6 +188,34 @@ function App() {
             </button>
           </div>
           <div role="status">{busy ? 'Procesando…' : message}</div>
+          {previous && (
+            <div className="row undo">
+              <span>
+                Fragmento de {f.bars.length} {f.bars.length === 1 ? 'compás' : 'compases'}
+              </span>
+              <button
+                onClick={() => {
+                  if (
+                    !confirm(
+                      '¿Recuperar la tablatura anterior y descartar los cambios actuales sin guardar?',
+                    )
+                  )
+                    return
+                  set(previous.fragment)
+                  mark(previous.dirty)
+                  tag(previous.tags)
+                  annotate(previous.notes)
+                  remember(undefined)
+                  reset((x) => x + 1)
+                  tell('')
+                  reply(undefined)
+                  record('')
+                }}
+              >
+                Recuperar anterior
+              </button>
+            </div>
+          )}
           {operation && (
             <dialog
               ref={(el) => {
@@ -229,7 +273,7 @@ function App() {
               }}
             />
           </details>{' '}
-          {model !== 'offline' && (
+          {lab && model !== 'offline' && (
             <section>
               <strong>Idea musical</strong>
               <textarea
@@ -239,7 +283,7 @@ function App() {
                 onChange={(e) => edit({ prompt: e.target.value })}
               />
               <div className="row">
-                <span>Consultá una idea o usá la consigna para generar un fragmento.</span>
+                <span>Estas consultas de diagnóstico no modifican la tablatura.</span>
                 <button
                   className="push"
                   disabled={engine.busy || !f.prompt.trim()}
@@ -266,7 +310,15 @@ function App() {
               )}
             </section>
           )}
-          <Generator fragment={f} onGenerate={apply} lab={lab} engine={engine} history={history} />
+          <Generator
+            fragment={f}
+            onGenerate={lab ? apply : applyCreative}
+            onPrompt={(prompt) => edit({ prompt })}
+            setGenerating={block}
+            lab={lab}
+            engine={engine}
+            history={history}
+          />
           {lab && (
             <section>
               <strong>Diagnóstico</strong>
