@@ -1,0 +1,40 @@
+.gen-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+.gen-panel summary {
+  cursor: pointer;
+  color: var(--mint);
+  font-size: 13px;
+}
+.gen-panel input[type='checkbox'] {
+  display: inline;
+  width: auto;
+  accent-color: var(--mint);
+}
+.gen-panel p {
+  margin-bottom: 0;
+}
+.gen-panel [role='alert'] {
+  color: #ffa99c;
+}
+.gen-result {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.gen-result code {
+  display: block;
+  margin: 10px 0;
+  color: var(--mint);
+}
+.gen-result pre {
+  max-height: 260px;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+.gen-result details {
+  margin-top: 12px;
+}

@@ -1,0 +1,118 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { generate } from './generator.mjs'
+import { validate } from './music.mjs'
+import choices from './generator-options.json' with { type: 'json' }
+
+const notes = [0, 0, 3, 0, 5, 0, 6, 5].map((fret) => ({
+  duration: 'eighth',
+  notes: [{ string: 7, fret, palmMute: true }],
+}))
+const fragment = {
+  title: 'First Contact',
+  prompt: 'metal',
+  tuning: [64, 59, 55, 50, 45, 40, 35],
+  bars: [{ bpm: 160, meter: '4/4', beats: notes }],
+}
+const run = (options) => generate({ fragment, model: 'v10', options: { seed: 2026, ...options } })
+
+test('seeded local generation is repeatable and validates all meters, scales, styles and guitar sizes', async () => {
+  const original = structuredClone(fragment)
+  for (const meter of ['4/4', '3/4', '6/8'])
+    for (const style of choices.style)
+      for (const scale of choices.scale) {
+        for (const strings of [6, 7]) {
+          const input = {
+            ...fragment,
+            tuning: fragment.tuning.slice(0, strings),
+            bars: [
+              {
+                meter,
+                bpm: 140,
+                beats: notes.slice(0, meter === '4/4' ? 8 : 6).map((b) => ({ ...b, notes: [] })),
+              },
+            ],
+          }
+          const options = {
+            seed: 1212,
+            scale,
+            style,
+            bars: 16,
+            rhythm: 'Sincopado',
+            chords: true,
+            rests: true,
+          }
+          const result = await generate({ fragment: input, options })
+          assert.equal(result.fragment.bars.length, 16)
+          assert.equal(result.trace.model, null)
+          validate(result.fragment)
+          assert.deepEqual(await generate({ fragment: input, options }), result)
+        }
+      }
+  assert.deepEqual(fragment, original)
+})
+test('preserve note sequence on rhythm transformation, reject invalid controls', async () => {
+  const result = await run({ kind: 'Cambiar ritmo' })
+  const beats = result.fragment.bars[0].beats
+  assert.deepEqual(
+    beats.flatMap((b) => b.notes),
+    notes.flatMap((b) => b.notes),
+  )
+  assert.notDeepEqual(beats, notes)
+  for (const invalid of [
+    { bars: 17 },
+    { seed: 0 },
+    { strategy: 'exec' },
+    { key: 'B#' },
+    { rhythm: null },
+    { rests: 3 },
+  ])
+    await assert.rejects(run(invalid))
+})
+test('local kinds, scale pitches, varied seeds, chords and articulations', async () => {
+  for (const kind of choices.kind) validate((await run({ kind })).fragment)
+  const result = await run({ seed: 133, technique: 'Staccato', chords: true })
+  const beats = result.fragment.bars.flatMap((b) => b.beats)
+  assert.ok(beats.some((b) => b.notes.length > 1))
+  for (const n of beats.flatMap((b) => b.notes)) {
+    assert.equal(n.staccato, true)
+    assert.ok([0, 2, 3, 5, 7, 8, 10].includes((fragment.tuning[n.string - 1] + n.fret - 11) % 12))
+  }
+  assert.notDeepEqual((await run({ seed: 133 })).fragment, (await run({ seed: 557 })).fragment)
+})
+test('A validates exact model frets, B uses contour, C uses pitch indices. No silent fallback.', async (t) => {
+  let output
+  t.mock.method(globalThis, 'fetch', async (url, { body }) => {
+    if (url.endsWith('/props'))
+      return Response.json({ model_path: 'Duodecim-LFM-350M-WSP-v10.gguf', embeddings: false })
+    assert.equal(url, 'http://127.0.0.1:8091/v1/chat/completions')
+    const request = JSON.parse(body)
+    assert.equal(request.seed, 2026)
+    assert.equal(request.response_format.type, 'json_object')
+    return Response.json({
+      choices: [{ message: { content: JSON.stringify(output) } }],
+      usage: { completion_tokens: 16 },
+      timings: { predicted_per_second: 35 },
+    })
+  })
+  const [, a, b, c] = choices.strategy
+  output = { frets: [0, 0, 3, 0, 5, 0, 7, 5] }
+  const direct = await run({ strategy: a, bars: 1 })
+  assert.deepEqual(
+    direct.fragment.bars[0].beats.map((b) => b.notes[0].fret),
+    output.frets,
+  )
+  assert.equal(direct.trace.model.tps, 35)
+  output = { frets: [3] }
+  await assert.rejects(run({ strategy: a, bars: 1 }), /inválida/)
+  output = { contour: 'rise' }
+  const rise = await run({ strategy: b })
+  output = { contour: 'fall' }
+  assert.notDeepEqual(rise.fragment, (await run({ strategy: b })).fragment)
+  output = { indices: Array(8).fill(0) }
+  const low = await run({ strategy: c })
+  output = { indices: Array(8).fill(3) }
+  assert.notDeepEqual(low.fragment, (await run({ strategy: c })).fragment)
+  output = { indices: Array(8).fill(99) }
+  await assert.rejects(run({ strategy: c }), /inválida/)
+})

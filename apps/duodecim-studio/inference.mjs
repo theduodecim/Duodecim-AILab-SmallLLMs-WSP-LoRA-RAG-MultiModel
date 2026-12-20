@@ -67,15 +67,35 @@ export async function analyze(prompt, model) {
         };
     }
 
+    return completion(active.id, 'Proponé una idea musical breve para guitarra en español. No ejecutes acciones.', prompt);
+}
+
+async function completion(id, system, prompt, options = {}) {
+    const start = performance.now();
     const result = await request("/v1/chat/completions", {
-        model: active.id,
+        model: id,
         messages: [
-            {role: "system", content: "Proponé una idea musical breve para guitarra en español. No ejecutes acciones."},
+            {role: "system", content: system},
             {role: "user", content: prompt}
         ],
-        max_tokens: 96, temperature: 0.5, stream: false
+        max_tokens: 96, temperature: 0.5, stream: false, ...options
     });
     const text = result.choices?.[0]?.message?.content;
     if (typeof text !== "string" || !text.trim()) throw new Error("El modelo no devolvió texto.");
-    return {text: text.trim(), ms: elapsed(), tool: null, score: null};
+    const tokens = result.usage?.completion_tokens ?? null;
+    const tps = result.timings?.predicted_per_second ?? null;
+    return {text: text.trim(), ms: Math.round(performance.now() - start), tokens, tps, tool: null, score: null};
+}
+
+export async function structured(model, prompt, schema, seed, temperature) {
+    const active = await status();
+    if (!active.model || model !== active.model || active.embeddings) {
+        throw Error("Iniciá el modelo elegido en modo texto antes de generar con IA.");
+    }
+    const system = "Compose an original guitar motif. Return only the requested JSON.";
+    const result = await completion(active.id, system, prompt, {
+        max_tokens: 128, seed, temperature,
+        response_format: {type: "json_object", schema}
+    });
+    return {...result, id: active.id, system, prompt, temperature, schema};
 }
