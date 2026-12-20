@@ -25,3 +25,4 @@
 - [Architecture atlas](docs/architecture/index.html)
 - [Commands](package.json)
 - [Duodecim Studio · Music Lab](apps/duodecim-studio/README.md) · [Phase 1 evidence](docs/progress/2026-12-20-studio.md)
+- [Studio architecture](apps/duodecim-studio/ARCHITECTURE.md) · [Desktop and composition evidence](docs/progress/2026-12-20-studio-02.md)

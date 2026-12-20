@@ -124,3 +124,15 @@ Plan maestro iniciado el 20 de diciembre de 2026. [Evidencia de la primera sesi�
 4. **Asistente de composición · propuesta.** Integrar melodías, transiciones y estructuras en una sesión editable. Permitir aceptar, descartar y revisar cada propuesta antes de incorporarla a la obra.
 
 WSP V10 sigue como referencia general y Hybrid como candidato experimental. SMTR v0.3 sigue siendo un MVP. Model Lab, Agent Lab y Document Lab quedan fuera de esta primera entrega.
+
+### Actualización de Studio 0.2 · 20 de diciembre de 2026
+
+- **Fase 1.** Compilación de escritorio Windows, inicio de Node, selección recordable de modelo, gestión de procesos propios, diagnóstico y modo sin IA. El entorno de investigación permanece separado del instalador.
+- **Fase 2.** Editor y preescucha de hasta 16 compases, GP5 verificado, biblioteca por perfil, variaciones, transiciones y acompañamiento. Hay tres estrategias experimentales con salida restringida. Queda evaluar musicalidad, ergonomía, articulaciones, importación de GP5 y distribución fuera de este equipo.
+- **Fases 3 y 4.** Se mantienen en diseño. El contrato de propuesta separa generación y aplicación. El planificador futuro deberá asociar cada modificación confirmada a la versión que el usuario revisó.
+
+[Arquitectura](apps/duodecim-studio/ARCHITECTURE.md) · [Evidencia y límites](docs/progress/2026-12-20-studio-02.md).
+
+### Cierre funcional de fase 2 · 0.2.1
+
+El botón Generar fragmento aplica la propuesta validada directamente en Creativo. Las consultas libres se reservan para Experimental. Se verificó un riff de cuatro compases con Hybrid y la construcción por reglas, incluyendo reproducción y exportación. El alcance pendiente de evaluación musical y distribución se mantiene.

@@ -540,3 +540,13 @@ Experimental local AI research project.
 ## Duodecim Studio · 2026-12-20
 
 [Music Lab](apps/duodecim-studio/README.md) is a local one-bar tablature editor with version history, optional llama.cpp and SMTR suggestions, and confirmed TuxGuitar MCP exports. With both npm packages installed, run `npm --prefix apps/duodecim-studio start`. The browser workflow was tested on Windows. Native Tauri 2 verification is pending. [Progress](docs/progress/2026-12-20-studio.md) · [Four phases](ROADMAP.md#duodecim-studio).
+
+### Studio 0.2 · 2026-12-20
+
+[Windows setup and daily use](apps/duodecim-studio/README.md) · [Desktop architecture](apps/duodecim-studio/ARCHITECTURE.md) · [Verification and model observations](docs/progress/2026-12-20-studio-02.md).
+
+Music Lab now supports up to 16 measures, full six- or seven-string editing, local Web Audio playback, a searchable version library and verified GP5 export. The Tauri shell starts the Node backend. Choose WSP V10, experimental Hybrid or offline editing at startup. The executable relies on the configured local research workspace. The installer excludes model weights and inference engines.
+
+### Studio 0.2.1 · Creative workflow
+
+In Creative mode, enter a musical idea and click **Generar fragmento** to replace the editable score. The previous score remains recoverable for one step. Free-text chat and the two-step proposal workflow are available in Experimental mode. [Windows paths and usage](apps/duodecim-studio/README.md).
