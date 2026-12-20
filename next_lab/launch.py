@@ -5,6 +5,7 @@ cli=argparse.ArgumentParser()
 cli.add_argument('--variant',help='Omit to use the locked experimental candidate. v10 is the WSP reference.')
 cli.add_argument('--port',type=int,default=8091)
 cli.add_argument('--check',action='store_true')
+cli.add_argument('--studio',action='store_true',help='Stop this server on desktop controller EOF')
 cli.add_argument('--embeddings',action='store_true')
 cli.add_argument('--parallel',type=int,choices=[1,2,4,8],default=1)
 cli.add_argument('--batch',type=int,choices=[512,1024,2048],default=512)
@@ -22,5 +23,20 @@ if not a.check:
     cmd=[str(rt.SERVER),'-m',str(path),'-ngl','99','-fa','on','-c','4096','-np',str(a.parallel),'--host','127.0.0.1','--port',str(a.port)]
     if a.embeddings:cmd.extend(['--embeddings','--pooling','mean','-b',str(a.batch),'-ub',str(a.batch)])
     print(f'http://127.0.0.1:{a.port}/v1',flush=True)
-    try:subprocess.run(cmd,cwd=rt.SERVER.parent,check=True)
-    except KeyboardInterrupt:pass
+    if a.studio:
+        import os, threading, psutil
+        if any((p.info['name'] or '').lower() == rt.SERVER.name.lower()
+               for p in psutil.process_iter(['name'])):
+            raise RuntimeError('Another llama-server is running')
+        with subprocess.Popen(cmd,cwd=rt.SERVER.parent,stdin=subprocess.DEVNULL) as server:
+            def watch_controller():
+                try:
+                    os.read(sys.stdin.fileno(), 1)
+                finally:
+                    if server.poll() is None:
+                        server.terminate()
+            threading.Thread(target=watch_controller,daemon=True).start()
+            server.wait()
+    else:
+        try:subprocess.run(cmd,cwd=rt.SERVER.parent,check=True)
+        except KeyboardInterrupt:pass

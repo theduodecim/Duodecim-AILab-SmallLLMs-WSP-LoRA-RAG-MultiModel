@@ -1,7 +1,9 @@
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
-import { inspect, exportGp5, validate } from './music.mjs'
+import { inspect, exportGp5, validate, openGp5 } from './music.mjs'
+import { generate } from './generator.mjs'
+import { services, stop } from './services.mjs'
 import { status, analyze } from './inference.mjs'
 
 const host = '127.0.0.1:1420'
@@ -12,7 +14,7 @@ async function body(req) {
   req.setEncoding('utf8')
   for await (const chunk of req) {
     data += chunk
-    if (data.length > 8192) throw Error('Solicitud demasiado grande')
+    if (data.length > 262144) throw Error('Solicitud demasiado grande')
   }
   return JSON.parse(data)
 }
@@ -45,11 +47,24 @@ export function studio() {
     res.setHeader('Content-Type', 'application/json')
     try {
       const data = await body(req)
+      if (path === '/services' && data.action === 'status') {
+        return res.end(JSON.stringify(await services(data)))
+      }
       if (busy) throw Error('Operación en curso')
       busy = true
       try {
         let result
         switch (path) {
+          case '/services':
+            result = await services(data)
+            break
+          case '/generate':
+            result = await generate(data)
+            validate(result.fragment)
+            break
+          case '/open':
+            result = await openGp5(data.file, data.confirmed)
+            break
           case '/status':
             result = await status()
             break
@@ -80,5 +95,18 @@ export function studio() {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  studio().listen(1420, '127.0.0.1', () => console.log('Music Lab → http://' + host))
+  const server = studio()
+  server.on('error', (error) => {
+    console.log(error.code === 'EADDRINUSE' ? 'Puerto 1420 ocupado' : 'Error del backend')
+    process.exit(1)
+  })
+  server.listen(1420, '127.0.0.1', () => console.log('Music Lab → http://' + host))
+  async function close() {
+    server.close()
+    await stop()
+    process.exit(0)
+  }
+  if (process.argv.includes('--desktop')) process.stdin.resume().once('end', close)
+  process.once('SIGINT', close)
+  process.once('SIGTERM', close)
 }
