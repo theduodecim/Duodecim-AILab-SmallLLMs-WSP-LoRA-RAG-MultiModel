@@ -1,14 +1,16 @@
 {
   "name": "duodecim-studio",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "build": "tsc --noEmit && vite build",
     "start": "npm run build && node server.mjs",
-    "desktop": "tauri dev",
-    "test": "node --test *.test.mjs",
-    "smoke": "node smoke.mjs"
+    "desktop": "node tauri.mjs dev",
+    "test": "node --test --test-concurrency=1 *.test.mjs",
+    "smoke": "node smoke.mjs",
+    "tauri": "node tauri.mjs",
+    "configure": "node desktop-config.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.577.0",

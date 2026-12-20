@@ -1,14 +1,17 @@
 {
   "productName": "Duodecim Studio",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "identifier": "studio.duodecim.music",
   "build": {
-    "beforeDevCommand": "npm start",
-    "devUrl": "http://127.0.0.1:1420",
+    "beforeDevCommand": { "script": "npm run build && npm run configure", "wait": true },
+    "beforeBuildCommand": "npm run build && npm run configure",
     "frontendDist": "../dist"
   },
-  "app": {
-    "windows": [{"title":"Duodecim Studio","width":1280,"height":850,"minWidth":850,"minHeight":640}]
-  },
-  "bundle": {"active":false}
+  "app": { "windows": [] },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/icon.ico"],
+    "windows": { "nsis": { "installMode": "currentUser" } }
+  }
 }
