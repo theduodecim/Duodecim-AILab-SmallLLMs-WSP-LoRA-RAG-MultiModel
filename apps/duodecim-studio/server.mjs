@@ -20,7 +20,10 @@ async function body(req) {
 export function studio() {
   let busy = false
   return createServer(async (req, res) => {
-    res.setHeader('Content-Security-Policy', "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'")
+    res.setHeader(
+      'Content-Security-Policy',
+      "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'",
+    )
     res.setHeader('Cache-Control', 'no-store')
     res.setHeader('X-Content-Type-Options', 'nosniff')
     if (req.headers.host !== host) return res.writeHead(403).end()
@@ -28,11 +31,17 @@ export function studio() {
     if (req.method === 'GET' && /^\/(index\.html|assets\/[\w-]+\.(css|js))$/.test(path)) {
       try {
         const data = await readFile(new URL('./dist' + path, import.meta.url))
-        return res.writeHead(200, {'Content-Type': types[path.split('.').pop()]}).end(data)
-      } catch { return res.writeHead(404).end() }
+        return res.writeHead(200, { 'Content-Type': types[path.split('.').pop()] }).end(data)
+      } catch {
+        return res.writeHead(404).end()
+      }
     }
-    if (req.method !== 'POST' || req.headers.origin !== 'http://' + host ||
-        req.headers['content-type'] !== 'application/json') return res.writeHead(403).end()
+    if (
+      req.method !== 'POST' ||
+      req.headers.origin !== 'http://' + host ||
+      req.headers['content-type'] !== 'application/json'
+    )
+      return res.writeHead(403).end()
     res.setHeader('Content-Type', 'application/json')
     try {
       const data = await body(req)
@@ -41,17 +50,31 @@ export function studio() {
       try {
         let result
         switch (path) {
-          case '/status': result = await status(); break
-          case '/inspect': result = await inspect(); break
-          case '/analyze': result = await analyze(data.prompt, data.model); break
-          case '/validate': validate(data.fragment); result = true; break
-          case '/export': result = await exportGp5(data.fragment, data.confirmed); break
-          default: return res.writeHead(404).end()
+          case '/status':
+            result = await status()
+            break
+          case '/inspect':
+            result = await inspect()
+            break
+          case '/analyze':
+            result = await analyze(data.prompt, data.model)
+            break
+          case '/validate':
+            validate(data.fragment)
+            result = true
+            break
+          case '/export':
+            result = await exportGp5(data.fragment, data.confirmed)
+            break
+          default:
+            return res.writeHead(404).end()
         }
         res.end(JSON.stringify(result))
-      } finally { busy = false }
+      } finally {
+        busy = false
+      }
     } catch (error) {
-      res.writeHead(400).end(JSON.stringify({error: error.message}))
+      res.writeHead(400).end(JSON.stringify({ error: error.message }))
     }
   })
 }

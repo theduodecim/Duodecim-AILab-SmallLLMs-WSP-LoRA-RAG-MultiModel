@@ -1,0 +1,14 @@
+{
+  "productName": "Duodecim Studio",
+  "version": "0.1.0",
+  "identifier": "studio.duodecim.music",
+  "build": {
+    "beforeDevCommand": "npm start",
+    "devUrl": "http://127.0.0.1:1420",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [{"title":"Duodecim Studio","width":1280,"height":850,"minWidth":850,"minHeight":640}]
+  },
+  "bundle": {"active":false}
+}
