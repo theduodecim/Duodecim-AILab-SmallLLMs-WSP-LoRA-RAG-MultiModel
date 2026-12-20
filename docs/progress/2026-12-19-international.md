@@ -13,6 +13,9 @@
 | IFEval por instrucción, estricto | 654/834 · 78,42 % | 646/834 · 77,46 % | 656/834 · 78,66 % |
 | IFEval por instrucción, flexible | 672/834 · 80,58 % | 670/834 · 80,34 % | 672/834 · 80,58 % |
 | SICK-R, 9.927 pares, ρ de Spearman | 0,53582 | 0,53496 | 0,53844 |
+| GSM8K estricto | 8/1.319 · 0,61 % | 8/1.319 · 0,61 % | 15/1.319 · 1,14 % |
+| GSM8K flexible, diagnóstico | 283/1.319 · 21,46 % | 270/1.319 · 20,47 % | 256/1.319 · 19,41 % |
+| GSM8K, marcador y número detectados | 63/1.319 · 4,78 % | 84/1.319 · 6,37 % | 257/1.319 · 19,48 % |
 
 | Cambio frente al Original | Gana / pierde | Diferencia | Cambio relativo | IC exploratorio 95 % del cambio | p bilateral |
 |---|---:|---:|---:|---:|---:|
@@ -20,6 +23,10 @@
 | Hybrid · IFEval, prompt estricto | 23 / 20 | +0,55 pp | +0,80 % | −1,66 a +2,96 pp | 0,761 |
 | V10 · SICK-R | — | −0,00086 ρ | −0,16 % | −0,00165 a −0,00030 | — |
 | Hybrid · SICK-R | — | +0,00262 ρ | +0,49 % | +0,00136 a +0,00347 | — |
+| V10 · GSM8K estricto | 7 / 7 | 0,00 pp | 0,00 % | −0,61 a +0,53 pp | 1,000 |
+| Hybrid · GSM8K estricto | 15 / 8 | +0,53 pp | +87,50 % | −0,23 a +1,21 pp | 0,210 |
+| V10 · GSM8K flexible | 76 / 89 | −0,99 pp | −4,59 % | −2,96 a +0,83 pp | 0,350 |
+| Hybrid · GSM8K flexible | 89 / 116 | −2,05 pp | −9,54 % | −4,09 a +0,08 pp | 0,069 |
 
 Se calculó cada diferencia antes de redondear. Un punto porcentual (pp) es una unidad de diferencia entre porcentajes. El cambio relativo divide esa diferencia por el resultado del control. Para correlaciones se prioriza Δρ. Su cociente relativo solo describe la escala numérica. Los porcentajes locales no se restan de los publicados por otros laboratorios.
 
@@ -39,8 +46,11 @@ Punto de partida verificado en Git y contra el remoto, `main` y `origin/main` en
 |---|---:|---:|---:|---:|
 | IFEval | 184,9 s | 172,7 s | 160,8 s | 2.108–2.240 MiB |
 | SICK-R | ≈123,1 s | 80,7 s | 69,3 s | 1.295–1.426 MiB |
+| GSM8K | 609,0 s | 599,5 s | 586,6 s | 1.620–1.940 MiB |
 
 Las sesiones incluyen el arranque de servidor y excluyen la puntuación posterior. Los 50,9 s del primer tramo de SICK-R se reconstruyeron hasta la última escritura antes de reanudar. La memoria es una instantánea de la GPU completa, no la reserva exclusiva del modelo.
+
+Se conservaron 5.580 respuestas de generación y 18.231 vectores. Las tres carpetas de evaluación con sus logs ocuparon unos 92 MB, más 32 MB entre entradas y paquetes aislados, sin los modelos. Los 1.623 registros de IFEval ya estaban completos tras la interrupción y no se repitieron. Se validaron hashes, recuentos, IDs, configuraciones, puntuaciones por caso y comparaciones pareadas. El panel pasó pruebas en Chromium a 390 y 1.280 píxeles.
 
 ### E · Seguimiento de instrucciones
 
@@ -63,6 +73,8 @@ Hybrid mejora ligeramente la correlación y V10 retrocede. Como contexto externo
 [GSM8K de OpenAI](https://github.com/openai/grade-school-math/tree/3101c7d5072418e28b9008a6636bde82a006892c) bajo [MIT](https://github.com/openai/grade-school-math/blob/3101c7d5072418e28b9008a6636bde82a006892c/LICENSE). [Implementación local](../../next_lab/international/gsm.py) inspirada en [lm-eval 0.4.13, tarea 3.0](https://github.com/EleutherAI/lm-evaluation-harness/blob/ddd67220430a2470529f25fd5c05a576ca1057a0/lm_eval/tasks/gsm8k/gsm8k.yaml). Los cinco ejemplos completos de train se seleccionaron una sola vez con semilla 1234, índices desde cero 6374, 3610, 957, 61 y 742. Se mantuvieron en ese orden para cada pregunta, dentro de un único mensaje de usuario con líneas Question y Answer. No se modificaron los pesos. El contexto se amplió a 4.096 por slot para que los ejemplos y las preguntas largas admitieran 1.024 tokens de salida sin truncar entradas.
 
 Se detiene en la siguiente pregunta o en los terminadores de la plantilla. Acierto estricto por coincidencia del primer número tras `#### ` con la solución, ignorando separadores de miles y punto final. La extracción flexible del último número es un diagnóstico independiente. Un marcador bien formado puede contener un valor incorrecto. No se usó calculadora. No equivale al protocolo de razonamiento sin ejemplos de Meta ni reproduce el arnés BF16 de Sphota.
+
+**[Resultado completo](../../next_lab/international/results/gsm8k.json).** El prompt más largo ocupó 1.061 tokens. Las 3.957 generaciones finalizaron por parada, sin agotar la salida. El patrón exigido apareció 63 veces en el Original, 84 en V10 y 257 en Hybrid. La cadena literal `\boxed{` apareció en 1.080, 821 y 259 respuestas respectivamente. El cambio de formato es sustancial. La ventaja estricta de Hybrid son siete aciertos netos sobre 1.319, con una base de solo ocho. En el diagnóstico flexible pierde 27 netos. Ninguna de las diferencias de acierto establece una mejora matemática. La heurística del último número también puede aceptar resultados incidentales.
 
 ## A y B · Posicionamiento general
 
@@ -133,6 +145,6 @@ Las demás pruebas siguen **pendientes**. Las siguientes reservas orientativas s
 | [MTEB y MMTEB](https://github.com/embeddings-benchmark/mteb) | Según tarea | Diseñar un adaptador para vectores densos, fijar prefijos, truncado y normalización. STS multilingüe para español e inglés, clasificación de intenciones con MASSIVE y recuperación con nDCG@10. Los clasificadores auxiliares se informan aparte. |
 | [ToolRet](https://github.com/mangopy/tool-retrieval-benchmark) | 30–120 min como sondeo de coste del corpus | Unos 44.500 documentos implican unos 182 MB de vectores float32 por modelo antes de consultas e índice. Revisar licencias y longitudes. Medir Recall@k y nDCG sin invocar herramientas. |
 
-**Qué se puede comunicar.** Hay evidencia de mejora en el desarrollo histórico, un efecto pequeño en similitud inglesa y un beneficio acotado al combinar semántica y coincidencia léxica en una validación de 26 consultas. IFEval no demuestra una mejora general. El rendimiento de generación, los embeddings, el enrutador y el renderizado asistido responden preguntas distintas. No hay fundamento para un puesto mundial ni para autonomía general.
+**Qué se puede comunicar.** Hay evidencia de mejora en el desarrollo histórico, un efecto pequeño en similitud inglesa y un beneficio acotado al combinar semántica y coincidencia léxica en una validación de 26 consultas. IFEval no demuestra una mejora general. El resultado de GSM8K cambia de dirección con la regla de extracción. El rendimiento de generación, los embeddings, el enrutador y el renderizado asistido responden preguntas distintas. No hay fundamento para un puesto mundial ni para autonomía general.
 
 **Próxima decisión.** Comparar los tres codificadores con el mismo catálogo independiente en español e inglés, un baseline léxico robusto y negativos fuera de dominio. Mantener fija la extracción y calibrar rechazo solo en desarrollo. Para generación, investigar en nuevas familias si los errores provienen del cálculo, la copia de ejemplos o el formato final antes de plantear cambios de pesos. Reservar las tareas ya vistas para regresión. No se preparó ni publicó material audiovisual.

@@ -4,7 +4,8 @@
   const data = globalThis.duodecimData;
   if (!data || !root) return;
 
-  const labels = { ifeval: "IFEval · prompt estricto", sickr: "SICK-R · ρ", gsm8k: "GSM8K · estricto" };
+  const labels = { ifeval: "IFEval · prompt estricto", sickr: "SICK-R · ρ", gsm8k: "GSM8K · estricto",
+                   gsm8k_flexible: "GSM8K · flexible" };
   const method = "../docs/progress/2026-12-19-international.md";
   const locale = "es-AR";
   const views = new Map();

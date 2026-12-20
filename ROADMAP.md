@@ -14,6 +14,8 @@ Referencia congelada: Duodecim-LFM-350M-WSP-v10, 354.483.968 parámetros, GGUF Q
 
 IFEval no distingue de forma concluyente a V10 ni a Hybrid del Original. Hybrid obtiene una ventaja pequeña en SICK-R inglés (+0,00262 en ρ frente al Original). El agregado de Ai2 usa modelos base. No se asigna puesto internacional a los GGUF instruct ni se promueve al candidato.
 
+GSM8K completo cambia de signo según la extracción. Hybrid suma siete aciertos estrictos y pierde 27 con extracción flexible frente al Original en las mismas 1.319 preguntas. No atribuir el cambio de formato a mejor razonamiento.
+
 1. Separar cálculo y cumplimiento de formato en familias de problemas nuevas. Conservar los bancos públicos ya vistos para regresión.
 2. Evaluar recuperación en español e inglés con el mismo catálogo, negativos y controles léxicos para los tres codificadores.
 3. Validar el adaptador de llamada a funciones antes de BFCL. Mantener el enrutamiento, el rechazo y la ejecución controlada como mediciones del sistema.

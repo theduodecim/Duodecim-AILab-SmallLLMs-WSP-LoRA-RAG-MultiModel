@@ -12,6 +12,8 @@ Duodecim studies whether direct weight edits, local distillation and LoRA can im
 
 The three frozen Q4_K_M models share one generation template for the local comparisons. IFEval strict prompt accuracy was 376/541 for the original, 369/541 for V10 and 379/541 for Hybrid. The paired differences from the original are inconclusive. On the full MTEB SICK-R test split, mean-pooled embeddings achieved Spearman correlations of 0.53582, 0.53496 and 0.53844 respectively. This is one English similarity task.
 
+GSM8K strict exact match was 8, 8 and 15 correct out of 1,319. With flexible numeric extraction, the same outputs scored 283, 270 and 256. Hybrid more often emitted the requested answer marker. These results do not establish an arithmetic gain.
+
 The [Ai2 Olmicro report](https://allenai.org/papers/olmicro#page=42) gives 30.5 to **LFM2.5-350M-Base**. The local GGUF comes from the instruction-tuned line. No overall international rank is assigned to the local models.
 
 Use `npm run public:status` for checkpoints and `npm run public:verify` for the portable summaries. Open `next_lab/index.html` locally with the adjacent `international/` directory. The architecture atlas and historical NG1 tables are preserved.

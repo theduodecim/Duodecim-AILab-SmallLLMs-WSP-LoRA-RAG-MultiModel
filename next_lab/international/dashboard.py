@@ -105,9 +105,10 @@ def measurements():
          'La tercera solo mide presencia del patrón, sin comprobar la respuesta.')]
     for task, key, title, cols, names, note in metrics:
         path = RESULTS/(task+'.json')
+        shown = 2 if task == 'gsm8k' else 1
         if not path.exists():
             for v in MODELS:
-                primary[v].append(None)
+                primary[v].extend([None]*shown)
             continue
         source = (task, 'international/results/'+path.name)
         evidence.append(source)
@@ -117,23 +118,27 @@ def measurements():
         for v in MODELS:
             model = data['models'][v]
             values = [model['rho']] if rho else [model['metrics'][k]['pct'] for k in names]
-            primary[v].append(values[0])
+            primary[v].extend(values[:shown])
             rows.append([NAMES[v], M, *values])
         block(key, title, note, cols, rows, [source], 'Verificado local', digits=4 if rho else 2)
-        for j, v in enumerate(MODELS[1:], 1):
-            pair = 'control-'+v
-            contrast = data['paired'][pair]
-            stats = contrast if rho else contrast[names[0]]
-            interval = ci.get(task, {}).get('paired', {}).get(pair)
-            delta = stats['delta_rho' if rho else 'delta_pp']
-            details.append(dict(task=task, label=NAMES[v], base=rows[0][2], value=rows[j][2],
-                                delta=delta, relative=stats['relative_pct'], interval=interval,
-                                wins=stats.get('wins'), losses=stats.get('losses'), p=stats.get('p_exact')))
+        for col, metric in enumerate(names[:shown], 2):
+            tag = 'gsm8k_flexible' if metric == 'flexible' else task
+            intervals = ci[task]['flexible'] if metric == 'flexible' else ci[task]
+            for j, v in enumerate(MODELS[1:], 1):
+                pair = 'control-'+v
+                contrast = data['paired'][pair]
+                stats = contrast if rho else contrast[metric]
+                delta = stats['delta_rho' if rho else 'delta_pp']
+                details.append(dict(task=tag, label=NAMES[v], base=rows[0][col], value=rows[j][col],
+                                    delta=delta, relative=stats['relative_pct'], interval=intervals['paired'][pair],
+                                    wins=stats.get('wins'), losses=stats.get('losses'), p=stats.get('p_exact')))
     evidence.append(('Intervalos', 'international/results/intervals.json'))
     rows = [[NAMES[v], M, *primary[v]] for v in MODELS]
     block('J', 'Tres modelos congelados', 'Los tres GGUF comparten arquitectura y vocabulario. '
-          'La generación usa la plantilla del Original, una sola GPU y ningún agente. Cada columna tiene su propia escala.',
-          ['IFEval estricto %', 'SICK-R ρ', 'GSM8K estricto %'], rows, evidence, 'Verificado local', 'fixed')
+          'GSM8K estricto exige el formato de respuesta. El diagnóstico flexible busca el último número '
+          'en las mismas respuestas. La diferencia cambia de signo para Hybrid.',
+          ['IFEval estricto %', 'SICK-R ρ', 'GSM8K estricto %', 'GSM8K flexible %'],
+          rows, evidence, 'Verificado local', 'fixed')
     return details
 
 
@@ -254,15 +259,25 @@ def build():
     with (RESULTS/'comparison.csv').open('w', encoding='utf-8-sig', newline='') as out:
         writer = csv.writer(out)
         writer.writerow(['tabla', 'grupo', 'estado', 'modelo_o_serie', 'M', 'métrica', 'valor',
-                         'puesto_en_grupo', 'n_con_dato', 'fuentes'])
+                         'puesto_en_grupo', 'n_con_dato', 'fuentes', 'diferencia_vs_original',
+                         'unidad_diferencia', 'relativa_pct', 'IC95_inf', 'IC95_sup', 'gana', 'pierde', 'p_exacta'])
+        paired = {(c['task'], c['label']): c for c in details}
         for group in sorted(GROUPS, key=lambda g: g['key']):
+            sources = [url if url.startswith('https://') else '../../'+url for _, url in group['sources']]
             for i, label in enumerate(group['columns'], 2):
                 valid = [r[i] for r in group['rows'] if r[i] is not None]
                 for row in group['rows']:
                     value = row[i]
                     rank = 1+sum(x > value for x in valid) if group['order']=='rank' and value is not None else ''
+                    extra = [None]*8
+                    if group['key'] == 'J':
+                        task = ('ifeval', 'sickr', 'gsm8k', 'gsm8k_flexible')[i-2]
+                        c = paired.get((task, row[0]))
+                        if c:
+                            extra = [c['delta'], 'rho' if task == 'sickr' else 'pp', c['relative'],
+                                     *(c['interval'] or (None, None)), c['wins'], c['losses'], c['p']]
                     writer.writerow([group['key'], group['title'], group['status'], *row[:2], label, value,
-                                     rank, len(valid), ' | '.join(s[1] for s in group['sources'])])
+                                     rank, len(valid), ' | '.join(sources), *extra])
     print(len(GROUPS), 'groups,', len(details), 'paired comparisons')
 
 

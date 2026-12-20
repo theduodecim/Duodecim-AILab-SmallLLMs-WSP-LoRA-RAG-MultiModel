@@ -52,6 +52,8 @@ const test = () => {
     check(!$("table"), "filter");
     change($("#limit"), "500");
     check($("tbody").rows.length === 3, "paired models");
+    check(document.querySelectorAll("#international .axis").length === globalThis.duodecimData.comparisons.length, "intervals");
+    check($(".axis i").getBoundingClientRect().width > 0, "visible interval");
     open("H");
     check(document.querySelectorAll("#international table").length === 2, "isolated sources");
     open("L");

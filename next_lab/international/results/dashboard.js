@@ -95,13 +95,56 @@ globalThis.duodecimData = {
    "digits": 4
   },
   {
+   "key": "C",
+   "title": "GSM8K · 1.319 problemas",
+   "note": "Cinco ejemplos fijos. La primera cifra exige el formato ####. La segunda extrae el último número. La tercera solo mide presencia del patrón, sin comprobar la respuesta.",
+   "columns": [
+    "Estricto",
+    "Flexible",
+    "Marcador válido"
+   ],
+   "rows": [
+    [
+     "Original GGUF",
+     354.483968,
+     0.6065200909780136,
+     21.455648218347232,
+     4.776345716451858
+    ],
+    [
+     "WSP V10",
+     354.483968,
+     0.6065200909780136,
+     20.470053070507962,
+     6.368460955269144
+    ],
+    [
+     "Next Hybrid",
+     354.483968,
+     1.1372251705837755,
+     19.408642911296436,
+     19.48445792266869
+    ]
+   ],
+   "sources": [
+    [
+     "gsm8k",
+     "international/results/gsm8k.json"
+    ]
+   ],
+   "status": "Verificado local",
+   "order": "rank",
+   "digits": 2
+  },
+  {
    "key": "J",
    "title": "Tres modelos congelados",
-   "note": "Los tres GGUF comparten arquitectura y vocabulario. La generación usa la plantilla del Original, una sola GPU y ningún agente. Cada columna tiene su propia escala.",
+   "note": "Los tres GGUF comparten arquitectura y vocabulario. GSM8K estricto exige el formato de respuesta. El diagnóstico flexible busca el último número en las mismas respuestas. La diferencia cambia de signo para Hybrid.",
    "columns": [
     "IFEval estricto %",
     "SICK-R ρ",
-    "GSM8K estricto %"
+    "GSM8K estricto %",
+    "GSM8K flexible %"
    ],
    "rows": [
     [
@@ -109,21 +152,24 @@ globalThis.duodecimData = {
      354.483968,
      69.50092421441775,
      0.5358173465233598,
-     null
+     0.6065200909780136,
+     21.455648218347232
     ],
     [
      "WSP V10",
      354.483968,
      68.20702402957487,
      0.5349589950563169,
-     null
+     0.6065200909780136,
+     20.470053070507962
     ],
     [
      "Next Hybrid",
      354.483968,
      70.0554528650647,
      0.5384411532888852,
-     null
+     1.1372251705837755,
+     19.408642911296436
     ]
    ],
    "sources": [
@@ -134,6 +180,10 @@ globalThis.duodecimData = {
     [
      "sickr",
      "international/results/sickr.json"
+    ],
+    [
+     "gsm8k",
+     "international/results/gsm8k.json"
     ],
     [
      "Intervalos",
@@ -2209,6 +2259,66 @@ globalThis.duodecimData = {
    "wins": null,
    "losses": null,
    "p": null
+  },
+  {
+   "task": "gsm8k",
+   "label": "WSP V10",
+   "base": 0.6065200909780136,
+   "value": 0.6065200909780136,
+   "delta": 0.0,
+   "relative": 0.0,
+   "interval": [
+    -0.6065200909780136,
+    0.530705079605762
+   ],
+   "wins": 7,
+   "losses": 7,
+   "p": 1.0
+  },
+  {
+   "task": "gsm8k",
+   "label": "Next Hybrid",
+   "base": 0.6065200909780136,
+   "value": 1.1372251705837755,
+   "delta": 0.530705079605762,
+   "relative": 87.5,
+   "interval": [
+    -0.2274450341167551,
+    1.2130401819560275
+   ],
+   "wins": 15,
+   "losses": 8,
+   "p": 0.21003961563110352
+  },
+  {
+   "task": "gsm8k_flexible",
+   "label": "WSP V10",
+   "base": 21.455648218347232,
+   "value": 20.470053070507962,
+   "delta": -0.9855951478392722,
+   "relative": -4.593639575971731,
+   "interval": [
+    -2.9567854435178162,
+    0.8339651250947675
+   ],
+   "wins": 76,
+   "losses": 89,
+   "p": 0.3502343653830733
+  },
+  {
+   "task": "gsm8k_flexible",
+   "label": "Next Hybrid",
+   "base": 21.455648218347232,
+   "value": 19.408642911296436,
+   "delta": -2.047005307050796,
+   "relative": -9.540636042402827,
+   "interval": [
+    -4.094010614101595,
+    0.07581501137225288
+   ],
+   "wins": 89,
+   "losses": 116,
+   "p": 0.06912209170665908
   }
  ]
 };

@@ -73,7 +73,7 @@
 #international .gain { color: #006451; font-weight: 700 }
 #international .loss { color: #a03925; font-weight: 700 }
 #international .plots {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem,100%), 1fr));
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem,100%), 1fr));
   gap: .85rem; margin: 1.3rem 0;
 }
 #international .forest { border: 1px solid var(--line); padding: 1rem; border-radius: .62rem; background: #f7faf9 }

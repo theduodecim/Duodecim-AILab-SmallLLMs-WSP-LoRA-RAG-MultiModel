@@ -71,7 +71,9 @@ def main():
         else:
             result = sickr(report) if task == 'sickr' else binary(report, 'prompt_strict' if task == 'ifeval' else 'strict')
             output[task] = dict(**result, source_sha256=sha(path))
-        print(task, output[task])
+        if task == 'gsm8k' and 'flexible' not in output[task]:
+            output[task]['flexible'] = binary(report, 'flexible')
+        print(task, output[task]['paired'])
     save(RESULTS/'intervals.json', output)
 
 
