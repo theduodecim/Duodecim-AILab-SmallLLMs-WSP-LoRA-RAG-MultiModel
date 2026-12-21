@@ -25,6 +25,23 @@ type Result = {
     algorithm: string[]
     corrections: string[]
     validation: string[]
+    flow?: {
+      context: string
+      totalMs: number
+      warnings: string[]
+      tools: string[]
+      search: { ms: number; results: { title: string; url: string; content: string }[] }
+      intent?: { data: { kind: string; reference: string }; response: { ms: number } }
+      plan?: { data: { gesture: string; contour: string }; response: { ms: number } }
+      semanticWithSwitchMs?: number
+      ranking?: {
+        routes: { name: string; score: number }[]
+        suggestion: string | null
+        chunks: { text: string; score: number }[]
+        selected: string[]
+        ms: number
+      }
+    }
   }
 }
 const labels: Record<Field, string> = {
@@ -55,6 +72,9 @@ export default function Generator({
 }: Props) {
   const model = engine.selected
   const [targetId, selectTarget] = useState('')
+  const [chain, setChain] = useState(false)
+  const [semantic, setSemantic] = useState(false)
+  const [manualSearch, setSearch] = useState(false)
   const [settings, update] = useState(defaults)
   const [manual, setManual] = useState<ReturnType<typeof interpret> & { count?: string }>({})
   const [seed, setSeed] = useState('')
@@ -107,12 +127,21 @@ export default function Generator({
       }
       const target =
         params.kind === 'Transición' ? history.find((v) => v.id === targetId)?.fragment : undefined
-      const tempo = !lab && fragment.prompt.match(/\b(\d+)\s*bpm\b/i)
+      const tempo = fragment.prompt.match(/\b(\d+)\s*bpm\b/i)
       const input =
         tempo && !rhythm
           ? { ...fragment, bars: fragment.bars.map((b) => ({ ...b, bpm: Number(tempo[1]) })) }
           : fragment
-      const request = () => api<Result>('generate', { fragment: input, model, options, target })
+      const request = () =>
+        api<Result>('generate', {
+          fragment: input,
+          model,
+          options,
+          target,
+          chain: lab && chain,
+          semantic: lab && model !== 'remote' && semantic,
+          manualSearch: lab && manualSearch,
+        })
       const result = local ? await request() : await engine.perform(request)
       setResult(result)
       if (!lab) onGenerate(result.fragment)
@@ -182,8 +211,13 @@ export default function Generator({
             const words = text.toLowerCase().split(/[^a-z]+/)
             const style = choices.style.find((x) => words.includes(x.toLowerCase()))
             const kind =
-              choices.kind.find((x) => text.toLowerCase().includes(x.toLowerCase())) ??
-              (text ? 'Riff' : undefined)
+              choices.kind.find((x) =>
+                text
+                  .normalize('NFD')
+                  .replace(/\p{M}/gu, '')
+                  .toLowerCase()
+                  .includes(x.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()),
+              ) ?? (text ? 'Riff' : undefined)
             if (style || kind)
               update({ ...settings, style: style ?? settings.style, kind: kind ?? settings.kind })
           }}
@@ -360,6 +394,88 @@ export default function Generator({
                   : 'El modelo propone alturas que las reglas adaptan al estilo y ritmo.')}
         </p>
       )}
+      {lab && !local && (
+        <details>
+          <summary>Investigación musical</summary>
+          <p>Configurá Tavily en Conexiones externas. La búsqueda manual se aplica al proponer.</p>
+          <label>
+            <input
+              type="checkbox"
+              checked={manualSearch}
+              onChange={(e) => setSearch(e.target.checked)}
+            />{' '}
+            Consultar Tavily al proponer
+          </label>
+          {model !== 'remote' && (
+            <label>
+              <input
+                type="checkbox"
+                checked={semantic}
+                onChange={(e) => setSemantic(e.target.checked)}
+              />{' '}
+              Clasificar con embeddings (recarga el motor local)
+            </label>
+          )}
+          <label>
+            <input type="checkbox" checked={chain} onChange={(e) => setChain(e.target.checked)} />{' '}
+            Interpretar y evaluar antes de generar (tres inferencias)
+          </label>
+        </details>
+      )}
+      {trace?.flow &&
+        (lab || trace.flow.search.results.length > 0 || trace.flow.warnings.length > 0) && (
+          <details>
+            <summary>Contexto de la generación</summary>
+            {lab && trace.flow.intent && (
+              <p>
+                Intención · {trace.flow.intent.data.kind} · referencia{' '}
+                {trace.flow.intent.data.reference} · {trace.flow.intent.response.ms} ms
+              </p>
+            )}
+            {lab && trace.flow.search.results.length > 0 && (
+              <p>Fuentes · {trace.flow.search.ms} ms</p>
+            )}
+            {lab &&
+              trace.flow.search.results.map((r, i) => (
+                <p key={i}>
+                  <b>{r.title}</b> · {r.url}
+                  <br />
+                  {r.content}
+                </p>
+              ))}
+            {lab && trace.flow.ranking && (
+              <>
+                <p>
+                  Embeddings · {trace.flow.ranking.ms} ms · con recarga{' '}
+                  {trace.flow.semanticWithSwitchMs} ms
+                </p>
+                <p>Sugerencia · {trace.flow.ranking.suggestion ?? 'Ambigua'} · sin ejecución</p>
+                <p>
+                  {trace.flow.ranking.routes
+                    .map((x) => x.name + ' ' + x.score.toFixed(3))
+                    .join(' · ')}
+                </p>
+                {trace.flow.ranking.chunks.map((x, i) => (
+                  <p key={i}>
+                    {trace.flow?.ranking?.selected.includes(x.text) ? 'Seleccionado' : 'Descartado'}{' '}
+                    · {x.score.toFixed(3)} · {x.text}
+                  </p>
+                ))}
+              </>
+            )}
+            {lab && trace.flow.plan && <p>Plan · {trace.flow.plan.response.ms} ms</p>}
+            <p>{trace.flow.context || 'Sin contexto adicional'}</p>
+            {trace.flow.warnings.map((w) => (
+              <p key={w}>{w}</p>
+            ))}
+            {lab && (
+              <p>
+                {trace.flow.totalMs} ms ·{' '}
+                {trace.flow.tools.join(' · ') || 'Sin herramientas adicionales'}
+              </p>
+            )}
+          </details>
+        )}
       {error && <p role="alert">{error}</p>}
       {lab && result && trace && (
         <div className="gen-result">

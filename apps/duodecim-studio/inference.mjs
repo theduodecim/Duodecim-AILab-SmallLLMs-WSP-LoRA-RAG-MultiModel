@@ -1,3 +1,4 @@
+import {remoteChat} from './remote.mjs'
 import { createRouter } from "../../mcp_lab/router.mjs";
 import { embed } from "../../mcp_lab/embeddings.mjs";
 
@@ -50,6 +51,7 @@ export async function analyze(prompt, model) {
     if (typeof prompt !== "string" || !prompt.trim() || prompt.length > 1000) {
         throw new Error("Escribí una consigna de hasta 1000 caracteres.");
     }
+    if(model==="remote") return remoteChat(prompt);
     const active = await status();
     if (!active.model || model !== active.model) {
         throw new Error("El modelo seleccionado no está activo en el puerto 8091.");
@@ -88,6 +90,7 @@ async function completion(id, system, prompt, options = {}) {
 }
 
 export async function structured(model, prompt, schema, seed, temperature) {
+    if(model==="remote") return remoteChat(prompt,schema);
     const active = await status();
     if (!active.model || model !== active.model || active.embeddings) {
         throw Error("Iniciá el modelo elegido en modo texto antes de generar con IA.");

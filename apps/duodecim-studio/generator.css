@@ -38,3 +38,10 @@
 .gen-result details {
   margin-top: 12px;
 }
+.gen-panel details > label {
+  display: block;
+  margin-top: 8px;
+}
+.gen-panel details p, .gen-result pre {
+  overflow-wrap: anywhere;
+}

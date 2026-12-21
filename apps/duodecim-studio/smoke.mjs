@@ -79,7 +79,7 @@ try {
   if (process.env.STUDIO_EXPORT_TEST === '1') {
     await button('Inspeccionar TuxGuitar MCP').click()
     await page.getByText(/descubiertas/).waitFor()
-    await page.getByLabel('Título',{exact:true}).fill('Prueba '+crypto.randomUUID())
+    await page.getByLabel('Título', { exact: true }).fill('Prueba ' + crypto.randomUUID())
     await button('Exportar GP5').click()
     await button('Exportar solamente').click()
     await page.getByText(/GP5 guardado/).waitFor({ timeout: 30000 })

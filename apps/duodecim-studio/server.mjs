@@ -2,7 +2,8 @@ import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
 import { inspect, cleanExports, exportFolder, exportGp5, validate, openGp5 } from './music.mjs'
-import { generate } from './generator.mjs'
+import { composeRequest } from './pipeline.mjs'
+import { remoteSettings } from './remote.mjs'
 import { services, stop } from './services.mjs'
 import { status, analyze } from './inference.mjs'
 
@@ -56,6 +57,8 @@ export function studio() {
       if (path === '/services' && data.action === 'status') {
         return res.end(JSON.stringify(await services(data)))
       }
+      if (path === '/remote' && (!data.action || data.action === 'status'))
+        return res.end(JSON.stringify(await remoteSettings()))
       if (busy) throw Error('Operación en curso')
       busy = true
       try {
@@ -64,8 +67,11 @@ export function studio() {
           case '/services':
             result = await services(data)
             break
+          case '/remote':
+            result = await remoteSettings(data)
+            break
           case '/generate':
-            result = await generate(data)
+            result = await composeRequest(data)
             validate(result.fragment)
             break
           case '/open':
@@ -100,7 +106,7 @@ export function studio() {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  await cleanExports().catch(()=>{})
+  await cleanExports().catch(() => {})
   const server = studio()
   server.on('error', (error) => {
     console.log(error.code === 'EADDRINUSE' ? 'Puerto ' + port + ' ocupado' : 'Error del backend')

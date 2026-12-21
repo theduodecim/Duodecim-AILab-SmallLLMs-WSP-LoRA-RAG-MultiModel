@@ -10,7 +10,12 @@ type Info = {
   mode: string
 }
 const preference = 'studio.start.model'
-const names: Record<string, string> = { v10: 'WSP V10', hybrid: 'Hybrid', offline: 'Sin IA' }
+const names: Record<string, string> = {
+  remote: 'Remoto',
+  v10: 'WSP V10',
+  hybrid: 'Hybrid',
+  offline: 'Sin IA',
+}
 type Phase = 'Preparando modelo' | 'Modelo listo' | 'Generando' | 'Error de conexión' | ''
 export async function api<T>(path: string, body: object = {}): Promise<T> {
   const response = await fetch('/' + path, {
@@ -45,8 +50,17 @@ export function useEngine() {
     tell('')
     mark(true)
     try {
+      if (model === 'remote') {
+        if (embeddings) throw Error('SMTR requiere un modelo local.')
+        const { remote } = await api<{ remote: { configured: boolean } }>('remote')
+        if (!remote.configured) throw Error('Configurá Remoto en Conexiones externas.')
+      }
       await request(
-        model === 'offline' ? 'offline' : embeddings ? 'ensureEmbeddings' : 'ensureText',
+        model === 'remote' || model === 'offline'
+          ? 'offline'
+          : embeddings
+            ? 'ensureEmbeddings'
+            : 'ensureText',
         model,
       )
       display(model === 'offline' ? '' : 'Modelo listo')
@@ -82,7 +96,9 @@ export function useEngine() {
       display('Modelo listo')
       return result
     } catch (e) {
-      const state = await api<{ model: string | null; embeddings: boolean }>('status').catch(() => null)
+      const state = await api<{ model: string | null; embeddings: boolean }>('status').catch(
+        () => null,
+      )
       if (!state || state.model !== selected || state.embeddings !== embeddings) problem(e)
       else display('Modelo listo')
       throw e
@@ -138,6 +154,7 @@ export function ModelPicker({ engine: e }: { engine: Engine }) {
           {names[e.selected]} <ChevronDown />
         </button>
       </div>
+      {e.selected === 'remote' && e.error && <p role="alert">{e.error}</p>}
       {e.welcome && (
         <dialog
           className="welcome"
@@ -152,29 +169,37 @@ export function ModelPicker({ engine: e }: { engine: Engine }) {
           <AudioLines size={36} />
           <h2>Duodecim Studio</h2>
           <p>Elegí cómo querés componer. Podés cambiar de modelo en cualquier momento.</p>
-          {['v10', 'hybrid', 'offline'].map((m) => (
+          {['v10', 'hybrid', 'remote', 'offline'].map((m) => (
             <button
               className="choice"
               key={m}
-              disabled={e.busy || (m !== 'offline' && !e.info?.models.includes(m))}
+              disabled={
+                e.busy || (m !== 'offline' && m !== 'remote' && !e.info?.models.includes(m))
+              }
               onClick={() => e.choose(m)}
             >
               <b>{names[m]}</b>
               <span>
-                {m === 'offline'
-                  ? 'Editor, reproducción y generación por reglas'
-                  : !e.info
-                    ? 'Buscando modelos…'
-                    : !e.info.models.includes(m)
-                      ? 'No disponible'
-                      : m === 'v10'
-                        ? 'Modelo de referencia'
-                        : 'Modelo experimental'}
+                {m === 'remote'
+                  ? 'Chat completions · requiere configuración'
+                  : m === 'offline'
+                    ? 'Editor, reproducción y generación por reglas'
+                    : !e.info
+                      ? 'Buscando modelos…'
+                      : !e.info.models.includes(m)
+                        ? 'No disponible'
+                        : m === 'v10'
+                          ? 'Modelo de referencia'
+                          : 'Modelo experimental'}
               </span>
             </button>
           ))}
           <label>
-            <input type="checkbox" checked={e.remember} onChange={(ev) => e.save(ev.target.checked)} />{' '}
+            <input
+              type="checkbox"
+              checked={e.remember}
+              onChange={(ev) => e.save(ev.target.checked)}
+            />{' '}
             Recordar mi elección
           </label>
           {e.error && <button onClick={() => e.manual('status')}>Reintentar</button>}
@@ -218,7 +243,8 @@ export default function Services({ engine: e }: { engine: Engine }) {
           ' · VRAM ' + (info.used === null ? 'sin datos' : info.used + ' / ' + info.total + ' MiB')}
       </p>
       <p>
-        GGUF detectados · {info?.models.join(', ') || 'ninguno'} · Se comprueban los hashes al iniciar.
+        GGUF detectados · {info?.models.join(', ') || 'ninguno'} · Se comprueban los hashes al
+        iniciar.
       </p>
     </div>
   )

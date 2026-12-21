@@ -1,7 +1,15 @@
+import Remote from './Remote.tsx'
 import Export from './Export'
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { AudioLines, ArrowUpRight, Save, Download, SlidersHorizontal, FlaskConical } from 'lucide-react'
+import {
+  AudioLines,
+  ArrowUpRight,
+  Save,
+  Download,
+  SlidersHorizontal,
+  FlaskConical,
+} from 'lucide-react'
 import './style.css'
 import Editor from './Editor'
 import Browser, { storageKey, readLibrary, type Version } from './Library'
@@ -98,7 +106,9 @@ function App() {
   }
   async function snapshot() {
     await validate(f)
-    if (!store([{ id: crypto.randomUUID(), fragment: f, favorite: false, tags, notes }, ...history]))
+    if (
+      !store([{ id: crypto.randomUUID(), fragment: f, favorite: false, tags, notes }, ...history])
+    )
       return false
     mark(false)
     tell('Versión guardada en este dispositivo.')
@@ -107,7 +117,7 @@ function App() {
   function applyCreative(fragment: Fragment) {
     remember({ fragment: f, dirty, tags, notes })
     edit(fragment)
-      confirmWrite("export")
+    confirmWrite('export')
     reset((x) => x + 1)
     record('')
     requestAnimationFrame(() => document.querySelector('main')?.scrollIntoView({ block: 'start' }))
@@ -123,7 +133,7 @@ function App() {
       await validate(fragment)
       remember(undefined)
       edit(fragment)
-      confirmWrite("export")
+      confirmWrite('export')
       reset((x) => x + 1)
     })
   }
@@ -206,7 +216,16 @@ function App() {
               </button>
             </div>
           )}
-          {operation && <Export operation={operation} fragment={f} exported={exported} record={record} tell={tell} close={()=>confirmWrite(undefined)} />}
+          {operation && (
+            <Export
+              operation={operation}
+              fragment={f}
+              exported={exported}
+              record={record}
+              tell={tell}
+              close={() => confirmWrite(undefined)}
+            />
+          )}
           {exported && (
             <div className="row exported">
               <span>{exported}</span>
@@ -255,7 +274,7 @@ function App() {
                 >
                   Consultar modelo <ArrowUpRight />
                 </button>
-                {lab && (
+                {lab && model !== 'remote' && (
                   <button disabled={engine.busy || !f.prompt.trim()} onClick={() => consult(true)}>
                     Consultar SMTR
                   </button>
@@ -273,6 +292,13 @@ function App() {
                 </p>
               )}
             </section>
+          )}
+          {(lab || model === 'remote') && (
+            <Remote
+              onChange={() => {
+                if (model === 'remote') void engine.prepare(model)
+              }}
+            />
           )}
           <Generator
             fragment={f}
@@ -301,8 +327,8 @@ function App() {
                 </p>
               )}
               <p>
-                Exportación autorizada con confirmación · set_song_info → add_measure → create_track →
-                add_beats → save_song
+                Exportación autorizada con confirmación · set_song_info → add_measure → create_track
+                → add_beats → save_song
               </p>
             </section>
           )}
