@@ -214,9 +214,12 @@ export function connections(file) {
     }
   }
   async function remoteChat(prompt, schema) {
+    return chat(await read(), prompt, schema)
+  }
+  async function chat(settings, prompt, schema) {
     const {
       remote: { baseUrl, key, modelId, maxTokens, temperature },
-    } = await read()
+    } = settings
     if (!key) throw Error('Configurá Remoto y guardá la clave.')
     if (typeof prompt !== 'string' || !prompt.trim() || prompt.length > 16000)
       throw Error('Solicitud inválida.')
@@ -313,11 +316,16 @@ export function connections(file) {
     let config = await read()
     if (action !== 'status') {
       if (section !== 'remote' && section !== 'tavily') throw Error('Conexión desconocida.')
-      if (action === 'save' || action === 'clear') {
+      if (action === 'save' || action === 'clear' || action === 'connect') {
         config = {
           ...config,
           [section]:
             action === 'clear' ? defaults[section] : validate(section, value, config[section]),
+        }
+        // Do not replace a working profile until the candidate has answered.
+        if (action === 'connect') {
+          if (section === 'remote') await chat(config, 'Respondé OK.')
+          else await lookup('guitar arpeggios', config.tavily)
         }
         await save(config)
       } else if (action === 'test') {

@@ -1,4 +1,3 @@
-import Remote from './Remote.tsx'
 import Export from './Export'
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -292,13 +291,6 @@ function App() {
                 </p>
               )}
             </section>
-          )}
-          {(lab || model === 'remote') && (
-            <Remote
-              onChange={() => {
-                if (model === 'remote') void engine.prepare(model)
-              }}
-            />
           )}
           <Generator
             fragment={f}

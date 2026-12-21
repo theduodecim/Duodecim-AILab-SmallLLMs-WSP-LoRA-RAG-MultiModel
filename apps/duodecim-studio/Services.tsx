@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
-import { AudioLines, ChevronDown } from 'lucide-react'
+import { AudioLines, ChevronDown, LoaderCircle, X } from 'lucide-react'
+import ConnectionDialog, { Gear, type Config, type Section } from './Remote.tsx'
 
 type Info = {
   models: string[]
@@ -50,11 +51,7 @@ export function useEngine() {
     tell('')
     mark(true)
     try {
-      if (model === 'remote') {
-        if (embeddings) throw Error('SMTR requiere un modelo local.')
-        const { remote } = await api<{ remote: { configured: boolean } }>('remote')
-        if (!remote.configured) throw Error('Configurá Remoto en Conexiones externas.')
-      }
+      if (model === 'remote') await api('remote', { action: 'test', section: 'remote' })
       await request(
         model === 'remote' || model === 'offline'
           ? 'offline'
@@ -72,30 +69,109 @@ export function useEngine() {
       mark(false)
     }
   }
-  async function choose(model: string) {
+  const [config, configure] = useState<Config>()
+  const [popup, open] = useState<Section>()
+  const [enable, activate] = useState(false)
+  const [connecting, spin] = useState<Section>()
+  const [notice, warn] = useState('')
+  async function settings(body: object = {}) {
+    const profile = await api<Config>('remote', body)
+    configure(profile)
+    return profile
+  }
+  function edit(section: Section, enable = false) {
+    warn('')
+    activate(enable || (section === 'tavily' && !config?.tavily.configured))
+    open(section)
+  }
+  function rememberChoice(model: string) {
     if (remember) localStorage.setItem(preference, model)
     else localStorage.removeItem(preference)
     set(model)
     show(false)
+    warn('')
+  }
+  async function connected() {
+    if (selected !== 'remote') await request('offline')
+    rememberChoice('remote')
+    display('Modelo listo')
+    tell('')
+  }
+  async function submit(action: 'connect' | 'clear' | 'save', value?: object) {
+    await settings({ section: popup, action, value })
+    if (popup === 'remote') {
+      if (action === 'connect') await connected()
+      else if (selected === 'remote') await choose('offline')
+    }
+    open(undefined)
+  }
+  async function toggleSearch() {
+    if (!config) return
+    if (!config.tavily.configured) return edit('tavily', true)
+    warn('')
+    spin('tavily')
+    const enabled = !config.tavily.enabled
+    try {
+      await settings({
+        section: 'tavily',
+        action: enabled ? 'connect' : 'save',
+        value: { ...config.tavily, enabled },
+      })
+    } catch (err) {
+      warn('Tavily · ' + (err as Error).message)
+    } finally {
+      spin(undefined)
+    }
+  }
+  async function choose(model: string, profile = config) {
+    warn('')
+    if (model === 'remote') {
+      if (!profile?.remote.configured) {
+        show(true)
+        edit('remote')
+        return
+      }
+      spin('remote')
+      try {
+        await settings({ section: 'remote', action: 'test' })
+        await connected()
+      } catch (err) {
+        warn('Remoto · ' + (err as Error).message)
+        show(true)
+      } finally {
+        spin(undefined)
+      }
+      return
+    }
+    rememberChoice(model)
     await prepare(model)
   }
   useEffect(() => {
     const prior = localStorage.getItem(preference)
-    if (prior && Object.hasOwn(names, prior)) void choose(prior)
-    else {
-      show(true)
-      request('status').catch(problem)
-    }
+    void request('status').catch(problem)
+    void settings()
+      .then((profile) => {
+        if (prior && Object.hasOwn(names, prior)) void choose(prior, profile)
+      })
+      .catch((err) => {
+        warn(err.message)
+        show(true)
+      })
   }, [])
   async function perform<T>(job: () => Promise<T>, embeddings = false): Promise<T> {
     if (selected === 'offline') throw Error('Elegí un modelo para usar IA.')
-    if (!(await prepare(selected, embeddings))) throw Error('Error de conexión')
+    if (selected !== 'remote' && !(await prepare(selected, embeddings)))
+      throw Error('Error de conexión')
     display('Generando')
     try {
       const result = await job()
       display('Modelo listo')
       return result
     } catch (e) {
+      if (selected === 'remote') {
+        problem(e)
+        throw e
+      }
       const state = await api<{ model: string | null; embeddings: boolean }>('status').catch(
         () => null,
       )
@@ -129,7 +205,25 @@ export function useEngine() {
     prepare,
     perform,
     manual,
-    busy: pending || phase === 'Generando',
+    config,
+    popup,
+    enable,
+    connecting,
+    notice,
+    submit,
+    toggleSearch,
+    edit,
+    close: () => open(undefined),
+    dismiss: () => {
+      show(false)
+      warn('')
+    },
+    refresh: () => {
+      warn('')
+      void settings().catch((err) => warn(err.message))
+      void request('status').catch(problem)
+    },
+    busy: !!connecting || pending || phase === 'Generando',
   }
 }
 
@@ -138,7 +232,22 @@ export function ModelPicker({ engine: e }: { engine: Engine }) {
   return (
     <>
       <div className="row model-picker">
-        {e.phase && <span aria-live="polite">{e.phase}</span>}
+        <div className="search-toggle">
+          <button
+            type="button"
+            role="switch"
+            aria-label="Tavily"
+            aria-checked={!!e.config?.tavily.enabled}
+            title={e.config?.tavily.enabled ? 'Desactivar Tavily' : 'Activar Tavily'}
+            disabled={!e.config || e.busy}
+            onClick={e.toggleSearch}
+          >
+            {e.connecting === 'tavily' ? <LoaderCircle className="spin" /> : <i />} Tavily
+          </button>
+          <Gear name="Tavily" disabled={!e.config || e.busy} open={() => e.edit('tavily')} />
+        </div>
+        {e.connecting === 'remote' && <span role="status">Conectando…</span>}
+        {!e.connecting && e.phase && <span aria-live="polite">{e.phase}</span>}
         {e.phase === 'Preparando modelo' && <progress aria-label="Cargando modelo" />}
         {e.phase === 'Error de conexión' && (
           <button onClick={() => e.prepare(e.selected)}>Reintentar</button>
@@ -148,14 +257,35 @@ export function ModelPicker({ engine: e }: { engine: Engine }) {
           aria-label="Cambiar modelo"
           onClick={() => {
             e.show(true)
-            void e.manual('status')
+            void e.refresh()
           }}
         >
           {names[e.selected]} <ChevronDown />
         </button>
+        {e.selected === 'remote' && e.config?.remote.configured && (
+          <Gear name="Remoto" disabled={e.busy} open={() => e.edit('remote')} />
+        )}
       </div>
-      {e.selected === 'remote' && e.error && <p role="alert">{e.error}</p>}
-      {e.welcome && (
+      {e.popup && e.config && (
+        <ConnectionDialog
+          data={e.config}
+          section={e.popup}
+          enable={e.enable}
+          close={e.close}
+          submit={e.submit}
+        />
+      )}
+      {!e.welcome && e.notice && (
+        <p className="connection-error" role="alert">
+          {e.notice}
+        </p>
+      )}
+      {!e.welcome && e.selected === 'remote' && e.error && (
+        <p className="connection-error" role="alert">
+          {e.error}
+        </p>
+      )}
+      {e.welcome && !e.popup && (
         <dialog
           className="welcome"
           ref={(el) => {
@@ -163,37 +293,62 @@ export function ModelPicker({ engine: e }: { engine: Engine }) {
           }}
           onCancel={(ev) => {
             ev.preventDefault()
-            e.show(false)
+            if (!e.busy) e.dismiss()
           }}
         >
-          <AudioLines size={36} />
+          <div className="row">
+            <AudioLines size={36} />
+            <button
+              aria-label="Cerrar"
+              className="connection-gear push"
+              disabled={e.busy}
+              onClick={e.dismiss}
+            >
+              <X />
+            </button>
+          </div>
           <h2>Duodecim Studio</h2>
           <p>Elegí cómo querés componer. Podés cambiar de modelo en cualquier momento.</p>
           {['v10', 'hybrid', 'remote', 'offline'].map((m) => (
-            <button
-              className="choice"
-              key={m}
-              disabled={
-                e.busy || (m !== 'offline' && m !== 'remote' && !e.info?.models.includes(m))
-              }
-              onClick={() => e.choose(m)}
-            >
-              <b>{names[m]}</b>
-              <span>
-                {m === 'remote'
-                  ? 'Chat completions · requiere configuración'
-                  : m === 'offline'
-                    ? 'Editor, reproducción y generación por reglas'
-                    : !e.info
-                      ? 'Buscando modelos…'
-                      : !e.info.models.includes(m)
-                        ? 'No disponible'
-                        : m === 'v10'
-                          ? 'Modelo de referencia'
-                          : 'Modelo experimental'}
-              </span>
-            </button>
+            <div className="choice-row" key={m}>
+              <button
+                className="choice"
+                disabled={
+                  e.busy ||
+                  (m === 'remote' && !e.config) ||
+                  (m !== 'offline' && m !== 'remote' && !e.info?.models.includes(m))
+                }
+                onClick={() => e.choose(m)}
+              >
+                <b>{names[m]}</b>
+                <span>
+                  {m === 'remote'
+                    ? e.connecting === 'remote'
+                      ? 'Conectando…'
+                      : e.config?.remote.modelId || 'Configurar conexión'
+                    : m === 'offline'
+                      ? 'Editor, reproducción y generación por reglas'
+                      : !e.info
+                        ? 'Buscando modelos…'
+                        : !e.info.models.includes(m)
+                          ? 'No disponible'
+                          : m === 'v10'
+                            ? 'Modelo de referencia'
+                            : 'Modelo experimental'}
+                </span>
+              </button>
+              {m === 'remote' && e.config?.remote.configured && (
+                <Gear name="Remoto" disabled={e.busy} open={() => e.edit('remote')} />
+              )}
+            </div>
           ))}
+          {e.notice && (
+            <p className="connection-error" role="alert">
+              {e.notice}
+            </p>
+          )}
+          {e.connecting === 'remote' && <progress aria-label="Conectando con Remoto" />}
+          {!e.config && e.notice && <button onClick={e.refresh}>Reintentar</button>}
           <label>
             <input
               type="checkbox"
@@ -202,7 +357,11 @@ export function ModelPicker({ engine: e }: { engine: Engine }) {
             />{' '}
             Recordar mi elección
           </label>
-          {e.error && <button onClick={() => e.manual('status')}>Reintentar</button>}
+          {e.error && !e.notice && (
+            <p className="connection-error" role="alert">
+              {e.error}
+            </p>
+          )}
         </dialog>
       )}
     </>

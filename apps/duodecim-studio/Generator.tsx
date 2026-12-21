@@ -397,7 +397,7 @@ export default function Generator({
       {lab && !local && (
         <details>
           <summary>Investigación musical</summary>
-          <p>Configurá Tavily en Conexiones externas. La búsqueda manual se aplica al proponer.</p>
+          <p>Configurá Tavily desde el engranaje de la cabecera. La búsqueda manual se aplica al proponer.</p>
           <label>
             <input
               type="checkbox"
