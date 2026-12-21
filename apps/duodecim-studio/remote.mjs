@@ -1,3 +1,4 @@
+
 import { execFile } from 'node:child_process'
 import { readFile, writeFile, rename, mkdir, unlink } from 'node:fs/promises'
 import { join, dirname } from 'node:path'
@@ -65,17 +66,26 @@ function validate(section, value, previous) {
       !/^[a-zA-Z0-9_.:/@-]{1,150}$/.test(modelId)
     )
       throw Error('Revisá la URL y el ID del modelo.')
+
     const url = URL.parse(baseUrl)
+
     if (
       !url ||
-      url.protocol !== 'https:' ||
+      (
+        url.protocol !== 'https:' &&
+        !(
+          url.protocol === 'http:' &&
+          ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)
+        )
+      ) ||
       url.username ||
       url.password ||
       url.search ||
       url.hash ||
       /[?#\\\s]/.test(baseUrl)
     )
-      throw Error('Usá una URL HTTPS sin credenciales, parámetros ni fragmentos.')
+      throw Error('Usá HTTPS o HTTP para servidores locales, sin credenciales, parámetros ni fragmentos.')
+
     const normalized = url.href.replace(/\/+$/, '')
     if (!value.key && key && previous.baseUrl !== normalized)
       throw Error('Ingresá una clave nueva al cambiar la URL.')
@@ -151,6 +161,7 @@ const tags = [
   ['legato', /legato/],
   ['riff', /riff/],
 ]
+
 function sanitize(item) {
   if (typeof item?.url !== 'string' || typeof item.content !== 'string') return []
   const url = URL.parse(item.url)
@@ -197,6 +208,7 @@ export function connections(file) {
       throw Error('No se pudo descifrar el perfil de conexiones.')
     }
   }
+
   async function save(settings) {
     if (!file) throw Error('Falta LOCALAPPDATA de Windows.')
     const tmp = file + '.' + randomUUID() + '.tmp'
@@ -213,9 +225,11 @@ export function connections(file) {
       await unlink(tmp).catch(() => {})
     }
   }
+
   async function remoteChat(prompt, schema) {
     return chat(await read(), prompt, schema)
   }
+
   async function chat(settings, prompt, schema) {
     const {
       remote: { baseUrl, key, modelId, maxTokens, temperature },
@@ -288,6 +302,7 @@ export function connections(file) {
     if (!Array.isArray(response?.results)) throw Error('Respuesta de búsqueda incompatible.')
     return response.results.slice(0, tavily.limit).flatMap(sanitize)
   }
+
   async function searchMusic(prompt, manual = false) {
     const start = performance.now()
     try {
@@ -312,6 +327,7 @@ export function connections(file) {
       }
     }
   }
+
   async function remoteSettings({ action = 'status', section, value } = {}) {
     let config = await read()
     if (action !== 'status') {
@@ -336,8 +352,10 @@ export function connections(file) {
     const visible = ({ key, ...settings }) => ({ ...settings, configured: !!key })
     return { remote: visible(config.remote), tavily: visible(config.tavily) }
   }
+
   return { remoteSettings, searchMusic, remoteChat }
 }
+
 export const { remoteSettings, searchMusic, remoteChat } = connections(
   process.env.LOCALAPPDATA
     ? join(process.env.LOCALAPPDATA, 'Duodecim Studio', 'connections.dpapi')
