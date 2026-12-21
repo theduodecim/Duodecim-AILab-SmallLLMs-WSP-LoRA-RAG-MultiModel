@@ -1,5 +1,7 @@
-import { constants, copyFile, mkdtemp, readFile, realpath, rm } from 'node:fs/promises'
-import { join, relative, isAbsolute, delimiter } from 'node:path'
+import { readFile } from 'node:fs/promises'
+import { temporaryGp5, publishGp5, recentGp5 } from './exports.mjs'
+export { exportFolder, cleanExports } from './exports.mjs'
+import { join, isAbsolute, delimiter } from 'node:path'
 import { execFile, spawn } from 'node:child_process'
 import { promisify } from 'node:util'
 import { once } from 'node:events'
@@ -8,9 +10,7 @@ import Ajv from 'ajv'
 import Ajv2020 from 'ajv/dist/2020.js'
 import { createManager } from '../../mcp_lab/manager.mjs'
 
-const root = fileURLToPath(new URL('../../', import.meta.url))
 const tools = ['set_song_info', 'add_measure', 'create_track', 'add_beats', 'save_song']
-const sandbox = join(root, 'mcp_lab', 'sandbox')
 const ticks = new Map([['4/4', 16], ['3/4', 12], ['6/8', 12]])
 const durations = new Map([['whole', 16], ['half', 8], ['quarter', 4], ['eighth', 2], ['sixteenth', 1]])
 const effects = new Map(Object.entries({
@@ -150,39 +150,30 @@ async function verifyGp5(score, source, repaired) {
     return hasRests ? repaired : source
 }
 
-export async function exportGp5(fragment, confirmed) {
+export async function exportGp5(fragment, confirmed, overwrite) {
     if (confirmed !== true) throw new Error('Se requiere confirmación')
     validate(fragment)
-    if (relative(sandbox, await realpath(sandbox))) throw new Error('Sandbox redirigido')
-    const folder = await mkdtemp(join(sandbox, 'studio-'))
-    const path = join(folder, 'fragment.gp5')
-    const source = join(folder, 'bridge.gp5')
-    const repaired = join(folder, 'rests.gp5')
-    const score = { ...fragment, bars: normalizeBars(fragment) }
-    // The Java bridge writes a fixed song.json under os.tmpdir(). Isolate each request.
-    const manager = await createManager({ onlyServer: 'tuxguitar', tempDir: folder })
-    try {
-        await writeSong(manager, score, source)
-        const verified = await verifyGp5(score, source, repaired)
-        const data = await readFile(verified)
-        if (data.length <= 31 || data.toString('ascii', 1, 22) !== 'FICHIER GUITAR PRO v5')
-            throw new Error('Archivo GP5 inválido')
-        await copyFile(verified, path, constants.COPYFILE_EXCL)
-        return { file: relative(root, path).replaceAll('\\', '/') }
-    } finally {
-        await manager.close()
-        await rm(source, { force: true })
-        await rm(repaired, { force: true })
-        await rm(join(folder, 'tuxguitar-mcp', 'song.json'), { force: true })
-    }
+    return publishGp5(fragment.title, overwrite, () => temporaryGp5(async folder => {
+        const source = join(folder, 'bridge.gp5')
+        const repaired = join(folder, 'rests.gp5')
+        const score = { ...fragment, bars: normalizeBars(fragment) }
+        const manager = await createManager({ onlyServer: 'tuxguitar', tempDir: folder })
+        try {
+            await writeSong(manager, score, source)
+            const verified = await verifyGp5(score, source, repaired)
+            const data = await readFile(verified)
+            if (data.length <= 31 || data.toString('ascii', 1, 22) !== 'FICHIER GUITAR PRO v5')
+                throw new Error('Archivo GP5 inválido')
+            return data
+        } finally {
+            await manager.close()
+        }
+    }))
 }
 
 export async function openGp5(file, confirmed) {
     if (confirmed !== true) throw new Error('Se requiere confirmación')
-    if (typeof file !== 'string' || !/^mcp_lab\/sandbox\/studio-[A-Za-z0-9]{6}\/fragment\.gp5$/.test(file))
-        throw new Error('Elegí un GP5 exportado desde Studio')
-    const path = join(root, file)
-    if (relative(path, await realpath(path))) throw new Error('Archivo redirigido')
+    const path = await recentGp5(file)
     const executable = join(tuxHome(), 'tuxguitar.exe')
     const child = spawn(executable, [path], { detached: true, stdio: 'ignore' })
     await once(child, 'spawn').catch(() => { throw new Error('No se pudo iniciar TuxGuitar. Revisá TUXGUITAR_HOME.') })
