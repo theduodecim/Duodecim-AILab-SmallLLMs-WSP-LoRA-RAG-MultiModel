@@ -1,12 +1,12 @@
-# Duodecim Studio · Music Lab 0.2.2
+# Duodecim Studio · Music Lab 0.2.3
 
 Aplicación de composición para Windows x64 en una copia de investigación configurada. [Arquitectura](ARCHITECTURE.md) · [Plan](../../ROADMAP.md#duodecim-studio) · [Evidencia inicial](../../docs/progress/2026-12-20-studio.md) · [Segunda sesión](../../docs/progress/2026-12-20-studio-02.md)
 
 ## Uso diario
 
-Abrí `src-tauri\target\0.2.2\release\duodecim-studio.exe` con doble clic. Conservá los archivos de su carpeta y el proyecto local. La aplicación inicia Node y muestra Music Lab en WebView2. No requiere un navegador externo ni un servidor Vite. El instalador se genera en `src-tauri\target\0.2.2\release\bundle\nsis\Duodecim Studio_0.2.2_x64-setup.exe`. La instalación no traslada el entorno de investigación a otra computadora.
+Abrí `src-tauri\target\0.2.3\release\duodecim-studio.exe` con doble clic. Conservá los archivos de su carpeta y el proyecto local. La aplicación inicia Node y muestra Music Lab en WebView2. No requiere un navegador externo ni un servidor Vite. El instalador se genera en `src-tauri\target\0.2.3\release\bundle\nsis\Duodecim Studio_0.2.3_x64-setup.exe`. La instalación no traslada el entorno de investigación a otra computadora.
 
-Al abrir, elegí WSP V10, Hybrid o Sin IA. Podés recordar la elección en este perfil y cambiarla desde la cabecera. Studio busca los modelos disponibles y prepara el elegido. La barra indica actividad sin calcular un porcentaje. Si falla el inicio, reintentá o elegí Sin IA. La edición está disponible mientras carga el modelo.
+Al abrir, elegí WSP V10, Hybrid, Remoto o Sin IA. Podés recordar la elección en este perfil y cambiarla desde la cabecera. Studio busca los modelos disponibles y prepara el elegido. La barra indica actividad sin calcular un porcentaje. Si falla el inicio, reintentá o elegí Sin IA. La edición está disponible mientras carga el modelo.
 
 1. Cargá First Contact o creá un borrador con +. Elegí guitarra de seis o siete cuerdas, afinación estándar, drop o personalizada. Los valores MIDI van de la cuerda aguda a la grave.
 2. Editá trastes 0–24. Las notas de una columna suenan juntas. Vaciá la columna para crear un silencio. El selector de figura incluye desde redonda hasta semicorchea. Cambiá tempo (40–240 BPM) y métrica (4/4, 3/4 o 6/8) por compás. Usá las flechas para navegar y los botones para añadir, duplicar o borrar compases.
@@ -15,7 +15,18 @@ Al abrir, elegí WSP V10, Hybrid o Sin IA. Podés recordar la elección en este 
 5. Con IA, los riffs, melodías y estribillos usan la estrategia híbrida. El software reconoce el número de compases en cifras o palabras de uno a dieciséis, BPM numérico y algunos nombres de idea y estilo. Ajustá manualmente afinación, tonalidad y escala. Las demás ideas usan reglas locales. Variación parte de la partitura actual, Cambiar ritmo conserva la secuencia de notas y Transición puede enlazar con una versión de la biblioteca. Acompañamiento propone una parte sobre la voz superior.
 6. En Experimental podés consultar texto, comparar respuestas a la misma consigna, elegir una estrategia y examinar la propuesta antes de aplicarla. Consultar SMTR sólo sugiere una ruta. El diagnóstico permite controlar manualmente los servicios e inspeccionar MCP.
 7. Guardar agrega una versión con etiquetas y notas. La biblioteca admite favoritos, búsqueda, renombrado, duplicación, comparación y apertura de versiones. Intercambiar JSON permite copiar o importar una partitura v2. Los datos viven en el perfil WebView2 de este equipo. El navegador mantiene otro perfil. Conservá una copia JSON antes de borrar datos del sitio o del perfil.
-8. Exportar GP5 pide confirmación. La ruta relativa comienza en `mcp_lab/sandbox/studio-*/`. La apertura con TuxGuitar requiere una segunda confirmación. La inspección MCP está en Experimental.
+8. Después de generar o aplicar una propuesta elegí **Exportar y abrir**, **Exportar solamente** o **Seguir editando**. Exportar GP5 vuelve a mostrar la ventana. El archivo usa el título editable sin los prefijos acumulados. Las colisiones piden una nueva autorización. **Abrir último GP5** requiere confirmación y sólo acepta el último archivo intacto de esa sesión.
+9. En el ejecutable de Windows, **Elegir carpeta** recuerda el destino entre sesiones y **Abrir carpeta** lo muestra en el Explorador. Usá una carpeta local NTFS sin redirecciones. Por defecto se usa `%USERPROFILE%\Music\Duodecim Studio`. En modo de prueba se usa otro destino bajo `%LOCALAPPDATA%\Duodecim Studio\Preview`. Si usás el frontend de desarrollo sin la ventana nativa, elegí el destino previamente desde el ejecutable.
+
+## Conexiones e investigación
+
+En Experimental, desplegá **Conexiones externas**. También aparece al elegir Remoto. Guardá y probá cada perfil por separado. La aplicación guarda los datos cifrados en Windows para la cuenta actual. No pegues claves en la consigna. Olvidar configuración elimina la conexión seleccionada.
+
+- **Remoto** requiere una URL base HTTPS de confianza que incluya el prefijo de versión si corresponde, clave Bearer, ID de modelo, límite de tokens y temperatura. Se agrega `/chat/completions`. Se espera JSON de chat no transmitido en streaming, con `choices[0].message.content` y soporte para `response_format` de tipo `json_object` al componer. No se garantiza compatibilidad con todos los servidores. Recibe la consigna, los parámetros musicales y el contexto que corresponda. Para comparar, conservá los controles y semilla al cambiar de modelo. El servidor remoto puede ignorar la reproducibilidad.
+- **Tavily** empieza apagado. Al habilitar búsqueda automática se envían hasta 320 caracteres de la consigna de cada propuesta con IA y una indicación fija sobre estilo de guitarra. En manual marcá **Consultar Tavily al proponer** en Investigación musical. Desmarcá para terminar el uso manual. La prueba de conexión hace una consulta genérica. Sólo etiquetas musicales filtradas alimentan el modelo. Los títulos y enlaces quedan en el diagnóstico.
+- **Investigación musical** aparece en Experimental después de seleccionar una estrategia con IA. La clasificación semántica requiere un motor local que Studio pueda alternar entre embeddings y texto. El encadenamiento es opcional. Revisá **Contexto de la generación** y **Solicitud, respuesta y parámetros**. La similitud no autoriza operaciones MCP. El modo rápido se conserva de forma predeterminada.
+
+Probá «Riff cromático con groove y pedal grave», «Introducción atmosférica con arpegios» y «Riff pesado con silencios sincopados». El [informe 0.2.3](../../docs/progress/2026-12-21-studio-023.md) incluye resultados y límites.
 
 ## Componer desde la consigna
 
@@ -42,7 +53,7 @@ npm run tauri dev
 npm run tauri build
 ```
 
-El build normal usa src-tauri/target/release. En esta sesión se configuró CARGO_TARGET_DIR en src-tauri/target/0.2.2 porque Windows tenía abierto el ejecutable anterior. Para reproducir la ruta, configurá esa variable con la ruta absoluta de la carpeta antes de compilar. El argumento opcional `--preview` usa 127.0.0.1:1421 para probar el binario sin ocupar 1420 ni compartir su biblioteca. El puerto de inferencia sigue siendo 8091.
+El build normal usa src-tauri/target/release. En esta sesión se configuró CARGO_TARGET_DIR en src-tauri/target/0.2.3 porque Windows tenía abierto el ejecutable anterior. Para reproducir la ruta, configurá esa variable con la ruta absoluta de la carpeta antes de compilar. El argumento opcional `--preview` usa 127.0.0.1:1421 para probar el binario sin ocupar 1420 ni compartir su biblioteca. El puerto de inferencia sigue siendo 8091.
 
 El binario de desarrollo queda en `src-tauri\target\debug\duodecim-studio.exe`. La compilación registra las rutas de este usuario mediante `npm run configure`. Si se mueve el proyecto o cambia Node, repetí ese comando desde esta carpeta después de reconstruir dist. Para el frontend en navegador se conserva `npm start` en [127.0.0.1:1420](http://127.0.0.1:1420). Cerrá la instancia anterior antes de iniciar otra.
 

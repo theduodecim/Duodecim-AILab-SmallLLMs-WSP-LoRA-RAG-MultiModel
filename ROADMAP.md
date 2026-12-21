@@ -140,3 +140,7 @@ El botón Generar fragmento aplica la propuesta validada directamente en Creativ
 ### Studio 0.2.2 · Fase 2 · 20 de diciembre de 2026
 
 Se incorporaron patrones de duración, silencios, articulación, alternancia de cuerdas, repetición y progresiones explícitas a la generación de fragmentos. [Comparación A/B/C y límites](docs/progress/2026-12-20-studio-022.md). La planificación autónoma de la fase 3 queda pendiente.
+
+### Studio 0.2.3 · 21 de diciembre de 2026
+
+Se verificaron exportación y apertura conjuntas, selector nativo, limpieza de temporales y nuevas reglas de fraseo. Primer paso hacia fase 3 con clasificación consultiva, recuperación opcional, plan acotado y diagnóstico. [Resultados y reproducción](docs/progress/2026-12-21-studio-023.md). Pendientes la escucha humana, ampliar el conjunto semántico con ejemplos independientes, verificar conexiones reales con perfiles autorizados y diseñar planes persistentes con confirmaciones por versión. Se conserva generación rápida por defecto.

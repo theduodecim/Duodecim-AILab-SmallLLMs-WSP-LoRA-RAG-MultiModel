@@ -554,3 +554,7 @@ In Creative mode, enter a musical idea and click **Generar fragmento** to replac
 ### Studio 0.2.2 · Musical arrangement
 
 Creative generation now recognizes named power chords and triads, rhythmic values, rests, articulations and repeated motifs. The [Studio guide](apps/duodecim-studio/README.md#componer-desde-la-consigna) describes manual overrides. [Strategy comparison](docs/progress/2026-12-20-studio-022.md) separates model output from deterministic composition.
+
+### Studio 0.2.3 · Export and composition research
+
+Windows Studio offers confirmed GP5 export and launch, persistent folder selection and title cleanup. Guitar phrasing rules and optional model-assisted planning are documented in the [Studio guide](apps/duodecim-studio/README.md). [Controlled Hybrid comparison](docs/progress/2026-12-21-studio-023.md) covers 60 generations, routing, performance, limitations and listening samples. Remote chat and Tavily require separate opt-in configuration.
