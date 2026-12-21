@@ -25,7 +25,7 @@ async function request(path, body) {
     return response.json();
 }
 
-const localEmbed = text => embed(text, {
+export const localEmbed = text => embed(text, {
     url: base + "/v1/embeddings",
     signal: AbortSignal.timeout(3000),
     redirect: "error"
@@ -84,7 +84,7 @@ async function completion(id, system, prompt, options = {}) {
     if (typeof text !== "string" || !text.trim()) throw new Error("El modelo no devolvió texto.");
     const tokens = result.usage?.completion_tokens ?? null;
     const tps = result.timings?.predicted_per_second ?? null;
-    return {text: text.trim(), ms: Math.round(performance.now() - start), tokens, tps, tool: null, score: null};
+    return {text: text.trim(), inputTokens:result.usage?.prompt_tokens ?? null, ms: Math.round(performance.now() - start), tokens, tps, tool: null, score: null};
 }
 
 export async function structured(model, prompt, schema, seed, temperature) {
