@@ -1,7 +1,7 @@
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
-import { inspect, exportGp5, validate, openGp5 } from './music.mjs'
+import { inspect, cleanExports, exportFolder, exportGp5, validate, openGp5 } from './music.mjs'
 import { generate } from './generator.mjs'
 import { services, stop } from './services.mjs'
 import { status, analyze } from './inference.mjs'
@@ -80,8 +80,11 @@ export function studio() {
           case '/analyze':
             result = await analyze(data.prompt, data.model)
             break
+          case '/folder':
+            result = await exportFolder(data)
+            break
           case '/export':
-            result = await exportGp5(data.fragment, data.confirmed)
+            result = await exportGp5(data.fragment, data.confirmed, data.overwrite)
             break
           default:
             return res.writeHead(404).end()
@@ -97,6 +100,7 @@ export function studio() {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  await cleanExports().catch(()=>{})
   const server = studio()
   server.on('error', (error) => {
     console.log(error.code === 'EADDRINUSE' ? 'Puerto ' + port + ' ocupado' : 'Error del backend')

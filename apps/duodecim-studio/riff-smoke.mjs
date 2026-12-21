@@ -49,6 +49,7 @@ try {
   assert.equal(await button('Consultar modelo').count(), 0)
   const reply = page.waitForResponse((r) => r.url().endsWith('/generate'))
   await button('Generar fragmento').click()
+  await button('Seguir editando').click()
   const result = await (await reply).json()
   assert.ok(result.fragment, result.error)
   const { fragment, trace } = result
@@ -137,8 +138,9 @@ try {
     }),
   )
   if (process.env.STUDIO_EXPORT_TEST === '1') {
+    await page.getByLabel('Título',{exact:true}).fill('Prueba '+crypto.randomUUID())
     await button('Exportar GP5').click()
-    await button('Confirmar').click()
+    await button('Exportar solamente').click()
     await page.getByText(/GP5 guardado/).waitFor()
     console.log(await page.getByText(/GP5 guardado/).textContent())
   }

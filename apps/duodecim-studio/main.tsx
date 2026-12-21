@@ -1,3 +1,4 @@
+import Export from './Export'
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { AudioLines, ArrowUpRight, Save, Download, SlidersHorizontal, FlaskConical } from 'lucide-react'
@@ -106,6 +107,7 @@ function App() {
   function applyCreative(fragment: Fragment) {
     remember({ fragment: f, dirty, tags, notes })
     edit(fragment)
+      confirmWrite("export")
     reset((x) => x + 1)
     record('')
     requestAnimationFrame(() => document.querySelector('main')?.scrollIntoView({ block: 'start' }))
@@ -121,20 +123,8 @@ function App() {
       await validate(fragment)
       remember(undefined)
       edit(fragment)
+      confirmWrite("export")
       reset((x) => x + 1)
-    })
-  }
-  function write() {
-    confirmWrite(undefined)
-    run(async () => {
-      if (operation === 'export') {
-        const data = await api<{ file: string }>('export', { fragment: f, confirmed: true })
-        record(data.file)
-        tell('GP5 guardado en ' + data.file)
-      } else if (operation === 'open') {
-        await api('open', { file: exported, confirmed: true })
-        tell('Solicitud de apertura enviada a TuxGuitar.')
-      }
     })
   }
   return (
@@ -216,33 +206,7 @@ function App() {
               </button>
             </div>
           )}
-          {operation && (
-            <dialog
-              ref={(el) => {
-                if (el && !el.open) el.showModal()
-              }}
-              onCancel={() => confirmWrite(undefined)}
-            >
-              <strong>{operation === 'export' ? 'Exportar GP5' : 'Abrir en TuxGuitar'}</strong>
-              <p>
-                {operation === 'export'
-                  ? '¿Guardar un nuevo archivo GP5? ' +
-                    f.title +
-                    ' · ' +
-                    f.bars.length +
-                    ' comp. · ' +
-                    f.tuning.length +
-                    ' cuerdas'
-                  : '¿Abrir ' + exported + '?'}
-              </p>
-              <div className="row">
-                <button onClick={() => confirmWrite(undefined)}>Cancelar</button>
-                <button onClick={write} className="accent">
-                  Confirmar
-                </button>
-              </div>
-            </dialog>
-          )}
+          {operation && <Export operation={operation} fragment={f} exported={exported} record={record} tell={tell} close={()=>confirmWrite(undefined)} />}
           {exported && (
             <div className="row exported">
               <span>{exported}</span>

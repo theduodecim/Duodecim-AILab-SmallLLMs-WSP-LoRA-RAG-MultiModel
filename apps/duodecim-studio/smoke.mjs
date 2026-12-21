@@ -54,7 +54,7 @@ try {
   await label('Figura 3').selectOption('sixteenth')
   assert.equal(await page.locator('td input').count(), 42)
   await button('Exportar GP5').click()
-  await button('Cancelar').click()
+  await button('Seguir editando').click()
   await button('Bucle').click()
   await label('Velocidad').selectOption('2')
   for (const sound of ['0', '1']) {
@@ -79,8 +79,9 @@ try {
   if (process.env.STUDIO_EXPORT_TEST === '1') {
     await button('Inspeccionar TuxGuitar MCP').click()
     await page.getByText(/descubiertas/).waitFor()
+    await page.getByLabel('Título',{exact:true}).fill('Prueba '+crypto.randomUUID())
     await button('Exportar GP5').click()
-    await button('Confirmar').click()
+    await button('Exportar solamente').click()
     await page.getByText(/GP5 guardado/).waitFor({ timeout: 30000 })
     console.log(await page.getByText(/GP5 guardado/).textContent())
   }
@@ -91,6 +92,7 @@ try {
   await button('Proponer').click()
   page.once('dialog', (d) => d.accept())
   await button('Llevar al editor').click()
+  await button('Seguir editando').click()
   await page.getByText('COMPÁS 1 / 2', { exact: true }).waitFor()
   await button('Reproducir').click()
   await page.locator('th.sounding').waitFor()

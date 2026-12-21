@@ -19,6 +19,7 @@ try {
   assert.equal(await page.getByText('Iniciar texto').count(), 0)
   await page.getByPlaceholder('Describí una idea para guitarra…').fill('Proponé un riff en Si menor')
   await button('Generar fragmento').click()
+  await button('Seguir editando').click()
   await page.getByText('COMPÁS 1 / 2', { exact: true }).waitFor()
   await button('Cambiar modelo').click()
   await page.getByRole('button', { name: /Hybrid/ }).click()
