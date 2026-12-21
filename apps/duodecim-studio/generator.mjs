@@ -1,4 +1,4 @@
-import { interpret } from './intent.mjs'
+import { interpret, phrasing } from './intent.mjs'
 import { arrangement } from './arrangement.mjs'
 import { randomInt } from 'node:crypto'
 import { structured } from './inference.mjs'
@@ -55,7 +55,7 @@ function palette(tuning, o) {
 }
 
 const contours = ['rise', 'fall', 'arch', 'pedal']
-async function propose(model, f, o, p) {
+async function propose(model, f, o, p, context) {
   const direct = o.strategy.startsWith('A')
   const assisted = o.strategy.startsWith('B')
   const bar = f.bars[0]
@@ -90,6 +90,7 @@ async function propose(model, f, o, p) {
     'intensity ' + o.intensity,
     'MIDI tuning ' + f.tuning.join(','),
     f.prompt,
+    ...(context ? ['Musical reference data: ' + context] : []),
     task + '. JSON field ' + field + '. Allowed values: ' + values.join(','),
   ].join('\n')
   const response = await structured(
@@ -279,14 +280,50 @@ function compose(f, o, p, proposal, trace, target, plan) {
     'Let ring': 'letRing',
     Tremolo: 'tremoloPicking',
   }[o.technique]
+  const feel = melodic || o.kind === 'Progresión' ? phrasing(f.prompt) : {}
+  const broken = feel.arpeggio && !plan.chords.length ? plan.arpeggio(o.key) : null
+  if (feel.arpeggio && o.strings === 'Una')
+    throw Error('Elegí cuerdas automáticas para arpegiar el acorde.')
+  const lyrical = melodic && !chord && !plan.chords.length && !feel.arpeggio
+  const pedal = lyrical && feel.pedal && o.strings !== 'Alternar'
+  if (pedal) trace.algorithm.push('Pedal grave sobre la cuerda ' + f.tuning.length)
+  if (lyrical && feel.chromatic) trace.algorithm.push('Aproximación cromática al cierre')
+  if (feel.arpeggio) trace.algorithm.push('Acorde desplegado por cuerdas')
+  if (feel.alternate) trace.algorithm.push('Alternancia de acorde y nota individual')
+  if (o.rhythm === 'Auto' && !o.pattern) {
+    if (feel.crescendo) trace.algorithm.push('Intensidad creciente por densidad de ataques')
+    else if (feel.sync) trace.algorithm.push('Acentos a contratiempo')
+    else if (feel.groove || feel.pedal) trace.algorithm.push('Pulso grave y respuesta rítmica')
+  }
+  function texture(notes, attack, bar) {
+    if (feel.arpeggio) {
+      const cycle = 2 * (notes.length - 1)
+      const step = attack % cycle
+      const degree = Math.min(step, cycle - step)
+      return [notes[bar % 2 ? notes.length - 1 - degree : degree]]
+    }
+    if (feel.alternate && notes.length > 1 && attack % 2) return [notes.at(-1)]
+    return notes
+  }
+  let previous
   function voice(index, position, j) {
-    const alternate =
-      !position && !chord && (o.strings === 'Alternar' || (o.strings === 'Auto' && melodic))
-    const string =
-      position?.string ??
-      p.string - (alternate && (o.strings === 'Alternar' ? j % 2 : j % 4 === 2) ? 1 : 0)
+    const alternate = !position && !chord && o.strings === 'Alternar'
+    let string = position?.string ?? p.string - (alternate ? j % 2 : 0)
     const available = p.frets(string)
-    const fret = position?.fret ?? available[mod(index, available.length)]
+    let fret = position?.fret ?? available[mod(index, available.length)]
+    // Keep the actual MIDI pitch when moving across strings in Auto.
+    if (!position && lyrical && !pedal && o.strings === 'Auto' && previous) {
+      const pitch = f.tuning[string - 1] + fret
+      const cost = (s, x) =>
+        Math.abs(previous.fret - x) + Math.abs(previous.string - s) * 2 + x * 0.3
+      for (let s = p.string - 1; s >= Math.max(1, p.string - 2); s--) {
+        const x = pitch - f.tuning[s - 1]
+        if (x >= 0 && cost(s, x) < cost(string, fret)) {
+          string = s
+          fret = x
+        }
+      }
+    }
     const notes = [{ string, fret }]
     if (chord && string > 1) {
       const candidates = p.frets(string - 1).filter((x) => Math.abs(x - fret) <= 3)
@@ -334,7 +371,7 @@ function compose(f, o, p, proposal, trace, target, plan) {
   const bars = range(o.bars).map((i) => {
     const { meter, bpm } = path?.bar(i, o.bars) ?? f.bars[i % f.bars.length]
     const sourceBar = o.repeat ? i % o.repeat : i
-    const shapes = plan.chords.length ? plan.chords[i % plan.chords.length] : null
+    const shapes = plan.chords.length ? plan.chords[i % plan.chords.length] : broken
     const repeated = sourceBar !== i
     if (repeated && meter !== f.bars[sourceBar % f.bars.length].meter)
       throw Error('El motivo necesita compases de igual duración.')
@@ -350,7 +387,10 @@ function compose(f, o, p, proposal, trace, target, plan) {
       )
     }
     if (repeated) return { meter, bpm, beats: [] }
-    const sizes = plan.rhythm(length(meter) * 2, sourceBar, pick)
+    const sizes = plan.rhythm(length(meter) * 2, sourceBar, pick, feel)
+    const attacks = sizes.filter((v) => v > 0).length
+    let attack = 0
+    previous = null
     for (const value of sizes) {
       const j = beats.length
       const size = Math.abs(value)
@@ -367,26 +407,68 @@ function compose(f, o, p, proposal, trace, target, plan) {
       if (j && random() < intent * 0.15) index += jump
       const last = i === o.bars - 1 && left === 0
       const rest = value < 0
+      if (lyrical && (feel.melodic || feel.variation || pedal)) {
+        // Same opening cell, answer on the last half of the phrase.
+        const answer = attack >= Math.floor(attacks / 2) ? [0, 1, 0, -1][i % 4] : 0
+        index = motif[k] + answer
+        if (feel.melodic && previous) {
+          const desired = pool[mod(index, pool.length)]
+          const prior = f.tuning[previous.string - 1] + previous.fret - f.tuning[p.string - 1]
+          const nearby = pool.filter((x) => Math.abs(x - prior) <= 5)
+          if (nearby.length)
+            index = pool.indexOf(
+              nearby.reduce((a, b) => (Math.abs(desired - a) < Math.abs(desired - b) ? a : b)),
+            )
+        }
+      }
       if (!shapes && Array.isArray(proposal) && (rest || mod(index, pool.length) !== motif[k]))
         adjusted++
       const tick = length(meter) * 2 - left - size
       const progress = last ? 1 : (i + tick / (length(meter) * 2)) / o.bars
-      const raw = rest
+      let raw = rest
         ? []
         : shapes
           ? shapes[positions[i]]
           : harmony
             ? harmony(i, tick)
             : voice(index, path?.position(progress), j)
+      if (!rest) {
+        if (shapes || feel.alternate) raw = texture(raw, attack, i)
+        if (pedal) {
+          const low = f.tuning.length
+          const lowFrets = p.frets(low).filter((x) => x <= 7)
+          const hold = attack === 0 || (attack % 2 === 1 && attack < attacks - 2)
+          raw = [
+            {
+              string: low,
+              fret: hold ? lowFrets[0] : lowFrets[1 + mod(index, lowFrets.length - 1)],
+            },
+          ]
+        }
+        if (
+          lyrical &&
+          feel.chromatic &&
+          previous &&
+          attack === attacks - 1 &&
+          o.strings !== 'Alternar'
+        ) {
+          const direction = previous.fret > 0 ? -1 : 1
+          raw = [{ string: previous.string, fret: previous.fret + direction }]
+        }
+        previous = raw[0]
+        attack++
+      }
       const articulation =
         effect ??
-        (o.technique === 'Auto' &&
-        o.style === 'Metal' &&
-        o.kind === 'Riff' &&
-        size <= 2 &&
-        j % 2 === 0
-          ? 'palmMute'
-          : null)
+        (o.technique === 'Auto' && feel.arpeggio
+          ? 'letRing'
+          : o.technique === 'Auto' &&
+              o.style === 'Metal' &&
+              o.kind === 'Riff' &&
+              size <= 2 &&
+              j % 2 === 0
+            ? 'palmMute'
+            : null)
       const notes = raw.map((n) => (articulation ? { ...n, [articulation]: true } : { ...n }))
       beats.push({ duration: durations[Math.log2(size)], notes })
     }
@@ -398,10 +480,12 @@ function compose(f, o, p, proposal, trace, target, plan) {
       bars[i].beats = structuredClone(source.beats)
       if (plan.chords.length) {
         const shape = plan.chords[i % plan.chords.length][positions[i]]
+        let attack = 0
         for (const beat of bars[i].beats)
           if (beat.notes.length) {
             const { string, fret, ...effects } = beat.notes[0]
-            beat.notes = shape.map((n) => ({ ...n, ...effects }))
+            const ordered = texture(shape, attack++, i % o.repeat)
+            beat.notes = ordered.map((n) => ({ ...n, ...effects }))
           }
       }
     }
@@ -416,7 +500,7 @@ function compose(f, o, p, proposal, trace, target, plan) {
   return bars
 }
 
-export async function generate({ fragment: f, model, options, target }) {
+export async function generate({ fragment: f, model, options, target, context = '' }) {
   validate(f)
   if (!Array.isArray(f.bars) || typeof f.prompt !== 'string' || f.prompt.length > 1000)
     throw Error('Consigna inválida.')
@@ -439,7 +523,8 @@ export async function generate({ fragment: f, model, options, target }) {
       throw Error('A requiere un riff de un compás.')
     if (!['Riff', 'Melodía', 'Estribillo'].includes(o.kind))
       throw Error('Usá el motor local para este tipo de idea.')
-    const { response, value } = await propose(model, f, o, p)
+    if (typeof context !== 'string' || context.length > 4000) throw Error('Contexto inválido.')
+    const { response, value } = await propose(model, f, o, p, context)
     trace.model = response
     proposal = value
   }
@@ -464,8 +549,9 @@ export async function generate({ fragment: f, model, options, target }) {
     trace.algorithm.push('Motivo, registro, distribución rítmica y digitación por reglas.')
     bars = compose(f, o, p, proposal, trace, target, plan)
   }
+  const prefix = new RegExp('^(?:(?:' + choices.kind.join('|') + ')\\s+·\\s+)+', 'i')
   const fragment = {
-    title: (o.kind + ' · ' + f.title).slice(0, 80),
+    title: f.title.replace(prefix, '').trim() || o.kind,
     prompt: f.prompt,
     tuning: [...f.tuning],
     bars,

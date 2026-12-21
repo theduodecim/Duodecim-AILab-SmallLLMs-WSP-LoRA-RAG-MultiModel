@@ -315,3 +315,59 @@ test('triads follow the progression while the pattern repeats, invalid arrangeme
   ])
     await assert.rejects(arranged('', options))
 })
+
+test('short prompts trigger low pedal and a chromatic answer without copying a fixed riff', async () => {
+  const prompt = 'Generá un riff cromático con groove y pedal grave.'
+  const bars = await arranged(prompt, { bars: 4 })
+  for (const { beats } of bars) {
+    assert.ok(beats.every((b) => b.notes.length === 1 && b.notes[0].string === 7))
+    const frets = beats.map((b) => b.notes[0].fret)
+    assert.ok(frets.filter((f) => !f).length >= 3)
+    assert.equal(Math.abs(frets.at(-1) - frets.at(-2)), 1)
+  }
+  assert.notDeepEqual(bars[0], bars[1])
+  assert.notDeepEqual(bars, await arranged(prompt, { bars: 4, seed: 917 }))
+})
+
+test('arpeggios keep changing harmony on repeated patterns, alternate texture and override auto effects', async () => {
+  const [up, down] = await arranged('Generá una introducción atmosférica con arpegios.')
+  assert.ok(up.beats.every((b) => b.notes.length === 1 && b.notes[0].letRing))
+  assert.equal(new Set(up.beats.map((b) => b.notes[0].string)).size, 3)
+  assert.notDeepEqual(up, down)
+  const broken = await arranged('Arpegios B5 G5 D5 A5 sin efectos, repetí el motivo')
+  for (const [i, bar] of broken.entries()) {
+    const pitches = bar.beats.map(({ notes: [n] }) => (fragment.tuning[n.string - 1] + n.fret) % 12)
+    assert.equal(pitches[0], [11, 7, 2, 9][i])
+    assert.equal((pitches[1] - pitches[0] + 12) % 12, 7)
+    assert.ok(bar.beats.every((b) => !b.notes[0].letRing))
+  }
+  const [mixed] = await arranged('Alterná melodía y acordes en negras')
+  assert.deepEqual(
+    mixed.beats.map((b) => b.notes.length),
+    [2, 1, 2, 1],
+  )
+})
+
+test('syncopated pauses, increasing attack density, variation and nearby melody notes', async () => {
+  const [sync] = await arranged('Generá un riff pesado con silencios sincopados.')
+  assert.equal(sync.beats[1].duration, 'quarter')
+  assert.ok(sync.beats.slice(1, -1).some((b) => !b.notes.length))
+  const [a, b] = await arranged('Riff en crescendo')
+  assert.ok(a.beats.length < b.beats.length)
+  const [c, d] = await arranged('Repetí el motivo con variaciones en corcheas')
+  assert.deepEqual(c.beats.slice(0, 4), d.beats.slice(0, 4))
+  assert.notDeepEqual(c, d)
+  const melody = await arranged('Generá una melodía de death metal melódico.', { kind: 'Melodía' })
+  for (const bar of melody) {
+    const values = bar.beats.map(({ notes: [n] }) => fragment.tuning[n.string - 1] + n.fret)
+    assert.ok(values.slice(1).every((v, i) => Math.abs(v - values[i]) <= 5))
+  }
+})
+
+test('generation removes stacked Studio prefixes and preserves the edited title', async () => {
+  const original = { ...fragment, title: 'Riff · Riff · Melodía · Ritmo · Bruma' }
+  const first = await generate({ fragment: original })
+  const second = await generate({ fragment: first.fragment })
+  assert.equal(first.fragment.title, 'Bruma')
+  assert.equal(second.fragment.title, 'Bruma')
+})

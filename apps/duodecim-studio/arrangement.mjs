@@ -69,11 +69,33 @@ export function arrangement(o, tuning, trace) {
   if (o.repeat) trace.algorithm.push('Repetición cada ' + o.repeat + ' compases')
   return {
     chords,
-    rhythm(total, i, pick) {
+    arpeggio: (root) => shapes(root.replace('♯', '#') + (o.scale === 'Mayor' ? '' : 'm'), tuning),
+    rhythm(total, i, pick, feel) {
       const fixed = { Simple: 4, Corcheas: 2, Blancas: 8, Redondas: 16, Semicorcheas: 1 }[o.rhythm]
       const sync = { Alta: [1, 1, 2, 4], Media: [1, 2, 2, 4], Baja: [2, 4, 4, 1] }[o.intensity]
+      // An even attack followed by a tied-over accent shifts the pulse off the beat.
+      const phrase = feel.crescendo
+        ? i < o.bars / 2
+          ? [4, 4, 4]
+          : [2, 2, 1, 1, 2]
+        : feel.sync
+          ? i % 2
+            ? [2, 4, 2, 2, 2]
+            : [2, 4, 1, 1, 2, 2]
+          : feel.arpeggio
+            ? [2]
+            : feel.groove || feel.pedal
+              ? i % 2
+                ? [2, 2, 2, 2, 1, 1, 2]
+                : [2, 2, 2, 2, 2, 2]
+              : feel.melodic
+                ? i % 2
+                  ? [2, 2, 4, 2, 2]
+                  : [2, 2, 4, 4]
+                : null
       const auto =
-        o.kind === 'Acompañamiento'
+        phrase ??
+        (o.kind === 'Acompañamiento'
           ? [2]
           : chords.length || o.kind === 'Progresión'
             ? [
@@ -89,7 +111,7 @@ export function arrangement(o, tuning, trace) {
                   [2, 2, 4, 2, 1, 1],
                   [4, 2, 2, 2, 2],
                   [2, 1, 1, 4, 2, 2],
-                ])
+                ]))
       const sizes = []
       let left = total
       while (left > 0) {
@@ -108,7 +130,12 @@ export function arrangement(o, tuning, trace) {
       }
       if (sizes.length < pattern.length) throw Error('El patrón supera la duración del compás.')
       if (o.rests && !sizes.some((x) => x < 0)) {
-        const index = sizes.length - (o.kind === 'Transición' && i === o.bars - 1 ? 2 : 1)
+        const index =
+          feel.sync && sizes.length >= 4
+            ? i % 2
+              ? 2
+              : 3
+            : sizes.length - (o.kind === 'Transición' && i === o.bars - 1 ? 2 : 1)
         if (index < 1) throw Error('Agregá más figuras para incluir silencios.')
         sizes[index] *= -1
       }

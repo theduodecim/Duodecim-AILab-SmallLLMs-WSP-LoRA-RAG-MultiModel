@@ -53,6 +53,7 @@ export function interpret(prompt) {
   if (pattern.length) result.pattern = pattern.join(' ')
   if (
     /\b(repet\w*|repite\w*|repeticion|ostinato|motivo recurrente)\b/.test(text) &&
+    !/\b(variaciones|variando|con variacion)\b/.test(text) &&
     !negative('repet\\w*')
   ) {
     const unit = text.match(/(?:cada|motivo de|primeros?) (un|dos|tres|cuatro|ocho|\d+) comp/)
@@ -68,4 +69,24 @@ export function interpret(prompt) {
     if (count || requested[1] === '0') result.bars = count
   }
   return result
+}
+
+// Independent from model output. Explicit controls retain priority over automatic phrasing.
+export function phrasing(prompt) {
+  const text = prompt
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/\b(?:sin|evita|no uses|ni) (?:el |la )?\w+/g, '')
+  return {
+    pedal: /\bpedal(?:es)?\b|chug|djent/.test(text),
+    chromatic: /cromati/.test(text),
+    groove: /groove|pesado|progresiv/.test(text),
+    sync: /sincop|contratiempo|progresiv/.test(text),
+    arpeggio: /arpeg/.test(text),
+    alternate: /altern|intercal|combin|mezcl/.test(text) && /acorde/.test(text),
+    variation: /variaci|variand|variad|diferentes|distintos/.test(text),
+    melodic: /melodi|atmosfer/.test(text),
+    crescendo: /crescendo|creciente|aument\w* (?:la )?intensidad|cada vez mas intenso/.test(text),
+  }
 }
