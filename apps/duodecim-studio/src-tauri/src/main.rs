@@ -27,6 +27,7 @@ fn start_backend(url: &str, preview: bool) -> io::Result<Child> {
         .args(["server.mjs", "--desktop"])
         .args(preview.then_some("--preview"))
         .current_dir(workspace)
+        .env("STUDIO_DESKTOP_EXE", env::current_exe()?)
         .env("PATH", env::join_paths(node.parent().into_iter().map(PathBuf::from)
             .chain(env::split_paths(&env::var_os("PATH").unwrap_or_default()))).unwrap())
         .creation_flags(0x08000000) // CREATE_NO_WINDOW
@@ -80,7 +81,47 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 
+// Run the picker as a short-lived GUI process. Node receives only its UTF-8 selection.
+fn choose_folder() -> windows::core::Result<()> {
+    use windows::{
+        core::{w, HSTRING, HRESULT},
+        Win32::{
+            Foundation::ERROR_CANCELLED,
+            System::Com::{CoCreateInstance, CoInitializeEx, CoTaskMemFree, CoUninitialize, CLSCTX_INPROC_SERVER, COINIT_APARTMENTTHREADED},
+            UI::Shell::{FileOpenDialog, IFileOpenDialog, IShellItem, SHCreateItemFromParsingName, FOS_PICKFOLDERS, FOS_FORCEFILESYSTEM, SIGDN_FILESYSPATH},
+        },
+    };
+    // COM objects are dropped before leaving the single-threaded apartment.
+    unsafe {
+        CoInitializeEx(None, COINIT_APARTMENTTHREADED).ok()?;
+        let result = (|| -> windows::core::Result<()> {
+            let dialog: IFileOpenDialog = CoCreateInstance(&FileOpenDialog, None, CLSCTX_INPROC_SERVER)?;
+            dialog.SetOptions(dialog.GetOptions()? | FOS_PICKFOLDERS | FOS_FORCEFILESYSTEM)?;
+            dialog.SetTitle(w!("Duodecim Studio - GP5"))?;
+            if let Some(folder) = env::var_os("DUODECIM_FOLDER") {
+                let initial: windows::core::Result<IShellItem> = SHCreateItemFromParsingName(&HSTRING::from(folder.as_os_str()), None);
+                if let Ok(item) = initial { dialog.SetFolder(&item)?; }
+            }
+            if let Err(e) = dialog.Show(None) {
+                if e.code() == HRESULT::from_win32(ERROR_CANCELLED.0) { return Ok(()); }
+                return Err(e);
+            }
+            let path = dialog.GetResult()?.GetDisplayName(SIGDN_FILESYSPATH)?;
+            let value = path.to_string();
+            CoTaskMemFree(Some(path.0.cast()));
+            print!("{}", value?);
+            Ok(())
+        })();
+        CoUninitialize();
+        result
+    }
+}
+
 fn main() {
+    if env::args_os().nth(1).as_deref() == Some(std::ffi::OsStr::new("--choose-folder")) {
+        if choose_folder().is_err() { std::process::exit(1); }
+        return;
+    }
     if let Err(error) = run() {
         #[link(name = "user32")]
         extern "system" {

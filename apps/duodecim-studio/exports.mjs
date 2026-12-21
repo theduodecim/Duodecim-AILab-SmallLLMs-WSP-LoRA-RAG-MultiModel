@@ -47,34 +47,18 @@ async function destination() {
   await mkdir(fallback, { recursive: true })
   return checked(fallback)
 }
-const picker = [
-  'Add-Type -AssemblyName System.Windows.Forms',
-  '[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)',
-  '$dialog=New-Object Windows.Forms.FolderBrowserDialog',
-  "$dialog.Description='Duodecim Studio - GP5'",
-  '$dialog.SelectedPath=$env:DUODECIM_FOLDER',
-  "if ($dialog.ShowDialog() -eq 'OK') { [Console]::Write($dialog.SelectedPath) }",
-  '$dialog.Dispose()',
-].join(';')
+// Desktop injects its own path. HTTP callers may never supply a program or destination.
 export async function exportFolder({ action = 'status', confirmed }, run = promisify(execFile)) {
   if (action === 'status') return { folder: await destination() }
   if (confirmed !== true) throw Error('Se requiere confirmación')
   if (action === 'choose' && !chosen) {
-    const { stdout } = await run(
-      join(process.env.SystemRoot, 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe'),
-      ['-NoProfile', '-STA', '-Command', picker],
-      {
-        windowsHide: true,
-        timeout: 180000,
-        env: {
-          SystemRoot: process.env.SystemRoot,
-          USERPROFILE: homedir(),
-          TEMP: tmpdir(),
-          TMP: tmpdir(),
-          DUODECIM_FOLDER: await destination().catch(() => homedir()),
-        },
-      },
-    ).catch(() => {
+    const exe=process.env.STUDIO_DESKTOP_EXE
+    if(!exe || !isAbsolute(exe)) throw Error('Elegí la carpeta desde el ejecutable de Duodecim Studio.')
+    const {stdout}=await run(exe,['--choose-folder'],{
+      windowsHide:false,
+      timeout:180000,
+      env:{...process.env,DUODECIM_FOLDER:await destination().catch(()=>homedir())}
+    }).catch(() => {
       throw Error('No se pudo abrir el selector de carpetas.')
     })
     if (stdout) {

@@ -119,7 +119,7 @@ test('folder is server-owned and overwrite consent is single-use and destination
 
 test('native picker persists only its selected directory across backend reloads', async()=>{
     const profile = process.env.LOCALAPPDATA
-    const system = process.env.SystemRoot
+    const desktop = process.env.STUDIO_DESKTOP_EXE
     const selected = join(work,'Elegida por el músico')
     await mkdir(selected)
     const config = join(work,'Duodecim Studio')
@@ -127,10 +127,10 @@ test('native picker persists only its selected directory across backend reloads'
     await writeFile(join(config,'export-folder.txt'),work)
     delete process.env.STUDIO_EXPORT_TEST_DIR
     process.env.LOCALAPPDATA = work
-    process.env.SystemRoot ??= work
+    process.env.STUDIO_DESKTOP_EXE = join(work,'duodecim-studio.exe')
     const launch = async(_exe,args,options)=>{
         assert.equal(options.env.DUODECIM_FOLDER,work)
-        assert.ok(args.includes('-STA'))
+        assert.deepEqual(args,['--choose-folder'])
         return {stdout:selected}
     }
     try{
@@ -142,6 +142,7 @@ test('native picker persists only its selected directory across backend reloads'
         process.env.STUDIO_EXPORT_TEST_DIR = work
         if(profile) process.env.LOCALAPPDATA = profile
         else delete process.env.LOCALAPPDATA
-        if(!system) delete process.env.SystemRoot
+        if(!desktop) delete process.env.STUDIO_DESKTOP_EXE
+        else process.env.STUDIO_DESKTOP_EXE=desktop
     }
 })
