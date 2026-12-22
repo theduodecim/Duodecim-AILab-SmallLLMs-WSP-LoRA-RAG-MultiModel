@@ -12,10 +12,29 @@ process.argv.push('--preview')
 const { studio } = await import('./server.mjs')
 let reject = true
 let checks = 0
-globalThis.fetch = async (url) => {
+let aborted = false
+let mode = ''
+globalThis.fetch = async (url, { signal }) => {
   assert.ok(
     ['https://test.invalid/v1/chat/completions', 'https://api.tavily.com/search'].includes(url),
   )
+  if (mode === 'cancel') {
+    return new Promise((_, reject) =>
+      signal.addEventListener(
+        'abort',
+        () => {
+          aborted = true
+          reject(signal.reason)
+        },
+        { once: true },
+      ),
+    )
+  }
+  if (mode === 'invalid')
+    return Response.json({
+      model: 'gateway-test',
+      choices: [{ message: { content: '{"indices":[8]}' }, finish_reason: 'stop' }],
+    })
   checks++
   await new Promise((resolve) => setTimeout(resolve, 400))
   if (reject) return new Response('', { status: 401 })
@@ -41,6 +60,7 @@ try {
   await remote()
   await button('Cancelar').click()
   await remote()
+  assert.equal(await page.getByLabel(/Tiempo de espera/).inputValue(), '120')
   await page.getByLabel('URL base').fill('https://test.invalid/v1')
   await page.getByLabel('Model ID').fill('guitar-test')
   await page.getByLabel('API Key').fill(crypto.randomUUID())
@@ -74,6 +94,21 @@ try {
   await active()
   assert.equal(await dialogs.count(), 0)
   assert.equal(checks, 6)
+  await page.getByLabel('Idea musical', { exact: true }).fill('riff')
+  mode = 'cancel'
+  await button('Generar fragmento').click()
+  await page.getByText('Generando con Remoto · 1 s', { exact: true }).waitFor()
+  await button('Cancelar generación').click()
+  await page.getByText(/Generación cancelada/).waitFor()
+  mode = 'invalid'
+  await button('Generar fragmento').click()
+  await page.getByText(/JSON musical incompatible/).waitFor()
+  assert.equal(aborted, true)
+  await button('Experimental').click()
+  await page.getByText('Diagnóstico de la solicitud rechazada').click()
+  assert.match(await page.locator('.gen-result pre').innerText(), /gateway-test/)
+  await button('Creativo').click()
+  mode = ''
   await sw.click()
   await page.getByLabel('API Key').fill(crypto.randomUUID())
   await button('Guardar y conectar').click()

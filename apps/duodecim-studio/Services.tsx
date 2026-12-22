@@ -18,14 +18,15 @@ const names: Record<string, string> = {
   offline: 'Sin IA',
 }
 type Phase = 'Preparando modelo' | 'Modelo listo' | 'Generando' | 'Error de conexión' | ''
-export async function api<T>(path: string, body: object = {}): Promise<T> {
+export async function api<T>(path: string, body: object = {}, signal?: AbortSignal): Promise<T> {
   const response = await fetch('/' + path, {
     method: 'POST',
+    signal,
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   })
   const data = await response.json()
-  if (!response.ok) throw Error(data.error)
+  if (!response.ok) throw Object.assign(Error(data.error), { diagnostic: data.diagnostic })
   return data
 }
 
@@ -169,7 +170,13 @@ export function useEngine() {
       return result
     } catch (e) {
       if (selected === 'remote') {
-        problem(e)
+        const code = (e as { diagnostic?: { code: string } }).diagnostic?.code
+        if (
+          (e as Error).name === 'AbortError' ||
+          ['schema', 'empty', 'truncated', 'json', 'parameters'].includes(code ?? '')
+        )
+          display('Modelo listo')
+        else problem(e)
         throw e
       }
       const state = await api<{ model: string | null; embeddings: boolean }>('status').catch(

@@ -6,6 +6,7 @@ export type Config = {
   remote: {
     baseUrl: string
     modelId: string
+    timeout: number
     maxTokens: number
     temperature: number
     configured: boolean
@@ -76,6 +77,7 @@ export default function ConnectionDialog({ data, section, enable, close, submit 
               baseUrl: base.trim(),
               key,
               modelId: String(fields.get('modelId')).trim(),
+              timeout: Number(fields.get('timeout')),
               maxTokens: Number(fields.get('maxTokens')),
               temperature: Number(fields.get('temperature')),
             }
@@ -127,7 +129,7 @@ export default function ConnectionDialog({ data, section, enable, close, submit 
           </div>
           <p>
             {remote
-              ? 'Usá un servidor HTTPS compatible con chat completions. Recibirá tu consigna y el contexto musical.'
+              ? 'Usá una URL base compatible con chat completions. HTTP se admite sólo en el equipo local.'
               : 'Tavily recibe parte de la consigna para buscar referencias musicales. Elegí cuándo consultarlo.'}
           </p>
           <div className="connection-fields">
@@ -208,6 +210,17 @@ export default function ConnectionDialog({ data, section, enable, close, submit 
                     name="temperature"
                     required
                     defaultValue={data.remote.temperature}
+                  />
+                </label>
+                <label className="wide">
+                  Tiempo de espera por consulta (segundos)
+                  <input
+                    name="timeout"
+                    type="number"
+                    required
+                    min="1"
+                    max="240"
+                    defaultValue={data.remote.timeout ?? 120}
                   />
                 </label>
               </>

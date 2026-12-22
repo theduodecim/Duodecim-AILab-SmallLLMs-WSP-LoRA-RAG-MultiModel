@@ -45,3 +45,19 @@
 .gen-panel details p, .gen-result pre {
   overflow-wrap: anywhere;
 }
+.remote-progress {
+  position: fixed;
+  z-index: 30;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #181e24;
+  border: 1px solid #457369;
+  border-radius: 12px;
+  padding: 10px 12px 10px 20px;
+  box-shadow: 0 6px 28px #0009;
+}
+.remote-progress span {
+  color: var(--mint);
+  font-variant-numeric: tabular-nums;
+}

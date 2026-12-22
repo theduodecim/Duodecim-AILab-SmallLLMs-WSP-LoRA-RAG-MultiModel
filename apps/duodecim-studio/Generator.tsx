@@ -1,5 +1,6 @@
 import { interpret } from './intent.mjs'
-import { useState } from 'react'
+import { createPortal } from 'react-dom'
+import { useState, useEffect } from 'react'
 import { Dices } from 'lucide-react'
 import type { Fragment } from './score'
 import choices from './generator-options.json'
@@ -61,6 +62,23 @@ const numbers = Array.from({ length: 16 }, (_, i) => i + 1)
 const fields = Object.keys(choices) as Field[]
 const defaults = Object.fromEntries(fields.map((k) => [k, choices[k][0]])) as Record<Field, string>
 
+// Render outside the disabled score fieldset so cancellation remains available.
+function RemoteProgress({ controller }: { controller: AbortController }) {
+  const [elapsed, tick] = useState(0)
+  useEffect(() => {
+    const start = performance.now()
+    const timer = setInterval(() => tick(Math.floor((performance.now() - start) / 1000)), 500)
+    return () => clearInterval(timer)
+  }, [])
+  return createPortal(
+    <div className="remote-progress row">
+      <span>Generando con Remoto · {elapsed} s</span>
+      <button onClick={() => controller.abort()}>Cancelar generación</button>
+    </div>,
+    document.body,
+  )
+}
+
 export default function Generator({
   fragment,
   onGenerate,
@@ -95,6 +113,8 @@ export default function Generator({
   const chords = Boolean(progression || values.chords)
   const rests = Boolean(values.rests)
   const [result, setResult] = useState<Result>()
+  const [controller, track] = useState<AbortController>()
+  const [rejection, diagnose] = useState<object>()
   const [pending, setPending] = useState(false)
   const [error, fail] = useState('')
   const compatible = ['Riff', 'Melodía', 'Estribillo'].includes(params.kind)
@@ -109,6 +129,9 @@ export default function Generator({
   const forcesChords = ['Acompañamiento', 'Progresión'].includes(params.kind)
   const trace = result?.trace
   async function generate() {
+    const cancel = model === 'remote' && !local ? new AbortController() : undefined
+    track(cancel)
+    diagnose(undefined)
     setPending(true)
     setGenerating(true)
     fail('')
@@ -133,21 +156,32 @@ export default function Generator({
           ? { ...fragment, bars: fragment.bars.map((b) => ({ ...b, bpm: Number(tempo[1]) })) }
           : fragment
       const request = () =>
-        api<Result>('generate', {
-          fragment: input,
-          model,
-          options,
-          target,
-          chain: lab && chain,
-          semantic: lab && model !== 'remote' && semantic,
-          manualSearch: lab && manualSearch,
-        })
+        api<Result>(
+          'generate',
+          {
+            fragment: input,
+            model,
+            options,
+            target,
+            chain: lab && chain,
+            semantic: lab && model !== 'remote' && semantic,
+            manualSearch: lab && manualSearch,
+          },
+          cancel?.signal,
+        )
       const result = local ? await request() : await engine.perform(request)
+      cancel?.signal.throwIfAborted()
       setResult(result)
       if (!lab) onGenerate(result.fragment)
     } catch (error) {
-      fail((error as Error).message)
+      diagnose((error as { diagnostic?: object }).diagnostic)
+      fail(
+        cancel?.signal.aborted
+          ? 'Generación cancelada. Se conservó la tablatura.'
+          : (error as Error).message,
+      )
     } finally {
+      track(undefined)
       setPending(false)
       setGenerating(false)
     }
@@ -397,7 +431,10 @@ export default function Generator({
       {lab && !local && (
         <details>
           <summary>Investigación musical</summary>
-          <p>Configurá Tavily desde el engranaje de la cabecera. La búsqueda manual se aplica al proponer.</p>
+          <p>
+            Configurá Tavily desde el engranaje de la cabecera. La búsqueda manual se aplica al
+            proponer.
+          </p>
           <label>
             <input
               type="checkbox"
@@ -476,7 +513,14 @@ export default function Generator({
             )}
           </details>
         )}
+      {controller && <RemoteProgress controller={controller} />}
       {error && <p role="alert">{error}</p>}
+      {lab && rejection && (
+        <details className="gen-result">
+          <summary>Diagnóstico de la solicitud rechazada</summary>
+          <pre>{JSON.stringify(rejection, null, 2)}</pre>
+        </details>
+      )}
       {lab && result && trace && (
         <div className="gen-result">
           <div className="row">
@@ -498,8 +542,8 @@ export default function Generator({
             <div>
               {trace.model && (
                 <p>
-                  {trace.model.id} · {trace.model.ms} ms · {trace.model.tokens ?? '—'} tokens ·{' '}
-                  {trace.model.tps?.toFixed(1) ?? '—'} tok/s
+                  {trace.model.id ?? 'Modelo no informado'} · {trace.model.ms} ms ·{' '}
+                  {trace.model.tokens ?? '—'} tokens · {trace.model.tps?.toFixed(1) ?? '—'} tok/s
                 </p>
               )}
               <p>Reglas · {trace.algorithm.join(' / ')}</p>
