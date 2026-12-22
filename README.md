@@ -558,3 +558,5 @@ Creative generation now recognizes named power chords and triads, rhythmic value
 ### Studio 0.2.3 · Export and composition research
 
 Windows Studio offers confirmed GP5 export and launch, persistent folder selection and title cleanup. Guitar phrasing rules and optional model-assisted planning are documented in the [Studio guide](apps/duodecim-studio/README.md). [Controlled Hybrid comparison](docs/progress/2026-12-21-studio-023.md) covers 60 generations, routing, performance, limitations and listening samples. Remote chat and Tavily require separate opt-in configuration.
+
+Studio remote generation now offers cancellation, a configurable 120-second default timeout and per-request model and validation diagnostics. See the [gateway test record](docs/progress/2026-12-21-studio-023.md#remoto-2026-12-22).
