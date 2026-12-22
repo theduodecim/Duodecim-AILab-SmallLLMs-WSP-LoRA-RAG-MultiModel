@@ -146,3 +146,7 @@ Se incorporaron patrones de duración, silencios, articulación, alternancia de 
 Se verificaron exportación y apertura conjuntas, selector nativo, limpieza de temporales y nuevas reglas de fraseo. Primer paso hacia fase 3 con clasificación consultiva, recuperación opcional, plan acotado y diagnóstico. [Resultados y reproducción](docs/progress/2026-12-21-studio-023.md). Pendientes la escucha humana, ampliar el conjunto semántico con ejemplos independientes, verificar conexiones reales con perfiles autorizados y diseñar planes persistentes con confirmaciones por versión. Se conserva generación rápida por defecto.
 
 El 22 de diciembre se verificaron generación remota y exportación GP5 con FreeLLMAPI. [Resultados y límites](docs/progress/2026-12-21-studio-023.md#remoto-2026-12-22). Sigue pendiente la verificación con otros proveedores y con Tavily real.
+
+### Musical RAG v1 · 22 de diciembre de 2026
+
+[Inventario, índice local y piloto A–E](docs/progress/2026-12-22-musical-rag.md). Pendientes la escucha ciega de los GP5, revisión de diferencias entre importadores y calibración independiente del ranking. Evaluar por separado el efecto del contexto sobre la propuesta y el del arreglo sobre los compases finales. Se mantienen los pesos congelados.

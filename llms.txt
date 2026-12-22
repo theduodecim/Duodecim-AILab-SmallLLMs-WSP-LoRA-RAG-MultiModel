@@ -28,3 +28,4 @@
 - [Studio architecture](apps/duodecim-studio/ARCHITECTURE.md) · [Desktop and composition evidence](docs/progress/2026-12-20-studio-02.md)
 - [Studio 0.2.2 · Arrangement and Hybrid evidence](docs/progress/2026-12-20-studio-022.md)
 - [Studio 0.2.3 · GP5 and controlled Hybrid comparison](docs/progress/2026-12-21-studio-023.md)
+- [Musical Knowledge · local retrieval and A–E pilot](docs/progress/2026-12-22-musical-rag.md)
