@@ -149,4 +149,4 @@ El 22 de diciembre se verificaron generación remota y exportación GP5 con Free
 
 ### Musical RAG v1 · 22 de diciembre de 2026
 
-[Inventario, índice local y piloto A–E](docs/progress/2026-12-22-musical-rag.md). Pendientes la escucha ciega de los GP5, revisión de diferencias entre importadores y calibración independiente del ranking. Evaluar por separado el efecto del contexto sobre la propuesta y el del arreglo sobre los compases finales. Se mantienen los pesos congelados.
+[Módulo RAG y almacenamiento privado](RAG/README.md) · [Inventario, índice local y piloto A–E](RAG/docs/2026-12-22-musical-rag.md). Pendientes la escucha ciega de los GP5, revisión de diferencias entre importadores y calibración independiente del ranking. Evaluar por separado el efecto del contexto sobre la propuesta y el del arreglo sobre los compases finales. Se mantienen los pesos congelados.

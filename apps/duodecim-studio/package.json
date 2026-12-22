@@ -7,7 +7,7 @@
     "build": "tsc --noEmit && vite build",
     "start": "npm run build && node server.mjs",
     "desktop": "node tauri.mjs dev",
-    "test": "node --test --test-concurrency=1 *.test.mjs",
+    "test": "node --test --test-concurrency=1 *.test.mjs ../../RAG/tests/*.test.mjs",
     "smoke": "node smoke.mjs",
     "tauri": "node tauri.mjs",
     "configure": "node desktop-config.mjs"

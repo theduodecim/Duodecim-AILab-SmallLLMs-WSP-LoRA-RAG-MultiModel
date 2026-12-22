@@ -1,5 +1,6 @@
+import './knowledge.css'
 import { useState, useEffect } from 'react'
-import { api } from './Services.tsx'
+import { api } from '../../apps/duodecim-studio/Services.tsx'
 type Retrieval = {
   ms: number
   semanticAvailable: boolean

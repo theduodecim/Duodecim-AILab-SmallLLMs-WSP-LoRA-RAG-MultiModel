@@ -1,11 +1,11 @@
 import { readFile, writeFile, realpath } from 'node:fs/promises'
 import { join, dirname } from 'node:path'
-import { dir } from './inventory.mjs'
+import { dir } from '../src/inventory.mjs'
 const folder = await realpath(process.argv[2])
 if (dirname(folder) !== (await realpath(dir)) || !process.argv.includes('--confirm'))
   throw Error('Elegí un piloto y confirmá la exportación.')
 process.env.STUDIO_EXPORT_TEST_DIR = folder
-const { exportGp5 } = await import('./music.mjs')
+const { exportGp5 } = await import('../../apps/duodecim-studio/music.mjs')
 const { runs } = JSON.parse(await readFile(join(folder, 'pilot.json')))
 const files = []
 for (const r of runs) {

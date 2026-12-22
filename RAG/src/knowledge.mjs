@@ -1,10 +1,10 @@
-import { chooseDirectory } from './exports.mjs'
+import { chooseDirectory } from '../../apps/duodecim-studio/exports.mjs'
 import { Worker } from 'node:worker_threads'
 import { database, currentRoot, dir } from './inventory.mjs'
 import { decode, signature } from './features.mjs'
 import { withVectors, vector } from './vectors.mjs'
 import { cosine } from '../../mcp_lab/embeddings.mjs'
-import { services, stop } from './services.mjs'
+import { services, stop } from '../../apps/duodecim-studio/services.mjs'
 import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 

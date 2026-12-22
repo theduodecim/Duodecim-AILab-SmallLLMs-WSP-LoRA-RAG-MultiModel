@@ -476,10 +476,3 @@ header.row {
   flex-wrap: wrap;
 }
 .layout[hidden] { display:none }
-.knowledge { max-width:1150px; margin:auto; padding:24px }
-.knowledge input { flex:1; min-width:240px }
-.knowledge details { padding:8px 0; overflow-wrap:anywhere }
-.knowledge summary { cursor:pointer }
-.knowledge pre,details pre { white-space:pre-wrap; overflow-wrap:anywhere; max-height:420px; overflow:auto }
-.knowledge article { padding:14px 0; border-top:1px solid var(--line); overflow-wrap:anywhere }
-.knowledge article strong { color:var(--mint) }

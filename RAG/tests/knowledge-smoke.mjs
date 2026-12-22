@@ -1,6 +1,7 @@
 // Run with --preview and a prebuilt index. Uses a fresh browser profile.
-import { chromium } from 'playwright-core'
-import { studio } from './server.mjs'
+import { createRequire } from 'node:module'
+const { chromium } = createRequire(new URL('../../apps/duodecim-studio/package.json', import.meta.url))('playwright-core')
+import { studio } from '../../apps/duodecim-studio/server.mjs'
 import { once } from 'node:events'
 import assert from 'node:assert/strict'
 if (!process.argv.includes('--preview')) throw Error('Se requiere --preview')

@@ -563,4 +563,4 @@ Studio remote generation now offers cancellation, a configurable 120-second defa
 
 ### Musical RAG v1 · 2026-12-22
 
-[Musical Knowledge](apps/duodecim-studio/README.md#musical-knowledge) adds optional local retrieval to Studio. The [five-arm pilot](docs/progress/2026-12-22-musical-rag.md) produced ten verified GP5 files. Hybrid rendered identical bars across its three variants on both prompts. Musical benefit remains unproven.
+[Musical Knowledge](RAG/README.md) adds optional local retrieval to Studio. The [five-arm pilot](RAG/docs/2026-12-22-musical-rag.md) produced ten verified GP5 files. Hybrid rendered identical bars across its three variants on both prompts. Musical benefit remains unproven.

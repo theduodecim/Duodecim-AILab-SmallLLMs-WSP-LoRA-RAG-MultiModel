@@ -1,4 +1,4 @@
-import { retrieve, similarity } from './knowledge.mjs'
+import { retrieve, similarity } from '../../RAG/src/knowledge.mjs'
 import { randomInt } from 'node:crypto'
 import { generate } from './generator.mjs'
 import { validate } from './music.mjs'

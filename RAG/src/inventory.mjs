@@ -7,7 +7,7 @@ import { createInterface } from 'node:readline'
 import { fileURLToPath } from 'node:url'
 import { DatabaseSync } from 'node:sqlite'
 
-export const dir = join(process.env.LOCALAPPDATA, 'Duodecim Studio', 'musical')
+export const dir = fileURLToPath(new URL('../private', import.meta.url))
 export const hash = (x) => createHash('sha256').update(x).digest('hex')
 export async function database() {
   await mkdir(dir, { recursive: true })

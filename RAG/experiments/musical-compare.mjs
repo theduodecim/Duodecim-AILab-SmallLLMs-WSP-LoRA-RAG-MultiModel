@@ -1,12 +1,12 @@
-import { composeRequest } from './pipeline.mjs'
-import { services, stop } from './services.mjs'
-import { dir, database } from './inventory.mjs'
-import { rank, similarity, rememberQuery } from './knowledge.mjs'
-import { withVectors, vector } from './vectors.mjs'
+import { composeRequest } from '../../apps/duodecim-studio/pipeline.mjs'
+import { services, stop } from '../../apps/duodecim-studio/services.mjs'
+import { dir, database } from '../src/inventory.mjs'
+import { rank, similarity, rememberQuery } from '../src/knowledge.mjs'
+import { withVectors, vector } from '../src/vectors.mjs'
 import { join } from 'node:path'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { freemem, totalmem } from 'node:os'
-import { remoteSettings } from './remote.mjs'
+import { remoteSettings } from '../../apps/duodecim-studio/remote.mjs'
 const folder = join(dir, 'pilot-' + Date.now())
 await mkdir(folder)
 

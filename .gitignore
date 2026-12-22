@@ -12,3 +12,20 @@ __pycache__/
 
 node_modules/
 /mcp_lab/sandbox/studio-*/
+
+# Musical RAG includes a private local catalog. Track only source and documentation.
+/RAG/**
+!/RAG/README.md
+!/RAG/src/
+!/RAG/src/*.mjs
+!/RAG/src/*.java
+!/RAG/ui/
+!/RAG/ui/*.tsx
+!/RAG/ui/*.css
+!/RAG/tests/
+!/RAG/tests/*.mjs
+!/RAG/experiments/
+!/RAG/experiments/*.mjs
+!/RAG/docs/
+!/RAG/docs/*.md
+/RAG/private/

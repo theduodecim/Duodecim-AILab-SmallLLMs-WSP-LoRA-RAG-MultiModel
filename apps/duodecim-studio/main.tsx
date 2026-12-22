@@ -1,4 +1,4 @@
-import Knowledge from './Knowledge.tsx'
+import Knowledge from '../../RAG/ui/Knowledge.tsx'
 import Export from './Export'
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'

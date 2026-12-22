@@ -1,6 +1,6 @@
 # Musical RAG v1 · piloto del 22 de diciembre de 2026
 
-[Uso y reproducción](../../apps/duodecim-studio/README.md#musical-knowledge) · Rama codex/musical-rag-v1. Asistencia durante inferencia. WSP V10 sigue como referencia general y Hybrid como candidato experimental congelado. Sin entrenamiento, cambios de pesos ni cambios en protocolos históricos.
+[Uso y reproducción](../README.md) · Rama codex/musical-rag-v1. Asistencia durante inferencia. WSP V10 sigue como referencia general y Hybrid como candidato experimental congelado. Sin entrenamiento, cambios de pesos ni cambios en protocolos históricos.
 
 ## Inventario y lectura
 
@@ -43,3 +43,9 @@ La comparación de compases serializados dio igualdad de A, B y C para ambas con
 ## Verificación
 
 Build de TypeScript y Vite correcto. npm test dio 33 aprobadas, 3 omitidas y cero fallos. Prueba de Edge con perfil temporal, catálogo, búsqueda por técnica, recuperación semántica y vuelta a Home. Se observó una espera agotada al abrir el informe durante el inicio. Tras independizar la lectura del bloqueo de generación pasó la repetición. Pendientes la prueba nativa del selector, Tavily real junto con RAG y validación subjetiva. No se ejecutaron benchmarks históricos.
+
+## Reorganización local · 22 de diciembre de 2026
+
+El módulo se trasladó a RAG/ y Studio pasó a consumir RAG/private/library.sqlite. Se copiaron 96 archivos desde el directorio de datos anterior y se cotejaron sus SHA-256 antes y después de probar Studio. SQLite devolvió ok en integrity_check, con 155 contenidos, 740 vectores y 37.776 ventanas cubiertas. Se conservó el respaldo original. Los manifiestos históricos reflejan las rutas del momento de la exportación. No se reconstruyó el índice ni se repitió el piloto.
+
+La compilación inicial de la pestaña externa necesitó resolver React desde Studio y configurar JSX automático para Vite. Tras el ajuste pasaron el build, 33 pruebas de npm con tres omisiones y la prueba en Edge de catálogo, recuperación semántica y vuelta a Home. Se verificó que Git excluye los datos privados. El ejecutable nativo no se volvió a probar.

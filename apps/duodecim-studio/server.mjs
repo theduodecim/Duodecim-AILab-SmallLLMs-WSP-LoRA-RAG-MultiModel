@@ -1,4 +1,4 @@
-import { knowledge } from './knowledge.mjs'
+import { knowledge } from '../../RAG/src/knowledge.mjs'
 import { requestScope } from './remote-protocol.mjs'
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
