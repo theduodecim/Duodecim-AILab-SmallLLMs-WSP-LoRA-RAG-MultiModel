@@ -32,3 +32,4 @@ node_modules/
 !/RAG/experiments/v11/
 !/RAG/experiments/v11/*.mjs
 !/RAG/experiments/v11/*.py
+!/RAG/experiments/v11/README.md

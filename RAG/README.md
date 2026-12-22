@@ -30,3 +30,7 @@ El proveedor remoto recibe la consigna y parámetros habituales y, al activar RA
 ## Experimentos
 
 Para reproducir desde `RAG/` con Studio cerrado, `node src/index-music.mjs "RUTA_ABSOLUTA"` construye el índice. Abrir la pestaña genera el informe. `node tests/knowledge-smoke.mjs --preview` requiere dist, Edge, índice y puerto 1421 libre. `node experiments/musical-compare.mjs` ejecuta A–C. Agregá `--remote` para incluir D y E con el perfil configurado. `node experiments/musical-export.mjs "CARPETA_DEL_PILOTO" --confirm` exporta los resultados mediante MCP sin sobrescribir archivos. [Mediciones y límites](docs/2026-12-22-musical-rag.md).
+
+## Ensayo remoto v1.1 · 22 de diciembre de 2026
+
+[Informe](docs/v11-investigacion.md) · [Diagnóstico](docs/v11-diagnostico.md) · [Plan de fase 2](docs/v11-fase2.md) · [Reproducir](experiments/v11/README.md). El laboratorio usa la base existente en sólo lectura. No forma parte de la generación de Studio. En este equipo, abrí primero `private/v11b/escucha.zip` y después `private/v11b/index.html`. La carpeta privada no viaja con Git.

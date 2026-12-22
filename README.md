@@ -564,3 +564,7 @@ Studio remote generation now offers cancellation, a configurable 120-second defa
 ### Musical RAG v1 · 2026-12-22
 
 [Musical Knowledge](RAG/README.md) adds optional local retrieval to Studio. The [five-arm pilot](RAG/docs/2026-12-22-musical-rag.md) produced ten verified GP5 files. Hybrid rendered identical bars across its three variants on both prompts. Musical benefit remains unproven.
+
+### Musical RAG v1.1 · 2026-12-22
+
+The [remote experiment](RAG/docs/v11-investigacion.md) compares generation, style profiles, examples, selection, revision and planning with the same ten briefs. Studio production behavior and frozen models are unchanged.
