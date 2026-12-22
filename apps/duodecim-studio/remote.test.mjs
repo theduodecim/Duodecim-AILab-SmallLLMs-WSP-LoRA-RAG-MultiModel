@@ -139,3 +139,92 @@ test(
     assert.ok(fallback.error && !fallback.error.includes(config.key))
   },
 )
+test('remote JSON envelopes, exact schema and HTTP diagnostics', windows, async (t) => {
+  const { remoteSettings, remoteChat } = connections(await profile(t))
+  const key = randomUUID()
+  const base = {
+    modelId: 'auto:fast',
+    baseUrl: 'http://127.0.0.1:31415/v1',
+    key,
+    maxTokens: 128,
+    temperature: 0.3,
+  }
+  const save = (value) => remoteSettings({ section: 'remote', action: 'save', value })
+  assert.equal((await save(base)).remote.timeout, 120)
+  await assert.rejects(save({ ...base, timeout: 0 }))
+  await assert.rejects(save({ ...base, baseUrl: 'http://localhost.example/v1' }))
+  assert.equal(
+    (await save({ ...base, baseUrl: 'http://localhost:31415/v1', timeout: 1 })).remote.timeout,
+    1,
+  )
+  const schema = {
+    type: 'object',
+    additionalProperties: false,
+    required: ['indices'],
+    properties: {
+      indices: {
+        type: 'array',
+        minItems: 2,
+        maxItems: 2,
+        items: { type: 'integer', enum: [0, 1, 2] },
+      },
+    },
+  }
+  const query = () => remoteChat('riff', schema)
+  let raw = '  ```json\n{"indices": [1, 2]}\n```  ',
+    finish = 'stop',
+    status = 200,
+    code = ''
+  t.mock.method(globalThis, 'fetch', () => {
+    if (status === 0) throw Error(key)
+    if (status !== 200) return Response.json({ error: { code } }, { status })
+    return Response.json({
+      model: 'actual',
+      choices: [{ message: { content: raw }, finish_reason: finish }],
+      usage: { prompt_tokens: 22, completion_tokens: 9 },
+    })
+  })
+  const first = await query()
+  assert.equal(first.id, 'actual')
+  assert.equal(first.requestedModel, 'auto:fast')
+  assert.equal(first.finishReason, 'stop')
+  assert.equal(first.raw, raw)
+  assert.deepEqual(JSON.parse(first.text), { indices: [1, 2] })
+  raw = '[0,1]'
+  assert.equal((await query()).text, '{"indices":[0,1]}')
+  const check = async (expected) =>
+    assert.rejects(query(), (e) => {
+      assert.equal(e.diagnostic.code, expected)
+      assert.ok(!JSON.stringify(e.diagnostic).includes(key))
+      assert.equal(e.diagnostic.schema, schema)
+      assert.ok(e.diagnostic.prompt.includes('riff'))
+      assert.ok(e.diagnostic.ms >= 0)
+      return true
+    })
+  finish = 'length'
+  await check('truncated')
+  finish = 'stop'
+  for (raw of ['[1]', '[1,2,3]', '[1,9]', '["1",0]', '{"indices":[0,1],"x":2}', '{"frets":[0,1]}'])
+    await check('schema')
+  raw = 'Here is your JSON: [0,1]'
+  await check('json')
+  raw = ''
+  await check('empty')
+  raw = key
+  await check('protected')
+  for (const [http, expected] of [
+    [401, 'auth'],
+    [403, 'auth'],
+    [429, 'rate'],
+    [503, 'http'],
+    [422, 'parameters'],
+    [400, 'parameters'],
+    [504, 'timeout'],
+    [0, 'connection'],
+    [404, 'model'],
+  ]) {
+    status = http
+    code = http === 404 ? 'model_not_found' : ''
+    await check(expected)
+  }
+})

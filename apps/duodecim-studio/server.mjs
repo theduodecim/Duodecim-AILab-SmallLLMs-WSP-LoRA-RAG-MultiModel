@@ -1,3 +1,4 @@
+import { requestScope } from './remote-protocol.mjs'
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
@@ -70,10 +71,15 @@ export function studio() {
           case '/remote':
             result = await remoteSettings(data)
             break
-          case '/generate':
-            result = await composeRequest(data)
+          case '/generate': {
+            const controller = new AbortController()
+            res.once('close', () => {
+              if (!res.writableFinished) controller.abort()
+            })
+            result = await requestScope.run(controller.signal, () => composeRequest(data))
             validate(result.fragment)
             break
+          }
           case '/open':
             result = await openGp5(data.file, data.confirmed)
             break
@@ -100,7 +106,10 @@ export function studio() {
         busy = false
       }
     } catch (error) {
-      res.writeHead(400).end(JSON.stringify({ error: error.message }))
+      if (!res.destroyed)
+        res
+          .writeHead(400)
+          .end(JSON.stringify({ error: error.message, diagnostic: error.diagnostic }))
     }
   })
 }
