@@ -29,3 +29,6 @@ node_modules/
 !/RAG/docs/
 !/RAG/docs/*.md
 /RAG/private/
+!/RAG/experiments/v11/
+!/RAG/experiments/v11/*.mjs
+!/RAG/experiments/v11/*.py
