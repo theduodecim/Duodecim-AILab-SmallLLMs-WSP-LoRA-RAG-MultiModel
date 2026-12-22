@@ -52,18 +52,9 @@ export async function exportFolder({ action = 'status', confirmed }, run = promi
   if (action === 'status') return { folder: await destination() }
   if (confirmed !== true) throw Error('Se requiere confirmación')
   if (action === 'choose' && !chosen) {
-    const exe=process.env.STUDIO_DESKTOP_EXE
-    if(!exe || !isAbsolute(exe)) throw Error('Elegí la carpeta desde el ejecutable de Duodecim Studio.')
-    const {stdout}=await run(exe,['--choose-folder'],{
-      windowsHide:false,
-      timeout:180000,
-      env:{...process.env,DUODECIM_FOLDER:await destination().catch(()=>homedir())}
-    }).catch(() => {
-      throw Error('No se pudo abrir el selector de carpetas.')
-    })
-    if (stdout) {
-      if (!/^[a-z]:\\/i.test(stdout)) throw Error('Elegí una carpeta en una unidad local.')
-      const folder = await checked(stdout)
+    const initial = await destination().catch(() => homedir())
+    const folder = await chooseDirectory(initial, run)
+    if (folder !== initial) {
       await mkdir(base, { recursive: true })
       await checked(base)
       const temp = settings + '.' + randomUUID()
@@ -201,4 +192,22 @@ export async function recentGp5(file) {
   )
     throw Error('Elegí el último GP5 exportado desde Studio.')
   return file
+}
+
+export async function chooseDirectory(initial, run = promisify(execFile)) {
+  const exe = process.env.STUDIO_DESKTOP_EXE
+  if (!exe || !isAbsolute(exe))
+    throw Error('Elegí la carpeta desde el ejecutable de Duodecim Studio.')
+  const { stdout } = await run(exe, ['--choose-folder'], {
+    windowsHide: false,
+    timeout: 180000,
+    env: { ...process.env, DUODECIM_FOLDER: initial },
+  }).catch(() => {
+    throw Error('No se pudo abrir el selector de carpetas.')
+  })
+  if (stdout) {
+    if (!/^[a-z]:\\/i.test(stdout)) throw Error('Elegí una carpeta en una unidad local.')
+    return checked(stdout)
+  }
+  return initial
 }

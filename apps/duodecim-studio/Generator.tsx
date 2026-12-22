@@ -9,6 +9,7 @@ import './generator.css'
 import { api, type useEngine } from './Services.tsx'
 import type { Version } from './Library'
 type Props = {
+  musicalRag: boolean
   fragment: Fragment
   onGenerate: (f: Fragment) => void
   onPrompt: (text: string) => void
@@ -27,6 +28,7 @@ type Result = {
     corrections: string[]
     validation: string[]
     flow?: {
+      music?: unknown
       context: string
       totalMs: number
       warnings: string[]
@@ -80,6 +82,7 @@ function RemoteProgress({ controller }: { controller: AbortController }) {
 }
 
 export default function Generator({
+  musicalRag,
   fragment,
   onGenerate,
   onPrompt,
@@ -163,6 +166,7 @@ export default function Generator({
             model,
             options,
             target,
+            musicalRag,
             chain: lab && chain,
             semantic: lab && model !== 'remote' && semantic,
             manualSearch: lab && manualSearch,
@@ -460,7 +464,10 @@ export default function Generator({
         </details>
       )}
       {trace?.flow &&
-        (lab || trace.flow.search.results.length > 0 || trace.flow.warnings.length > 0) && (
+        (lab ||
+          !!trace.flow.music ||
+          trace.flow.search.results.length > 0 ||
+          trace.flow.warnings.length > 0) && (
           <details>
             <summary>Contexto de la generación</summary>
             {lab && trace.flow.intent && (
@@ -501,6 +508,12 @@ export default function Generator({
               </>
             )}
             {lab && trace.flow.plan && <p>Plan · {trace.flow.plan.response.ms} ms</p>}
+            {!!trace.flow.music && (
+              <details>
+                <summary>Diagnóstico musical</summary>
+                <pre>{JSON.stringify(trace, null, 2)}</pre>
+              </details>
+            )}
             <p>{trace.flow.context || 'Sin contexto adicional'}</p>
             {trace.flow.warnings.map((w) => (
               <p key={w}>{w}</p>

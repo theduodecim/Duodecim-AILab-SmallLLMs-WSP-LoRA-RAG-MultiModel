@@ -1,3 +1,4 @@
+import { retrieve, similarity } from './knowledge.mjs'
 import { randomInt } from 'node:crypto'
 import { generate } from './generator.mjs'
 import { validate } from './music.mjs'
@@ -7,15 +8,10 @@ import { searchMusic } from './remote.mjs'
 import { rank, excerpts, interpretTask, planTask } from './research.mjs'
 
 // Only trusted code selects actions. Prompt, tuning and explicit controls stay outside model JSON.
-export async function composeRequest({
-  fragment,
-  options = {},
-  target,
-  model,
-  manualSearch,
-  chain,
-  semantic,
-}) {
+export async function composeRequest(
+  { fragment, options = {}, target, model, musicalRag, manualSearch, chain, semantic },
+  { offlineSearch = false } = {},
+) {
   const started = performance.now()
   validate(fragment)
   const { prompt, tuning, bars } = fragment
@@ -41,7 +37,9 @@ export async function composeRequest({
       flow.warnings.push('Interpretación no disponible. Se mantienen los parámetros del editor.')
     }
   }
-  flow.search = await searchMusic(prompt, manualSearch === true)
+  flow.search = offlineSearch
+    ? { ms: 0, results: [] }
+    : await searchMusic(prompt, manualSearch === true)
   if (flow.search.error) flow.warnings.push(flow.search.error)
   if (flow.search.ms || flow.search.results.length) flow.tools.push('Tavily')
   let references = excerpts(flow.search.results)
@@ -60,16 +58,60 @@ export async function composeRequest({
     }
   }
   flow.context = references.join(' ').slice(0, 600)
+  if (musicalRag === true) {
+    try {
+      flow.music = await retrieve(prompt, {
+        tuning,
+        bpm: bars[0].bpm,
+        meter: bars[0].meter,
+        size: options.bars,
+      })
+      flow.tools.push('Musical RAG')
+      if (!flow.music.semanticAvailable)
+        flow.warnings.push('Ranking musical sin cobertura semántica completa.')
+      if (flow.context) flow.context = 'Tavily: ' + flow.context
+      flow.context += '\nMusical RAG: ' + flow.music.context
+    } catch {
+      flow.warnings.push('Musical RAG no disponible. Revisá el índice.')
+    }
+  }
   if (flow.intent) {
     try {
+      if (flow.music) flow.music.planContext = flow.context
       flow.plan = await planTask(model, prompt, seed, flow.intent.data, flow.context)
-      flow.context = JSON.stringify(flow.plan.data)
+      flow.context =
+        JSON.stringify(flow.plan.data) + (flow.music ? '\nMusical RAG: ' + flow.music.context : '')
     } catch {
       flow.warnings.push('Plan inválido. Se conserva la referencia filtrada.')
     }
   }
+  if (flow.music && model !== 'remote') {
+    try {
+      const response = await fetch('http://127.0.0.1:8091/tokenize', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        redirect: 'error',
+        signal: AbortSignal.timeout(1500),
+        body: JSON.stringify({
+          content: '\nMusical RAG: ' + flow.music.context,
+          add_special: false,
+        }),
+      })
+      const { tokens } = await response.json()
+      if (Array.isArray(tokens)) flow.music.localTokensPerContext = tokens.length
+    } catch {
+      /* Keep the labelled estimate if this engine lacks a tokenizer endpoint. */
+    }
+  }
+  const generationStart = performance.now()
   const result = await generate({ ...request, context: flow.context })
+  flow.generationMs = Math.round(performance.now() - generationStart)
   const score = result.fragment
+  if (flow.music) {
+    flow.music.similarity = await similarity(score).catch(() => null)
+    if (flow.music.similarity?.fraction >= 0.75)
+      flow.warnings.push('Alta coincidencia de alturas. Revisá el fragmento antes de usarlo.')
+  }
   const effective = result.trace.options
   if (
     score.prompt !== prompt ||
