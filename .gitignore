@@ -11,3 +11,4 @@ __pycache__/
 .env
 
 node_modules/
+/mcp_lab/sandbox/studio-*/

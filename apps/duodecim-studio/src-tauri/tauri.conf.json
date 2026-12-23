@@ -1,0 +1,17 @@
+{
+  "productName": "Duodecim Studio",
+  "version": "0.2.3",
+  "identifier": "studio.duodecim.music",
+  "build": {
+    "beforeDevCommand": { "script": "npm run build && npm run configure", "wait": true },
+    "beforeBuildCommand": "npm run build && npm run configure",
+    "frontendDist": "../dist"
+  },
+  "app": { "windows": [] },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/icon.ico"],
+    "windows": { "nsis": { "installMode": "currentUser" } }
+  }
+}

@@ -1,8 +1,9 @@
 ﻿const endpoint = process.env.EMBEDDINGS_URL ||
     "http://127.0.0.1:8091/v1/embeddings";
 
-export async function embed(text) {
-    const response = await fetch(endpoint, {
+export async function embed(text, {url = endpoint, signal, redirect} = {}) {
+    const response = await fetch(url, {
+        signal, redirect,
         method: "POST",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify({input: text})

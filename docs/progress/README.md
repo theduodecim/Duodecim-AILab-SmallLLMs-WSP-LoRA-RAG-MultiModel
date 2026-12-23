@@ -12,6 +12,8 @@ Bitácora cronológica de ingeniería e investigación. Cada entrada registra ev
 | 2026-12-19 | [Next Generation · destilación local, WSP y validación independiente](2026-12-19-next-generation.md) |
 | 2026-12-19 | [SMTR Lab v0.1 - MCP tool routing](2026-12-19-smtr-lab.md) |
 | 2026-12-19 | [Evaluación internacional · IFEval, SICK-R, GSM8K y cohortes publicadas](2026-12-19-international.md) |
+| 2026-12-20 | [Duodecim Studio · Music Lab](2026-12-20-studio.md) |
+| 2026-12-20 | [Studio · escritorio, editor y generación](2026-12-20-studio-02.md) |
 
 ## Integración en main
 

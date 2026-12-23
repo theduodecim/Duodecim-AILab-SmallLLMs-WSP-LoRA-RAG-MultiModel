@@ -1,0 +1,21 @@
+[package]
+name = "duodecim-studio"
+version = "0.2.3"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+windows = { version = "0.62.2", features = ["Win32_System_Com", "Win32_UI_Shell"] }
+tauri = { version = "2", features = [] }
+
+[profile.dev]
+debug = 0
+
+[profile.release]
+opt-level = 1
+codegen-units = 16
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]

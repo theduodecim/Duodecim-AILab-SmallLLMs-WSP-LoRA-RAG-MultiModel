@@ -113,3 +113,36 @@ La [propuesta del 15 de diciembre](docs/progress/2026-12-15-summary-quality.md) 
 - [Bitácora de ingeniería](docs/progress/README.md)
 
 Los protocolos y las conclusiones de cada sesión se conservan en sus informes originales.
+
+## Duodecim Studio
+
+Plan maestro iniciado el 20 de diciembre de 2026. [Evidencia de la primera sesión](docs/progress/2026-12-20-studio.md) · [Guía del prototipo](apps/duodecim-studio/README.md).
+
+1. **Music Lab básico · prototipo funcional en loopback.** Edición, historial, consulta de modelos, inspección MCP y exportación confirmada. First Contact es el control de regresión. Queda validar Tauri 2 en Windows y revisar el GP5 alternativo en TuxGuitar.
+2. **Fragmentos y variaciones · propuesta.** Riffs, silencios, articulaciones, variaciones rítmicas y melódicas, acordes, progresiones y estribillos. Comparar versiones con procedencia explícita y medir por separado las propuestas del modelo, las reglas deterministas y la edición humana.
+3. **Instrucciones largas · propuesta.** Descomponer y persistir planes con dependencias, seleccionar herramientas con SMTR, validar argumentos y ejecutar por pasos con confirmación, recuperación y verificación final. Registrar aciertos de selección, argumentos y resultado de extremo a extremo por separado.
+4. **Asistente de composición · propuesta.** Integrar melodías, transiciones y estructuras en una sesión editable. Permitir aceptar, descartar y revisar cada propuesta antes de incorporarla a la obra.
+
+WSP V10 sigue como referencia general y Hybrid como candidato experimental. SMTR v0.3 sigue siendo un MVP. Model Lab, Agent Lab y Document Lab quedan fuera de esta primera entrega.
+
+### Actualización de Studio 0.2 · 20 de diciembre de 2026
+
+- **Fase 1.** Compilación de escritorio Windows, inicio de Node, selección recordable de modelo, gestión de procesos propios, diagnóstico y modo sin IA. El entorno de investigación permanece separado del instalador.
+- **Fase 2.** Editor y preescucha de hasta 16 compases, GP5 verificado, biblioteca por perfil, variaciones, transiciones y acompañamiento. Hay tres estrategias experimentales con salida restringida. Queda evaluar musicalidad, ergonomía, articulaciones, importación de GP5 y distribución fuera de este equipo.
+- **Fases 3 y 4.** Se mantienen en diseño. El contrato de propuesta separa generación y aplicación. El planificador futuro deberá asociar cada modificación confirmada a la versión que el usuario revisó.
+
+[Arquitectura](apps/duodecim-studio/ARCHITECTURE.md) · [Evidencia y límites](docs/progress/2026-12-20-studio-02.md).
+
+### Cierre funcional de fase 2 · 0.2.1
+
+El botón Generar fragmento aplica la propuesta validada directamente en Creativo. Las consultas libres se reservan para Experimental. Se verificó un riff de cuatro compases con Hybrid y la construcción por reglas, incluyendo reproducción y exportación. El alcance pendiente de evaluación musical y distribución se mantiene.
+
+### Studio 0.2.2 · Fase 2 · 20 de diciembre de 2026
+
+Se incorporaron patrones de duración, silencios, articulación, alternancia de cuerdas, repetición y progresiones explícitas a la generación de fragmentos. [Comparación A/B/C y límites](docs/progress/2026-12-20-studio-022.md). La planificación autónoma de la fase 3 queda pendiente.
+
+### Studio 0.2.3 · 21 de diciembre de 2026
+
+Se verificaron exportación y apertura conjuntas, selector nativo, limpieza de temporales y nuevas reglas de fraseo. Primer paso hacia fase 3 con clasificación consultiva, recuperación opcional, plan acotado y diagnóstico. [Resultados y reproducción](docs/progress/2026-12-21-studio-023.md). Pendientes la escucha humana, ampliar el conjunto semántico con ejemplos independientes, verificar conexiones reales con perfiles autorizados y diseñar planes persistentes con confirmaciones por versión. Se conserva generación rápida por defecto.
+
+El 22 de diciembre se verificaron generación remota y exportación GP5 con FreeLLMAPI. [Resultados y límites](docs/progress/2026-12-21-studio-023.md#remoto-2026-12-22). Sigue pendiente la verificación con otros proveedores y con Tavily real.

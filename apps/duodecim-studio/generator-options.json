@@ -1,0 +1,23 @@
+{
+  "strategy": ["Local", "A · Directa", "B · Asistida", "C · Híbrida"],
+  "kind": [
+    "Riff",
+    "Melodía",
+    "Progresión",
+    "Estribillo",
+    "Transición",
+    "Acompañamiento",
+    "Ritmo",
+    "Variación",
+    "Cambiar ritmo"
+  ],
+  "key": ["B", "C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯"],
+  "scale": ["Menor", "Mayor", "Pentatónica menor", "Frigia"],
+  "style": ["Metal", "Rock", "Pop"],
+  "difficulty": ["Media", "Baja", "Alta"],
+  "rhythm": ["Auto", "Corcheas", "Simple", "Sincopado", "Blancas", "Semicorcheas", "Redondas"],
+  "strings": ["Auto", "Una", "Alternar"],
+  "creativity": ["Media", "Baja", "Alta"],
+  "intensity": ["Media", "Baja", "Alta"],
+  "technique": ["Auto", "Palm mute", "Natural", "Staccato", "Let ring", "Tremolo"]
+}

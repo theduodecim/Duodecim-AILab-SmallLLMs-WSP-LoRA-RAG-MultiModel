@@ -2,7 +2,7 @@
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { readFile } from "node:fs/promises";
 
-export async function createManager() {
+export async function createManager({onlyServer, tempDir} = {}) {
     const config = JSON.parse(
         (await readFile(
             new URL("./servers.json", import.meta.url),
@@ -10,6 +10,9 @@ export async function createManager() {
         )).replace(/^\uFEFF/, "")
     );
 
+    if (onlyServer && !Object.hasOwn(config.servers, onlyServer)) {
+        throw new Error("MCP server not configured: " + onlyServer);
+    }
     const clients = new Map();
     const tools = [];
 
@@ -21,6 +24,10 @@ export async function createManager() {
 
     try {
         for (const [server, options] of Object.entries(config.servers)) {
+            if (onlyServer && server !== onlyServer) continue;
+            if (tempDir) {
+                options.env = {...options.env, TEMP: tempDir, TMP: tempDir, TMPDIR: tempDir};
+            }
             const client = new Client({
                 name: "duodecim-universal",
                 version: "0.3.0"
