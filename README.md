@@ -113,6 +113,10 @@ Start the embeddings server, configure `mcp_lab/servers.json` for your local Tux
 
 [Experimental report](docs/progress/2026-12-19-smtr-lab.md)
 
+## Duodecim Agent Lab
+
+The standalone lab compares Hybrid with a local Laya Open + Hybrid pipeline on two read-only PokéAPI tools. It records model decisions, generated arguments, live tool results, final answers and per-stage latency. [Reproduction and results](apps/duodecim-agent-lab/README.md).
+
 ## Objectives
 
 - Run local models at 200+ tokens per second.

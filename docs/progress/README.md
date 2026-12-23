@@ -14,6 +14,7 @@ Bitácora cronológica de ingeniería e investigación. Cada entrada registra ev
 | 2026-12-19 | [Evaluación internacional · IFEval, SICK-R, GSM8K y cohortes publicadas](2026-12-19-international.md) |
 | 2026-12-20 | [Duodecim Studio · Music Lab](2026-12-20-studio.md) |
 | 2026-12-20 | [Studio · escritorio, editor y generación](2026-12-20-studio-02.md) |
+| 2026-12-23 | [Agent Lab · Hybrid, Laya Open y PokéAPI](2026-12-23-agent-lab.md) |
 
 ## Integración en main
 

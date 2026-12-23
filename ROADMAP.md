@@ -158,3 +158,7 @@ El 22 de diciembre se verificaron generación remota y exportación GP5 con Free
 ### Studio · G experimental · 22 de diciembre de 2026
 
 [Integración opcional de G](RAG/docs/2026-12-22-studio-g.md) con Remoto, Musical RAG, editor y exportación GP5. Siguen pendientes la evaluación ciega y la robustez de la notación antes de considerar un cambio del motor predeterminado.
+
+## Duodecim Agent Lab · 23 de diciembre de 2026
+
+Prueba de concepto independiente con Laya multilingüe para decidir y revisar, Hybrid para generar argumentos y respuestas, y consultas de solo lectura a PokéAPI. Queda evaluar abstención y errores de red con casos independientes y más herramientas antes de ampliar el alcance. [Reproducción y resultados](apps/duodecim-agent-lab/README.md).

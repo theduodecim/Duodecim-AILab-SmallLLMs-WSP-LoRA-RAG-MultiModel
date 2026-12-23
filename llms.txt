@@ -19,6 +19,7 @@
 
 ## Assisted tool routing
 - [SMTR evidence](docs/progress/2026-12-19-smtr-lab.md)
+- [Agent Lab · Hybrid + Laya Open](apps/duodecim-agent-lab/README.md)
 - [Router](mcp_lab/router.mjs)
 - [Manager](mcp_lab/manager.mjs)
 - [Universal client](mcp_lab/universal.mjs)
