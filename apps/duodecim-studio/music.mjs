@@ -15,8 +15,9 @@ const ticks = new Map([['4/4', 16], ['3/4', 12], ['6/8', 12]])
 const durations = new Map([['whole', 16], ['half', 8], ['quarter', 4], ['eighth', 2], ['sixteenth', 1]])
 const effects = new Map(Object.entries({
     palmMute: 'p', hammer: 'h', slide: 's', staccato: 'a', ghostNote: 'g',
-    deadNote: 'd', tremoloPicking: 't', letRing: 'l'
+    deadNote: 'd', tremoloPicking: 't', letRing: 'l', vibrato: 'v', tapping: 'k', accent: 'x'
 }))
+const extraEffects = ['vibrato', 'tapping', 'accent']
 const integer = (value, min, max) => Number.isInteger(value) && value >= min && value <= max
 
 function normalizeBars({ bars, meter, bpm, tuning, frets }) {
@@ -96,7 +97,8 @@ async function writeSong(manager, { title, tuning, bars }, path) {
     const track = await call('create_track', { name: 'Duodecim Guitar', tuning })
     for (const [index, bar] of bars.entries()) {
         const beats = bar.beats.map(({ duration, notes }) => ({
-            duration: duration === 'sixteenth' ? '16th' : duration, notes
+            duration: duration === 'sixteenth' ? '16th' : duration,
+            notes: notes.map(note => Object.fromEntries(Object.entries(note).filter(([key]) => !extraEffects.includes(key))))
         }))
         const result = await call('add_beats', { track_id: track.id, measure_index: index, beats })
         if (result.added !== beats.length) throw new Error('Compás incompleto')
@@ -136,10 +138,13 @@ async function verifyGp5(score, source, repaired) {
     const helper = fileURLToPath(new URL('./StudioRests.java', import.meta.url))
     const args = ['-cp', libs.map(lib => join(home, lib)).join(delimiter), helper, source]
     const layout = score.bars.map(bar => bar.beats.map(beat =>
-        beat.notes.length ? denominator(beat) : -denominator(beat)
+        beat.notes.length
+            ? [denominator(beat), ...beat.notes.filter(note => extraEffects.some(key => note[key]))
+                .map(note => note.string + ':' + extraEffects.filter(key => note[key]).map(key => effects.get(key)).join(''))].join('/')
+            : -denominator(beat)
     ).join(',')).join(';')
-    const hasRests = layout.includes('-')
-    if (hasRests) args.push(repaired, layout)
+    const needsRewrite = /[-/]/.test(layout)
+    if (needsRewrite) args.push(repaired, layout)
     const { stdout } = await promisify(execFile)('java', args, {
         timeout: 20000, windowsHide: true
     }).catch(() => { throw new Error('No se pudo verificar el GP5. Revisá JDK 17+ y TUXGUITAR_HOME.') })
@@ -147,7 +152,7 @@ async function verifyGp5(score, source, repaired) {
     const actual = stdout.trim().split(/\r?\n/).map(line => line.trim())
     if (actual.length !== expected.length || expected.some((line, i) => actual[i] !== line))
         throw new Error('TuxGuitar no conservó la partitura o sus efectos. Revisá las técnicas combinadas.')
-    return hasRests ? repaired : source
+    return needsRewrite ? repaired : source
 }
 
 export async function exportGp5(fragment, confirmed, overwrite) {

@@ -77,3 +77,7 @@ Para reproducir la comparación con Hybrid activo, ejecutá `node generator-comp
 ## Musical Knowledge
 
 La pestaña y el interruptor Musical RAG usan el [módulo RAG](../../RAG/README.md). El catálogo privado está en `RAG/private/`, fuera del seguimiento de Git. La guía incluye requisitos, indexación, búsqueda, experimentos y diagnóstico.
+
+## Prompt Chaining experimental
+
+Elegí Remoto, abrí Experimental y activá Musical RAG. En Motor seleccioná G · Prompt Chaining. Escribí la idea con el tempo deseado, pulsá Proponer y revisá el resultado antes de usar Llevar al editor. Confirmá la exportación para guardar el GP5. [Alcance y verificación](../../RAG/docs/2026-12-22-studio-g.md).

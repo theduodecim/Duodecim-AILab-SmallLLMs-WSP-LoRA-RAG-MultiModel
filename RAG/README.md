@@ -34,3 +34,7 @@ Para reproducir desde `RAG/` con Studio cerrado, `node src/index-music.mjs "RUTA
 ## Ensayo remoto v1.1 · 22 de diciembre de 2026
 
 [Informe](docs/v11-investigacion.md) · [Diagnóstico](docs/v11-diagnostico.md) · [Plan de fase 2](docs/v11-fase2.md) · [Reproducir](experiments/v11/README.md). El laboratorio usa la base existente en sólo lectura. No forma parte de la generación de Studio. En este equipo, abrí primero `private/v11b/escucha.zip` y después `private/v11b/index.html`. La carpeta privada no viaja con Git.
+
+## G en Studio · 22 de diciembre de 2026
+
+[Guía y verificación](docs/2026-12-22-studio-g.md). El motor opcional comparte con el ensayo v1.1 el perfil de estilo, los prompts, los esquemas y el intérprete de eventos. La generación usa el índice existente.

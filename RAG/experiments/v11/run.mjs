@@ -1,5 +1,6 @@
 import { remoteChat, remoteSettings } from '../../../apps/duodecim-studio/remote.mjs'
-import { grammar, schema, specs, load, save, has, parse } from './protocol.mjs'
+import { schema, specs, load, save, has, parse } from './protocol.mjs'
+import { context, planSchema, planPrompt } from '../../src/chain-prompts.mjs'
 if (!process.argv.includes('--remote')) throw Error('Requires --remote')
 const { remote: r } = await remoteSettings()
 if (!r.configured) throw Error('Remote profile required')
@@ -12,76 +13,6 @@ const config = {
 if (has('remote') && JSON.stringify(load('remote')) !== JSON.stringify(config))
   throw Error('Changed profile')
 save('remote', config)
-const examples = [
-  {
-    aim: 'offbeats, contrast',
-    rhythm: 'weak accents then space',
-    melody: 'pedal then leap',
-    harmony: 'open fifth',
-    cells: '0 a2 R q4',
-  },
-  {
-    aim: 'answer',
-    rhythm: 'long then short',
-    melody: 'descend by step',
-    harmony: 'third into tonic',
-    cells: 'v4 H d3 2',
-  },
-]
-function context(ref, arm) {
-  const { profile: p } = ref
-  const compact = JSON.stringify({ ...p, articulations: ref.tags })
-  const base =
-    grammar +
-    '\n' +
-    ref.s.prompt +
-    ' ' +
-    ref.s.bpm +
-    ' BPM. ' +
-    (ref.s.high ? 'Upper' : 'Lower') +
-    ' register.'
-  const rag = '\nLocal abstract resources (optional, prioritize request): ' + ref.context
-  const style =
-    '\nStyle targets, approximate ratios. Density per 8 cells. Vary rather than copy. ' + compact
-  const shots =
-    '\nTwo invented half-bar examples of form and syntax. Generalize, do not repeat: ' +
-    JSON.stringify([
-      p.offbeats > 0.35
-        ? examples[0]
-        : {
-            aim: 'resonance',
-            rhythm: 'two pairs',
-            melody: 'skip then turn',
-            harmony: 'broken triad',
-            cells: 'l0 l2 l4 l2',
-          },
-      p.chords > 0.25
-        ? {
-            aim: 'cadence',
-            rhythm: 'short short long',
-            melody: 'descending',
-            harmony: 'fifths',
-            cells: 'q4 q2 q0 H',
-          }
-        : examples[1],
-    ])
-  return (
-    base +
-    (arm === 'A' ? '' : rag) +
-    ('AB'.includes(arm) ? '' : style) +
-    ('ABC'.includes(arm) ? '' : shots)
-  )
-}
-const planSchema = {
-  type: 'object',
-  properties: {
-    form: { type: 'string', enum: ['AABA', 'ABAC', 'ABCA'] },
-    motion: { type: 'string', enum: ['rise', 'fall', 'arch', 'pedal'] },
-    contrast: { type: 'string', enum: ['rhythm', 'register', 'harmony'] },
-  },
-  required: ['form', 'motion', 'contrast'],
-  additionalProperties: false,
-}
 // Record only numeric quota metadata and known classes, never raw error bodies.
 const send = globalThis.fetch
 let quota
@@ -174,10 +105,7 @@ async function task(s, arm) {
   if (arm === 'G') {
     const plan = await call(
       s.id + 'P',
-      'Interpret intent and plan form, melodic motion and contrast. ' +
-        s.prompt +
-        ' ' +
-        JSON.stringify(ref.profile),
+      planPrompt(s, ref.profile),
       planSchema,
       s,
     )

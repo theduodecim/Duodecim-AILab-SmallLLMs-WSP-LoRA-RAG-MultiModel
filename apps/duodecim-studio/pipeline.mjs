@@ -1,4 +1,5 @@
 import { retrieve, similarity } from '../../RAG/src/knowledge.mjs'
+import { composeChain } from '../../RAG/src/studio-chain.mjs'
 import { randomInt } from 'node:crypto'
 import { generate } from './generator.mjs'
 import { validate } from './music.mjs'
@@ -17,6 +18,12 @@ export async function composeRequest(
   const { prompt, tuning, bars } = fragment
   if (!Array.isArray(bars) || typeof prompt !== 'string' || prompt.length > 1000)
     throw Error('Consigna inválida.')
+  if (options.strategy === 'G · Prompt Chaining') {
+    if (model !== 'remote' || musicalRag !== true) throw Error('G requiere Remoto y Musical RAG.')
+    const result = await composeChain(fragment)
+    validate(result.fragment)
+    return result
+  }
   const request = { fragment, options, target, model }
   if (!options.strategy || options.strategy === 'Local') return generate(request)
   const seed = options.seed ?? randomInt(1, 2147483647)

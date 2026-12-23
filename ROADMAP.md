@@ -154,3 +154,7 @@ El 22 de diciembre se verificaron generación remota y exportación GP5 con Free
 ### Musical RAG v1.1 · 22 de diciembre de 2026
 
 [Ensayo remoto](RAG/docs/v11-investigacion.md) y [siguiente fase](RAG/docs/v11-fase2.md). Evaluar repetición entre consignas, robustez de notación y preferencia ciega antes de integrar la planificación. Sin cambios en el motor de Studio.
+
+### Studio · G experimental · 22 de diciembre de 2026
+
+[Integración opcional de G](RAG/docs/2026-12-22-studio-g.md) con Remoto, Musical RAG, editor y exportación GP5. Siguen pendientes la evaluación ciega y la robustez de la notación antes de considerar un cambio del motor predeterminado.

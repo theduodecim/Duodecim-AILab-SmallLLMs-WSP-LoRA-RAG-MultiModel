@@ -25,6 +25,10 @@ const effects = {
   ghostNote: 'Fantasma',
   deadNote: 'Apagada',
   letRing: 'Let ring',
+  tremoloPicking: 'Trémolo',
+  vibrato: 'Vibrato',
+  tapping: 'Tapping',
+  accent: 'Acento',
 }
 const techniques = Object.keys(effects) as (keyof typeof effects)[]
 const labels = (note?: Note) =>

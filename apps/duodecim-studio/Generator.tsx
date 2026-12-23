@@ -23,7 +23,7 @@ type Result = {
   fragment: Fragment
   trace: {
     model: null | { id: string; ms: number; tokens: number | null; tps: number | null }
-    options: { seed: number; strategy: string }
+    options: { seed?: number; strategy: string }
     algorithm: string[]
     corrections: string[]
     validation: string[]
@@ -126,6 +126,7 @@ export default function Generator({
     : model !== 'offline' && compatible
       ? choices.strategy[3]
       : 'Local'
+  const experimentalG = strategy === 'G · Prompt Chaining'
   const direct = strategy.startsWith('A')
   const local = strategy === 'Local'
   const rhythm = params.kind === 'Cambiar ritmo'
@@ -205,7 +206,7 @@ export default function Generator({
             update({ ...settings, [k]: value, ...(k === 'strategy' ? { kind: 'Riff' } : {}) })
           }}
         >
-          {choices[k]
+          {(k === 'strategy' ? [...choices[k], 'G · Prompt Chaining'] : choices[k])
             .filter(
               (v) =>
                 k !== 'kind' ||
@@ -230,7 +231,12 @@ export default function Generator({
         <strong>{lab ? 'Generar propuesta' : 'Idea musical'}</strong>
         <button
           className={lab ? 'push' : 'push accent'}
-          disabled={pending || engine.busy || (!local && model === 'offline')}
+          disabled={
+            pending ||
+            engine.busy ||
+            (!local && model === 'offline') ||
+            (experimentalG && (model !== 'remote' || !musicalRag || !fragment.prompt.trim()))
+          }
           onClick={generate}
         >
           {pending ? 'Generando…' : lab ? 'Proponer' : 'Generar fragmento'}
@@ -263,36 +269,45 @@ export default function Generator({
       )}
       <div className="gen-grid">
         {lab && control('strategy')}
-        {control('kind')}
-        {params.kind === 'Transición' && (
-          <label>
-            Destino
-            <select value={targetId} onChange={(e) => selectTarget(e.target.value)}>
-              <option value="">Inicio del fragmento</option>
-              {history.map((v, i) => (
-                <option key={v.id} value={v.id}>
-                  {history.length - i} · {v.fragment.title}
-                </option>
-              ))}
-            </select>
-          </label>
+        {experimentalG ? (
+          <p>
+            Requiere Remoto y Musical RAG. Cuatro compases en Mi menor, afinación estándar de seis
+            cuerdas y 4/4. Usa el tempo de la consigna o del primer compás.
+          </p>
+        ) : (
+          <>
+            {control('kind')}
+            {params.kind === 'Transición' && (
+              <label>
+                Destino
+                <select value={targetId} onChange={(e) => selectTarget(e.target.value)}>
+                  <option value="">Inicio del fragmento</option>
+                  {history.map((v, i) => (
+                    <option key={v.id} value={v.id}>
+                      {history.length - i} · {v.fragment.title}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+            {!direct && !rhythm && (
+              <label>
+                Compases
+                <input
+                  type="number"
+                  value={bars}
+                  min="1"
+                  max="16"
+                  onChange={(e) => setManual({ ...manual, count: e.target.value })}
+                />
+              </label>
+            )}
+            {control('key')}
+            {control('scale')}
+          </>
         )}
-        {!direct && !rhythm && (
-          <label>
-            Compases
-            <input
-              type="number"
-              value={bars}
-              min="1"
-              max="16"
-              onChange={(e) => setManual({ ...manual, count: e.target.value })}
-            />
-          </label>
-        )}
-        {control('key')}
-        {control('scale')}
       </div>
-      {!rhythm && (
+      {!experimentalG && !rhythm && (
         <details>
           <summary>Parámetros creativos</summary>
           <div className="gen-grid">
@@ -401,7 +416,7 @@ export default function Generator({
           )}
         </details>
       )}
-      {!direct && !rhythm && (
+      {!experimentalG && !direct && !rhythm && (
         <p>
           {[
             progression || (forcesChords || chords ? 'Acordes' : ''),
@@ -414,25 +429,26 @@ export default function Generator({
             .join(' · ')}
         </p>
       )}
-      {!lab ? (
-        <p>
-          {local
-            ? 'Generación por reglas · revisá los ajustes antes de generar.'
-            : 'La idea se aplicará directamente a la tablatura.'}
-        </p>
-      ) : (
-        <p>
-          {local
-            ? 'Reglas locales sin IA. Usa la afinación, el tempo y el compás del editor.'
-            : 'Usa la consigna y el modelo de texto seleccionado. ' +
-              (direct
-                ? 'El modelo elige los trastes de un compás de corcheas en la cuerda grave.'
-                : params.strategy.startsWith('B')
-                  ? 'El modelo elige un contorno y las reglas crean las notas.'
-                  : 'El modelo propone alturas que las reglas adaptan al estilo y ritmo.')}
-        </p>
-      )}
-      {lab && !local && (
+      {!experimentalG &&
+        (!lab ? (
+          <p>
+            {local
+              ? 'Generación por reglas · revisá los ajustes antes de generar.'
+              : 'La idea se aplicará directamente a la tablatura.'}
+          </p>
+        ) : (
+          <p>
+            {local
+              ? 'Reglas locales sin IA. Usa la afinación, el tempo y el compás del editor.'
+              : 'Usa la consigna y el modelo de texto seleccionado. ' +
+                (direct
+                  ? 'El modelo elige los trastes de un compás de corcheas en la cuerda grave.'
+                  : params.strategy.startsWith('B')
+                    ? 'El modelo elige un contorno y las reglas crean las notas.'
+                    : 'El modelo propone alturas que las reglas adaptan al estilo y ritmo.')}
+          </p>
+        ))}
+      {lab && !local && !experimentalG && (
         <details>
           <summary>Investigación musical</summary>
           <p>
@@ -544,7 +560,10 @@ export default function Generator({
           </div>
           <p>
             {result.fragment.bars.length} compases{' '}
-            {lab && ' · ' + trace.options.strategy + ' · semilla ' + trace.options.seed}
+            {lab &&
+              ' · ' +
+                trace.options.strategy +
+                (trace.options.seed ? ' · semilla ' + trace.options.seed : '')}
           </p>
           <code>
             {result.fragment.bars[0].beats

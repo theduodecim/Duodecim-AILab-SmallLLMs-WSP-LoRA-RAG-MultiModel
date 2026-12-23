@@ -568,3 +568,7 @@ Studio remote generation now offers cancellation, a configurable 120-second defa
 ### Musical RAG v1.1 · 2026-12-22
 
 The [remote experiment](RAG/docs/v11-investigacion.md) compares generation, style profiles, examples, selection, revision and planning with the same ten briefs. Studio production behavior and frozen models are unchanged.
+
+### Studio · Experimental G · 2026-12-22
+
+[Prompt Chaining in Studio](RAG/docs/2026-12-22-studio-g.md) uses the existing Musical RAG index and two remote requests to propose four editable bars for GP5 export. The default generator is unchanged.
