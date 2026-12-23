@@ -10,6 +10,10 @@ export type Note = {
   ghostNote?: boolean
   deadNote?: boolean
   letRing?: boolean
+  tremoloPicking?: boolean
+  vibrato?: boolean
+  tapping?: boolean
+  accent?: boolean
 }
 export type Beat = { duration: Duration; notes: Note[] }
 export type Bar = { bpm: number; meter: string; beats: Beat[] }

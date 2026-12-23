@@ -1,3 +1,4 @@
+import { knowledge } from '../../RAG/src/knowledge.mjs'
 import { requestScope } from './remote-protocol.mjs'
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
@@ -60,11 +61,16 @@ export function studio() {
       }
       if (path === '/remote' && (!data.action || data.action === 'status'))
         return res.end(JSON.stringify(await remoteSettings()))
+      if (path === '/knowledge' && ['status', 'cancel', 'report'].includes(data.action))
+        return res.end(JSON.stringify(await knowledge(data)))
       if (busy) throw Error('Operación en curso')
       busy = true
       try {
         let result
         switch (path) {
+          case '/knowledge':
+            result = await knowledge(data)
+            break
           case '/services':
             result = await services(data)
             break

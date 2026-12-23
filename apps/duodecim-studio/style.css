@@ -475,3 +475,4 @@ dialog::backdrop {
 header.row {
   flex-wrap: wrap;
 }
+.layout[hidden] { display:none }

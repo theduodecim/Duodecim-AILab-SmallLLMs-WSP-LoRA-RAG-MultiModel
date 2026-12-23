@@ -146,3 +146,19 @@ Se incorporaron patrones de duración, silencios, articulación, alternancia de 
 Se verificaron exportación y apertura conjuntas, selector nativo, limpieza de temporales y nuevas reglas de fraseo. Primer paso hacia fase 3 con clasificación consultiva, recuperación opcional, plan acotado y diagnóstico. [Resultados y reproducción](docs/progress/2026-12-21-studio-023.md). Pendientes la escucha humana, ampliar el conjunto semántico con ejemplos independientes, verificar conexiones reales con perfiles autorizados y diseñar planes persistentes con confirmaciones por versión. Se conserva generación rápida por defecto.
 
 El 22 de diciembre se verificaron generación remota y exportación GP5 con FreeLLMAPI. [Resultados y límites](docs/progress/2026-12-21-studio-023.md#remoto-2026-12-22). Sigue pendiente la verificación con otros proveedores y con Tavily real.
+
+### Musical RAG v1 · 22 de diciembre de 2026
+
+[Módulo RAG y almacenamiento privado](RAG/README.md) · [Inventario, índice local y piloto A–E](RAG/docs/2026-12-22-musical-rag.md). Pendientes la escucha ciega de los GP5, revisión de diferencias entre importadores y calibración independiente del ranking. Evaluar por separado el efecto del contexto sobre la propuesta y el del arreglo sobre los compases finales. Se mantienen los pesos congelados.
+
+### Musical RAG v1.1 · 22 de diciembre de 2026
+
+[Ensayo remoto](RAG/docs/v11-investigacion.md) y [siguiente fase](RAG/docs/v11-fase2.md). Evaluar repetición entre consignas, robustez de notación y preferencia ciega antes de integrar la planificación. Sin cambios en el motor de Studio.
+
+### Studio · G experimental · 22 de diciembre de 2026
+
+[Integración opcional de G](RAG/docs/2026-12-22-studio-g.md) con Remoto, Musical RAG, editor y exportación GP5. Siguen pendientes la evaluación ciega y la robustez de la notación antes de considerar un cambio del motor predeterminado.
+
+## Duodecim Agent Lab · 23 de diciembre de 2026
+
+Prueba de concepto independiente con Laya multilingüe para decidir y revisar, Hybrid para generar argumentos y respuestas, y consultas de solo lectura a PokéAPI. Queda evaluar abstención y errores de red con casos independientes y más herramientas antes de ampliar el alcance. [Reproducción y resultados](apps/duodecim-agent-lab/README.md).

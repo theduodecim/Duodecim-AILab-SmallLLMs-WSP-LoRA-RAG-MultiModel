@@ -113,6 +113,10 @@ Start the embeddings server, configure `mcp_lab/servers.json` for your local Tux
 
 [Experimental report](docs/progress/2026-12-19-smtr-lab.md)
 
+## Duodecim Agent Lab
+
+The standalone lab compares Hybrid with a local Laya Open + Hybrid pipeline on two read-only PokéAPI tools. It records model decisions, generated arguments, live tool results, final answers and per-stage latency. [Reproduction and results](apps/duodecim-agent-lab/README.md).
+
 ## Objectives
 
 - Run local models at 200+ tokens per second.
@@ -560,3 +564,15 @@ Creative generation now recognizes named power chords and triads, rhythmic value
 Windows Studio offers confirmed GP5 export and launch, persistent folder selection and title cleanup. Guitar phrasing rules and optional model-assisted planning are documented in the [Studio guide](apps/duodecim-studio/README.md). [Controlled Hybrid comparison](docs/progress/2026-12-21-studio-023.md) covers 60 generations, routing, performance, limitations and listening samples. Remote chat and Tavily require separate opt-in configuration.
 
 Studio remote generation now offers cancellation, a configurable 120-second default timeout and per-request model and validation diagnostics. See the [gateway test record](docs/progress/2026-12-21-studio-023.md#remoto-2026-12-22).
+
+### Musical RAG v1 · 2026-12-22
+
+[Musical Knowledge](RAG/README.md) adds optional local retrieval to Studio. The [five-arm pilot](RAG/docs/2026-12-22-musical-rag.md) produced ten verified GP5 files. Hybrid rendered identical bars across its three variants on both prompts. Musical benefit remains unproven.
+
+### Musical RAG v1.1 · 2026-12-22
+
+The [remote experiment](RAG/docs/v11-investigacion.md) compares generation, style profiles, examples, selection, revision and planning with the same ten briefs. Studio production behavior and frozen models are unchanged.
+
+### Studio · Experimental G · 2026-12-22
+
+[Prompt Chaining in Studio](RAG/docs/2026-12-22-studio-g.md) uses the existing Musical RAG index and two remote requests to propose four editable bars for GP5 export. The default generator is unchanged.

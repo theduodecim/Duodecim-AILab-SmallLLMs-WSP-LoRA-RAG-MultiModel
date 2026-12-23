@@ -38,12 +38,23 @@ class StudioRests {
             long start = bar.getPreciseStart();
             // Positive values are note durations, negative values denote rests.
             for (String item : layout[i].split(",")) {
-                int value = Integer.parseInt(item);
+                String[] fields = item.split("/");
+                int value = Integer.parseInt(fields[0]);
                 var beat = value > 0 ? it.next() : factory.newBeat();
                 if (value < 0) {
                     var voice = beat.getVoice(0);
                     voice.setEmpty(false);
                     voice.getDuration().setValue(-value);
+                }
+                for (int j = 1; j < fields.length; j++) {
+                    var entry = fields[j].split(":");
+                    int string = Integer.parseInt(entry[0]);
+                    var note = beat.getVoice(0).getNotes().stream()
+                        .filter(n -> n.getString() == string).findFirst().orElseThrow();
+                    var fx = note.getEffect();
+                    fx.setVibrato(entry[1].contains("v"));
+                    fx.setTapping(entry[1].contains("k"));
+                    fx.setAccentuatedNote(entry[1].contains("x"));
                 }
                 beat.setPreciseStart(start);
                 bar.addBeat(beat);
@@ -71,7 +82,8 @@ class StudioRests {
                     System.out.print(" "+note.getString()+":"+note.getValue()
                         +(fx.isPalmMute()?"p":"")+(fx.isHammer()?"h":"")+(fx.isSlide()?"s":"")
                         +(fx.isStaccato()?"a":"")+(fx.isGhostNote()?"g":"")+(fx.isDeadNote()?"d":"")
-                        +(fx.isTremoloPicking()?"t":"")+(fx.isLetRing()?"l":""));
+                        +(fx.isTremoloPicking()?"t":"")+(fx.isLetRing()?"l":"")
+                        +(fx.isVibrato()?"v":"")+(fx.isTapping()?"k":"")+(fx.isAccentuatedNote()?"x":""));
                 }
                 System.out.println();
             }

@@ -73,3 +73,11 @@ El binario de desarrollo queda en `src-tauri\target\debug\duodecim-studio.exe`. 
 - `node generator-compare.mjs v10` o `node generator-compare.mjs hybrid` usa el modelo correspondiente ya iniciado en modo texto. Ejecutá uno a la vez.
 
 Para reproducir la comparación con Hybrid activo, ejecutá `node generator-compare.mjs hybrid --chords`. La prueba `node riff-smoke.mjs --preview --chords` verifica las quintas. Cambiá `--chords` por `--motif` para probar repetición y silencios. Aplican las mismas variables de prueba indicadas arriba.
+
+## Musical Knowledge
+
+La pestaña y el interruptor Musical RAG usan el [módulo RAG](../../RAG/README.md). El catálogo privado está en `RAG/private/`, fuera del seguimiento de Git. La guía incluye requisitos, indexación, búsqueda, experimentos y diagnóstico.
+
+## Prompt Chaining experimental
+
+Elegí Remoto, abrí Experimental y activá Musical RAG. En Motor seleccioná G · Prompt Chaining. Escribí la idea con el tempo deseado, pulsá Proponer y revisá el resultado antes de usar Llevar al editor. Confirmá la exportación para guardar el GP5. [Alcance y verificación](../../RAG/docs/2026-12-22-studio-g.md).

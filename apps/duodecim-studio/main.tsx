@@ -1,3 +1,4 @@
+import Knowledge from '../../RAG/ui/Knowledge.tsx'
 import Export from './Export'
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -35,6 +36,8 @@ function App() {
   const model = engine.selected
   const [comparison, compare] = useState<Record<string, Answer>>({})
   const [answer, reply] = useState<Answer>()
+  const [knowledge, tab] = useState(false),
+    [rag, toggleRag] = useState(false)
   const [lab, mode] = useState(false)
   const [tools, show] = useState<string[]>()
   const [busy, lock] = useState(false)
@@ -143,6 +146,16 @@ function App() {
         <b>Duodecim Studio</b>
         <span>/</span> Music Lab
         <ModelPicker engine={engine} />
+        <button
+          aria-pressed={rag}
+          title="Usar descriptores abstractos locales con el modelo seleccionado, incluso Remoto"
+          onClick={() => toggleRag(!rag)}
+        >
+          Musical RAG
+        </button>
+        <button aria-pressed={knowledge} onClick={() => tab(!knowledge)}>
+          {knowledge ? 'Home' : 'Musical Knowledge'}
+        </button>
         <div className="switch push">
           {['Creativo', 'Experimental'].map((name, i) => (
             <button key={i} className={lab === !!i ? 'selected' : ''} onClick={() => mode(!!i)}>
@@ -152,7 +165,8 @@ function App() {
           ))}
         </div>
       </header>
-      <div className="layout">
+      {knowledge && <Knowledge />}
+      <div className="layout" hidden={knowledge}>
         <Browser f={f} history={history} store={store} load={load} validate={validate} />{' '}
         <main>
           <div className="row">
@@ -293,6 +307,7 @@ function App() {
             </section>
           )}
           <Generator
+            musicalRag={rag}
             fragment={f}
             onGenerate={lab ? apply : applyCreative}
             onPrompt={(prompt) => edit({ prompt })}
