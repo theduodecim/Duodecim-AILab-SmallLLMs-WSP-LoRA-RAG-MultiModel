@@ -114,7 +114,7 @@ class Trial:
         messages = [{"role": "system", "content": instruction},
                     {"role": "user", "content": state}]
         body = {"messages": messages, "model": self.model, "temperature": 0, "seed": 42,
-                "max_tokens": 96, "chat_template_kwargs": {"enable_thinking": False}}
+                "max_tokens": 256, "chat_template_kwargs": {"enable_thinking": False}}
         if output_schema:
             body["response_format"] = {"type": "json_schema", "schema": output_schema}
 
