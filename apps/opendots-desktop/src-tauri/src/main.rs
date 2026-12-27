@@ -1,0 +1,247 @@
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
+mod installation;
+mod picker;
+mod runtime;
+mod settings;
+
+use installation::Report;
+use serde::Serialize;
+use settings::Selection;
+use std::{env, path::PathBuf, sync::Mutex};
+use tauri::{Manager, State, WebviewUrl, WebviewWindow, WebviewWindowBuilder};
+use windows::Win32::Foundation::HWND;
+
+struct SetupState {
+    file: PathBuf,
+    setup: Mutex<Setup>,
+}
+
+struct Setup {
+    draft: Option<Selection>,
+    saved: Option<Selection>,
+    warning: Option<&'static str>,
+}
+
+#[derive(Serialize)]
+struct SetupView {
+    report: Option<Report>,
+    saved: bool,
+    warning: Option<&'static str>,
+}
+
+#[tauri::command]
+async fn inspect_setup(state: State<'_, SetupState>) -> Result<SetupView, String> {
+    let (draft, saved, warning) = {
+        let setup = state
+            .setup
+            .lock()
+            .map_err(|_| "No se pudo acceder a la configuración.")?;
+        (
+            setup.draft.clone(),
+            setup.draft.is_some() && setup.saved == setup.draft,
+            setup.warning,
+        )
+    };
+    let report =
+        tauri::async_runtime::spawn_blocking(move || draft.as_ref().map(installation::inspect))
+            .await
+            .map_err(|_| "No se pudo completar el diagnóstico.")?;
+    Ok(SetupView {
+        report,
+        saved,
+        warning,
+    })
+}
+
+#[tauri::command]
+fn choose_installation(window: WebviewWindow, state: State<'_, SetupState>) -> Result<bool, String> {
+    let initial = state
+        .setup
+        .lock()
+        .map_err(|_| "No se pudo acceder a la configuración.")?
+        .draft
+        .as_ref()
+        .map(|draft| draft.installation.clone());
+    let owner = window
+        .hwnd()
+        .map_err(|_| "No se encontró la ventana de configuración.")?;
+    let chosen = picker::select(HWND(owner.0), picker::Pick::Installation, initial.as_deref())
+        .map_err(|_| "No se pudo abrir el selector de carpetas.")?;
+    if let Some(installation) = chosen {
+        let mut setup = state
+            .setup
+            .lock()
+            .map_err(|_| "No se pudo acceder a la configuración.")?;
+        let node_override = setup.draft.as_ref().and_then(|draft| draft.node_override.clone());
+        setup.draft = Some(Selection {
+            installation,
+            node_override,
+        });
+        return Ok(true);
+    }
+    Ok(false)
+}
+
+#[tauri::command]
+fn choose_node(window: WebviewWindow, state: State<'_, SetupState>) -> Result<bool, String> {
+    let initial = state
+        .setup
+        .lock()
+        .map_err(|_| "No se pudo acceder a la configuración.")?
+        .draft
+        .as_ref()
+        .and_then(|draft| draft.node_override.clone());
+    let owner = window
+        .hwnd()
+        .map_err(|_| "No se encontró la ventana de configuración.")?;
+    let chosen = picker::select(
+        HWND(owner.0),
+        picker::Pick::Node,
+        initial.as_deref().and_then(std::path::Path::parent),
+    )
+    .map_err(|_| "No se pudo abrir el selector de archivos.")?;
+    let Some(path) = chosen else {
+        return Ok(false);
+    };
+    let expected_name = path
+        .file_name()
+        .and_then(|name| name.to_str())
+        .is_some_and(|name| name.eq_ignore_ascii_case("node.exe"));
+    if !expected_name {
+        return Err("Seleccioná un archivo node.exe.".to_owned());
+    }
+    let mut setup = state
+        .setup
+        .lock()
+        .map_err(|_| "No se pudo acceder a la configuración.")?;
+    let draft = setup.draft.as_mut().ok_or("Seleccioná primero la instalación.")?;
+    draft.node_override = Some(path);
+    Ok(true)
+}
+
+#[tauri::command]
+fn use_automatic_node(state: State<'_, SetupState>) -> Result<(), String> {
+    let mut setup = state
+        .setup
+        .lock()
+        .map_err(|_| "No se pudo acceder a la configuración.")?;
+    let draft = setup.draft.as_mut().ok_or("Seleccioná primero la instalación.")?;
+    draft.node_override = None;
+    Ok(())
+}
+
+#[tauri::command]
+fn save_setup(state: State<'_, SetupState>) -> Result<(), String> {
+    let mut setup = state
+        .setup
+        .lock()
+        .map_err(|_| "No se pudo acceder a la configuración.")?;
+    let mut selection = setup
+        .draft
+        .clone()
+        .ok_or("Seleccioná primero la instalación.")?;
+    selection.installation = installation::recognized_root(&selection.installation)
+        .ok_or("La carpeta ya no se reconoce como una instalación de OpenDots.")?;
+    settings::save(&state.file, &selection)
+        .map_err(|_| "No se pudo guardar la configuración local.")?;
+    setup.draft = Some(selection.clone());
+    setup.saved = Some(selection);
+    setup.warning = None;
+    Ok(())
+}
+
+fn main() {
+    let result = tauri::Builder::default()
+        .invoke_handler(tauri::generate_handler![
+            inspect_setup,
+            choose_installation,
+            choose_node,
+            use_automatic_node,
+            save_setup
+        ])
+        .setup(|app| {
+            let local = env::var_os("LOCALAPPDATA")
+                .map(PathBuf::from)
+                .filter(|p| p.is_absolute())
+                .ok_or_else(|| std::io::Error::other("No se encontró el directorio LocalAppData."))?;
+            let directory = local.join("OpenDots Desktop");
+            let file = directory.join("settings.json");
+            let (saved, warning) = match settings::load(&file) {
+                Ok(saved) => (saved, None),
+                Err(_) => (None, Some("No se pudo leer la configuración guardada. Seleccioná una instalación para volver a guardarla.")),
+            };
+            app.manage(SetupState {
+                file,
+                setup: Mutex::new(Setup {
+                    draft: saved.clone(),
+                    saved,
+                    warning,
+                }),
+            });
+            WebviewWindowBuilder::new(app, "setup", WebviewUrl::App("index.html".into()))
+                .title("OpenDots Desktop")
+                .data_directory(directory.join("webview-setup"))
+                .inner_size(800.0, 700.0)
+                .min_inner_size(540.0, 470.0)
+                .on_navigation(|url| {
+                    url.scheme() == "http" && url.host_str() == Some("tauri.localhost") && url.port().is_none()
+                })
+                .on_new_window(|_, _| tauri::webview::NewWindowResponse::Deny)
+                .build()?;
+            Ok(())
+        })
+        .run(tauri::generate_context!());
+    if let Err(error) = result {
+        use windows::{
+            core::{w, HSTRING},
+            Win32::UI::WindowsAndMessaging::{MessageBoxW, MB_ICONERROR},
+        };
+        let message = HSTRING::from(format!("No se pudo abrir OpenDots Desktop.\n{error}"));
+        unsafe {
+            MessageBoxW(None, &message, w!("OpenDots Desktop"), MB_ICONERROR);
+        }
+    }
+}
+
+#[cfg(test)]
+mod test_support {
+    use std::{
+        fs,
+        path::{Path, PathBuf},
+        sync::atomic::{AtomicUsize, Ordering},
+    };
+
+    pub struct Fixture(PathBuf);
+
+    impl Fixture {
+        pub fn new() -> Self {
+            static NEXT: AtomicUsize = AtomicUsize::new(0);
+            loop {
+                let number = NEXT.fetch_add(1, Ordering::Relaxed);
+                let path = std::env::temp_dir().join(format!("OpenDots Desktop test {}-{number}", std::process::id()));
+                match fs::create_dir(&path) {
+                    Ok(()) => return Self(path),
+                    Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {}
+                    Err(error) => panic!("could not create test directory: {error}"),
+                }
+            }
+        }
+
+        pub fn path(&self) -> &Path {
+            &self.0
+        }
+
+        pub fn write(&self, path: &str, content: &str) {
+            let target = self.0.join(path);
+            fs::create_dir_all(target.parent().unwrap()).unwrap();
+            fs::write(target, content).unwrap();
+        }
+    }
+
+    impl Drop for Fixture {
+        fn drop(&mut self) {
+            let _ = fs::remove_dir_all(&self.0);
+        }
+    }
+}

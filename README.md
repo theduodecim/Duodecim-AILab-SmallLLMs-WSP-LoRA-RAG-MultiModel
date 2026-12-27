@@ -616,3 +616,7 @@ The [remote experiment](RAG/docs/v11-investigacion.md) compares generation, styl
 ### Studio · Experimental G · 2026-12-22
 
 [Prompt Chaining in Studio](RAG/docs/2026-12-22-studio-g.md) uses the existing Musical RAG index and two remote requests to propose four editable bars for GP5 export. The default generator is unchanged.
+
+## OpenDots Desktop
+
+La Fase 1 de OpenDots Desktop incluye un asistente Windows para localizar una instalación externa, comprobar sus requisitos y recordar su ruta. [Guía de OpenDots Desktop](apps/opendots-desktop/README.md).

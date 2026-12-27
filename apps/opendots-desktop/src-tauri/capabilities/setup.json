@@ -1,0 +1,12 @@
+{
+  "identifier": "setup",
+  "description": "Native picker and installation setup for the bundled window.",
+  "windows": ["setup"],
+  "permissions": [
+    "allow-inspect-setup",
+    "allow-choose-installation",
+    "allow-choose-node",
+    "allow-use-automatic-node",
+    "allow-save-setup"
+  ]
+}

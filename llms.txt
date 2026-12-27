@@ -32,3 +32,7 @@
 - [Musical Knowledge](RAG/README.md) · [A–E pilot](RAG/docs/2026-12-22-musical-rag.md)
 - [Musical RAG v1.1 · remote experiment](RAG/docs/v11-investigacion.md) · [Reproduction](RAG/experiments/v11/README.md)
 - [Studio · Experimental G and GP5 verification](RAG/docs/2026-12-22-studio-g.md)
+
+## OpenDots Desktop
+
+- [Launcher setup](apps/opendots-desktop/README.md) · [Architecture](apps/opendots-desktop/ARCHITECTURE.md)

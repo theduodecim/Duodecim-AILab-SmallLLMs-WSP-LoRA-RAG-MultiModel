@@ -1,0 +1,10 @@
+{
+  "name": "opendots-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/toolchain.mjs tauri build --no-bundle",
+    "test": "node scripts/toolchain.mjs cargo test --locked && node --test tests/environment.test.mjs"
+  }
+}

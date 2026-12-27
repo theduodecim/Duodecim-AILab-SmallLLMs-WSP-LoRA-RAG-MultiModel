@@ -162,3 +162,7 @@ El 22 de diciembre se verificaron generación remota y exportación GP5 con Free
 ## Duodecim Agent Lab · 23 de diciembre de 2026
 
 Prueba de concepto independiente con Laya multilingüe para decidir y revisar, Hybrid para generar argumentos y respuestas, y consultas de solo lectura a PokéAPI. Queda evaluar abstención y errores de red con casos independientes y más herramientas antes de ampliar el alcance. [Reproducción y resultados](apps/duodecim-agent-lab/README.md).
+
+## OpenDots Desktop
+
+La Fase 1 implementa en Tauri 2 la selección de una instalación externa, la detección de requisitos y el guardado de la configuración local. La Fase 2 abordará la identidad de las instancias y el ciclo de vida del servidor. La integración de la interfaz original, los perfiles y Hybrid + Laya sigue el [plan de OpenDots Desktop](apps/opendots-desktop/ARCHITECTURE.md#fases-siguientes).
