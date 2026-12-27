@@ -56,7 +56,7 @@ hf download duodecim/Duodecim-Models models/DuodecimModel-Next-Hybrid.gguf --loc
 
 The Musical RAG code and documentation are public under [RAG/](RAG/README.md); the local index and private library artifacts under `RAG/private/` are excluded from Git. Dataset restoration instructions will be added after its backup is completed and verified.
 
-**Request access:** Researchers or developers interested in the experimental model weights may contact [Juan Sebastian Cabrera (DuodecimStudio)](https://github.com/theduodecim) to discuss access, subject to applicable model licenses and permissions. The original Liquid AI model remains available from its [upstream repository](https://huggingface.co/LiquidAI/LFM2.5-350M-GGUF).
+**Request access:** Researchers or developers interested in the experimental model weights may contact [Juan Sebastian (DuodecimStudio)](https://github.com/theduodecim) to discuss access, subject to applicable model licenses and permissions. The original Liquid AI model remains available from its [upstream repository](https://huggingface.co/LiquidAI/LFM2.5-350M-GGUF).
 
 ## Quick Start - Interactive Model Launcher
 
@@ -577,7 +577,7 @@ V10 remains the best WSP candidate after experiments V13-V21.
 
 ## Author
 
-Juan Sebastian Cabrera - DuodecimStudio
+Juan Sebastian - DuodecimStudio
 
 Experimental local AI research project.
 
