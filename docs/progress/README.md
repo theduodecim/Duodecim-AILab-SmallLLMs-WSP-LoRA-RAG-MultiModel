@@ -16,6 +16,7 @@ Bitácora cronológica de ingeniería e investigación. Cada entrada registra ev
 | 2026-12-20 | [Studio · escritorio, editor y generación](2026-12-20-studio-02.md) |
 | 2026-12-23 | [Agent Lab · Hybrid, Laya Open y PokéAPI](2026-12-23-agent-lab.md) |
 | 2026-12-27 | [OpenDots Desktop · asistente de instalación](2026-12-27-opendots-desktop-phase1.md) |
+| 2026-12-27 | [OpenDots Desktop · supervisor Windows](2026-12-27-opendots-desktop-phase2.md) |
 
 ## Integración en main
 

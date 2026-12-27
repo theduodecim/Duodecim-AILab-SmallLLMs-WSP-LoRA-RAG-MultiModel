@@ -10,6 +10,9 @@ use std::{
 
 const ENV_PROBE: &str = include_str!("../../scripts/inspect-env.cjs");
 const OPEN_DOTS_NODE: &str = ">=24.0.0";
+pub const SERVER_ENTRY: &str = "dist/server/server/index.js";
+pub const CLIENT_ENTRY: &str = "dist/client/index.html";
+pub const BUILD_MARKER: &str = "dist/.opendots-desktop-incomplete";
 
 #[derive(Deserialize)]
 struct Package {
@@ -95,8 +98,7 @@ fn read_package(root: &Path) -> Option<Package> {
 fn has_layout(root: &Path) -> (bool, bool) {
     let dev = local_file(root, "src/server/index.ts").is_some()
         && local_file(root, "vite.config.ts").is_some();
-    let built = local_file(root, "dist/server/server/index.js").is_some()
-        && local_file(root, "dist/client/index.html").is_some();
+    let built = local_file(root, SERVER_ENTRY).is_some() && local_file(root, CLIENT_ENTRY).is_some();
     (dev, built)
 }
 
@@ -108,6 +110,65 @@ pub fn recognized_root(path: &Path) -> Option<PathBuf> {
     let package = read_package(&root)?;
     let (dev, built) = has_layout(&root);
     (package.name == "opendots" && (dev || built)).then_some(root)
+}
+
+pub struct Production {
+    pub root: PathBuf,
+    pub node: runtime::Node,
+    pub port: u16,
+    pub can_build: bool,
+}
+
+impl Production {
+    pub fn entries(&self) -> Option<(PathBuf, PathBuf)> {
+        Some((
+            local_file(&self.root, SERVER_ENTRY)?,
+            local_file(&self.root, CLIENT_ENTRY)?,
+        ))
+    }
+}
+
+pub fn production(selection: &Selection) -> Result<Production, &'static str> {
+    let root = recognized_root(&selection.installation)
+        .ok_or("La instalación seleccionada ya no está disponible.")?;
+    let package = read_package(&root).ok_or("No se pudo leer package.json.")?;
+    let expected = "node --env-file-if-exists=.env dist/server/server/index.js";
+    if !package.scripts.get("start").is_some_and(|script| {
+        script.split_ascii_whitespace().eq(expected.split_ascii_whitespace())
+    }) {
+        return Err("El script npm start no coincide con el arranque de producción compatible.");
+    }
+    let declared = package.engines.as_ref().map_or(OPEN_DOTS_NODE, |e| &e.node);
+    let requirement = VersionReq::parse(declared).map_err(|_| "Requisito de Node incompatible.")?;
+    let node = runtime::discover(selection.node_override.as_deref(), &requirement)
+        .filter(|node| requirement.matches(&node.version) && node.npm.is_some())
+        .ok_or("No se encontró un Node compatible con npm. Revisá el diagnóstico.")?;
+
+    let dotenv = match fs::symlink_metadata(root.join(".env")) {
+        Ok(_) => {
+            let path = local_file(&root, ".env").ok_or("El .env queda fuera de la instalación.")?;
+            Some(read_env(&node, &path).ok_or("No se pudo comprobar el .env.")?)
+        }
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => None,
+        Err(_) => return Err("No se pudo acceder al .env."),
+    };
+    let port = if let Some(value) = std::env::var_os("PORT") {
+        value.to_str().and_then(|value| value.trim().parse::<u16>().ok())
+    } else {
+        dotenv.map_or(Some(4310), |env| env.port)
+    };
+    let port = port.filter(|value| *value != 0).ok_or("El puerto de OpenDots no es válido.")?;
+    let can_build = has_layout(&root).0
+        && package.scripts.get("build").is_some_and(|script| !script.trim().is_empty());
+    Ok(Production { root, node, port, can_build })
+}
+
+fn read_env(node: &runtime::Node, path: &Path) -> Option<EnvReport> {
+    let output = runtime::probe(
+        &node.executable,
+        &["-e".as_ref(), ENV_PROBE.as_ref(), "--".as_ref(), path.as_os_str()],
+    ).ok()?;
+    serde_json::from_str(&output).ok()
 }
 
 pub fn inspect(selection: &Selection) -> Report {
@@ -132,14 +193,18 @@ pub fn inspect(selection: &Selection) -> Report {
     let script = |name: &str| package.scripts.get(name).is_some_and(|s| !s.trim().is_empty());
     let (dev, built) = has_layout(&root);
     report.found("Desarrollo", dev && script("dev"), "Disponible: npm run dev.", "No se encontró el script dev con su estructura.");
-    let production = if built && script("start") {
+    let incomplete = root.join(BUILD_MARKER).exists();
+    let ready = built && script("start") && !incomplete;
+    let production = if incomplete {
+        "La compilación anterior quedó incompleta. Volvé a ejecutar npm run build desde el lanzador."
+    } else if ready {
         "Artefactos listos para npm start."
     } else if script("build") && script("start") {
         "Hay scripts build y start. Falta compilar los artefactos de dist."
     } else {
         "Falta el script de arranque de producción o su compilación."
     };
-    report.check("Producción", if built && script("start") { Status::Ready } else { Status::Check }, production);
+    report.check("Producción", if ready { Status::Ready } else { Status::Check }, production);
 
     let deps = ["hono", "@hono/node-server", "@tanstack/ai-openai"];
     let present = deps.iter().filter(|dep| local_file(&root, format!("node_modules/{dep}/package.json")).is_some()).count();
@@ -174,10 +239,7 @@ pub fn inspect(selection: &Selection) -> Report {
 
     let dotenv = local_file(&root, ".env");
     report.found("Archivo .env", dotenv.is_some(), "Presente en la instalación.", "No se encontró un .env dentro de la instalación.");
-    let parsed = dotenv.as_ref().zip(node.as_ref()).and_then(|(path, node)| {
-        let output = runtime::probe(&node.executable, &["-e".as_ref(), ENV_PROBE.as_ref(), "--".as_ref(), path.as_os_str()]).ok()?;
-        serde_json::from_str::<EnvReport>(&output).ok()
-    });
+    let parsed = dotenv.as_ref().zip(node.as_ref()).and_then(|(path, node)| read_env(node, path));
     if let Some(env) = parsed {
         append_env_checks(&mut report, &root, env);
     } else {

@@ -19,6 +19,14 @@ pub struct Node {
     pub source: &'static str,
 }
 
+impl Node {
+    pub fn npm_cli(&self) -> PathBuf {
+        self.executable
+            .with_file_name("node_modules")
+            .join("npm/bin/npm-cli.js")
+    }
+}
+
 fn fnm_versions(root: &Path) -> Vec<PathBuf> {
     let Ok(entries) = fs::read_dir(root.join("node-versions")) else {
         return Vec::new();

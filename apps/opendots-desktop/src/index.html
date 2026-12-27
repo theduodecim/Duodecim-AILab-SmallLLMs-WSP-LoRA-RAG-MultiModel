@@ -31,6 +31,35 @@
         </div>
       </section>
 
+      <section id="server" aria-labelledby="server-title" hidden>
+        <div class="selection">
+          <div>
+            <h2 id="server-title">Servidor OpenDots</h2>
+            <p id="server-status" role="status" aria-live="polite"></p>
+          </div>
+          <div class="server-actions">
+            <button id="start-server" class="primary" type="button">Iniciar servidor</button>
+            <button id="stop-server" type="button" hidden>Detener</button>
+          </div>
+        </div>
+        <div class="server-options">
+          <label><input id="build-allowed" type="checkbox"> Compilar si faltan los artefactos</label>
+          <details>
+            <summary>Modelo para este arranque</summary>
+            <label><input id="use-model" type="checkbox"> Usar otra configuración de modelo</label>
+            <fieldset id="model-fields" disabled>
+              <label>Base URL <input id="model-url" type="url" maxlength="8192" autocomplete="off"></label>
+              <label>API key <input id="model-key" type="password" maxlength="8192" autocomplete="off"></label>
+              <label>Model ID <input id="model-id" type="text" maxlength="8192" autocomplete="off"></label>
+            </fieldset>
+          </details>
+          <details id="server-log" hidden>
+            <summary>Registro de esta sesión</summary>
+            <ul id="server-events"></ul>
+          </details>
+        </div>
+      </section>
+
       <section id="diagnostics" aria-labelledby="diagnostics-title" hidden>
         <div class="diagnostics-header">
           <h2 id="diagnostics-title">Requisitos</h2>

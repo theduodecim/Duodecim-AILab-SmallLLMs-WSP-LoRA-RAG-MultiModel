@@ -1,14 +1,20 @@
-# OpenDots Desktop 0.1.0 · Fase 1
+# OpenDots Desktop 0.1.0 · Fase 2
 
-Asistente de escritorio para seleccionar y comprobar una instalación externa de OpenDots en Windows x64. Guarda la selección entre ejecuciones y muestra la configuración original como perfil de partida. La ventana de OpenDots y el arranque administrado se incorporan en fases posteriores.
+Lanzador de escritorio para seleccionar, comprobar y supervisar una instalación externa de OpenDots en Windows x64. La ventana actual muestra el diagnóstico y los controles del servidor. La integración de la interfaz de OpenDots corresponde a la Fase 3.
 
 ## Uso
 
 1. Abrí el ejecutable y elegí la carpeta que contiene el proyecto OpenDots.
 2. Revisá la estructura, los scripts npm, las dependencias detectadas, Node, el puerto, SQLite y los servicios declarados. Podés seleccionar manualmente un node.exe compatible si la detección automática no lo encuentra.
 3. Guardá la instalación. Al reabrir el ejecutable podés volver a comprobarla o elegir otra carpeta.
+4. Elegí **Iniciar servidor**. Si faltan los artefactos de producción, marcá **Compilar si faltan los artefactos** para habilitar npm run build. El supervisor usa npm start y comprueba que el servidor aparezca en 127.0.0.1.
+5. Usá **Detener** para cerrar el servidor propio. Cerrar el lanzador también solicita su cierre. Si se detecta una instancia externa verificada, el panel informa su estado.
 
-El asistente guarda la ruta y el Node manual, si lo elegiste, en %LOCALAPPDATA%\OpenDots Desktop\settings.json. Procesa .env como datos para mostrar estados. Comprueba la presencia de SQLite sin abrir la base. Se puede guardar una instalación reconocida con requisitos pendientes para resolverlos más adelante.
+**Modelo para este arranque** permite ingresar Base URL, API key y Model ID. Son temporales y se aplican al proceso hijo. Con la opción desactivada se usa la configuración original. Si el endpoint local admite una clave simbólica, podés usar la que requiera el proveedor.
+
+El asistente guarda la ruta y el Node manual, si lo elegiste, en %LOCALAPPDATA%\OpenDots Desktop\settings.json. El diagnóstico lee .env como datos y comprueba la presencia de SQLite. El servidor iniciado por OpenDots usa su base habitual y puede ejecutar tareas pendientes. Para ensayar el arranque, seleccioná una copia de código con dependencias ya disponibles, una .env sintética y una base nueva.
+
+El registro de esta sesión aparece en el panel. El historial local está en %LOCALAPPDATA%\OpenDots Desktop\supervisor.log. Solo registra transiciones, resultados de comprobación y categorías conocidas de error.
 
 ## Compilar y probar
 
@@ -26,5 +32,7 @@ npm run build -- --target x86_64-pc-windows-gnu
 ~~~
 
 OPENDOTS_BUILD_KIT y OPENDOTS_GNU_BIN son opcionales si el toolchain ya está en PATH. CARGO_HOME y CARGO_TARGET_DIR admiten directorios propios para aislar el caché y los artefactos. La salida predeterminada del comando de compilación va a src-tauri/target/x86_64-pc-windows-gnu/release/opendots-desktop.exe.
+
+npm test usa Node 24 con un npm asociado. Para comprobar el código real de OpenDots en producción, la bitácora documenta el ensayo separado con OPENDOTS_ISOLATED_ROOT.
 
 [Arquitectura y fases siguientes](ARCHITECTURE.md)

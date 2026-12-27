@@ -26,6 +26,7 @@ let cwd
 if (tool === 'cargo') {
   command = 'cargo.exe'
   cwd = join(app, 'src-tauri')
+  if (args[0] === 'test') env.OPENDOTS_TEST_NODE ??= process.execPath
 } else if (tool === 'tauri' && env.OPENDOTS_TAURI_CLI) {
   cwd = app
   command = process.execPath

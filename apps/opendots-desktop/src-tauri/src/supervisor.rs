@@ -1,0 +1,381 @@
+use crate::{
+    identity::{self, Port},
+    installation::{self, Production},
+    process::{self, Managed, Process},
+    settings::Selection,
+};
+use serde::{Deserialize, Serialize};
+use std::{
+    collections::VecDeque,
+    ffi::OsString,
+    fs::{self, OpenOptions},
+    io::Write,
+    net::TcpListener,
+    path::{Path, PathBuf},
+    sync::{
+        atomic::{AtomicBool, Ordering},
+        Arc, Mutex,
+    },
+    thread,
+    time::{Duration, Instant, SystemTime, UNIX_EPOCH},
+};
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ModelEnvironment {
+    base_url: String,
+    api_key: String,
+    model: String,
+}
+
+impl ModelEnvironment {
+    fn validate(&self) -> Result<(), &'static str> {
+        let url = tauri::Url::parse(self.base_url.trim()).map_err(|_| "La Base URL no es válida.")?;
+        let local = matches!(url.host_str(), Some("127.0.0.1" | "localhost" | "[::1]"));
+        if !(url.scheme() == "https" || url.scheme() == "http" && local)
+            || url.host_str().is_none() || !url.username().is_empty() || url.password().is_some()
+            || url.query().is_some() || url.fragment().is_some()
+        {
+            return Err("Usá HTTPS o HTTP en loopback, sin credenciales, consulta ni fragmento en la URL.");
+        }
+        if [&self.base_url, &self.api_key, &self.model].iter().any(|value| {
+            value.trim().is_empty() || value.len() > 8192 || value.chars().any(char::is_control)
+        }) {
+            return Err("Ingresá Base URL, clave y Model ID válidos para este arranque.");
+        }
+        Ok(())
+    }
+
+    fn append_to(self, env: &mut Vec<(&'static str, OsString)>) {
+        env.extend([
+            ("OPENAI_BASE_URL", self.base_url.trim().into()),
+            ("OPENAI_API_KEY", self.api_key.into()),
+            ("OPENAI_MODEL", self.model.trim().into()),
+        ]);
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Phase {
+    Idle,
+    Checking,
+    Building,
+    Starting,
+    Owned,
+    External,
+    Stopping,
+    Error,
+}
+
+#[derive(Clone, Serialize)]
+pub struct Snapshot {
+    pub phase: Phase,
+    detail: String,
+    port: Option<u16>,
+    busy: bool,
+    events: VecDeque<String>,
+}
+
+struct Session {
+    snapshot: Snapshot,
+    cancel: Option<Arc<AtomicBool>>,
+}
+
+#[derive(Clone)]
+pub struct Supervisor {
+    log: PathBuf,
+    session: Arc<Mutex<Session>>,
+    startup_timeout: Duration,
+}
+
+impl Supervisor {
+    pub fn new(directory: &Path) -> Self {
+        Self {
+            log: directory.join("supervisor.log"),
+            session: Arc::new(Mutex::new(Session {
+                snapshot: Snapshot {
+                    phase: Phase::Idle,
+                    detail: "Listo para iniciar una instalación guardada.".into(),
+                    port: None,
+                    busy: false,
+                    events: VecDeque::new(),
+                },
+                cancel: None,
+            })),
+            startup_timeout: Duration::from_secs(45),
+        }
+    }
+
+    pub fn snapshot(&self) -> Snapshot {
+        self.session.lock().unwrap().snapshot.clone()
+    }
+
+    pub fn stop(&self) -> bool {
+        let session = self.session.lock().unwrap();
+        if let Some(cancel) = &session.cancel {
+            cancel.store(true, Ordering::Release);
+            true
+        } else {
+            false
+        }
+    }
+
+    pub fn active(&self) -> bool {
+        self.session.lock().unwrap().cancel.is_some()
+    }
+
+    pub fn start(
+        &self, selection: Selection, build_allowed: bool, model: Option<ModelEnvironment>,
+    ) -> Result<(), String> {
+        if let Some(model) = &model {
+            model.validate()?;
+        }
+        let cancel = Arc::new(AtomicBool::new(false));
+        {
+            let mut session = self.session.lock().unwrap();
+            if session.cancel.is_some() {
+                return Err("Ya hay un arranque o un servidor administrado.".into());
+            }
+            session.cancel = Some(Arc::clone(&cancel));
+            session.snapshot.busy = true;
+            session.snapshot.port = None;
+            self.record(&mut session.snapshot, Phase::Checking, "Comprobando la instalación y el puerto.");
+        }
+        let worker = self.clone();
+        if thread::Builder::new().name("opendots-supervisor".into()).spawn(move || {
+            let result = worker.run(&selection, build_allowed, model, &cancel);
+            let mut session = worker.session.lock().unwrap();
+            session.cancel = None;
+            session.snapshot.busy = false;
+            match result {
+                Ok((phase, detail)) => worker.record(&mut session.snapshot, phase, detail),
+                Err(error) => worker.record(&mut session.snapshot, Phase::Error, error),
+            }
+        }).is_err() {
+            let mut session = self.session.lock().unwrap();
+            session.cancel = None;
+            session.snapshot.busy = false;
+            self.record(&mut session.snapshot, Phase::Error, "No se pudo crear el supervisor.");
+            return Err("No se pudo crear el supervisor.".into());
+        }
+        Ok(())
+    }
+
+    fn change(&self, phase: Phase, detail: impl Into<String>) {
+        self.record(&mut self.session.lock().unwrap().snapshot, phase, detail);
+    }
+
+    fn record(&self, snapshot: &mut Snapshot, phase: Phase, detail: impl Into<String>) {
+        let detail = detail.into();
+        let time = SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().as_secs();
+        let line = format!("{time} · {detail}");
+        if snapshot.events.len() == 40 {
+            snapshot.events.pop_front();
+        }
+        snapshot.events.push_back(line.clone());
+        snapshot.phase = phase;
+        snapshot.detail = detail;
+        if let Ok(mut file) = OpenOptions::new().create(true).write(true)
+            .append(true).open(&self.log)
+        {
+            if file.metadata().is_ok_and(|metadata| metadata.len() > 128 * 1024) {
+                let _ = file.set_len(0);
+            }
+            let _ = writeln!(file, "{line}");
+        }
+    }
+
+    fn run(
+        &self, selection: &Selection, build_allowed: bool, model: Option<ModelEnvironment>,
+        cancel: &AtomicBool,
+    ) -> Result<(Phase, &'static str), String> {
+        let project = installation::production(selection)?;
+        let port = project.port;
+        self.session.lock().unwrap().snapshot.port = Some(port);
+        let build_marker = project.root.join(installation::BUILD_MARKER);
+        if cancelled(cancel) {
+            return Ok(cancelled_result());
+        }
+        match identity::port_state(port).map_err(|_| "No se pudo consultar el puerto local.")? {
+            Port::Loopback(pid) => {
+                if let Some((entry, client)) = project.entries() {
+                    let client = identity::client_bytes(&client)
+                        .map_err(|_| "No se pudo comprobar la interfaz compilada.")?;
+                    if identity::verify_external(pid, port, &project.node.executable, &entry, &client) {
+                        if cancelled(cancel) {
+                            return Ok(cancelled_result());
+                        }
+                        let detail = if model.is_some() {
+                            "Instancia externa verificada. El modelo indicado requiere un arranque propio."
+                        } else {
+                            "Instancia externa de OpenDots verificada. Se conserva en ejecución."
+                        };
+                        return Ok((Phase::External, detail));
+                    }
+                }
+                return Err(format!("Puerto {port} ocupado. No se pudo verificar una instancia de esta instalación."));
+            }
+            Port::Conflict => return Err(format!("Puerto {port} ocupado fuera de una escucha loopback verificable.")),
+            Port::Free => {}
+        }
+        ensure_available(port)?;
+        let npm = project.node.npm_cli();
+        let mut env = process::npm_environment(&project.node.executable)
+            .map_err(|_| "No se pudo preparar el entorno de npm.")?;
+        if project.entries().is_none() || build_marker.exists() {
+            if !build_allowed || !project.can_build {
+                return Err("La compilación de producción está pendiente. Habilitá npm run build para esta instalación.".into());
+            }
+            if !self.build(&project, &npm, &env, &build_marker, cancel)? {
+                return Ok(cancelled_result());
+            }
+        }
+        let (_, client) = project.entries().ok_or("Faltan la interfaz o el servidor compilado.")?;
+        let client = identity::client_bytes(&client).map_err(|_| "No se pudo leer la interfaz compilada.")?;
+        if cancelled(cancel) {
+            return Ok(cancelled_result());
+        }
+        ensure_available(port)?;
+        env.extend([
+            ("HOST", "127.0.0.1".into()),
+            ("PORT", port.to_string().into()),
+            ("NODE_ENV", "production".into()),
+        ]);
+        if let Some(model) = model {
+            model.append_to(&mut env);
+            self.change(Phase::Starting, "Iniciando npm start con las variables de modelo de esta sesión.");
+        } else {
+            self.change(Phase::Starting, "Iniciando npm start con la configuración original del modelo.");
+        }
+        let server = Managed::start(&project.node.executable, &[npm.as_os_str(), "start".as_ref()], &project.root, &env)
+            .map_err(|error| format!("Windows no pudo iniciar npm start dentro del Job Object ({:#x}).", error.code().0))?;
+        drop(env);
+        let deadline = Instant::now() + self.startup_timeout;
+        let (pid, listener) = loop {
+            if cancelled(cancel) {
+                self.shutdown(&server, None);
+                return Ok(cancelled_result());
+            }
+            if let Some(code) = server.process.exited() {
+                return Err(process_error("npm start", code, &server));
+            }
+            match identity::port_state(port).map_err(|_| "No se pudo verificar el propietario del puerto.")? {
+                Port::Loopback(pid) => {
+                    if let Ok(process) = Process::open(pid) {
+                        if !server.contains(&process) {
+                            return Err(format!("Otro proceso tomó el puerto {port} durante el arranque."));
+                        }
+                        if process.image().as_deref() == Some(project.node.executable.as_path())
+                            && identity::matches_client(port, &client)
+                            && process.exited().is_none()
+                            && identity::port_state(port).ok() == Some(Port::Loopback(pid))
+                        {
+                            break (pid, process);
+                        }
+                    }
+                }
+                Port::Conflict => return Err(format!("El puerto {port} entró en conflicto durante el arranque.")),
+                Port::Free => {}
+            }
+            if Instant::now() >= deadline {
+                return Err("Se agotó el tiempo de arranque. Se cerró el árbol propio.".into());
+            }
+            thread::sleep(Duration::from_millis(140));
+        };
+        self.change(Phase::Owned, format!("OpenDots disponible en 127.0.0.1:{port} (PID {pid})."));
+        while !cancelled(cancel) {
+            if let Some(code) = listener.exited().or_else(|| server.process.exited()) {
+                return Err(process_error("OpenDots", code, &server));
+            }
+            thread::sleep(Duration::from_millis(200));
+        }
+        self.shutdown(&server, Some(pid));
+        Ok((Phase::Idle, "Servidor propio detenido."))
+    }
+
+    fn build(
+        &self, project: &Production, npm: &Path, env: &[(&str, OsString)], marker: &Path,
+        cancel: &AtomicBool,
+    ) -> Result<bool, String> {
+        self.change(Phase::Building, "Compilando OpenDots con npm run build.");
+        let dist = marker.parent().unwrap();
+        fs::create_dir_all(dist).map_err(|_| "No se pudo preparar la carpeta dist.")?;
+        if !dunce::canonicalize(dist).is_ok_and(|path| path.starts_with(&project.root) && path != project.root) {
+            return Err("La carpeta dist queda fuera de la instalación.".into());
+        }
+        // Never follow a user-provided marker symlink or overwrite it.
+        match OpenOptions::new().write(true).create_new(true).open(marker) {
+            Ok(_) => {}
+            Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {}
+            Err(_) => return Err("No se pudo registrar la compilación pendiente.".into()),
+        }
+        let build = Managed::start(&project.node.executable,
+            &[npm.as_os_str(), "run".as_ref(), "build".as_ref()], &project.root, env)
+            .map_err(|error| format!("Windows no pudo iniciar npm run build dentro del Job Object ({:#x}).", error.code().0))?;
+        let deadline = Instant::now() + Duration::from_secs(300);
+        loop {
+            if cancelled(cancel) {
+                self.shutdown(&build, None);
+                return Ok(false);
+            }
+            if let Some(code) = build.process.exited() {
+                if code != 0 {
+                    return Err(process_error("npm run build", code, &build));
+                }
+                break;
+            }
+            if Instant::now() >= deadline {
+                return Err("Se agotó el tiempo de compilación. Se cerró el árbol propio.".into());
+            }
+            thread::sleep(Duration::from_millis(100));
+        }
+        project.entries().ok_or("npm run build terminó sin generar los artefactos esperados.")?;
+        fs::remove_file(marker).map_err(|_| "No se pudo confirmar la compilación en dist.")?;
+        Ok(true)
+    }
+
+    fn shutdown(&self, process: &Managed, listener: Option<u32>) {
+        self.change(Phase::Stopping, "Cerrando el árbol propio de OpenDots.");
+        if process.interrupt(listener) {
+            let deadline = Instant::now() + Duration::from_secs(10);
+            while !process.empty() && Instant::now() < deadline {
+                thread::sleep(Duration::from_millis(80));
+            }
+            if process.empty() {
+                self.change(Phase::Stopping, "El árbol propio salió tras recibir Ctrl+C.");
+                return;
+            }
+        }
+        process.terminate();
+        let deadline = Instant::now() + Duration::from_secs(2);
+        while !process.empty() && Instant::now() < deadline {
+            thread::sleep(Duration::from_millis(50));
+        }
+        self.change(Phase::Stopping, "Se aplicó el cierre del Job Object propio.");
+    }
+}
+
+fn cancelled(cancel: &AtomicBool) -> bool {
+    cancel.load(Ordering::Acquire)
+}
+
+fn cancelled_result() -> (Phase, &'static str) {
+    (Phase::Idle, "Arranque cancelado.")
+}
+
+fn ensure_available(port: u16) -> Result<(), String> {
+    if identity::port_state(port).ok() != Some(Port::Free) || TcpListener::bind(identity::address(port)).is_err() {
+        return Err(format!("El puerto {port} no está disponible para OpenDots."));
+    }
+    Ok(())
+}
+
+fn process_error(command: &str, code: u32, process: &Managed) -> String {
+    let clue = process.clue().unwrap_or("Revisá los requisitos y el estado de la instalación.");
+    format!("{command} salió con código {code}. {clue}")
+}
+
+#[cfg(test)]
+#[path = "supervisor_tests.rs"]
+mod tests;

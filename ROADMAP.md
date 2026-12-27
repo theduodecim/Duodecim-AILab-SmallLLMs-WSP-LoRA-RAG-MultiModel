@@ -165,4 +165,4 @@ Prueba de concepto independiente con Laya multilingüe para decidir y revisar, H
 
 ## OpenDots Desktop
 
-La Fase 1 implementa en Tauri 2 la selección de una instalación externa, la detección de requisitos y el guardado de la configuración local. La Fase 2 abordará la identidad de las instancias y el ciclo de vida del servidor. La integración de la interfaz original, los perfiles y Hybrid + Laya sigue el [plan de OpenDots Desktop](apps/opendots-desktop/ARCHITECTURE.md#fases-siguientes).
+La Fase 2 incorpora el supervisor de producción en Windows, la identificación de instancias y la inyección temporal de configuración del modelo. La Fase 3 integrará la interfaz original y verificará sesiones, navegación y transporte en WebView2. Los perfiles persistentes y Hybrid + Laya mantienen su lugar en el [plan de OpenDots Desktop](apps/opendots-desktop/ARCHITECTURE.md#fases-siguientes).

@@ -7,6 +7,9 @@
     "allow-choose-installation",
     "allow-choose-node",
     "allow-use-automatic-node",
-    "allow-save-setup"
+    "allow-save-setup",
+    "allow-start-server",
+    "allow-stop-server",
+    "allow-server-status"
   ]
 }

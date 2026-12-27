@@ -30,11 +30,20 @@ header p { margin-top: 4px; }
 .mark i { width: 6px; height: 6px; border-radius: 50%; background: #c4dff3; }
 .mark i:nth-child(2) { background: #fff; transform: translateY(-4px); }
 
-.installation, #diagnostics {
+.installation, #diagnostics, #server {
   background: #fff;
   border: 1px solid #dce3e9;
   border-radius: 14px;
 }
+#server { margin-top: 14px; }
+#server-status { margin-top: 4px; font-size: .88rem; }
+.server-options { padding: 0 18px 14px; font-size: .86rem; }
+.server-options details { margin-top: 8px; }
+.server-options summary { cursor: pointer; color: #164667; font-weight: 600; }
+.server-options fieldset { display: grid; gap: 6px; margin: 6px 0 0; padding: 6px 0; border: 0; }
+.server-options fieldset label { display: grid; grid-template-columns: 90px minmax(0, 1fr); align-items: center; }
+.server-options fieldset input { font: inherit; padding: 6px; border: 1px solid #cbd7df; border-radius: 6px; }
+#server-events { margin: 6px 0 0; max-height: 150px; overflow: auto; padding-left: 20px; }
 .selection {
   display: flex;
   align-items: center;

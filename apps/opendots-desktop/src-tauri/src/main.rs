@@ -1,15 +1,22 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod identity;
 mod installation;
 mod picker;
+mod process;
 mod runtime;
 mod settings;
+mod supervisor;
 
 use installation::Report;
 use serde::Serialize;
 use settings::Selection;
-use std::{env, path::PathBuf, sync::Mutex};
-use tauri::{Manager, State, WebviewUrl, WebviewWindow, WebviewWindowBuilder};
+use std::{
+    env, fs::{self, OpenOptions}, os::windows::fs::OpenOptionsExt, path::PathBuf,
+    sync::{atomic::{AtomicBool, Ordering}, Mutex}, thread, time::Duration,
+};
+use supervisor::{ModelEnvironment, Snapshot, Supervisor};
+use tauri::{Manager, RunEvent, State, WebviewUrl, WebviewWindow, WebviewWindowBuilder};
 use windows::Win32::Foundation::HWND;
 
 struct SetupState {
@@ -132,7 +139,10 @@ fn use_automatic_node(state: State<'_, SetupState>) -> Result<(), String> {
 }
 
 #[tauri::command]
-fn save_setup(state: State<'_, SetupState>) -> Result<(), String> {
+fn save_setup(state: State<'_, SetupState>, supervisor: State<'_, Supervisor>) -> Result<(), String> {
+    if supervisor.active() {
+        return Err("Detené el servidor propio antes de cambiar la instalación.".into());
+    }
     let mut setup = state
         .setup
         .lock()
@@ -151,21 +161,55 @@ fn save_setup(state: State<'_, SetupState>) -> Result<(), String> {
     Ok(())
 }
 
-fn main() {
-    let result = tauri::Builder::default()
+#[tauri::command]
+fn start_server(
+    state: State<'_, SetupState>, supervisor: State<'_, Supervisor>,
+    build_allowed: bool, model: Option<ModelEnvironment>,
+) -> Result<(), String> {
+    let setup = state.setup.lock().map_err(|_| "No se pudo acceder a la configuración.")?;
+    let selection = setup.saved.as_ref().filter(|_| setup.saved == setup.draft)
+        .ok_or("Guardá la instalación antes de iniciar.")?;
+    supervisor.start(selection.clone(), build_allowed, model)
+}
+
+#[tauri::command]
+fn stop_server(supervisor: State<'_, Supervisor>) {
+    supervisor.stop();
+}
+
+#[tauri::command]
+fn server_status(supervisor: State<'_, Supervisor>) -> Snapshot {
+    supervisor.snapshot()
+}
+
+fn run() -> Result<(), Box<dyn std::error::Error>> {
+    let local = env::var_os("LOCALAPPDATA").map(PathBuf::from).filter(|p| p.is_absolute())
+        .ok_or_else(|| std::io::Error::other("No se encontró el directorio LocalAppData."))?;
+    let directory = local.join("OpenDots Desktop");
+    fs::create_dir_all(&directory)?;
+    let _instance = match OpenOptions::new().read(true).write(true).create(true)
+        .truncate(false).share_mode(0).open(directory.join("launcher.lock"))
+    {
+        Ok(file) => file,
+        Err(error) if error.raw_os_error() == Some(32) => return Ok(()),
+        Err(error) => return Err(error.into()),
+    };
+
+    let supervisor = Supervisor::new(&directory);
+    let on_exit = supervisor.clone();
+    let app = tauri::Builder::default()
+        .manage(supervisor)
         .invoke_handler(tauri::generate_handler![
             inspect_setup,
             choose_installation,
             choose_node,
             use_automatic_node,
-            save_setup
+            save_setup,
+            start_server,
+            stop_server,
+            server_status
         ])
-        .setup(|app| {
-            let local = env::var_os("LOCALAPPDATA")
-                .map(PathBuf::from)
-                .filter(|p| p.is_absolute())
-                .ok_or_else(|| std::io::Error::other("No se encontró el directorio LocalAppData."))?;
-            let directory = local.join("OpenDots Desktop");
+        .setup(move |app| {
             let file = directory.join("settings.json");
             let (saved, warning) = match settings::load(&file) {
                 Ok(saved) => (saved, None),
@@ -191,8 +235,30 @@ fn main() {
                 .build()?;
             Ok(())
         })
-        .run(tauri::generate_context!());
-    if let Err(error) = result {
+        .build(tauri::generate_context!())?;
+    let closing = AtomicBool::new(false);
+    app.run(move |handle, event| {
+        if let RunEvent::ExitRequested { api, .. } = event {
+            if on_exit.stop() {
+                api.prevent_exit();
+                if !closing.swap(true, Ordering::AcqRel) {
+                    let supervisor = on_exit.clone();
+                    let handle = handle.clone();
+                    thread::spawn(move || {
+                        while supervisor.active() {
+                            thread::sleep(Duration::from_millis(60));
+                        }
+                        handle.exit(0);
+                    });
+                }
+            }
+        }
+    });
+    Ok(())
+}
+
+fn main() {
+    if let Err(error) = run() {
         use windows::{
             core::{w, HSTRING},
             Win32::UI::WindowsAndMessaging::{MessageBoxW, MB_ICONERROR},
