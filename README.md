@@ -18,6 +18,46 @@ The [Ai2 Olmicro report](https://allenai.org/papers/olmicro#page=42) gives 30.5 
 
 Use `npm run public:status` for checkpoints and `npm run public:verify` for the portable summaries. Open `next_lab/index.html` locally with the adjacent `international/` directory. The architecture atlas and historical NG1 tables are preserved.
 
+## Model artifacts, private backups and access · 2026-12-27
+
+The GitHub repository is public; experimental GGUF weights are stored separately in a private Hugging Face repository.
+
+- [Hugging Face account repositories](https://huggingface.co/settings/repos) (sign in to manage your repositories).
+- [Duodecim Models — private model files](https://huggingface.co/duodecim/Duodecim-Models/tree/main/models).
+- [Verified backup snapshot](https://huggingface.co/duodecim/Duodecim-Models/commit/74e73526d222bd79ee5cae8dbe5ed9fa4740d747).
+- [Duodecim Musical RAG — dataset repository](https://huggingface.co/datasets/duodecim/Duodecim-Musical-RAG) (created for private backup; data upload and verification pending).
+
+The model backup contains 11 GGUF files (approximately 2.52 GB). All 11 remote SHA-256 hashes matched the local files, and repository privacy was confirmed.
+
+| Family | Retained artifacts |
+|---|---|
+| Original | LFM2.5-350M-Q4_K_M |
+| WSP | V10 (general reference), V21 (latest retained iteration) |
+| LoRA | Native, V1 |
+| Next Generation | Hybrid, Blend, Curriculum, Half, Mixed, WSP |
+
+The 19 other WSP iterations (V1–V9 and V11–V20) were removed locally and are not included in this backup. Historical research records remain in Git; exact reproduction of discarded binaries is not guaranteed. Approximately 4.06 GiB was reclaimed.
+
+### Restore models on another computer
+
+From the GitHub checkout root, using an authorized Hugging Face account:
+
+```powershell
+python -m pip install huggingface_hub==1.4.1
+hf auth login
+hf download duodecim/Duodecim-Models --repo-type model --local-dir . --include "models/*.gguf"
+```
+
+Use the existing compatible Python environment or a separate environment for the download CLI. Never commit access tokens. The download restores the files under `models/`. For Hybrid alone:
+
+```powershell
+hf download duodecim/Duodecim-Models models/DuodecimModel-Next-Hybrid.gguf --local-dir .
+```
+
+The Musical RAG code and documentation are public under [RAG/](RAG/README.md); the local index and private library artifacts under `RAG/private/` are excluded from Git. Dataset restoration instructions will be added after its backup is completed and verified.
+
+**Request access:** Researchers or developers interested in the experimental model weights may contact [Juan Sebastian Cabrera (DuodecimStudio)](https://github.com/theduodecim) to discuss access, subject to applicable model licenses and permissions. The original Liquid AI model remains available from its [upstream repository](https://huggingface.co/LiquidAI/LFM2.5-350M-GGUF).
+
 ## Quick Start - Interactive Model Launcher
 
 DuodecimModel provides an interactive CLI launcher for running local models.
@@ -488,7 +528,7 @@ Git contains source code, synthetic data, selected measurements, model hashes an
 Clone `main` for the consolidated NG1, SMTR and international evaluation release.
 
 ```powershell
-git clone --branch main https://github.com/theduodecim/testing_small_models_with_Weight-Space-Programming.git
+git clone --branch main https://github.com/theduodecim/Duodecim-AILab-SmallLLMs-WSP-LoRA-RAG-MultiModel.git
 ```
 
 The [progress index](docs/progress/README.md) links each session to its original evidence. The [local setup guide](next_lab/RESUME.md) lists the artifacts needed for inference. Use `npm run public:test` and `npm run public:dashboard` on a prepared Windows checkout to check the evaluation scripts and offline dashboard.
