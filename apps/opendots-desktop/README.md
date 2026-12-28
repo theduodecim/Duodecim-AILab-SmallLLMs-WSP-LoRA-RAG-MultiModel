@@ -26,6 +26,8 @@ Cada instalación tiene un perfil persistente de WebView2. El tema y el almacena
 
 El registro de esta sesión aparece en el panel. El historial local del supervisor está en `%LOCALAPPDATA%\OpenDots Desktop\supervisor.log`. `desktop.log`, en la misma carpeta, registra la creación del visor, la longitud de la ruta del perfil y el fin de la navegación local.
 
+El ensayo local de Hybrid + Laya verificó inferencia, herramientas de lectura y embeddings del mismo Hybrid. El arranque desde el panel y las conversaciones en la interfaz original siguen en evaluación. [Resultados de Fase 5](../../docs/progress/2026-12-28-opendots-desktop-phase5.md).
+
 ## Compilar y probar
 
 Requisitos de compilación en Windows x64: Tauri CLI 2.13.1, Rust para el destino Windows y el toolchain de ese destino. La ventana usa WebView2 Evergreen. Para comprobar y arrancar esta versión de OpenDots se necesita Node 24 o posterior, según engines.node del proyecto seleccionado.

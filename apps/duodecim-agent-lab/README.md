@@ -16,6 +16,14 @@ Desde la raíz del repositorio, prepara Python 3.12, los artefactos locales de H
 
 `--case peso` ejecuta un solo par. Se requiere acceso a PokéAPI durante la ejecución. Los dos modelos hacen inferencia local. El JSONL conserva las solicitudes, las distribuciones de Laya, la salida original de llama.cpp, las llamadas HTTP, la respuesta final y los tiempos. Se alterna el orden de los modos por caso. El éxito exige la secuencia de consultas y códigos HTTP esperados, el campo correcto y la respuesta en el formato pedido.
 
+## Gateway restringido y embeddings compartidos
+
+`gateway_managed.py` es el adaptador local usado en las pruebas aisladas de Fase 5. Requiere un token efímero en `DUODECIM_GATEWAY_TOKEN` (32 caracteres como mínimo). Usa Python y el checkpoint de Laya que ya estén disponibles. El catálogo y el chat quedan en `127.0.0.1:8092/v1`. Las propuestas de herramientas se devuelven al cliente que posee la autorización y la ejecución.
+
+Para reproducir el ensayo de embeddings, usá el lanzador existente desde el árbol que tiene el GGUF, con `next_lab/launch.py --studio --embeddings --port 8093`. Verificá primero que no haya otra instancia de llama.cpp y que la escucha pertenezca al ejecutable esperado. En el build observado esa escucha atendió chat y embeddings en un único proceso. El ensayo combinado levanta `gateway_managed.py --checkpoint <ruta-local> --hybrid-port 8093 --semantic-context` con el token en el entorno. El catálogo del motor se verifica al arrancar. El modo por defecto usa solo el contexto léxico y conserva 8091 como puerto de Hybrid.
+
+Los scripts `phase5_live.py` y `phase5_embeddings.py` reproducen las baterías pequeñas de chat, transporte y recuperación. `phase5_embeddings.py --shared-gateway` prueba argumentos con historial estructurado en el modo combinado. `test_gateway_managed.py` cubre el protocolo con respuestas controladas. El backend llama.cpp de esta prueba se abrió solo para el ensayo manual aislado y requiere autenticación antes de habilitar el arranque automático. [Resultados y límites de Fase 5](../../docs/progress/2026-12-28-opendots-desktop-phase5.md).
+
 ## Resultados del 23 de diciembre de 2026
 
 Hybrid Next Q4_K_M en llama.cpp b12977-1579b0254 con GTX 1660 Ti. Laya 0.6.0 con el checkpoint multilingüe `d271d562` en CPU con cuatro hilos, Python 3.12.10, PyTorch 2.16.0 y Transformers 5.27.1. [Registro JSONL](evidence/2026-12-23-paired-v4.jsonl) · [Bitácora de las cuatro iteraciones](../../docs/progress/2026-12-23-agent-lab.md).

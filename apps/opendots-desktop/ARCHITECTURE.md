@@ -43,6 +43,12 @@ Los perfiles nuevos del visor se guardan en `wv/<id>`, relativo al directorio de
 - **Aplicación.** El supervisor etiqueta un arranque propio con la revisión entregada al entorno del proceso. El panel confirma el perfil cuando el puerto, el proceso y la interfaz se verifican. Un cambio desde un proceso propio requiere confirmación, espera el cierre y verifica el siguiente arranque antes de persistir la elección. Si falla, intenta iniciar la última configuración aplicada. Las instancias externas conservan su ciclo de vida.
 - **Aislamiento.** La ventana setup es la única capacidad con comandos de perfiles. OpenDots conserva su visor, perfil de navegador y autenticación. El único contrato de configuración de modelo con OpenDots son `OPENAI_BASE_URL`, `OPENAI_API_KEY` y `OPENAI_MODEL` en el entorno del proceso hijo. El cliente de chat y sus redirecciones pertenecen a la instalación externa. [Informe de Fase 4](../../docs/progress/2026-12-28-opendots-desktop-phase4.md).
 
+## Fase 5 · integración verificada fuera de la ventana principal
+
+El gateway restringido de Agent Lab recibió solicitudes autenticadas del `DotAgent` original en un ensayo aislado. Laya seleccionó una herramienta de lectura, Hybrid generó los argumentos, OpenDots ejecutó la lectura y el modelo usó el resultado. La interfaz original conserva su dependencia de Intelligence para gestionar hilos.
+
+El build de llama.cpp instalado también sirvió chat y embeddings en una única escucha de Hybrid en 8093. El gateway puede usar esa escucha para ambos flujos de manera explícita. Antes del arranque automático quedan por proteger el backend, verificar su identidad y vincular el ciclo de vida al supervisor. [Informe de Fase 5](../../docs/progress/2026-12-28-opendots-desktop-phase5.md).
+
 ## Fases siguientes
 
 | Fase | Entrega |

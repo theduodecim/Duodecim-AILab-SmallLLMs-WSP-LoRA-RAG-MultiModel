@@ -20,6 +20,7 @@ Bitácora cronológica de ingeniería e investigación. Cada entrada registra ev
 | 2026-12-27 | [OpenDots Desktop · integración WebView2](2026-12-27-opendots-desktop-phase3.md) |
 | 2026-12-28 | [OpenDots Desktop · estabilización y validación gráfica](2026-12-28-opendots-desktop-phase31.md) |
 | 2026-12-28 | [OpenDots Desktop · perfiles de modelos y conexiones](2026-12-28-opendots-desktop-phase4.md) |
+| 2026-12-28 | [OpenDots Desktop · gateway local, lectura y embeddings](2026-12-28-opendots-desktop-phase5.md) |
 
 ## Integración en main
 
