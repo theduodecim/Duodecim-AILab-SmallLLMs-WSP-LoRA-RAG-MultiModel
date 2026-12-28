@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="setup.css">
     <script src="invoke.js" defer></script>
     <script src="setup.js" defer></script>
+    <link rel="stylesheet" href="models.css">
+    <script src="models.js" defer></script>
   </head>
   <body>
     <main>
@@ -14,10 +16,15 @@
         <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
         <div>
           <h1>OpenDots Desktop</h1>
-          <p>Seleccioná la carpeta de tu instalación de OpenDots.</p>
+          <p>Configurá la instalación y la conexión de OpenDots.</p>
         </div>
       </header>
 
+      <nav class="settings-nav" aria-label="Configuración">
+        <button type="button" id="tab-setup" aria-controls="setup-panel" aria-current="page">Instalación</button>
+        <button type="button" id="tab-models" aria-controls="models-panel">Modelos y conexiones</button>
+      </nav>
+      <div id="setup-panel">
       <section class="installation" aria-labelledby="installation-title">
         <div class="selection">
           <div>
@@ -25,10 +32,6 @@
             <p id="path">Sin carpeta seleccionada</p>
           </div>
           <button id="choose" type="button">Elegir carpeta</button>
-        </div>
-        <div class="profile">
-          <span>Perfil de modelo</span>
-          <strong>Configuración original de OpenDots</strong>
         </div>
       </section>
 
@@ -45,15 +48,6 @@
         </div>
         <div class="server-options">
           <label><input id="build-allowed" type="checkbox"> Compilar si faltan los artefactos</label>
-          <details>
-            <summary>Modelo para este arranque</summary>
-            <label><input id="use-model" type="checkbox"> Usar otra configuración de modelo</label>
-            <fieldset id="model-fields" disabled>
-              <label>Base URL <input id="model-url" type="url" maxlength="8192" autocomplete="off"></label>
-              <label>API key <input id="model-key" type="password" maxlength="8192" autocomplete="off"></label>
-              <label>Model ID <input id="model-id" type="text" maxlength="8192" autocomplete="off"></label>
-            </fieldset>
-          </details>
           <details id="server-log" hidden>
             <summary>Registro de esta sesión</summary>
             <ul id="server-events"></ul>
@@ -77,6 +71,96 @@
         <p id="status" role="status" aria-live="polite"></p>
         <button id="save" class="primary" type="button" disabled>Guardar y abrir</button>
       </footer>
+      </div>
+
+      <section id="models-panel" class="model-panel" aria-labelledby="models-title" hidden>
+        <div class="model-title">
+          <div class="connection-mark" aria-hidden="true">↔</div>
+          <div>
+            <h2 id="models-title">Modelos y conexiones</h2>
+            <p>Elegí la conexión global de OpenDots.</p>
+          </div>
+        </div>
+
+        <dl class="model-overview">
+          <div><dt>Aplicado al proceso</dt><dd id="model-applied">Consultando…</dd></div>
+          <div><dt>Guardado para el arranque</dt><dd id="model-startup">Consultando…</dd></div>
+        </dl>
+
+        <div class="model-layout">
+          <aside class="model-list" aria-labelledby="model-list-title">
+            <h3 id="model-list-title">Perfiles guardados</h3>
+            <ul id="profiles-list"></ul>
+            <button type="button" id="profile-new">Nuevo perfil</button>
+          </aside>
+
+          <div class="model-editor">
+            <div class="editor-header">
+              <h3 id="profile-title">Nuevo perfil</h3>
+              <button type="button" id="profile-delete" class="quiet model-delete" hidden>Eliminar</button>
+            </div>
+
+            <fieldset id="model-fields">
+              <label id="template-label" class="wide">Plantilla
+                <select id="model-template">
+                  <option value="">Personalizada</option>
+                  <option value="nvidia">NVIDIA NIM</option>
+                  <option value="remote">Remoto compatible con OpenAI</option>
+                  <option value="local">Servidor local compatible</option>
+                  <option value="llama">llama.cpp</option>
+                  <option value="hybrid">Duodecim Hybrid</option>
+                  <option value="laya">Hybrid + Laya Open</option>
+                </select>
+              </label>
+              <label class="wide">Nombre del perfil
+                <input id="model-name" type="text" maxlength="80" autocomplete="off" placeholder="Mi proveedor">
+              </label>
+              <label class="wide">Base URL
+                <input id="model-url" type="url" maxlength="2048" autocomplete="off" spellcheck="false" placeholder="https://proveedor.example/v1">
+              </label>
+              <label>API key
+                <input id="model-key" type="password" maxlength="2048" autocomplete="off" spellcheck="false" aria-describedby="key-note">
+              </label>
+              <label>Model ID
+                <input id="model-id" type="text" maxlength="256" autocomplete="off" spellcheck="false" placeholder="Identificador del modelo">
+              </label>
+              <p id="key-note" class="key-note wide">La clave se protege con Windows. Usá una clave como <code>local</code> si el servidor la acepta.</p>
+              <label class="wide" id="catalog-label" hidden>Catálogo del proveedor
+                <select id="model-catalog"></select>
+              </label>
+            </fieldset>
+
+            <div class="model-actions">
+              <button id="model-list" type="button">Consultar modelos</button>
+              <button id="model-test" type="button">Probar inferencia</button>
+            </div>
+            <p class="key-note">La prueba remota puede consumir cuota o generar un cargo.</p>
+            <div class="connection-result" role="status" aria-live="polite" id="model-probe">Sin comprobar.</div>
+
+            <div class="model-actions model-commit">
+              <button id="profile-save" type="button">Guardar perfil</button>
+              <button id="profile-apply" class="primary" type="button">Aplicar perfil</button>
+            </div>
+          </div>
+        </div>
+        <div class="model-bottom">
+          <div class="model-actions">
+            <button type="button" id="profile-original">Recuperar configuración original</button>
+            <button type="button" id="profile-previous" hidden>Volver al perfil anterior</button>
+          </div>
+          <p id="profile-status" role="status" aria-live="polite"></p>
+          <p class="key-note">Un Dot con modelo propio puede usar un modelo diferente al global.</p>
+        </div>
+      </section>
+
+      <dialog id="model-confirm" aria-labelledby="confirm-title">
+        <h2 id="confirm-title"></h2>
+        <p id="confirm-detail"></p>
+        <div class="model-actions">
+          <button id="confirm-cancel" type="button">Cancelar</button>
+          <button id="confirm-proceed" class="primary" type="button"></button>
+        </div>
+      </dialog>
     </main>
   </body>
 </html>

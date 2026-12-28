@@ -11,6 +11,11 @@ fn main() {
         "launch_status",
         "retry_server",
         "show_settings",
+        "model_profiles",
+        "save_model_profile",
+        "delete_model_profile",
+        "probe_model_profile",
+        "apply_model_profile",
     ]);
     tauri_build::try_build(tauri_build::Attributes::new().app_manifest(manifest))
         .expect("failed to build OpenDots Desktop");

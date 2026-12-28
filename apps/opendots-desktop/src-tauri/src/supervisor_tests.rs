@@ -12,7 +12,7 @@ const fs = require('node:fs')
 const http = require('node:http')
 const { spawn } = require('node:child_process')
 const mode = fs.existsSync('mode.txt') ? fs.readFileSync('mode.txt', 'utf8') : ''
-if (mode === 'fail') process.exit(7)
+if (mode === 'fail' || process.env.OPENAI_MODEL === 'fail-start') process.exit(7)
 const external = process.env.OPENDOTS_FIXTURE_EXTERNAL === '1'
 const child = external ? null : spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)'], { stdio: 'ignore' })
 const env = process.env
@@ -86,6 +86,56 @@ fn wait_for(supervisor: &Supervisor, phase: Phase, seconds: u64) -> Snapshot {
             "expected {phase:?}, reached {:?}: {}", current.phase, current.detail);
         thread::sleep(Duration::from_millis(70));
     }
+}
+
+#[test]
+fn switches_saved_profiles_and_recovers_the_previous_owned_server() {
+    use crate::models::{Destination, Draft, Models};
+
+    let fixture = Fixture::new();
+    let port = free_port();
+    write_project(&fixture, port);
+    let env_before = fs::read(fixture.path().join(".env")).unwrap();
+    let selection = selection(fixture.path());
+    let supervisor = Supervisor::new(fixture.path());
+    let models = Models::new(fixture.path());
+    models.start(&supervisor, selection.clone(), true).unwrap();
+    let initial = supervisor.endpoint().or_else(|| {
+        wait_for(&supervisor, Phase::Owned, 30);
+        supervisor.endpoint()
+    }).unwrap();
+
+    let make = |model: &str, base: &str, key: &str| Draft {
+        id: None, name: model.to_owned(), base_url: base.to_owned(),
+        api_key: key.to_owned(), model: model.to_owned(),
+    };
+    let profile = models.save(make("injected-model", "https://fixture.invalid/v1", "injected-key")).unwrap();
+    let failing = models.save(make("fail-start", "https://fixture.invalid/v1", "local")).unwrap();
+    assert!(models.apply(&supervisor, selection.clone(), Destination::Profile { id: profile }, false, false).is_err());
+    assert_eq!(supervisor.endpoint().unwrap(), initial);
+    models.apply(&supervisor, selection.clone(), Destination::Profile { id: profile }, true, false).unwrap();
+    let injected = supervisor.endpoint().unwrap();
+    assert_ne!(injected, initial);
+    let observed: serde_json::Value = serde_json::from_slice(&fs::read(fixture.path().join("observed.json")).unwrap()).unwrap();
+    assert_eq!(observed["injected"], true);
+    let applied = serde_json::to_value(models.view(&supervisor).unwrap()).unwrap();
+    assert_eq!(applied["applied"]["profile"]["id"], profile);
+
+    let failure = models.apply(&supervisor, selection.clone(), Destination::Profile { id: failing }, true, false).unwrap_err();
+    assert!(failure.contains("Se recuperó el perfil anterior."));
+    assert_ne!(supervisor.endpoint().unwrap(), injected);
+    assert_eq!(serde_json::to_value(models.view(&supervisor).unwrap()).unwrap()["applied"]["profile"]["id"], profile);
+    assert!(models.delete(profile).is_err());
+
+    // A new controller reloads the last verified profile from the same AppData.
+    let restored = Models::new(fixture.path());
+    assert_eq!(serde_json::to_value(restored.view(&supervisor).unwrap()).unwrap()["startup"]["profile"]["id"], profile);
+    restored.apply(&supervisor, selection, Destination::Previous, true, false).unwrap();
+    let observed: serde_json::Value = serde_json::from_slice(&fs::read(fixture.path().join("observed.json")).unwrap()).unwrap();
+    assert_eq!(observed["original"], true);
+    assert_eq!(fs::read(fixture.path().join(".env")).unwrap(), env_before);
+    supervisor.stop();
+    free_again(port);
 }
 
 fn free_again(port: u16) {

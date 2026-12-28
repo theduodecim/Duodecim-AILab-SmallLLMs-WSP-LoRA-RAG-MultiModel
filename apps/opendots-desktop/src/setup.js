@@ -7,8 +7,6 @@ const save = get('save')
 const status = get('status')
 const startServer = get('start-server')
 const stopServer = get('stop-server')
-const useModel = get('use-model')
-const modelFields = get('model-fields')
 const serverStatus = get('server-status')
 const labels = { ready: 'Detectado', check: 'Revisar', missing: 'Falta' }
 
@@ -30,8 +28,7 @@ function buttons() {
   stopServer.disabled = updatingServer || server.phase === 'stopping'
   stopServer.textContent = server.phase === 'owned' ? 'Detener' : 'Cancelar'
   get('build-allowed').disabled = server.busy
-  useModel.disabled = server.busy
-  modelFields.disabled = server.busy || !useModel.checked
+  document.dispatchEvent(new CustomEvent('installation-state'))
 }
 
 function render() {
@@ -118,19 +115,11 @@ autoNode.addEventListener('click', () => update(async () => {
 }))
 save.addEventListener('click', () => update(async () => {
   await invoke('save_setup')
-  await invoke('start_server', { buildAllowed: false, model: null })
+  await invoke('start_server', { buildAllowed: false })
   return true
 }))
-useModel.addEventListener('change', buttons)
 startServer.addEventListener('click', () => {
-  const key = get('model-key')
-  const model = useModel.checked ? {
-    baseUrl: get('model-url').value,
-    apiKey: key.value,
-    model: get('model-id').value,
-  } : null
-  key.value = ''
-  serverAction('start_server', { buildAllowed: get('build-allowed').checked, model })
+  serverAction('start_server', { buildAllowed: get('build-allowed').checked })
 })
 stopServer.addEventListener('click', () => serverAction('stop_server'))
 update()

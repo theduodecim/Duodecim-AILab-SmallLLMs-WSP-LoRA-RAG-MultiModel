@@ -23,9 +23,9 @@ use std::{
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ModelEnvironment {
-    base_url: String,
-    api_key: String,
-    model: String,
+    pub(crate) base_url: String,
+    pub(crate) api_key: String,
+    pub(crate) model: String,
 }
 
 impl ModelEnvironment {
@@ -73,6 +73,8 @@ pub enum Phase {
 pub struct Snapshot {
     pub phase: Phase,
     pub detail: String,
+    #[serde(skip)]
+    pub(crate) model_revision: Option<u32>,
     port: Option<u16>,
     busy: bool,
     events: VecDeque<String>,
@@ -82,6 +84,7 @@ struct Session {
     snapshot: Snapshot,
     cancel: Option<Arc<AtomicBool>>,
     verified: Option<VerifiedServer>,
+    closed: bool,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -112,11 +115,13 @@ impl Supervisor {
                     phase: Phase::Idle,
                     detail: "Listo para iniciar una instalación guardada.".into(),
                     port: None,
+                    model_revision: None,
                     busy: false,
                     events: VecDeque::new(),
                 },
                 cancel: None,
                 verified: None,
+                closed: false,
             })),
             startup_timeout: Duration::from_secs(45),
         }
@@ -155,12 +160,34 @@ impl Supervisor {
         }
     }
 
+    pub fn close(&self) -> bool {
+        let mut session = self.session.lock().unwrap();
+        session.closed = true;
+        if let Some(cancel) = &session.cancel {
+            cancel.store(true, Ordering::Release);
+            return true;
+        }
+        false
+    }
+
+    pub(crate) fn startup_error(&self, error: String) {
+        self.change(Phase::Error, error);
+    }
+
     pub fn active(&self) -> bool {
         self.session.lock().unwrap().cancel.is_some()
     }
 
+    #[cfg(test)]
     pub fn start(
         &self, selection: Selection, build_allowed: bool, model: Option<ModelEnvironment>,
+    ) -> Result<(), String> {
+        self.start_with_profile(selection, build_allowed, model, None)
+    }
+
+    pub(crate) fn start_with_profile(
+        &self, selection: Selection, build_allowed: bool, model: Option<ModelEnvironment>,
+        revision: Option<u32>,
     ) -> Result<(), String> {
         if let Some(model) = &model {
             model.validate()?;
@@ -168,6 +195,9 @@ impl Supervisor {
         let cancel = Arc::new(AtomicBool::new(false));
         {
             let mut session = self.session.lock().unwrap();
+            if session.closed {
+                return Err("OpenDots Desktop se está cerrando.".into());
+            }
             if session.cancel.is_some() {
                 return Err("Ya hay un arranque o un servidor administrado.".into());
             }
@@ -175,11 +205,12 @@ impl Supervisor {
             session.verified = None;
             session.snapshot.busy = true;
             session.snapshot.port = None;
+            session.snapshot.model_revision = None;
             self.record(&mut session.snapshot, Phase::Checking, "Comprobando la instalación y el puerto.");
         }
         let worker = self.clone();
         if thread::Builder::new().name("opendots-supervisor".into()).spawn(move || {
-            let result = worker.run(&selection, build_allowed, model, &cancel);
+            let result = worker.run(&selection, build_allowed, model, revision, &cancel);
             let mut session = worker.session.lock().unwrap();
             session.cancel = None;
             session.snapshot.busy = false;
@@ -226,7 +257,7 @@ impl Supervisor {
 
     fn run(
         &self, selection: &Selection, build_allowed: bool, model: Option<ModelEnvironment>,
-        cancel: &AtomicBool,
+        revision: Option<u32>, cancel: &AtomicBool,
     ) -> Result<(Phase, &'static str), String> {
         let project = installation::production(selection)?;
         let port = project.port;
@@ -335,6 +366,7 @@ impl Supervisor {
                 endpoint: Endpoint { installation: project.root, port, pid },
                 process: Arc::clone(&listener),
             });
+            session.snapshot.model_revision = revision;
             self.record(&mut session.snapshot, Phase::Owned,
                 format!("OpenDots disponible en 127.0.0.1:{port} (PID {pid})."));
         }

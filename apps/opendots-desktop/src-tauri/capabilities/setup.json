@@ -10,6 +10,11 @@
     "allow-save-setup",
     "allow-start-server",
     "allow-stop-server",
-    "allow-server-status"
+    "allow-server-status",
+    "allow-model-profiles",
+    "allow-save-model-profile",
+    "allow-delete-model-profile",
+    "allow-probe-model-profile",
+    "allow-apply-model-profile"
   ]
 }

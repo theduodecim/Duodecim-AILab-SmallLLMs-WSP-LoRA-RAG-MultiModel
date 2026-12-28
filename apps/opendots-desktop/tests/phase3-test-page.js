@@ -24,7 +24,7 @@ async function checkIpc() {
   }
   const result = [globalApi]
   set('ipc', globalApi + ' · comprobando comandos')
-  for (const command of ['server_status', 'stop_server']) {
+  for (const command of ['server_status', 'stop_server', 'model_profiles']) {
     try {
       await bridge.invoke(command)
       result.push(command + ' accesible')

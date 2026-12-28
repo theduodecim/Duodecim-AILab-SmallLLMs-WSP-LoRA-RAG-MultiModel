@@ -3,6 +3,8 @@
 mod desktop;
 mod identity;
 mod installation;
+mod model_probe;
+mod models;
 mod picker;
 mod process;
 mod runtime;
@@ -16,7 +18,8 @@ use std::{
     env, fs::{self, OpenOptions}, os::windows::fs::OpenOptionsExt, path::PathBuf,
     sync::{atomic::{AtomicBool, Ordering}, Mutex}, thread, time::Duration,
 };
-use supervisor::{ModelEnvironment, Snapshot, Supervisor};
+use models::{Destination, Draft, Models};
+use supervisor::{Snapshot, Supervisor};
 use tauri::{AppHandle, Manager, RunEvent, State, WebviewWindow};
 use windows::Win32::Foundation::HWND;
 
@@ -140,7 +143,8 @@ fn use_automatic_node(state: State<'_, SetupState>) -> Result<(), String> {
 }
 
 #[tauri::command]
-fn save_setup(state: State<'_, SetupState>, supervisor: State<'_, Supervisor>) -> Result<(), String> {
+fn save_setup(state: State<'_, SetupState>, supervisor: State<'_, Supervisor>, models: State<'_, Models>) -> Result<(), String> {
+    let _operation = models.lock_operation()?;
     if supervisor.active() {
         return Err("Detené el servidor propio antes de cambiar la instalación.".into());
     }
@@ -166,10 +170,10 @@ fn save_setup(state: State<'_, SetupState>, supervisor: State<'_, Supervisor>) -
 fn start_server(
     app: AppHandle,
     state: State<'_, SetupState>, supervisor: State<'_, Supervisor>,
-    build_allowed: bool, model: Option<ModelEnvironment>,
+    models: State<'_, Models>, build_allowed: bool,
 ) -> Result<(), String> {
     let selection = saved_selection(&state)?;
-    supervisor.start(selection, build_allowed, model)?;
+    models.start(&supervisor, selection, build_allowed)?;
     schedule_launching(app)
 }
 
@@ -186,8 +190,10 @@ fn schedule_launching(app: AppHandle) -> Result<(), String> {
 }
 
 #[tauri::command]
-fn stop_server(supervisor: State<'_, Supervisor>) {
+fn stop_server(supervisor: State<'_, Supervisor>, models: State<'_, Models>) -> Result<(), String> {
+    let _operation = models.lock_operation()?;
     supervisor.stop();
+    Ok(())
 }
 
 #[tauri::command]
@@ -216,14 +222,14 @@ fn launch_status(supervisor: State<'_, Supervisor>, desktop: State<'_, desktop::
 #[tauri::command]
 fn retry_server(
     app: AppHandle, state: State<'_, SetupState>, supervisor: State<'_, Supervisor>,
-    build_allowed: bool,
+    models: State<'_, Models>, build_allowed: bool,
 ) -> Result<(), String> {
     if let Some(endpoint) = supervisor.endpoint() {
         return thread::Builder::new().name("opendots-retry-view".into())
             .spawn(move || desktop::retry_view(&app, endpoint)).map(|_| ())
             .map_err(|_| "No se pudo reabrir la interfaz.".to_owned());
     }
-    supervisor.start(saved_selection(&state)?, build_allowed, None)?;
+    models.start(&supervisor, saved_selection(&state)?, build_allowed)?;
     schedule_launching(app)
 }
 
@@ -232,6 +238,46 @@ fn show_settings(app: AppHandle) -> Result<(), String> {
     thread::Builder::new().name("opendots-settings".into())
         .spawn(move || { let _ = desktop::show_setup(&app); }).map(|_| ())
         .map_err(|_| "No se pudo abrir la configuración.".to_owned())
+}
+
+#[tauri::command]
+fn model_profiles(models: State<'_, Models>, supervisor: State<'_, Supervisor>) -> Result<models::View, String> {
+    models.view(&supervisor)
+}
+
+#[tauri::command]
+fn save_model_profile(models: State<'_, Models>, draft: Draft) -> Result<u32, String> {
+    models.save(draft)
+}
+
+#[tauri::command]
+fn delete_model_profile(models: State<'_, Models>, id: u32) -> Result<(), String> {
+    models.delete(id)
+}
+
+#[tauri::command]
+async fn probe_model_profile(app: AppHandle, draft: Draft, inference: bool) -> Result<model_probe::ResultView, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let models = app.state::<Models>();
+        let _probe = models.probe.try_lock().map_err(|_| "Ya hay una comprobación en curso.")?;
+        let (base, key, model) = models.probe_input(&draft, inference)?;
+        let preferred = app.state::<SetupState>().setup.lock().map_err(|_| "No se pudo leer la instalación.")?
+            .draft.as_ref().and_then(|selection| selection.node_override.clone());
+        let requirement = semver::VersionReq::parse(">=24.0.0").expect("static Node requirement");
+        let node = runtime::discover(preferred.as_deref(), &requirement)
+            .ok_or("Para comprobar proveedores se necesita Node 24 o posterior.")?;
+        model_probe::run(&node.executable, &base, &key, &model, inference)
+    }).await.map_err(|_| "La comprobación no pudo completarse.")?
+}
+
+#[tauri::command]
+async fn apply_model_profile(
+    app: AppHandle, destination: Destination, confirmed: bool, build_allowed: bool,
+) -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let selection = saved_selection(&app.state::<SetupState>())?;
+        app.state::<Models>().apply(&app.state::<Supervisor>(), selection, destination, confirmed, build_allowed)
+    }).await.map_err(|_| "El cambio de perfil no pudo completarse.")?
 }
 
 fn run() -> Result<(), Box<dyn std::error::Error>> {
@@ -251,6 +297,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     let on_exit = supervisor.clone();
     let app = tauri::Builder::default()
         .manage(supervisor)
+        .manage(Models::new(&directory))
         .manage(desktop::Desktop::new(directory.clone()))
         .invoke_handler(tauri::generate_handler![
             inspect_setup,
@@ -263,6 +310,11 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             server_status,
             launch_status,
             retry_server,
+            model_profiles,
+            save_model_profile,
+            delete_model_profile,
+            probe_model_profile,
+            apply_model_profile,
             show_settings
         ])
         .setup(move |app| {
@@ -287,7 +339,9 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             let supervisor = app.state::<Supervisor>().inner().clone();
             if let Some(selection) = restored {
                 desktop::show_startup(app.handle())?;
-                supervisor.start(selection, false, None).map_err(std::io::Error::other)?;
+                if let Err(error) = app.state::<Models>().start(&supervisor, selection, false) {
+                    supervisor.startup_error(error);
+                }
             } else {
                 desktop::show_setup(app.handle())?;
             }
@@ -305,7 +359,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         }
         if let RunEvent::ExitRequested { api, .. } = event {
             handle.state::<desktop::Desktop>().quit();
-            if on_exit.stop() {
+            if on_exit.close() {
                 api.prevent_exit();
                 if !closing.swap(true, Ordering::AcqRel) {
                     let supervisor = on_exit.clone();

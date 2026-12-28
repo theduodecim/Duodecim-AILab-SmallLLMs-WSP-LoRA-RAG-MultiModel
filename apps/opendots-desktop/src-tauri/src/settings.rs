@@ -21,7 +21,7 @@ pub fn load(file: &Path) -> io::Result<Option<Selection>> {
     }
 }
 
-pub fn save(file: &Path, selection: &Selection) -> io::Result<()> {
+pub fn save(file: &Path, selection: &impl Serialize) -> io::Result<()> {
     static SEQUENCE: AtomicUsize = AtomicUsize::new(0);
     let dir = file.parent().ok_or_else(|| io::Error::other("Missing settings directory"))?;
     fs::create_dir_all(dir)?;
