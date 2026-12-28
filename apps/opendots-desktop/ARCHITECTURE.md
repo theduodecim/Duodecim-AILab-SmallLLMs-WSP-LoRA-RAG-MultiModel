@@ -47,7 +47,9 @@ Los perfiles nuevos del visor se guardan en `wv/<id>`, relativo al directorio de
 
 El gateway restringido de Agent Lab recibió solicitudes autenticadas del `DotAgent` original en un ensayo aislado. Laya seleccionó una herramienta de lectura, Hybrid generó los argumentos, OpenDots ejecutó la lectura y el modelo usó el resultado. La interfaz original conserva su dependencia de Intelligence para gestionar hilos.
 
-El build de llama.cpp instalado también sirvió chat y embeddings en una única escucha de Hybrid en 8093. El gateway puede usar esa escucha para ambos flujos de manera explícita. Antes del arranque automático quedan por proteger el backend, verificar su identidad y vincular el ciclo de vida al supervisor. [Informe de Fase 5](../../docs/progress/2026-12-28-opendots-desktop-phase5.md).
+El gateway `8092` y el único proceso de Hybrid `8093` usan credenciales efímeras distintas en loopback. Hybrid sirve chat y embeddings con el mismo GGUF. El gateway abre su puerto tras verificar el rechazo de solicitudes de inferencia anónimas, el catálogo esperado y una respuesta de embeddings autenticada. Un controlador de prueba Windows verificó la identidad y el cierre de los procesos propios. Falta incorporar esas garantías al supervisor de Desktop. [Informe de Fase 5](../../docs/progress/2026-12-28-opendots-desktop-phase5.md) · [Validación de seguridad](../../docs/progress/2026-12-28-opendots-desktop-phase5-followup.md).
+
+El runtime CopilotKit instalado sirvió eventos SSE e historial sintético en memoria sin Intelligence. La propuesta pendiente mantiene el modo original y añade un modo local explícito con SQLite aislado para los mensajes y eventos de hilos. Debe conservar el contrato de chat, la sesión de propietario y los permisos de Dots y Spaces. [Alcance y limitaciones del piloto](../../docs/progress/2026-12-28-opendots-desktop-phase5-followup.md#propuesta-reversible-para-un-modo-local).
 
 ## Fases siguientes
 

@@ -18,11 +18,17 @@ Desde la raíz del repositorio, prepara Python 3.12, los artefactos locales de H
 
 ## Gateway restringido y embeddings compartidos
 
-`gateway_managed.py` es el adaptador local usado en las pruebas aisladas de Fase 5. Requiere un token efímero en `DUODECIM_GATEWAY_TOKEN` (32 caracteres como mínimo). Usa Python y el checkpoint de Laya que ya estén disponibles. El catálogo y el chat quedan en `127.0.0.1:8092/v1`. Las propuestas de herramientas se devuelven al cliente que posee la autorización y la ejecución.
+El catálogo y el chat de `gateway_managed.py` se sirven en `127.0.0.1:8092/v1`. El adaptador requiere credenciales efímeras distintas de al menos 32 caracteres en `DUODECIM_GATEWAY_TOKEN` para sus clientes y `DUODECIM_HYBRID_TOKEN` para llamar a Hybrid. Hybrid debe estar autenticado y servir chat y embeddings en el mismo proceso en `127.0.0.1:8093` de forma predeterminada. El gateway verifica el catálogo y la protección de ambos endpoints antes de abrir su escucha. El cliente de OpenDots conserva la autorización y la ejecución de propuestas de herramientas.
 
-Para reproducir el ensayo de embeddings, usá el lanzador existente desde el árbol que tiene el GGUF, con `next_lab/launch.py --studio --embeddings --port 8093`. Verificá primero que no haya otra instancia de llama.cpp y que la escucha pertenezca al ejecutable esperado. En el build observado esa escucha atendió chat y embeddings en un único proceso. El ensayo combinado levanta `gateway_managed.py --checkpoint <ruta-local> --hybrid-port 8093 --semantic-context` con el token en el entorno. El catálogo del motor se verifica al arrancar. El modo por defecto usa solo el contexto léxico y conserva 8091 como puerto de Hybrid.
+Desde el árbol de OpenDots Desktop, reproducí el ensayo aislado de autenticación en Windows con el árbol local que contiene el GGUF, llama.cpp y el entorno Python existentes.
 
-Los scripts `phase5_live.py` y `phase5_embeddings.py` reproducen las baterías pequeñas de chat, transporte y recuperación. `phase5_embeddings.py --shared-gateway` prueba argumentos con historial estructurado en el modo combinado. `test_gateway_managed.py` cubre el protocolo con respuestas controladas. El backend llama.cpp de esta prueba se abrió solo para el ensayo manual aislado y requiere autenticación antes de habilitar el arranque automático. [Resultados y límites de Fase 5](../../docs/progress/2026-12-28-opendots-desktop-phase5.md).
+```powershell
+.\apps\duodecim-agent-lab\verify-secure-hybrid.ps1 -ArtifactRoot '..\small_llm_test'
+```
+
+El controlador comprueba los puertos y la identidad de los procesos propios. Usa el lanzador ya instalado, carga la clave del motor desde un archivo temporal con ACL privada y cierra los procesos que inició. En la prueba activa `--hybrid-only --semantic-context` para comprobar el transporte común y el acceso a embeddings. Para un ensayo con Laya, el gateway requiere `--checkpoint <ruta-local>`. La recuperación por defecto es léxica y `--semantic-context` añade el mecanismo de embeddings existente al mismo motor.
+
+`phase5_live.py` usa el token del cliente. `phase5_embeddings.py` usa la credencial de Hybrid para las pruebas directas y `--shared-gateway` usa además la credencial del cliente para probar argumentos con historial estructurado. `test_gateway_managed.py` cubre el protocolo con respuestas controladas. El arranque coordinado desde Desktop sigue pendiente. [Resultados iniciales de Fase 5](../../docs/progress/2026-12-28-opendots-desktop-phase5.md) · [Verificación de seguridad](../../docs/progress/2026-12-28-opendots-desktop-phase5-followup.md).
 
 ## Resultados del 23 de diciembre de 2026
 
