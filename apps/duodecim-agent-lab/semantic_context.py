@@ -9,15 +9,21 @@ from experiment import request
 EMBEDDING_URL = "http://127.0.0.1:8093/v1/embeddings"
 
 
-@lru_cache(maxsize=256)
-def embed(text):
-    _, response = request(EMBEDDING_URL, {"input": text})
-    vector = response["data"][0]["embedding"]
-    if not isinstance(vector, list) or not vector or len(vector) > 4096 or not all(
-        type(value) in (int, float) and math.isfinite(value) for value in vector
-    ):
-        raise ValueError("Invalid embedding vector")
-    return tuple(vector)
+def cached_embeddings(send):
+    @lru_cache(maxsize=256)
+    def vectorize(text):
+        _, response = send({"input": text})
+        vector = response["data"][0]["embedding"]
+        if not isinstance(vector, list) or not vector or len(vector) > 4096 or not all(
+            type(value) in (int, float) and math.isfinite(value) for value in vector
+        ):
+            raise ValueError("Invalid embedding vector")
+        return tuple(vector)
+
+    return vectorize
+
+
+embed = cached_embeddings(lambda body: request(EMBEDDING_URL, body))
 
 
 def cosine(a, b):
@@ -33,7 +39,8 @@ def tokens(text):
     return set(re.findall(r"\w+", text.casefold()))
 
 
-def retrieve_context(query, messages, top_k=3, *, semantic=True, verbose=True, max_candidates=None):
+def retrieve_context(query, messages, top_k=3, *, semantic=True, verbose=True,
+                     max_candidates=None, embedding=None):
     candidates = {}
 
     for message in messages:
@@ -66,7 +73,8 @@ def retrieve_context(query, messages, top_k=3, *, semantic=True, verbose=True, m
             print("[RAG] No structured records found", flush=True)
         return []
 
-    query_vector = embed(query) if semantic else None
+    vectorize = embedding if embedding is not None else embed
+    query_vector = vectorize(query) if semantic else None
     query_tokens = tokens(query)
     records = list(candidates.values())
     if max_candidates is not None:
@@ -78,7 +86,7 @@ def retrieve_context(query, messages, top_k=3, *, semantic=True, verbose=True, m
         text = json.dumps(record, ensure_ascii=False)
         name_tokens = tokens(name)
         lexical = len(query_tokens & name_tokens) / max(len(name_tokens), 1)
-        similarity = cosine(query_vector, embed(name or text)) if query_vector else 0.0
+        similarity = cosine(query_vector, vectorize(name or text)) if query_vector else 0.0
         exact = bool(name and name.casefold() in query.casefold())
         score = 0.7 * lexical + 0.3 * similarity + (1.0 if exact else 0.0)
         ranked.append((score, text))

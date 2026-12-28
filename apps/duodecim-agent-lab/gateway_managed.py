@@ -11,19 +11,19 @@ import re
 from threading import BoundedSemaphore, Lock
 import time
 from urllib.error import HTTPError, URLError
-from urllib.request import Request
 import uuid
 
 from jsonschema import Draft202012Validator
 
-from experiment import HTTP, MODEL, Trial, WEIGHTS_SHA256, request, sha256
+from experiment import Trial, WEIGHTS_SHA256, sha256
+from hybrid_backend import CHAT, EMBEDDINGS, MAX_RESPONSE, HybridBackend, valid_token
 from native_tools import completion_message, select_tool, stream_deltas
-from semantic_context import retrieve_context
+from semantic_context import cached_embeddings, retrieve_context
 
 
 ALIAS = "duodecim-hybrid-laya"
 MAX_BODY = 96 * 1024
-MAX_UPSTREAM = 512 * 1024
+MAX_UPSTREAM = MAX_RESPONSE
 TOOL_NAME = re.compile(r"[A-Za-z0-9_-]{1,64}")
 CALL_ID = re.compile(r"[A-Za-z0-9_-]{1,128}")
 DIALECT = "https://json-schema.org/draft/2020-12/schema"
@@ -204,9 +204,11 @@ def chat_payload(body, messages, model):
 class Gateway(ThreadingHTTPServer):
     request_queue_size = 8
 
-    def __init__(self, port, token, api, model, agent, semantic=False):
-        self.token, self.api, self.model, self.agent = token, api, model, agent
-        self.context = partial(retrieve_context, semantic=semantic, verbose=False, max_candidates=12)
+    def __init__(self, port, token, backend, model, agent, semantic=False):
+        self.token, self.backend, self.model, self.agent = token, backend, model, agent
+        embedding = cached_embeddings(partial(backend.request, EMBEDDINGS))
+        self.context = partial(retrieve_context, semantic=semantic, verbose=False,
+                               max_candidates=12, embedding=embedding)
         self.inference = Lock()
         self.connections = BoundedSemaphore(4)
         self.started = time.time()
@@ -331,7 +333,9 @@ class Handler(BaseHTTPRequestHandler):
     def run_completion(self, messages, tools, choice, payload):
         try:
             if messages[-1]["role"] == "user" and tools and choice != "none":
-                trial = Trial(self.server.api, self.server.model, self.server.agent)
+                backend = self.server.backend
+                trial = Trial(backend.origin, self.server.model, self.server.agent,
+                              complete=partial(backend.request, CHAT))
                 call = select_tool(trial, messages, tools, choice,
                                    context=self.server.context, verbose=False,
                                    ground_optional_ids=True)
@@ -341,7 +345,9 @@ class Handler(BaseHTTPRequestHandler):
             self.forward_chat(payload)
         except (BrokenPipeError, ConnectionResetError):
             pass
-        except (HTTPError, URLError, TimeoutError):
+        except (HTTPError, URLError, TimeoutError) as error:
+            if isinstance(error, HTTPError):
+                error.close()
             if not self.wfile.closed and not getattr(self, "stream_started", False):
                 self.problem(502, "Hybrid or the local context service did not complete the request")
         except Exception:
@@ -349,14 +355,12 @@ class Handler(BaseHTTPRequestHandler):
                 self.problem(422, "The local model could not produce a valid answer or tool call")
 
     def forward_chat(self, payload):
-        upstream = Request(self.server.api + "/v1/chat/completions",
-                           json.dumps(payload).encode(), {"Content-Type": "application/json"})
-        with HTTP.open(upstream, timeout=15) as response:
-            if not payload["stream"]:
-                result = json.loads(response.read(MAX_UPSTREAM + 1))
-                result["model"] = ALIAS
-                self.reply(result)
-                return
+        if not payload["stream"]:
+            _, result = self.server.backend.request(CHAT, payload)
+            result["model"] = ALIAS
+            self.reply(result)
+            return
+        with self.server.backend.open(CHAT, payload) as response:
             self.start_events()
             deadline = time.monotonic() + 30
             total = 0
@@ -400,29 +404,26 @@ class Handler(BaseHTTPRequestHandler):
         self.event(b"[DONE]")
 
 
-def hybrid_model(api):
-    _, models = request(api + "/v1/models")
-    return next(item["id"] for item in models["data"] if Path(item["id"]).name == MODEL)
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--port", type=int, default=8092)
-    parser.add_argument("--hybrid-port", type=int, default=8091)
+    parser.add_argument("--hybrid-port", type=int, default=8093)
     parser.add_argument("--hybrid-only", action="store_true", help="Paired inference control")
-    parser.add_argument("--semantic-context", action="store_true", help="Use verified Hybrid embeddings on 8093")
+    parser.add_argument("--semantic-context", action="store_true", help="Reuse embeddings from the same Hybrid instance")
     args = parser.parse_args()
     token = os.environ.pop("DUODECIM_GATEWAY_TOKEN", "")
-    if not re.fullmatch(r"[a-zA-Z0-9_-]{32,128}", token):
-        parser.error("Provide a separate runtime token through DUODECIM_GATEWAY_TOKEN")
+    hybrid_token = os.environ.pop("DUODECIM_HYBRID_TOKEN", "")
+    if not valid_token(token) or not valid_token(hybrid_token) or token == hybrid_token:
+        parser.error("Provide distinct runtime credentials through DUODECIM_GATEWAY_TOKEN and DUODECIM_HYBRID_TOKEN")
     if not all(1024 <= port <= 65535 for port in (args.port, args.hybrid_port)) or args.hybrid_port == args.port:
         parser.error("Use distinct local ports")
     start = time.perf_counter()
-    api = f"http://127.0.0.1:{args.hybrid_port}"
-    model = hybrid_model(api)
-    if args.semantic_context:
-        hybrid_model("http://127.0.0.1:8093")
+    backend = HybridBackend(args.hybrid_port, hybrid_token)
+    try:
+        model = backend.ready()
+    except Exception:
+        parser.error("Could not verify Hybrid authentication, catalog and embeddings on the same loopback listener")
     agent = None
     if not args.hybrid_only:
         if not args.checkpoint or sha256(args.checkpoint / "model.safetensors") != WEIGHTS_SHA256:
@@ -433,7 +434,7 @@ def main():
         import torch
         torch.set_num_threads(4)
         agent = laya.load(str(args.checkpoint), device="cpu")
-    with Gateway(args.port, token.encode(), api, model, agent, args.semantic_context) as server:
+    with Gateway(args.port, token.encode(), backend, model, agent, args.semantic_context) as server:
         print(f"managed gateway ready on port {args.port} in {time.perf_counter() - start:.2f} s", flush=True)
         try:
             server.serve_forever()

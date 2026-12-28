@@ -4,13 +4,16 @@ import json
 from threading import Thread
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 from gateway_managed import ALIAS, Gateway
+from hybrid_backend import CATALOG, CHAT, EMBEDDINGS, HybridBackend
 from native_tools import select_tool
 from semantic_context import retrieve_context
 
 
 TOKEN = "synthetic-test-token-for-loopback-only"
+BACKEND_TOKEN = "separate-synthetic-hybrid-credential"
 MESSAGES = [{"role": "system", "content": "Respond briefly."}, {"role": "user", "content": "Read the item."}]
 TOOL = {"type": "function", "function": {"name": "read_item", "description": "Read an item",
         "parameters": {"type": "object", "properties": {"id": {"type": "string"}}, "required": ["id"]}}}
@@ -19,7 +22,8 @@ CALL = {"id": "call_test", "type": "function", "function": {"name": "read_item",
 
 class GatewayTests(unittest.TestCase):
     def setUp(self):
-        self.gateway = Gateway(0, TOKEN.encode(), "http://127.0.0.1:1", "internal", None)
+        self.backend = HybridBackend(8093, BACKEND_TOKEN)
+        self.gateway = Gateway(0, TOKEN.encode(), self.backend, "internal", None)
         self.worker = Thread(target=self.gateway.serve_forever, daemon=True)
         self.worker.start()
 
@@ -68,12 +72,15 @@ class GatewayTests(unittest.TestCase):
         history = [*MESSAGES, {"role": "assistant", "content": None, "tool_calls": [CALL]},
                    {"role": "tool", "tool_call_id": "call_test", "content": '{"reading":42}'}]
         response = io.BytesIO(b'{"model":"internal","choices":[{"message":{"content":"42"}}]}')
-        with patch("gateway_managed.HTTP.open", return_value=response) as forwarded, \
+        response.status = 200
+        with patch("hybrid_backend.HTTP.open", return_value=response) as forwarded, \
              patch("gateway_managed.select_tool") as selector:
             status, data = self.request("/v1/chat/completions", self.completion(messages=history, tools=[TOOL]))
             self.assertEqual(status, 200)
             self.assertEqual(json.loads(data)["model"], ALIAS)
-            messages = json.loads(forwarded.call_args.args[0].data)["messages"]
+            request = forwarded.call_args.args[0]
+            self.assertEqual(request.get_header("Authorization"), "Bearer " + BACKEND_TOKEN)
+            messages = json.loads(request.data)["messages"]
             self.assertIn('"reading"', messages[-1]["content"].replace("\\", ""))
             selector.assert_not_called()
         history[-1] = {**history[-1], "tool_call_id": "unknown"}
@@ -89,15 +96,25 @@ class GatewayTests(unittest.TestCase):
             self.assertEqual(self.request("/v1/chat/completions", self.completion(ignored="x" * 100_000))[0], 413)
             selector.assert_not_called()
 
+    def test_backend_rejection_is_sanitized_at_the_gateway_boundary(self):
+        error = HTTPError(self.backend.origin + CHAT, 401, "Unauthorized", {},
+                          io.BytesIO(BACKEND_TOKEN.encode()))
+        with patch("hybrid_backend.HTTP.open", side_effect=error):
+            status, data = self.request(CHAT, self.completion())
+        self.assertEqual(status, 502)
+        self.assertNotIn(BACKEND_TOKEN.encode(), data)
+
     def test_streams_upstream_events_and_changes_model_alias(self):
         stream = io.BytesIO(b'data: {"model":"internal","choices":[{"delta":{"content":"a"}}]}\n\n'
                             b'data: {"model":"internal","choices":[{"delta":{"content":"b"}}]}\n\n'
                             b'data: [DONE]\n\n')
-        with patch("gateway_managed.HTTP.open", return_value=stream):
+        with patch("hybrid_backend.HTTP.open", return_value=stream) as forwarded:
             status, data = self.request("/v1/chat/completions", self.completion(stream=True))
             self.assertEqual(status, 200)
             self.assertEqual(data.count(ALIAS.encode()), 2)
             self.assertNotIn(b"internal", data)
+            request = forwarded.call_args.args[0]
+            self.assertEqual(request.get_header("Authorization"), "Bearer " + BACKEND_TOKEN)
 
     def test_a_page_id_cannot_supply_an_optional_space_id(self):
         class Trial:
@@ -121,6 +138,65 @@ class GatewayTests(unittest.TestCase):
                 "read Solar manual", history, semantic=False, verbose=False
             )[0])["id"], "a")
             embedding.assert_not_called()
+
+
+class BackendTests(unittest.TestCase):
+    def setUp(self):
+        self.backend = HybridBackend(8093, BACKEND_TOKEN)
+
+    @staticmethod
+    def json_response(value):
+        response = io.BytesIO(json.dumps(value).encode())
+        response.status = 200
+        return response
+
+    def test_ready_requires_both_routes_to_refuse_anonymous_access(self):
+        catalog = {"data": [{"id": "DuodecimModel-Next-Hybrid.gguf"}]}
+        vector = {"data": [{"embedding": [0] * 1024}]}
+
+        def serve(request, timeout):
+            if request.get_header("Authorization") is None:
+                raise HTTPError(request.full_url, 401, "Unauthorized", {}, io.BytesIO())
+            self.assertEqual(request.get_header("Authorization"), "Bearer " + BACKEND_TOKEN)
+            return self.json_response(catalog if request.full_url.endswith(CATALOG) else vector)
+
+        with patch("hybrid_backend.HTTP.open", side_effect=serve) as transport:
+            self.assertEqual(self.backend.ready(), catalog["data"][0]["id"])
+            self.assertEqual([call.args[0].full_url for call in transport.call_args_list],
+                             ["http://127.0.0.1:8093" + route
+                              for route in (CHAT, EMBEDDINGS, CATALOG, EMBEDDINGS)])
+
+    def test_semantic_context_uses_the_same_authenticated_backend_and_cache(self):
+        gateway = Gateway(0, TOKEN.encode(), self.backend, "internal", None, semantic=True)
+        self.addCleanup(gateway.server_close)
+        records = [{"role": "tool", "content": '[{"id":"a","title":"Solar manual"}]'}]
+        with patch("hybrid_backend.HTTP.open",
+                   side_effect=lambda *args, **kw: self.json_response({"data": [{"embedding": [1, 0]}]})) as transport:
+            first = gateway.context("Read the Solar manual", records)
+            second = gateway.context("Read the Solar manual", records)
+            self.assertEqual(first, second)
+            self.assertEqual(transport.call_count, 2)
+            for entry in transport.call_args_list:
+                request = entry.args[0]
+                self.assertEqual(request.full_url, "http://127.0.0.1:8093" + EMBEDDINGS)
+                self.assertEqual(request.get_header("Authorization"), "Bearer " + BACKEND_TOKEN)
+
+    def test_rejects_public_backend_and_unexpected_destinations(self):
+        with patch("hybrid_backend.HTTP.open", return_value=self.json_response({})) as transport:
+            with self.assertRaisesRegex(ValueError, "did not require authentication"):
+                self.backend.ready()
+            with self.assertRaises(ValueError):
+                self.backend.open("https://example.invalid")
+            transport.assert_called_once()
+        with self.assertRaises(ValueError):
+            HybridBackend(8093, "local")
+
+    def test_backend_reports_invalid_credentials_to_its_caller(self):
+        response = HTTPError(self.backend.origin + CHAT, 401, "Unauthorized", {}, io.BytesIO())
+        with patch("hybrid_backend.HTTP.open", side_effect=response):
+            with self.assertRaises(HTTPError) as failed:
+                self.backend.request(CHAT, {})
+            self.assertEqual(failed.exception.code, 401)
 
 
 if __name__ == "__main__":

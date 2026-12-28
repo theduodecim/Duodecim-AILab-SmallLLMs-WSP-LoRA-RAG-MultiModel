@@ -92,8 +92,9 @@ def resources():
 
 
 class Trial:
-    def __init__(self, api, model, laya):
+    def __init__(self, api, model, laya, *, complete=None):
         self.api, self.model, self.laya = api, model, laya
+        self.complete = complete or (lambda body: request(f"{api}/v1/chat/completions", body))
         self.events = []
 
     def record(self, stage, inputs, call):
@@ -119,7 +120,7 @@ class Trial:
             body["response_format"] = {"type": "json_schema", "schema": output_schema}
 
         def infer():
-            _, response = request(f"{self.api}/v1/chat/completions", body)
+            _, response = self.complete(body)
             return {key: response[key] for key in ("id", "choices", "usage", "timings") if key in response}
 
         result = self.record(f"hybrid.{stage}", {**body, "model": MODEL}, infer)
