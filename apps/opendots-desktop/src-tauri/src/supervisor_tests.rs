@@ -172,7 +172,7 @@ fn recovers_from_failed_build_early_exit_and_startup_timeout() {
     assert!(wait_for(&supervisor, Phase::Error, 15).detail.contains("código 8"));
     assert!(root.join("dist/.opendots-desktop-incomplete").is_file());
     supervisor.start(selection(root), false, None).unwrap();
-    assert!(wait_for(&supervisor, Phase::Error, 10).detail.contains("compilación"));
+    assert!(wait_for(&supervisor, Phase::NeedsBuild, 10).detail.contains("compilación"));
     fs::remove_file(root.join("fail-build")).unwrap();
     project.write("mode.txt", "fail");
     supervisor.start(selection(root), true, None).unwrap();

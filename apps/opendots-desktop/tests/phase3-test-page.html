@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixture WebView2 · Fase 3</title>
+  <script defer src="/fixture.js"></script>
+  <style>
+    body { max-width: 48rem; margin: 2rem auto; padding: 0 1.5rem; font: 16px system-ui; }
+    dt { font-weight: 600; margin-top: .7rem; }
+    dd { margin: .15rem 0; }
+    button, a { margin: .2rem; }
+  </style>
+</head>
+<body>
+  <h1>Fixture local WebView2</h1>
+  <p>Pruebas de transporte y aislamiento con datos sintéticos.</p>
+  <nav aria-label="Rutas de prueba">
+    <a href="/">Inicio del fixture</a>
+    <a href="/second">Segunda ruta interna</a>
+    <a href="http://127.0.0.1:EXTERNAL_FIXTURE_PORT/external" target="_blank" rel="noopener noreferrer">Abrir destino externo local</a>
+  </nav>
+  <dl>
+    <dt>Ruta actual</dt><dd id="route">Comprobando</dd>
+    <dt>LocalStorage</dt><dd id="local">Comprobando</dd>
+    <dt>SessionStorage</dt><dd id="session">Comprobando</dd>
+    <dt>Cookies</dt><dd id="cookies">Comprobando</dd>
+    <dt>Autenticación HTTP</dt><dd id="auth">Comprobando</dd>
+    <dt>IPC privilegiado</dt><dd id="ipc">Sin comprobar</dd>
+    <dt>Streaming SSE</dt><dd id="sse">Sin comprobar</dd>
+    <dt>WebSocket</dt><dd id="ws">Sin comprobar</dd>
+  </dl>
+  <button id="prepare">Preparar almacenamiento y token de prueba</button>
+  <button id="probe">Comprobar IPC privilegiado</button>
+  <button id="stream">Comprobar SSE y WebSocket</button>
+  <button id="crash">Simular caída del servidor</button>
+</body>
+</html>

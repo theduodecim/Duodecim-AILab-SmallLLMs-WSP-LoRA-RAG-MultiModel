@@ -1,5 +1,6 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod desktop;
 mod identity;
 mod installation;
 mod picker;
@@ -16,7 +17,7 @@ use std::{
     sync::{atomic::{AtomicBool, Ordering}, Mutex}, thread, time::Duration,
 };
 use supervisor::{ModelEnvironment, Snapshot, Supervisor};
-use tauri::{Manager, RunEvent, State, WebviewUrl, WebviewWindow, WebviewWindowBuilder};
+use tauri::{AppHandle, Manager, RunEvent, State, WebviewWindow};
 use windows::Win32::Foundation::HWND;
 
 struct SetupState {
@@ -163,13 +164,25 @@ fn save_setup(state: State<'_, SetupState>, supervisor: State<'_, Supervisor>) -
 
 #[tauri::command]
 fn start_server(
+    app: AppHandle,
     state: State<'_, SetupState>, supervisor: State<'_, Supervisor>,
     build_allowed: bool, model: Option<ModelEnvironment>,
 ) -> Result<(), String> {
+    let selection = saved_selection(&state)?;
+    supervisor.start(selection, build_allowed, model)?;
+    schedule_launching(app)
+}
+
+fn saved_selection(state: &SetupState) -> Result<Selection, String> {
     let setup = state.setup.lock().map_err(|_| "No se pudo acceder a la configuración.")?;
-    let selection = setup.saved.as_ref().filter(|_| setup.saved == setup.draft)
-        .ok_or("Guardá la instalación antes de iniciar.")?;
-    supervisor.start(selection.clone(), build_allowed, model)
+    setup.saved.as_ref().filter(|_| setup.saved == setup.draft).cloned()
+        .ok_or("Guardá la instalación antes de iniciar.".to_owned())
+}
+
+fn schedule_launching(app: AppHandle) -> Result<(), String> {
+    thread::Builder::new().name("opendots-window".into()).spawn(move || {
+        let _ = desktop::launching(&app);
+    }).map(|_| ()).map_err(|_| "No se pudo mostrar el estado de inicio.".to_owned())
 }
 
 #[tauri::command]
@@ -180,6 +193,45 @@ fn stop_server(supervisor: State<'_, Supervisor>) {
 #[tauri::command]
 fn server_status(supervisor: State<'_, Supervisor>) -> Snapshot {
     supervisor.snapshot()
+}
+
+#[derive(Serialize)]
+struct LaunchStatus {
+    phase: supervisor::Phase,
+    detail: String,
+    view_error: bool,
+}
+
+#[tauri::command]
+fn launch_status(supervisor: State<'_, Supervisor>, desktop: State<'_, desktop::Desktop>) -> LaunchStatus {
+    let status = supervisor.snapshot();
+    let error = desktop.view_error();
+    LaunchStatus {
+        phase: status.phase,
+        detail: error.map_or(status.detail, str::to_owned),
+        view_error: error.is_some(),
+    }
+}
+
+#[tauri::command]
+fn retry_server(
+    app: AppHandle, state: State<'_, SetupState>, supervisor: State<'_, Supervisor>,
+    build_allowed: bool,
+) -> Result<(), String> {
+    if let Some(endpoint) = supervisor.endpoint() {
+        return thread::Builder::new().name("opendots-retry-view".into())
+            .spawn(move || desktop::retry_view(&app, endpoint)).map(|_| ())
+            .map_err(|_| "No se pudo reabrir la interfaz.".to_owned());
+    }
+    supervisor.start(saved_selection(&state)?, build_allowed, None)?;
+    schedule_launching(app)
+}
+
+#[tauri::command]
+fn show_settings(app: AppHandle) -> Result<(), String> {
+    thread::Builder::new().name("opendots-settings".into())
+        .spawn(move || { let _ = desktop::show_setup(&app); }).map(|_| ())
+        .map_err(|_| "No se pudo abrir la configuración.".to_owned())
 }
 
 fn run() -> Result<(), Box<dyn std::error::Error>> {
@@ -199,6 +251,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     let on_exit = supervisor.clone();
     let app = tauri::Builder::default()
         .manage(supervisor)
+        .manage(desktop::Desktop::new(directory.clone()))
         .invoke_handler(tauri::generate_handler![
             inspect_setup,
             choose_installation,
@@ -207,14 +260,22 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             save_setup,
             start_server,
             stop_server,
-            server_status
+            server_status,
+            launch_status,
+            retry_server,
+            show_settings
         ])
         .setup(move |app| {
             let file = directory.join("settings.json");
-            let (saved, warning) = match settings::load(&file) {
+            let (mut saved, mut warning) = match settings::load(&file) {
                 Ok(saved) => (saved, None),
                 Err(_) => (None, Some("No se pudo leer la configuración guardada. Seleccioná una instalación para volver a guardarla.")),
             };
+            if saved.as_ref().is_some_and(|selection| installation::recognized_root(&selection.installation).is_none()) {
+                warning = Some("La instalación guardada ya no está disponible. Elegí otra carpeta de OpenDots.");
+                saved = None;
+            }
+            let restored = saved.clone();
             app.manage(SetupState {
                 file,
                 setup: Mutex::new(Setup {
@@ -223,22 +284,27 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
                     warning,
                 }),
             });
-            WebviewWindowBuilder::new(app, "setup", WebviewUrl::App("index.html".into()))
-                .title("OpenDots Desktop")
-                .data_directory(directory.join("webview-setup"))
-                .inner_size(800.0, 700.0)
-                .min_inner_size(540.0, 470.0)
-                .on_navigation(|url| {
-                    url.scheme() == "http" && url.host_str() == Some("tauri.localhost") && url.port().is_none()
-                })
-                .on_new_window(|_, _| tauri::webview::NewWindowResponse::Deny)
-                .build()?;
+            let supervisor = app.state::<Supervisor>().inner().clone();
+            if let Some(selection) = restored {
+                desktop::show_startup(app.handle())?;
+                supervisor.start(selection, false, None).map_err(std::io::Error::other)?;
+            } else {
+                desktop::show_setup(app.handle())?;
+            }
+            desktop::watch(app.handle().clone(), supervisor);
             Ok(())
         })
         .build(tauri::generate_context!())?;
     let closing = AtomicBool::new(false);
     app.run(move |handle, event| {
+        if let RunEvent::WindowEvent { label, event: tauri::WindowEvent::CloseRequested { .. }, .. } = &event {
+            if label == desktop::OPENDOTS || label == desktop::STARTUP {
+                handle.state::<desktop::Desktop>().quit();
+                handle.exit(0);
+            }
+        }
         if let RunEvent::ExitRequested { api, .. } = event {
+            handle.state::<desktop::Desktop>().quit();
             if on_exit.stop() {
                 api.prevent_exit();
                 if !closing.swap(true, Ordering::AcqRel) {

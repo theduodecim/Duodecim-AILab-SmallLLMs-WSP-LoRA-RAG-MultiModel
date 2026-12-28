@@ -35,4 +35,4 @@
 
 ## OpenDots Desktop
 
-- [Launcher and supervisor](apps/opendots-desktop/README.md) · [Architecture](apps/opendots-desktop/ARCHITECTURE.md) · [Phase 2 evidence](docs/progress/2026-12-27-opendots-desktop-phase2.md)
+- [OpenDots Desktop](apps/opendots-desktop/README.md) · [Architecture](apps/opendots-desktop/ARCHITECTURE.md) · [Phase 3 evidence](docs/progress/2026-12-27-opendots-desktop-phase3.md)

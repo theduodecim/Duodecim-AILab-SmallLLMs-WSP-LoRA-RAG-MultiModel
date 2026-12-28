@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OpenDots Desktop</title>
+    <link rel="stylesheet" href="setup.css">
+    <script src="invoke.js" defer></script>
+    <script src="startup.js" defer></script>
+  </head>
+  <body class="startup">
+    <main>
+      <header>
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <h1>OpenDots Desktop</h1>
+      </header>
+      <section>
+        <p id="startup-status" role="status" aria-live="polite">Iniciando OpenDots…</p>
+        <progress id="startup-progress" aria-label="Iniciando OpenDots"></progress>
+      </section>
+      <footer>
+        <button id="settings" type="button">Configuración</button>
+        <button id="retry" class="primary" type="button" hidden>Reintentar</button>
+      </footer>
+    </main>
+  </body>
+</html>

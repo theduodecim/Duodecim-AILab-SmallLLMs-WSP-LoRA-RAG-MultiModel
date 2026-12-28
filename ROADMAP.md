@@ -165,4 +165,4 @@ Prueba de concepto independiente con Laya multilingüe para decidir y revisar, H
 
 ## OpenDots Desktop
 
-La Fase 2 incorpora el supervisor de producción en Windows, la identificación de instancias y la inyección temporal de configuración del modelo. La Fase 3 integrará la interfaz original y verificará sesiones, navegación y transporte en WebView2. Los perfiles persistentes y Hybrid + Laya mantienen su lugar en el [plan de OpenDots Desktop](apps/opendots-desktop/ARCHITECTURE.md#fases-siguientes).
+La Fase 3 integra la interfaz original en WebView2 con perfil persistente, arranque desde la instalación guardada y recuperación del servidor. La Fase 4 abordará perfiles de modelo, credenciales y validación de proveedor. [Plan de OpenDots Desktop](apps/opendots-desktop/ARCHITECTURE.md#fases-siguientes).

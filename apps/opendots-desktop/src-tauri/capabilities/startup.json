@@ -1,0 +1,6 @@
+{
+  "identifier": "startup",
+  "description": "Boot status and retry controls for the bundled startup window.",
+  "windows": ["startup"],
+  "permissions": ["allow-launch-status", "allow-retry-server", "allow-show-settings"]
+}

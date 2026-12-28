@@ -195,14 +195,15 @@ fn parse_windows_args(line: &str) -> Option<Vec<OsString>> {
     }
 }
 
-pub fn verify_external(pid: u32, port: u16, node: &Path, entry: &Path, client: &[u8]) -> bool {
+pub fn verify_external(pid: u32, port: u16, node: &Path, entry: &Path, client: &[u8]) -> Option<Process> {
     // Keep the original process handle open through both probes to prevent PID reuse.
-    let Ok(process) = Process::open(pid) else { return false; };
-    process.image().as_deref() == Some(node)
+    let process = Process::open(pid).ok()?;
+    let verified = process.image().as_deref() == Some(node)
         && external_entry(pid).as_deref() == Some(entry)
         && matches_client(port, client)
         && process.exited().is_none()
-        && port_state(port).ok() == Some(Port::Loopback(pid))
+        && port_state(port).ok() == Some(Port::Loopback(pid));
+    verified.then_some(process)
 }
 
 #[cfg(test)]

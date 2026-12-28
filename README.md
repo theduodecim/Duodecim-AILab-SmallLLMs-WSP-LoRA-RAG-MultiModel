@@ -619,4 +619,4 @@ The [remote experiment](RAG/docs/v11-investigacion.md) compares generation, styl
 
 ## OpenDots Desktop
 
-La Fase 2 de OpenDots Desktop incorpora el arranque de producción de una instalación externa y la supervisión de procesos en Windows. El lanzador detecta conflictos de puerto, comprueba la identidad del servidor y admite un modelo alternativo durante la sesión. [Guía de OpenDots Desktop](apps/opendots-desktop/README.md).
+La Fase 3 de OpenDots Desktop recupera la instalación guardada, supervisa el arranque y abre la interfaz original directamente en WebView2. La configuración y el diagnóstico quedan en una ventana independiente. [Guía de OpenDots Desktop](apps/opendots-desktop/README.md).

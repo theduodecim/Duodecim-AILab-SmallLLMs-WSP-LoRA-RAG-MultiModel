@@ -2,7 +2,7 @@
 
 ## Fase 1
 
-Tauri 2 aloja una ventana local de configuración en WebView2. El frontend estático presenta el estado que devuelve Rust. La capacidad setup expone a esa ventana los comandos declarados en el manifiesto. El filtro de navegación solo permite su origen local y la ventana rechaza pop-ups. La futura ventana de OpenDots tendrá una política propia y quedará fuera de esa capacidad.
+Tauri 2 aloja una ventana local de configuración en WebView2. El frontend estático presenta el estado que devuelve Rust. La capacidad setup expone a esa ventana los comandos declarados en el manifiesto. El filtro de navegación solo permite su origen local y la ventana rechaza pop-ups.
 
 - **Selección.** El diálogo nativo de Windows elige la carpeta u ofrece un node.exe manual. Rust mantiene la selección provisional y valida la identidad básica con package.json y la estructura de fuente o distribución.
 - **Detección.** El diagnóstico busca Node en la sesión fnm, sus directorios de versiones, sus enlaces multishell y PATH. Comprueba su versión y los archivos de npm asociados. Seleccionar Node manualmente limita la búsqueda a ese ejecutable.
@@ -21,11 +21,19 @@ Los plazos predeterminados son cinco minutos para compilar, 45 segundos para ver
 
 La configuración original conserva la fuente de valores de OpenDots. Un modelo alternativo añade OPENAI_BASE_URL, OPENAI_API_KEY y OPENAI_MODEL exclusivamente al entorno de npm start. No se guardan las credenciales de sesión. El propio OpenDots carga .env y Node da precedencia a los valores heredados. La disponibilidad del proveedor y la validez del modelo en cada Dot son verificaciones posteriores.
 
+## Fase 3
+
+- **Ventanas y arranque.** Una instalación guardada y reconocida pasa directamente a la ventana local de carga. Cuando el supervisor presenta un endpoint verificado, Rust abre la ventana principal sobre la UI original. La configuración y los controles de diagnóstico quedan en una ventana local separada accesible desde el menú nativo. Si el proceso o su escucha desaparecen, se retira la WebView y vuelve la pantalla de recuperación.
+- **Origen y permisos.** La ventana principal acepta únicamente el origen HTTP de loopback con el puerto verificado. La etiqueta opendots queda fuera de las capacidades de Tauri y la API global está deshabilitada. La configuración y el inicio tienen listas de comandos separadas y exclusivas del origen empaquetado. El visor deshabilita mensajes WebView, objetos del host, guardado de contraseñas y autocompletado. [Capacidades de Tauri](https://v2.tauri.app/security/capabilities/)
+- **Navegación.** Las rutas del mismo origen se mantienen en el visor. Las aperturas de ventana iniciadas por el usuario pueden derivar al navegador del sistema un destino HTTP(S) sin credenciales en la URL. Una redirección de la ventana principal a otro origen queda bloqueada. [Gestos en WebView2](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2newwindowrequestedeventargs)
+- **Datos de navegador.** El visor usa un directorio WebView2 derivado de la ruta canónica de la instalación. Mantener el perfil y el origen preserva el almacenamiento persistente. OpenDots guarda el token de propietario en sessionStorage y sigue aplicando su autorización en el servidor. [Datos de usuario de WebView2](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/user-data-folder)
+
+La creación dinámica se ejecuta desde un hilo de trabajo para evitar la creación reentrante de WebView2 en eventos de Windows. La implementación usa las versiones de SHA-2 y WebView2 COM que ya estaban en el lockfile de Tauri. [Creación de ventanas WebView en Tauri](https://docs.rs/tauri/2.13.1/tauri/webview/struct.WebviewWindowBuilder.html#method.new)
+
 ## Fases siguientes
 
 | Fase | Entrega |
 |---|---|
-| 3 | Interfaz original de OpenDots como contenido principal de su WebView2. Validar navegación, sesión, streaming y WebSockets. |
 | 4 | Perfiles persistentes y pruebas de proveedor, DPAPI y conmutación con vuelta al perfil anterior. |
 | 5 | Perfil Hybrid + Laya, arranque autorizado e integración con el gateway existente. Validar seguridad, ciclo de herramientas y fallos. |
 | 6 | Bandeja, activación de la ventana existente al lanzar otra copia, inicio opcional con Windows, notificaciones y preferencias de cierre. |

@@ -118,6 +118,10 @@ button:disabled { cursor: default; opacity: .5; }
 
 footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 15px; }
 #status { font-size: .88rem; min-height: 1.25em; }
+.startup main { max-width: 520px; }
+.startup section { min-height: 82px; }
+.startup progress { display: block; width: 100%; margin: 14px 0; accent-color: #164667; }
+.startup footer { justify-content: flex-end; }
 @media (max-width: 560px) {
   #checks { grid-template-columns: 1fr; }
   #checks li:nth-child(even) { border-left: 0; }

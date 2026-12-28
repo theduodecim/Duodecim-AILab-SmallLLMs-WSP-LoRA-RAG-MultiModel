@@ -1,4 +1,3 @@
-const { invoke } = window.__TAURI__.core
 const get = (id) => document.getElementById(id)
 const choose = get('choose')
 const refresh = get('refresh')
@@ -119,6 +118,7 @@ autoNode.addEventListener('click', () => update(async () => {
 }))
 save.addEventListener('click', () => update(async () => {
   await invoke('save_setup')
+  await invoke('start_server', { buildAllowed: false, model: null })
   return true
 }))
 useModel.addEventListener('change', buttons)

@@ -61,6 +61,7 @@ pub enum Phase {
     Idle,
     Checking,
     Building,
+    NeedsBuild,
     Starting,
     Owned,
     External,
@@ -71,7 +72,7 @@ pub enum Phase {
 #[derive(Clone, Serialize)]
 pub struct Snapshot {
     pub phase: Phase,
-    detail: String,
+    pub detail: String,
     port: Option<u16>,
     busy: bool,
     events: VecDeque<String>,
@@ -80,6 +81,19 @@ pub struct Snapshot {
 struct Session {
     snapshot: Snapshot,
     cancel: Option<Arc<AtomicBool>>,
+    verified: Option<VerifiedServer>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Endpoint {
+    pub installation: PathBuf,
+    pub port: u16,
+    pid: u32,
+}
+
+struct VerifiedServer {
+    endpoint: Endpoint,
+    process: Arc<Process>,
 }
 
 #[derive(Clone)]
@@ -102,6 +116,7 @@ impl Supervisor {
                     events: VecDeque::new(),
                 },
                 cancel: None,
+                verified: None,
             })),
             startup_timeout: Duration::from_secs(45),
         }
@@ -109,6 +124,25 @@ impl Supervisor {
 
     pub fn snapshot(&self) -> Snapshot {
         self.session.lock().unwrap().snapshot.clone()
+    }
+
+    pub fn endpoint(&self) -> Option<Endpoint> {
+        let mut session = self.session.lock().unwrap();
+        if !matches!(session.snapshot.phase, Phase::Owned | Phase::External) {
+            return None;
+        }
+        let server = session.verified.as_ref()?;
+        let endpoint = &server.endpoint;
+        if server.process.exited().is_none()
+            && identity::port_state(endpoint.port).ok() == Some(Port::Loopback(endpoint.pid))
+        {
+            return Some(endpoint.clone());
+        }
+        if session.snapshot.phase == Phase::External {
+            session.verified = None;
+            self.record(&mut session.snapshot, Phase::Error, "La instancia externa dejó de estar disponible.");
+        }
+        None
     }
 
     pub fn stop(&self) -> bool {
@@ -138,6 +172,7 @@ impl Supervisor {
                 return Err("Ya hay un arranque o un servidor administrado.".into());
             }
             session.cancel = Some(Arc::clone(&cancel));
+            session.verified = None;
             session.snapshot.busy = true;
             session.snapshot.port = None;
             self.record(&mut session.snapshot, Phase::Checking, "Comprobando la instalación y el puerto.");
@@ -148,6 +183,9 @@ impl Supervisor {
             let mut session = worker.session.lock().unwrap();
             session.cancel = None;
             session.snapshot.busy = false;
+            if !matches!(result, Ok((Phase::External, _))) {
+                session.verified = None;
+            }
             match result {
                 Ok((phase, detail)) => worker.record(&mut session.snapshot, phase, detail),
                 Err(error) => worker.record(&mut session.snapshot, Phase::Error, error),
@@ -202,7 +240,7 @@ impl Supervisor {
                 if let Some((entry, client)) = project.entries() {
                     let client = identity::client_bytes(&client)
                         .map_err(|_| "No se pudo comprobar la interfaz compilada.")?;
-                    if identity::verify_external(pid, port, &project.node.executable, &entry, &client) {
+                    if let Some(process) = identity::verify_external(pid, port, &project.node.executable, &entry, &client) {
                         if cancelled(cancel) {
                             return Ok(cancelled_result());
                         }
@@ -211,6 +249,10 @@ impl Supervisor {
                         } else {
                             "Instancia externa de OpenDots verificada. Se conserva en ejecución."
                         };
+                        self.session.lock().unwrap().verified = Some(VerifiedServer {
+                            endpoint: Endpoint { installation: project.root, port, pid },
+                            process: Arc::new(process),
+                        });
                         return Ok((Phase::External, detail));
                     }
                 }
@@ -224,8 +266,11 @@ impl Supervisor {
         let mut env = process::npm_environment(&project.node.executable)
             .map_err(|_| "No se pudo preparar el entorno de npm.")?;
         if project.entries().is_none() || build_marker.exists() {
-            if !build_allowed || !project.can_build {
-                return Err("La compilación de producción está pendiente. Habilitá npm run build para esta instalación.".into());
+            if !project.can_build {
+                return Err("Faltan los artefactos de producción y esta instalación no ofrece un script de compilación compatible.".into());
+            }
+            if !build_allowed {
+                return Ok((Phase::NeedsBuild, "Falta una compilación de producción. Podés compilar e iniciar OpenDots."));
             }
             if !self.build(&project, &npm, &env, &build_marker, cancel)? {
                 return Ok(cancelled_result());
@@ -283,10 +328,22 @@ impl Supervisor {
             }
             thread::sleep(Duration::from_millis(140));
         };
-        self.change(Phase::Owned, format!("OpenDots disponible en 127.0.0.1:{port} (PID {pid})."));
+        let listener = Arc::new(listener);
+        {
+            let mut session = self.session.lock().unwrap();
+            session.verified = Some(VerifiedServer {
+                endpoint: Endpoint { installation: project.root, port, pid },
+                process: Arc::clone(&listener),
+            });
+            self.record(&mut session.snapshot, Phase::Owned,
+                format!("OpenDots disponible en 127.0.0.1:{port} (PID {pid})."));
+        }
         while !cancelled(cancel) {
             if let Some(code) = listener.exited().or_else(|| server.process.exited()) {
                 return Err(process_error("OpenDots", code, &server));
+            }
+            if identity::port_state(port).ok() != Some(Port::Loopback(pid)) {
+                return Err("El servidor propio perdió la escucha local.".into());
             }
             thread::sleep(Duration::from_millis(200));
         }
