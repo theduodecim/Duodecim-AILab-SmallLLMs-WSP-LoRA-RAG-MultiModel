@@ -1,10 +1,12 @@
 import json
+import re
 import uuid
 from jsonschema import validate
 from semantic_context import retrieve_context
 
 
-def select_tool(trial, messages, tools, tool_choice=None):
+def select_tool(trial, messages, tools, tool_choice=None, *, context=retrieve_context,
+                verbose=True, ground_optional_ids=False):
     available = {
         item["function"]["name"]: item["function"]
         for item in tools
@@ -47,7 +49,8 @@ def select_tool(trial, messages, tools, tool_choice=None):
             options,
         )
 
-    print(f"[NATIVE][LAYA] {decision}", flush=True)
+    if verbose:
+        print(f"[NATIVE][LAYA] {decision}", flush=True)
 
     if decision == "chat":
         return None
@@ -65,7 +68,7 @@ def select_tool(trial, messages, tools, tool_choice=None):
     if decision == "edit_space_page":
         records = [
             json.loads(item)
-            for item in retrieve_context(
+            for item in context(
                 prompt,
                 messages[:-1],
                 top_k=3,
@@ -87,12 +90,13 @@ def select_tool(trial, messages, tools, tool_choice=None):
 
         page = matches[0]
 
-        print(
-            f"[RAG][RESOLVED] {page['title']} "
-            f"id={page['id']} "
-            f"revision={page['revision']}",
-            flush=True,
-        )
+        if verbose:
+            print(
+                f"[RAG][RESOLVED] {page['title']} "
+                f"id={page['id']} "
+                f"revision={page['revision']}",
+                flush=True,
+            )
 
         changes = json.loads(
             trial.hybrid(
@@ -134,6 +138,7 @@ def select_tool(trial, messages, tools, tool_choice=None):
 
     # Generic native tool argument generation
     else:
+        records = context(prompt, messages[:-1], top_k=3)
         raw = trial.hybrid(
             "native_tool_arguments",
             "Extract arguments from the user request. "
@@ -146,11 +151,7 @@ def select_tool(trial, messages, tools, tool_choice=None):
                 {
                     "request": prompt,
                     "properties": properties,
-                    "context": retrieve_context(
-                        prompt,
-                        messages[:-1],
-                        top_k=3,
-                    ),
+                    "context": records,
                 },
                 ensure_ascii=False,
             ),
@@ -170,6 +171,16 @@ def select_tool(trial, messages, tools, tool_choice=None):
             value = arguments.get(key)
 
             if key.lower().endswith("id") and isinstance(value, str):
+                # A value grounded for one field is not evidence for another
+                # (for example, a page ID is not its optional Space ID).
+                if ground_optional_ids and key not in parameters.get("required", ()):
+                    explicit = re.search(
+                        rf'(?<!\w)(?i:{re.escape(key)})["\s:=]+["\s]*{re.escape(value)}(?![\w-])',
+                        prompt,
+                    )
+                    if not explicit and not any(json.loads(record).get(key) == value for record in records):
+                        arguments.pop(key)
+                        continue
 
                 if value.strip().lower() in ("null", "default", ""):
                     if nullable:
@@ -195,11 +206,12 @@ def select_tool(trial, messages, tools, tool_choice=None):
     # Validate all tool arguments
     validate(instance=arguments, schema=parameters)
 
-    print(
-        f"[NATIVE][HYBRID] {decision}: "
-        f"{json.dumps(arguments, ensure_ascii=False)}",
-        flush=True,
-    )
+    if verbose:
+        print(
+            f"[NATIVE][HYBRID] {decision}: "
+            f"{json.dumps(arguments, ensure_ascii=False)}",
+            flush=True,
+        )
 
     return {
         "id": "call_" + uuid.uuid4().hex,
