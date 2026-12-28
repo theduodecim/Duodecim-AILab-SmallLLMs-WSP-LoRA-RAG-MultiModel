@@ -70,3 +70,26 @@ La suma de conjuntos de trabajo puede contar páginas compartidas varias veces. 
 ## Límites de la validación
 
 La reducción de la ruta del perfil se verificó en el AppData usado en el ensayo. Rutas base más largas quedan fuera de esa prueba. La cookie persistente del fixture requiere diagnóstico adicional si una integración futura depende de ella. La prueba de transporte en el visor usó endpoints sintéticos. SSE y WebSocket con CopilotKit Intelligence, Hybrid o Laya quedan para una integración autorizada. Los perfiles de modelo, las credenciales y la validación de proveedores corresponden a la Fase 4, pendiente de aprobación.
+
+## Seguimiento de autenticación y cookies · 28 de diciembre de 2026
+
+### Sesión de propietario en OpenDots original
+
+Tras el desbloqueo manual con el token sintético, el visor de `127.0.0.1:56743` mostró el espacio «Prueba aislada 3.1» y permitió abrir su ruta protegida y ver la página sintética. El cierre normal terminó el árbol propio mediante Ctrl+C y liberó el puerto. Se reabrió el mismo ejecutable con el mismo AppData y la misma configuración persistida. El supervisor inició otro proceso de OpenDots y WebView2 mostró de nuevo el formulario de propietario. Una comprobación HTTP aparte del visor obtuvo 401 sin token y 200 con el token sintético en `/api/workspace`. El código original guarda el token en `sessionStorage` y el servidor aplica el control de acceso.
+
+### Recarga de la cookie persistente del fixture
+
+Se usaron el mismo ejecutable, el mismo servidor sintético en `127.0.0.1:56843` y WebView2 Runtime `159.0.4402.78`. El fixture emite una cookie persistente `HttpOnly` con `Max-Age=3600` y otra de sesión. Ambas se enviaron en la sesión que las creó. Tras cada cierre normal se leyó solo la metadata de las cookies sintéticas en SQLite, con el perfil cerrado y la base en modo de solo lectura. La cookie persistente estaba en disco y seguía vigente antes de reabrir en los cuatro casos.
+
+| Unidad y perfil aislado | Longitud de la ruta del perfil en UTF-16 | Cookie persistente tras reabrir |
+|---|---:|---|
+| C · corto | 90 | Se envió y la fila quedó en SQLite |
+| I · corto | 91 | Se envió y la fila quedó en SQLite |
+| I · largo, fixture original | 199 | Ausente del HTTP y de SQLite |
+| C · largo, perfil nuevo | 199 | Ausente del HTTP y de SQLite |
+
+En todos los casos persistió `LocalStorage`, se vació `SessionStorage`, desapareció la cookie de sesión y la API sintética volvió a responder 401. En el perfil largo de I, la cookie persistente se escribió a las 17:11:07 UTC y vencía a las 18:11:07 UTC. La reapertura ocurrió antes de las 17:12:19 UTC y el registro de red mostró la carga del almacén sin que la cookie llegara a incluirse en la solicitud. En C se reprodujo el mismo descarte en un perfil nuevo de 199 unidades. Los controles cortos funcionaron en ambos volúmenes NTFS.
+
+La prueba sitúa la pérdida en la recarga del almacén de WebView2 con las rutas largas ensayadas. Se descartaron el vencimiento, la falta de escritura y el cambio de origen. El registro de red y la inspección de SQLite no identifican qué operación interna descarta la cookie ni fijan una longitud máxima general. El código de Chromium documenta varias condiciones de descarte al recuperar filas, por lo que atribuir este caso a una de ellas requiere evidencia adicional. [Perfil y datos de usuario en WebView2](https://learn.microsoft.com/microsoft-edge/webview2/concepts/user-data-folder) · [Almacén de cookies de Chromium](https://chromium.googlesource.com/chromium/src/+/HEAD/net/extras/sqlite/sqlite_persistent_cookie_store.cc).
+
+La instrumentación se aplicó solo a procesos de prueba. La autenticación de OpenDots, el ejecutable y los SHA-256 de los tres archivos `.env` conservaron sus valores. Se cerraron las instancias aisladas y se liberaron los puertos 56743, 56843 y 56844. Sigue pendiente verificar el transporte con servicios reales y determinar el límite y la causa interna del descarte si una integración requiere cookies persistentes con rutas largas. La Fase 4 queda pendiente de aprobación.

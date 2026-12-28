@@ -13,7 +13,7 @@ Aplicación Windows x64 que abre la interfaz original de una instalación extern
 
 El asistente guarda la ruta y el Node manual, si lo elegiste, en %LOCALAPPDATA%\OpenDots Desktop\settings.json. El diagnóstico lee .env como datos y comprueba la presencia de SQLite. El servidor iniciado por OpenDots usa su base habitual y puede ejecutar tareas pendientes. Para ensayar el arranque, seleccioná una copia de código con dependencias ya disponibles, una .env sintética y una base nueva.
 
-Cada instalación tiene un perfil persistente de WebView2. El tema y el almacenamiento persistente se conservan para el mismo origen. Si OpenDots usa un token de propietario, puede pedirlo nuevamente después de cerrar la ventana porque el código original lo guarda en sessionStorage. El perfil pertenece a OpenDots Desktop y es independiente del navegador habitual.
+Cada instalación tiene un perfil persistente de WebView2. El tema y el almacenamiento persistente se conservan para el mismo origen. Si OpenDots requiere un token de propietario, conserva la sesión al navegar dentro del visor y vuelve a pedir el token al cerrar y reabrir el ejecutable. El código original guarda el token en sessionStorage. El perfil pertenece a OpenDots Desktop y es independiente del navegador habitual.
 
 El registro de esta sesión aparece en el panel. El historial local del supervisor está en `%LOCALAPPDATA%\OpenDots Desktop\supervisor.log`. `desktop.log`, en la misma carpeta, registra la creación del visor, la longitud de la ruta del perfil y el fin de la navegación local.
 
