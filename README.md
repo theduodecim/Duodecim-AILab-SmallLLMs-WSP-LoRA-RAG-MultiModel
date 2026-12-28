@@ -619,4 +619,4 @@ The [remote experiment](RAG/docs/v11-investigacion.md) compares generation, styl
 
 ## OpenDots Desktop
 
-La Fase 3 de OpenDots Desktop recupera la instalación guardada, supervisa el arranque y abre la interfaz original directamente en WebView2. La configuración y el diagnóstico quedan en una ventana independiente. [Guía de OpenDots Desktop](apps/opendots-desktop/README.md).
+OpenDots Desktop recupera la instalación guardada, supervisa el arranque y abre la interfaz original directamente en WebView2. La Fase 3.1 verificó la apertura con el ejecutable Windows x64 y una copia aislada de OpenDots. [Guía de OpenDots Desktop](apps/opendots-desktop/README.md) · [Validación gráfica](docs/progress/2026-12-28-opendots-desktop-phase31.md).

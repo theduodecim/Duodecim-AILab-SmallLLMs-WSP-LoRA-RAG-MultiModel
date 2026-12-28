@@ -1,4 +1,4 @@
-# OpenDots Desktop 0.1.0 · Fase 3
+# OpenDots Desktop 0.1.0 · Fase 3.1
 
 Aplicación Windows x64 que abre la interfaz original de una instalación externa de OpenDots en WebView2 y supervisa su servidor local.
 
@@ -15,7 +15,7 @@ El asistente guarda la ruta y el Node manual, si lo elegiste, en %LOCALAPPDATA%\
 
 Cada instalación tiene un perfil persistente de WebView2. El tema y el almacenamiento persistente se conservan para el mismo origen. Si OpenDots usa un token de propietario, puede pedirlo nuevamente después de cerrar la ventana porque el código original lo guarda en sessionStorage. El perfil pertenece a OpenDots Desktop y es independiente del navegador habitual.
 
-El registro de esta sesión aparece en el panel. El historial local está en %LOCALAPPDATA%\OpenDots Desktop\supervisor.log. Solo registra transiciones, resultados de comprobación y categorías conocidas de error.
+El registro de esta sesión aparece en el panel. El historial local del supervisor está en `%LOCALAPPDATA%\OpenDots Desktop\supervisor.log`. `desktop.log`, en la misma carpeta, registra la creación del visor, la longitud de la ruta del perfil y el fin de la navegación local.
 
 ## Compilar y probar
 
@@ -36,4 +36,4 @@ OPENDOTS_BUILD_KIT y OPENDOTS_GNU_BIN son opcionales si el toolchain ya está en
 
 npm test usa Node 24 con un npm asociado. Para comprobar el código real de OpenDots en producción, la bitácora documenta el ensayo separado con OPENDOTS_ISOLATED_ROOT.
 
-[Arquitectura y fases siguientes](ARCHITECTURE.md) · [Evidencia de Fase 3](../../docs/progress/2026-12-27-opendots-desktop-phase3.md)
+[Arquitectura y fases siguientes](ARCHITECTURE.md) · [Evidencia de Fase 3](../../docs/progress/2026-12-27-opendots-desktop-phase3.md) · [Validación gráfica y consumo](../../docs/progress/2026-12-28-opendots-desktop-phase31.md)

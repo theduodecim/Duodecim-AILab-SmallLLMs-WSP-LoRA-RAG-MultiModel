@@ -165,4 +165,4 @@ Prueba de concepto independiente con Laya multilingüe para decidir y revisar, H
 
 ## OpenDots Desktop
 
-La Fase 3 integra la interfaz original en WebView2 con perfil persistente, arranque desde la instalación guardada y recuperación del servidor. La Fase 4 abordará perfiles de modelo, credenciales y validación de proveedor. [Plan de OpenDots Desktop](apps/opendots-desktop/ARCHITECTURE.md#fases-siguientes).
+La Fase 3.1 confirmó la apertura de la interfaz original en WebView2, el arranque desde la instalación guardada y la persistencia del tema. La recuperación del servidor se probó con un proceso sintético. La Fase 4 queda pendiente de aprobación y abordará perfiles de modelo, credenciales y validación de proveedor. [Validación gráfica](docs/progress/2026-12-28-opendots-desktop-phase31.md) · [Plan de OpenDots Desktop](apps/opendots-desktop/ARCHITECTURE.md#fases-siguientes).

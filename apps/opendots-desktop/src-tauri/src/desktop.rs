@@ -1,14 +1,17 @@
 use crate::supervisor::{Endpoint, Supervisor};
 use sha2::{Digest, Sha256};
 use std::{
+    fs::OpenOptions,
+    io::Write,
     os::windows::ffi::OsStrExt,
     path::{Path, PathBuf},
     sync::{atomic::{AtomicBool, Ordering}, Mutex},
     thread,
-    time::Duration,
+    time::{Duration, SystemTime, UNIX_EPOCH},
 };
 use tauri::{
     menu::{Menu, MenuItem, Submenu},
+    webview::PageLoadEvent,
     AppHandle, Manager, Url, WebviewUrl, WebviewWindow, WebviewWindowBuilder,
 };
 use webview2_com::{
@@ -62,6 +65,17 @@ impl Desktop {
 
     fn clear_error(&self) {
         *self.view_error.lock().unwrap() = None;
+    }
+
+    fn log(&self, message: impl std::fmt::Display) {
+        let timestamp = SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().as_millis();
+        let path = self.directory.join("desktop.log");
+        if let Ok(mut log) = OpenOptions::new().create(true).write(true).append(true).open(path) {
+            if log.metadata().is_ok_and(|metadata| metadata.len() >= 128 * 1024) {
+                let _ = log.set_len(0);
+            }
+            let _ = writeln!(log, "{timestamp} {message}");
+        }
     }
 }
 
@@ -152,7 +166,9 @@ fn reconcile(app: &AppHandle, expected: Option<Endpoint>) {
     }
     if let Some(endpoint) = expected {
         desktop.clear_error();
-        if open_view(app, endpoint).is_err() {
+        desktop.log("visor: endpoint verificado");
+        if let Err(error) = open_view(app, endpoint) {
+            desktop.log(format_args!("visor: error de creación: {error}"));
             desktop.fail_view();
             let _ = show_startup(app);
         }
@@ -176,21 +192,34 @@ fn browser_url(url: &Url) -> bool {
     matches!(url.scheme(), "http" | "https") && url.host().is_some() && has_no_credentials(url)
 }
 
-fn profile(directory: &Path, installation: &Path) -> PathBuf {
+fn installation_digest(installation: &Path) -> String {
     let bytes: Vec<_> = installation.as_os_str().encode_wide().flat_map(u16::to_le_bytes).collect();
-    let digest: String = Sha256::digest(bytes).iter().map(|byte| format!("{byte:02x}")).collect();
-    directory.join("webview-opendots").join(digest)
+    Sha256::digest(bytes).iter().map(|byte| format!("{byte:02x}")).collect()
+}
+
+fn profile(directory: &Path, installation: &Path) -> PathBuf {
+    let digest = installation_digest(installation);
+    let legacy = directory.join("webview-opendots").join(&digest);
+    if legacy.join("EBWebView").is_dir() {
+        return legacy;
+    }
+    // Chromium adds several directory levels below this path on Windows.
+    directory.join("wv").join(&digest[..24])
 }
 
 fn open_view(app: &AppHandle, endpoint: Endpoint) -> Result<(), Box<dyn std::error::Error>> {
     let entry = Url::parse(&format!("http://127.0.0.1:{}/", endpoint.port))?;
     let data = profile(&app.state::<Desktop>().directory, &endpoint.installation);
+    let desktop = app.state::<Desktop>();
     let supervisor = app.state::<Supervisor>().inner().clone();
     let authorized = endpoint.clone();
     let settings = MenuItem::with_id(app, "settings", "Configuración…", true, Some("Ctrl+,"))?;
     let reload = MenuItem::with_id(app, "reload", "Recargar", true, Some("F5"))?;
     let menu = Submenu::with_items(app, "OpenDots", true, &[&settings, &reload])?;
     let menu = Menu::with_items(app, &[&menu])?;
+    let profile_length = data.as_os_str().encode_wide().count();
+    desktop.log(format_args!("visor: inicializando WebView2, ruta del perfil {profile_length} caracteres"));
+    let port = endpoint.port;
     let window = WebviewWindowBuilder::new(app, OPENDOTS, WebviewUrl::External(entry))
         .title("OpenDots Desktop")
         .menu(menu)
@@ -214,10 +243,17 @@ fn open_view(app: &AppHandle, endpoint: Endpoint) -> Result<(), Box<dyn std::err
         .on_navigation(move |url| {
             in_origin(url, authorized.port) && supervisor.endpoint().as_ref() == Some(&authorized)
         })
+        .on_page_load(move |window, payload| {
+            if payload.event() == PageLoadEvent::Finished && in_origin(payload.url(), port) {
+                window.app_handle().state::<Desktop>().log("visor: navegación local finalizada");
+            }
+        })
         .build()?;
+    desktop.log("visor: ventana creada");
     let view = window.clone();
     let configured = window.with_webview(move |platform| {
-        if configure_view(&view, platform, &endpoint).is_err() {
+        if let Err(error) = configure_view(&view, platform, &endpoint) {
+            view.app_handle().state::<Desktop>().log(format_args!("visor: error de configuración WebView2: {error}"));
             thread::spawn(move || {
                 let app = view.app_handle();
                 let desktop = app.state::<Desktop>();
@@ -228,6 +264,8 @@ fn open_view(app: &AppHandle, endpoint: Endpoint) -> Result<(), Box<dyn std::err
                     let _ = view.destroy();
                 }
             });
+        } else {
+            view.app_handle().state::<Desktop>().log("visor: configuración WebView2 aplicada");
         }
     });
     if let Err(error) = configured {
@@ -330,6 +368,16 @@ mod tests {
         let second = Path::new("C:/second installation");
         assert_eq!(profile(data, first), profile(data, first));
         assert_ne!(profile(data, first), profile(data, second));
-        assert!(profile(data, first).starts_with(data.join("webview-opendots")));
+        assert!(profile(data, first).starts_with(data.join("wv")));
+        assert_eq!(profile(data, first).file_name().unwrap().len(), 24);
+    }
+
+    #[test]
+    fn preserves_a_previously_initialized_webview_profile() {
+        let fixture = crate::test_support::Fixture::new();
+        let installation = Path::new("C:/previous installation");
+        let legacy = fixture.path().join("webview-opendots").join(installation_digest(installation));
+        std::fs::create_dir_all(legacy.join("EBWebView")).unwrap();
+        assert_eq!(profile(fixture.path(), installation), legacy);
     }
 }

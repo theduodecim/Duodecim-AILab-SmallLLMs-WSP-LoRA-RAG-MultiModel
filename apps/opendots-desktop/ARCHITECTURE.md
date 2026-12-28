@@ -30,6 +30,12 @@ La configuración original conserva la fuente de valores de OpenDots. Un modelo 
 
 La creación dinámica se ejecuta desde un hilo de trabajo para evitar la creación reentrante de WebView2 en eventos de Windows. La implementación usa las versiones de SHA-2 y WebView2 COM que ya estaban en el lockfile de Tauri. [Creación de ventanas WebView en Tauri](https://docs.rs/tauri/2.13.1/tauri/webview/struct.WebviewWindowBuilder.html#method.new)
 
+## Fase 3.1
+
+Los perfiles nuevos del visor se guardan en `wv/<id>`, relativo al directorio de datos de la aplicación. El identificador son los primeros 24 dígitos hexadecimales del SHA-256 de la ruta canónica de la instalación. Se conserva un perfil anterior cuando ya contiene el subdirectorio `EBWebView`. WebView2 añade sus propios subdirectorios al perfil. El cambio redujo la ruta de 247 a 193 unidades UTF-16 y permitió la transición al visor en el mismo entorno aislado que había devuelto `0x80080005`.
+
+`desktop.log` registra la verificación del endpoint, la longitud de la ruta del perfil, la creación y configuración de la ventana, los errores de WebView2 y el fin de navegación al origen local. El archivo se limita a 128 KiB. [Validación gráfica y consumo](../../docs/progress/2026-12-28-opendots-desktop-phase31.md).
+
 ## Fases siguientes
 
 | Fase | Entrega |
