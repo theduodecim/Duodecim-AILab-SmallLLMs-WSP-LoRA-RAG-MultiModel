@@ -36,11 +36,17 @@ Los perfiles nuevos del visor se guardan en `wv/<id>`, relativo al directorio de
 
 `desktop.log` registra la verificación del endpoint, la longitud de la ruta del perfil, la creación y configuración de la ventana, los errores de WebView2 y el fin de navegación al origen local. El archivo se limita a 128 KiB. [Validación gráfica y consumo](../../docs/progress/2026-12-28-opendots-desktop-phase31.md).
 
+## Fase 4
+
+- **Persistencia.** `models.rs` guarda los perfiles versionados, la última selección aplicada y una configuración anterior en `model-profiles.json`. Reutiliza la escritura atómica de la configuración. Las claves se protegen con DPAPI de usuario. Las vistas IPC devuelven metadatos y estados de aplicación. El formulario permite conservar la clave para su URL guardada y solicita una clave al cambiar el destino.
+- **Comprobación.** Rust valida el destino y ejecuta un script fijo con el Node local en un proceso transitorio. La solicitud de prueba y la clave viajan por entrada estándar. El script usa un plazo total, un máximo de respuesta, redirecciones desactivadas y estados sanitizados. El catálogo GET y la finalización POST son acciones separadas. La salida de inferencia confirma la recepción de una respuesta sin mostrar su cuerpo.
+- **Aplicación.** El supervisor etiqueta un arranque propio con la revisión entregada al entorno del proceso. El panel confirma el perfil cuando el puerto, el proceso y la interfaz se verifican. Un cambio desde un proceso propio requiere confirmación, espera el cierre y verifica el siguiente arranque antes de persistir la elección. Si falla, intenta iniciar la última configuración aplicada. Las instancias externas conservan su ciclo de vida.
+- **Aislamiento.** La ventana setup es la única capacidad con comandos de perfiles. OpenDots conserva su visor, perfil de navegador y autenticación. El único contrato de configuración de modelo con OpenDots son `OPENAI_BASE_URL`, `OPENAI_API_KEY` y `OPENAI_MODEL` en el entorno del proceso hijo. El cliente de chat y sus redirecciones pertenecen a la instalación externa. [Informe de Fase 4](../../docs/progress/2026-12-28-opendots-desktop-phase4.md).
+
 ## Fases siguientes
 
 | Fase | Entrega |
 |---|---|
-| 4 | Perfiles persistentes y pruebas de proveedor, DPAPI y conmutación con vuelta al perfil anterior. |
 | 5 | Perfil Hybrid + Laya, arranque autorizado e integración con el gateway existente. Validar seguridad, ciclo de herramientas y fallos. |
 | 6 | Bandeja, activación de la ventana existente al lanzar otra copia, inicio opcional con Windows, notificaciones y preferencias de cierre. |
 | 7 | Pruebas complementarias, compilación x64, instalador y evidencia de aceptación. |

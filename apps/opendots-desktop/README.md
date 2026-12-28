@@ -1,4 +1,4 @@
-# OpenDots Desktop 0.1.0 · Fase 3.1
+# OpenDots Desktop 0.1.0 · Fase 4
 
 Aplicación Windows x64 que abre la interfaz original de una instalación externa de OpenDots en WebView2 y supervisa su servidor local.
 
@@ -9,7 +9,16 @@ Aplicación Windows x64 que abre la interfaz original de una instalación extern
 3. El menú **OpenDots → Configuración** abre una ventana independiente con el diagnóstico y el registro. Para cambiar de instalación, detené primero el servidor propio desde esa ventana.
 4. Cerrar la ventana principal solicita el cierre del servidor propio. Una instancia externa verificada queda en ejecución.
 
-**Modelo para este arranque** permite ingresar Base URL, API key y Model ID. Son temporales y se aplican al proceso hijo. Con la opción desactivada se usa la configuración original. Si el endpoint local admite una clave simbólica, podés usar la que requiera el proveedor.
+## Modelos y conexiones
+
+1. Abrí **OpenDots → Configuración → Modelos y conexiones**. Creá un perfil con un nombre, una Base URL compatible con OpenAI, una API key y un Model ID. Las plantillas incluyen NVIDIA NIM, llama.cpp y los gateways Duodecim. Podés usar otros endpoints compatibles.
+2. **Consultar modelos** comprueba el endpoint de catálogo y muestra los IDs disponibles. Cuando el catálogo falta o está vacío, ingresá el ID manualmente. **Probar inferencia** envía una solicitud de chat pequeña con un prompt fijo. En remoto esa prueba puede consumir cuota.
+3. Guardá el perfil y pulsá **Aplicar perfil**. Si OpenDots ya está abierto, confirmá el reinicio de su instancia propia. El panel distingue la configuración de próximo arranque del perfil confirmado en el proceso.
+4. **Recuperar configuración original** vuelve al arranque habitual. **Volver al perfil anterior** recupera la configuración aplicada anteriormente. Si falla un cambio desde un servidor propio, se intenta arrancar con el perfil que funcionaba antes.
+
+La Base URL admite HTTPS y HTTP de loopback. Una clave simbólica como `local` sirve cuando el proveedor la acepta. Si editás un perfil y dejás vacía la clave, se conserva la guardada para la misma URL. Si cambiás la URL, ingresá la clave. La aplicación guarda los perfiles en `%LOCALAPPDATA%\OpenDots Desktop\model-profiles.json` con las claves protegidas por DPAPI del usuario de Windows.
+
+Los Dots con modelo propio pueden prevalecer sobre el modelo global. Un resultado de inferencia valida esa solicitud concreta. La prueba del panel rechaza redirecciones. Para chat con OpenDots usá la URL directa y confiable del proveedor. [Evidencia y límites de redirecciones](../../docs/progress/2026-12-28-opendots-desktop-phase4.md).
 
 El asistente guarda la ruta y el Node manual, si lo elegiste, en %LOCALAPPDATA%\OpenDots Desktop\settings.json. El diagnóstico lee .env como datos y comprueba la presencia de SQLite. El servidor iniciado por OpenDots usa su base habitual y puede ejecutar tareas pendientes. Para ensayar el arranque, seleccioná una copia de código con dependencias ya disponibles, una .env sintética y una base nueva.
 
@@ -36,4 +45,4 @@ OPENDOTS_BUILD_KIT y OPENDOTS_GNU_BIN son opcionales si el toolchain ya está en
 
 npm test usa Node 24 con un npm asociado. Para comprobar el código real de OpenDots en producción, la bitácora documenta el ensayo separado con OPENDOTS_ISOLATED_ROOT.
 
-[Arquitectura y fases siguientes](ARCHITECTURE.md) · [Evidencia de Fase 3](../../docs/progress/2026-12-27-opendots-desktop-phase3.md) · [Validación gráfica y consumo](../../docs/progress/2026-12-28-opendots-desktop-phase31.md)
+[Arquitectura y fases siguientes](ARCHITECTURE.md) · [Evidencia de Fase 3](../../docs/progress/2026-12-27-opendots-desktop-phase3.md) · [Validación gráfica y consumo](../../docs/progress/2026-12-28-opendots-desktop-phase31.md) · [Perfiles y conexiones](../../docs/progress/2026-12-28-opendots-desktop-phase4.md)
