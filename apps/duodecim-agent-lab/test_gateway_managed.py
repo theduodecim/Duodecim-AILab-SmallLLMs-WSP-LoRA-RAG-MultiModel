@@ -81,6 +81,8 @@ class GatewayTests(unittest.TestCase):
             request = forwarded.call_args.args[0]
             self.assertEqual(request.get_header("Authorization"), "Bearer " + BACKEND_TOKEN)
             messages = json.loads(request.data)["messages"]
+            self.assertEqual([message["role"] for message in messages], ["system", "user"])
+            self.assertTrue(messages[-1]["content"].startswith("Read the item."))
             self.assertIn('"reading"', messages[-1]["content"].replace("\\", ""))
             selector.assert_not_called()
         history[-1] = {**history[-1], "tool_call_id": "unknown"}

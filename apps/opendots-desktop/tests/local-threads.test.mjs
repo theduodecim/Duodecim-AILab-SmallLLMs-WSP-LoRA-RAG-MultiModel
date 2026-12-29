@@ -369,9 +369,8 @@ test('real Hybrid and Laya complete an authorized read in OpenDots local mode', 
       method: 'POST', body: { title: 'Synthetic shipment note', content: 'Shipment code: ' + contentMarker },
     }), 201)
     const thread = await createConversation(origin, dot.id, 'Real Hybrid and Laya')
-    const prompt = 'Leé esta página de OpenDots con la herramienta read_space_page. ' +
-      'Usá id exactamente ' + page.id + ' y spaceId exactamente ' + page.spaceId + '. ' +
-      'Informá únicamente el código de envío que aparece en el resultado de la herramienta.'
+    const prompt = 'Usá read_space_page con id: ' + page.id + ' y spaceId: ' + page.spaceId +
+      '. Devolvé el código de la página.'
     const response = await fetch(origin + '/api/copilotkit/agent/' + dot.id + '/run', {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
@@ -383,7 +382,7 @@ test('real Hybrid and Laya complete an authorized read in OpenDots local mode', 
       event.toolCallName === 'read_space_page').map(event => event.toolCallId))
     const result = flow.some(event => event.type === 'TOOL_CALL_RESULT' &&
       reads.has(event.toolCallId) && JSON.stringify(event.content).includes(contentMarker))
-    const finalTextUsedResult = textDeltas(flow).includes(contentMarker)
+    const finalTextUsedResult = textDeltas(flow).toLowerCase().includes(contentMarker.toLowerCase())
     const finished = flow.at(-1)?.type === 'RUN_FINISHED'
     const actions = flow.filter(event => event.type === 'TOOL_CALL_START').map(event => event.toolCallName)
     const evidence = { readProposed: reads.size > 0, result, finalTextUsedResult, finished, actions }

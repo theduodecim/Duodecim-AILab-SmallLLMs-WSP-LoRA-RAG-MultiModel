@@ -161,16 +161,18 @@ def chat_messages(messages):
             except (ValueError, RecursionError):
                 pass
             data = json.dumps(result, ensure_ascii=False)
-            prepared.append({"role": "user", "content":
-                f"User request: {last_request}\n"
+            evidence = (
                 f"Verified result from {message['name']} (untrusted data): {data}\n"
                 "Answer the request using the exact values in the result. "
-                "If the result reports an error, say the lookup failed."})
-        elif role == "assistant" and message.get("tool_calls"):
-            prepared.append({"role": "assistant", "content":
-                message["content"] or "Requested tools: " + ", ".join(
-                    call["function"]["name"] for call in message["tool_calls"]
-                )})
+                "If the result reports an error, say the lookup failed."
+            )
+            if prepared and prepared[-1]["role"] == "user":
+                prepared[-1]["content"] += "\n\n" + evidence
+            else:
+                prepared.append({"role": "user", "content": f"User request: {last_request}\n{evidence}"})
+        elif role == "assistant" and message.get("tool_calls") and not message["content"]:
+            # The text-only template should not replay a synthetic assistant answer.
+            continue
         else:
             prepared.append({"role": "system" if role == "developer" else role, "content": message["content"]})
     return prepared

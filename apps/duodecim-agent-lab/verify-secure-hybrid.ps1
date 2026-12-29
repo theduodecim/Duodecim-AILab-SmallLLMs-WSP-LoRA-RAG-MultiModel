@@ -154,6 +154,15 @@ try {
         throw 'Hybrid process identity or arguments did not match.'
     }
 
+    $readyBy = [DateTime]::UtcNow.AddSeconds(60)
+    do {
+        if ($hybrid.Process.HasExited) { throw 'Hybrid exited before the model was ready.' }
+        $health = Invoke-Probe 8093 '/health' $null $backendKey
+        if ($health.Status -eq 200) { break }
+        if ($health.Status -ne 503) { throw "Unexpected Hybrid health HTTP $($health.Status)." }
+        Start-Sleep -Milliseconds 350
+    } while ([DateTime]::UtcNow -lt $readyBy)
+    Assert-Status $health 200 'Hybrid model readiness'
     $chat = @{ model = 'DuodecimModel-Next-Hybrid.gguf'; messages = @(@{ role = 'user'; content = 'Respondé OK.' }); max_tokens = 5 }
     $embedding = @{ input = 'Prueba local de autorización' }
     Assert-Status (Invoke-Probe 8093 '/v1/chat/completions' $chat) 401 'Anonymous Hybrid chat'
