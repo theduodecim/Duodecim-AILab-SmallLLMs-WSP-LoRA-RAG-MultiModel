@@ -181,6 +181,7 @@ pub struct Managed {
     pub process: Process,
     pid: u32,
     clue: Arc<Mutex<Option<&'static str>>>,
+    controller_stdin: Option<OwnedHandle>,
 }
 
 impl Managed {
@@ -241,17 +242,22 @@ impl Managed {
         }
         drop(own(info.hThread));
         let process = Process(own(info.hProcess));
-        drop((stdin, input, stdout));
+        drop((stdin, stdout));
+        let controller_stdin = isolated.then_some(input);
         let clue = Arc::new(Mutex::new(None));
         let output_clue = Arc::clone(&clue);
         thread::spawn(move || drain_output(File::from(output), &output_clue));
-        Ok(Self { job, process, pid: info.dwProcessId, clue })
+        Ok(Self { job, process, pid: info.dwProcessId, clue, controller_stdin })
     }
 
     pub fn contains(&self, process: &Process) -> bool {
         let mut member = BOOL(0);
         unsafe { IsProcessInJob(handle(&process.0), Some(handle(&self.job)), &mut member) }.is_ok()
             && member.as_bool()
+    }
+
+    pub fn close_controller_input(&mut self) {
+        drop(self.controller_stdin.take());
     }
 
     pub fn empty(&self) -> bool {

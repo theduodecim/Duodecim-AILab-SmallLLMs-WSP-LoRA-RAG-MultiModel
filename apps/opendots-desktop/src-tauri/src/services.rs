@@ -154,12 +154,15 @@ impl Services {
             && identity::port_state(ENGINE_PORT).ok() == Some(Port::Loopback(self.engine_pid))
     }
 
-    pub(crate) fn close(&self) {
+    pub(crate) fn close(mut self) {
         self.gateway.terminate();
-        self.engine.terminate();
+        self.engine.close_controller_input();
         let until = Instant::now() + Duration::from_secs(3);
         while (!self.gateway.empty() || !self.engine.empty()) && Instant::now() < until {
             thread::sleep(Duration::from_millis(40));
+        }
+        if !self.engine.empty() {
+            self.engine.terminate();
         }
     }
 }
