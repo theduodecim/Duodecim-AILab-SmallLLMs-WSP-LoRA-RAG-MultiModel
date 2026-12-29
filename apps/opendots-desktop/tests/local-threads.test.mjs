@@ -1,0 +1,401 @@
+import assert from 'node:assert/strict'
+import { spawn } from 'node:child_process'
+import { randomBytes, randomUUID } from 'node:crypto'
+import { once } from 'node:events'
+import { mkdtemp, readFile } from 'node:fs/promises'
+import { createServer } from 'node:http'
+import { join } from 'node:path'
+import { DatabaseSync } from 'node:sqlite'
+import { test } from 'node:test'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { setTimeout as delay } from 'node:timers/promises'
+
+const local = fileURLToPath(new URL('../.local/', import.meta.url))
+const clone = join(local, 'phase2 smoke', 'OpenDots isolated clone')
+const built = (file) => pathToFileURL(join(clone, 'dist/server/server', file)).href
+const token = randomBytes(32).toString('hex')
+const modelToken = randomBytes(32).toString('hex')
+const currentOwner = 'synthetic-owner'
+const contentMarker = 'PAG-' + randomBytes(4).toString('hex')
+const model = 'synthetic-sse'
+const cleanEnv = Object.fromEntries(Object.entries(process.env).filter(([key]) =>
+  /^(systemroot|windir|path|temp|tmp|comspec|userprofile|localappdata|appdata)$/i.test(key)
+))
+
+// Only this child's OpenAI-compatible endpoint is reachable during the test.
+function lockdown() {
+  const endpoint = process.env.OPENAI_BASE_URL + '/chat/completions'
+  const port = Number(new URL(endpoint).port)
+  const connect = net.Socket.prototype.connect
+  net.Socket.prototype.connect = function (...args) {
+    const [target] = Array.isArray(args[0]) ? args[0] : args
+    if (target?.host !== '127.0.0.1' || Number(target?.port) !== port) {
+      console.error('local thread test blocked a socket')
+      throw new Error('Socket unavailable in local thread test')
+    }
+    return connect.apply(this, args)
+  }
+  const nativeFetch = globalThis.fetch
+  globalThis.fetch = (resource, options) => {
+    if (String(resource) !== endpoint || options?.method?.toUpperCase() !== 'POST') {
+      console.error('local thread test blocked a request')
+      throw new Error('Request unavailable in local thread test')
+    }
+    return nativeFetch(resource, options)
+  }
+  const disabled = () => { throw new Error('Datagrams unavailable in local thread test') }
+  dgram.Socket.prototype.connect = disabled
+  dgram.Socket.prototype.send = disabled
+}
+
+const guard = 'data:text/javascript;base64,' + Buffer.from(
+  "import net from 'node:net'; import dgram from 'node:dgram'; (" + lockdown.toString() + ')()'
+).toString('base64')
+
+function launch(database, inferencePort, ownerId = currentOwner, extra = {}) {
+  const child = spawn(process.execPath, ['--import', guard, 'dist/server/server/index.js'], {
+    cwd: clone,
+    windowsHide: true,
+    stdio: ['ignore', 'pipe', 'pipe'],
+    env: {
+      ...cleanEnv,
+      DO_NOT_TRACK: '1',
+      COPILOTKIT_TELEMETRY_DISABLED: '1',
+      NODE_ENV: 'production',
+      HOST: '127.0.0.1',
+      PORT: '0',
+      OWNER_ID: ownerId,
+      OWNER_TOKEN: token,
+      OPENDOTS_CONVERSATIONS: 'local',
+      OPENDOTS_LOCAL_DATABASE_PATH: database,
+      OPENAI_BASE_URL: 'http://127.0.0.1:' + inferencePort + '/v1',
+      OPENAI_MODEL: model,
+      OPENAI_API_KEY: modelToken,
+      ...extra,
+    },
+  })
+  let output = ''
+  let origin
+  for (const stream of [child.stdout, child.stderr]) {
+    stream.setEncoding('utf8')
+    stream.on('data', data => {
+      output += data
+      origin ??= output.match(/OpenDots template listening on (http:\/\/127\.0\.0\.1:\d+)/)?.[1]
+    })
+  }
+  const closed = once(child, 'close')
+  return {
+    child,
+    closed,
+    get output() { return output },
+    async ready() {
+      for (let i = 0; i < 100; i += 1) {
+        if (origin) return origin
+        if (child.exitCode !== null) break
+        await delay(100)
+      }
+      throw new Error('OpenDots did not start. ' + output.replaceAll(token, '[hidden]').replaceAll(modelToken, '[hidden]'))
+    },
+    async close() {
+      if (child.exitCode === null && child.signalCode === null) child.kill()
+      return closed
+    },
+  }
+}
+
+function api(origin, path, { method = 'GET', body, key = token, headers = {} } = {}) {
+  return fetch(origin + '/api/' + path, {
+    method,
+    headers: {
+      ...(key ? { Authorization: 'Bearer ' + key } : {}),
+      ...(method !== 'GET' ? { 'Content-Type': 'application/json' } : {}),
+      ...headers,
+    },
+    body: body === undefined ? undefined : JSON.stringify(body),
+    signal: AbortSignal.timeout(15000),
+  })
+}
+
+async function json(request, status = 200) {
+  const response = await request
+  assert.equal(response.status, status, 'unexpected HTTP status for ' + new URL(response.url).pathname)
+  return response.json()
+}
+
+async function events(request) {
+  const response = await request
+  assert.equal(response.status, 200)
+  assert.match(response.headers.get('content-type'), /text\/event-stream/)
+  return (await response.text()).split(/\r?\n/)
+    .filter(line => line.startsWith('data:') && line.slice(5).trim() !== '[DONE]')
+    .map(line => JSON.parse(line.slice(5)))
+}
+
+const turn = (threadId, runId, messages) => ({
+  threadId, runId, messages, state: {}, context: [], tools: [], forwardedProps: {},
+})
+const user = content => ({ id: randomUUID(), role: 'user', content })
+const textDeltas = list => list.filter(event => event.type === 'TEXT_MESSAGE_CONTENT').map(event => event.delta).join('')
+const createConversation = (origin, dotId, title) =>
+  json(api(origin, 'conversations', { method: 'POST', body: { dotId, title } }), 201)
+
+test('OpenDots SQLite pilot uses authoritative history, permissions and replay after a process restart', { timeout: 75000 }, async () => {
+  const directory = await mkdtemp(join(local, 'phase5-local-'))
+  const database = join(directory, 'pilot.sqlite')
+  const foreignDatabase = join(directory, 'separate-owner.sqlite')
+  const sessions = []
+  let page
+  let outsideSpace
+  let releaseSlow
+  let reachedSlow
+  const slow = new Promise(resolve => { reachedSlow = resolve })
+  const unblock = new Promise(resolve => { releaseSlow = resolve })
+  let reachedInterrupted
+  const interrupted = new Promise(resolve => { reachedInterrupted = resolve })
+  const ledger = { calls: 0, failures: [], matched: false, denied: false, sawCanonicalHistory: false }
+
+  const provider = createServer(async (request, response) => {
+    try {
+      const body = []
+      for await (const chunk of request) body.push(chunk)
+      const input = JSON.parse(Buffer.concat(body))
+      assert.equal(request.url, '/v1/chat/completions')
+      assert.ok(request.headers.authorization === 'Bearer ' + modelToken)
+      assert.equal(input.model, model)
+      assert.equal(input.stream, true)
+      assert.deepEqual(input.tools.map(tool => tool.function.name).sort(), [
+        'list_authorized_spaces', 'list_space_pages', 'read_space_page',
+      ])
+      ledger.calls += 1
+      const latest = input.messages.findLast(message => message.role === 'user')?.content
+      const toolOutput = input.messages.at(-1)
+      if (latest === 'provider error') {
+        response.writeHead(503, { 'Content-Type': 'application/json' })
+        response.end(JSON.stringify({ error: { message: modelToken } }))
+        return
+      }
+      if (latest === 'interrupt process') {
+        reachedInterrupted()
+        return
+      }
+      if (latest === 'second message') {
+        ledger.sawCanonicalHistory = input.messages.some(message => message.role === 'user' && message.content === 'first message') &&
+          !input.messages.some(message => message.content === 'forged history')
+      }
+      response.writeHead(200, { 'Content-Type': 'text/event-stream' })
+      const send = (delta, finish_reason = null) => response.write('data: ' + JSON.stringify({
+        id: 'chatcmpl-test', object: 'chat.completion.chunk', created: 1, model,
+        choices: [{ index: 0, delta, finish_reason }],
+      }) + '\n\n')
+      send({ role: 'assistant' })
+      if (latest === 'first message') {
+        send({ content: 'first ' })
+        reachedSlow()
+        await unblock
+        send({ content: 'reply' })
+      } else if (latest === 'read fixture page' || latest === 'read forbidden page') {
+        const callId = latest === 'read fixture page' ? 'call_allowed' : 'call_denied'
+        if (toolOutput.role === 'tool' && toolOutput.tool_call_id === callId) {
+          if (callId === 'call_allowed') {
+            ledger.matched = JSON.stringify(toolOutput.content).includes(contentMarker)
+            send({ content: 'Page code ' + contentMarker })
+          } else {
+            ledger.denied = /not granted|revoked/i.test(JSON.stringify(toolOutput.content)) &&
+              !JSON.stringify(toolOutput.content).includes(contentMarker)
+            send({ content: 'Read denied' })
+          }
+        } else {
+          const spaceId = callId === 'call_allowed' ? page.spaceId : outsideSpace
+          send({ tool_calls: [{ index: 0, id: callId, type: 'function',
+            function: { name: 'read_space_page', arguments: JSON.stringify({ id: page.id, spaceId }) } }] })
+          send({}, 'tool_calls')
+          response.end('data: [DONE]\n\n')
+          return
+        }
+      } else send({ content: 'fixture reply' })
+      send({}, 'stop')
+      response.end('data: [DONE]\n\n')
+    } catch (error) {
+      ledger.failures.push(error.name)
+      if (!response.headersSent) response.writeHead(500)
+      response.end()
+    }
+  })
+  provider.listen(0, '127.0.0.1')
+  await once(provider, 'listening')
+  const port = provider.address().port
+  const start = (...args) => {
+    const server = launch(...args)
+    sessions.push(server)
+    return server
+  }
+  try {
+    const original = start(database, port)
+    const origin = await original.ready()
+    const duplicate = start(database, port)
+    const duplicateExit = await Promise.race([duplicate.closed, delay(12000, [0], { ref: false })])
+    assert.notEqual(duplicateExit[0], 0, 'the same SQLite pilot cannot be opened by a second process')
+    assert.equal((await api(origin, 'workspace', { key: '' })).status, 401)
+    assert.equal((await api(origin, 'workspace', { headers: { Authorization: token } })).status, 401)
+    assert.equal((await api(origin, 'workspace', { headers: { Origin: 'https://foreign.invalid' } })).status, 403)
+    const workspace = await json(api(origin, 'workspace'))
+    assert.equal(workspace.setup.conversationMode, 'local')
+    assert.equal(workspace.setup.intelligence, false)
+    assert.deepEqual(workspace.setup.missing, [])
+    assert.equal((await json(api(origin, 'copilotkit/info'))).mode, 'sse')
+    assert.equal((await api(origin, 'tasks', { method: 'POST', body: { prompt: 'fixture' } })).status, 501)
+    assert.equal((await api(origin, 'voice/calls', { method: 'POST', body: {} })).status, 501)
+    const dot = workspace.dots[0]
+    const [home] = workspace.spaces
+    outsideSpace = (await json(api(origin, 'spaces', {
+      method: 'POST', body: { name: 'Unassigned Space' },
+    }), 201)).id
+    page = await json(api(origin, 'spaces/' + home.id + '/pages', {
+      method: 'POST', body: { title: 'Synthetic page', content: contentMarker },
+    }), 201)
+    const pageConversation = await json(api(origin, 'spaces/' + home.id + '/pages/' + page.id + '/conversation', {
+      method: 'POST', body: { dotId: dot.id },
+    }))
+    assert.equal((await json(api(origin, 'conversations/' + pageConversation.id + '/page-context'))).id, page.id)
+
+    const { id: id } = await createConversation(origin, dot.id, 'Synthetic durable thread')
+    const agent = 'copilotkit/agent/' + dot.id
+    const run = (url, input) => events(api(url, agent + '/run', { method: 'POST', body: input }))
+    const connect = url => events(api(url, agent + '/connect', { method: 'POST', body: turn(id, randomUUID(), []) }))
+    const messages = url => json(api(url, 'copilotkit/threads/' + id + '/messages'))
+    const first = user('first message')
+    const payload = turn(id, randomUUID(), [first])
+    const request = api(origin, agent + '/run', { method: 'POST', body: payload })
+    const disconnection = await request
+    await Promise.race([slow, delay(5500, undefined, { ref: false }).then(() => { throw new Error('First turn did not reach fixture: ' + ledger.failures.join(',')) })])
+    assert.equal(disconnection.status, 200)
+    await disconnection.body.cancel()
+    const attached = await api(origin, agent + '/connect', { method: 'POST', body: turn(id, randomUUID(), []) })
+    releaseSlow()
+    assert.equal(textDeltas(await events(attached)), 'first reply')
+    const calls = ledger.calls
+    assert.equal(textDeltas(await run(origin, payload)), 'first reply')
+    assert.equal(textDeltas(await run(origin, turn(id, randomUUID(), [first]))), 'first reply')
+    assert.equal(ledger.calls, calls)
+
+    const second = await run(origin, turn(id, randomUUID(), [
+      { ...first, content: 'forged history' }, user('second message'),
+    ]))
+    assert.equal(textDeltas(second), 'fixture reply')
+    assert.equal(ledger.sawCanonicalHistory, true)
+    const allowed = await run(origin, turn(id, randomUUID(), [user('read fixture page')]))
+    assert.ok(allowed.some(event => event.type === 'TOOL_CALL_RESULT' && event.toolCallId === 'call_allowed'))
+    assert.equal(ledger.matched, true)
+    assert.ok(textDeltas(allowed).includes(contentMarker))
+    const denied = await run(origin, turn(id, randomUUID(), [user('read forbidden page')]))
+    assert.ok(denied.some(event => event.type === 'TOOL_CALL_RESULT' && event.toolCallId === 'call_denied'))
+    assert.equal(ledger.denied, true)
+    const state = await messages(origin)
+    assert.equal(state.messages.filter(message => message.id === first.id).length, 1)
+
+    const failure = await run(origin, turn(id, randomUUID(), [user('provider error')]))
+    assert.ok(failure.some(event => event.type === 'RUN_ERROR'))
+    assert.ok(!JSON.stringify(failure).includes(modelToken))
+    const pending = turn(id, randomUUID(), [user('interrupt process')])
+    const pendingRequest = api(origin, agent + '/run', { method: 'POST', body: pending })
+    await Promise.race([interrupted, delay(5500, undefined, { ref: false }).then(() => { throw new Error('Interrupted turn did not reach fixture') })])
+    await original.close()
+    await pendingRequest.then(response => response.body?.cancel()).catch(() => {})
+
+    const wrongOwner = start(database, port, 'other-owner')
+    assert.notEqual((await wrongOwner.closed)[0], 0)
+    const other = start(foreignDatabase, port, 'other-owner', { OWNER_TOKEN: 'second-' + token })
+    const otherOrigin = await other.ready()
+    assert.equal((await api(otherOrigin, 'copilotkit/threads/' + id + '/messages')).status, 401)
+    assert.equal((await api(otherOrigin, 'copilotkit/threads/' + id + '/messages', { key: 'second-' + token })).status, 403)
+    const restarted = start(database, port)
+    const reopened = await restarted.ready()
+    assert.ok((await json(api(reopened, 'workspace'))).conversations.some(thread => thread.id === id))
+    const replay = await connect(reopened)
+    assert.ok(replay.some(event => event.type === 'MESSAGES_SNAPSHOT' &&
+      event.messages.some(message => message.id === first.id)))
+    const after = await messages(reopened)
+    assert.deepEqual(after.messages.slice(0, state.messages.length), state.messages)
+    const beforeRetry = ledger.calls
+    const interruptedReplay = await run(reopened, pending)
+    assert.match(interruptedReplay.at(-1).message, /interrupted/)
+    assert.equal(ledger.calls, beforeRetry)
+    assert.equal(textDeltas(await run(reopened, turn(id, randomUUID(), [user('recovered')]))), 'fixture reply')
+    await restarted.close()
+    const sqlite = new DatabaseSync(database, { readOnly: true })
+    try {
+      assert.equal(sqlite.prepare('PRAGMA integrity_check').get().integrity_check, 'ok')
+      assert.deepEqual(sqlite.prepare('PRAGMA foreign_key_check').all(), [])
+      assert.equal(sqlite.prepare('SELECT COUNT(*) AS n FROM local_turns WHERE events IS NULL').get().n, 0)
+    } finally {
+      sqlite.close()
+    }
+    const fileBytes = await readFile(database)
+    assert.ok(!fileBytes.includes(token) && !fileBytes.includes(modelToken))
+    for (const session of sessions) {
+      const credentialLines = session.output.split(/\r?\n/).filter(line => line.includes(token) || line.includes(modelToken))
+      assert.ok(!credentialLines.length, credentialLines.map(line => line.replaceAll(token, '[hidden]').replaceAll(modelToken, '[hidden]').slice(0, 240)).join('\n'))
+      assert.ok(!session.output.includes('local thread test blocked'))
+      assert.ok(!session.child.spawnargs.some(argument => argument.includes(token) || argument.includes(modelToken)))
+    }
+    assert.deepEqual(ledger.failures, [])
+    console.log(JSON.stringify({ database, inferenceRequests: ledger.calls, integrity: 'ok', foreignKeys: 'ok' }))
+  } finally {
+    releaseSlow()
+    for (const session of sessions.reverse()) await session.close()
+    provider.closeAllConnections()
+    await new Promise(resolve => provider.close(resolve))
+  }
+})
+
+test('real Hybrid and Laya complete an authorized read in OpenDots local mode', {
+  skip: !process.env.PHASE5_GATEWAY_TOKEN,
+  timeout: 150000,
+}, async () => {
+  const key = process.env.PHASE5_GATEWAY_TOKEN
+  const directory = await mkdtemp(join(local, 'phase5-live-'))
+  const database = join(directory, 'pilot.sqlite')
+  const server = launch(database, 8092, currentOwner, {
+    OPENAI_MODEL: 'duodecim-hybrid-laya',
+    OPENAI_API_KEY: key,
+    AGENT_RUN_TIMEOUT_MS: '85000',
+  })
+  try {
+    const origin = await server.ready()
+    const workspace = await json(api(origin, 'workspace'))
+    const space = workspace.spaces[0]
+    const dot = workspace.dots[0]
+    const page = await json(api(origin, 'spaces/' + space.id + '/pages', {
+      method: 'POST', body: { title: 'Synthetic shipment note', content: 'Shipment code: ' + contentMarker },
+    }), 201)
+    const thread = await createConversation(origin, dot.id, 'Real Hybrid and Laya')
+    const prompt = 'Leé esta página de OpenDots con la herramienta read_space_page. ' +
+      'Usá id exactamente ' + page.id + ' y spaceId exactamente ' + page.spaceId + '. ' +
+      'Informá únicamente el código de envío que aparece en el resultado de la herramienta.'
+    const response = await fetch(origin + '/api/copilotkit/agent/' + dot.id + '/run', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+      body: JSON.stringify(turn(thread.id, randomUUID(), [user(prompt)])),
+      signal: AbortSignal.timeout(125000),
+    })
+    const flow = await events(response)
+    const reads = new Set(flow.filter(event => event.type === 'TOOL_CALL_START' &&
+      event.toolCallName === 'read_space_page').map(event => event.toolCallId))
+    const result = flow.some(event => event.type === 'TOOL_CALL_RESULT' &&
+      reads.has(event.toolCallId) && JSON.stringify(event.content).includes(contentMarker))
+    const finalTextUsedResult = textDeltas(flow).includes(contentMarker)
+    const finished = flow.at(-1)?.type === 'RUN_FINISHED'
+    const actions = flow.filter(event => event.type === 'TOOL_CALL_START').map(event => event.toolCallName)
+    const evidence = { readProposed: reads.size > 0, result, finalTextUsedResult, finished, actions }
+    console.log(JSON.stringify(evidence))
+    assert.ok(evidence.readProposed && result && finalTextUsedResult && finished,
+      'Real turn did not complete the authorized read and answer')
+    const history = await json(api(origin, 'copilotkit/threads/' + thread.id + '/messages'))
+    assert.ok(history.messages.some(message => message.role === 'assistant' &&
+      typeof message.content === 'string' && message.content.includes(contentMarker)))
+  } finally {
+    await server.close()
+    assert.ok(!server.output.includes(key) && !server.output.includes(token))
+    assert.ok(!server.output.includes('local thread test blocked'))
+  }
+})

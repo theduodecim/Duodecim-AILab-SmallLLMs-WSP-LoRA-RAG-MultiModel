@@ -1,6 +1,7 @@
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory)][string]$ArtifactRoot
+    [Parameter(Mandatory)][string]$ArtifactRoot,
+    [string]$PilotNode
 )
 
 $ErrorActionPreference = 'Stop'
@@ -169,7 +170,12 @@ try {
     Remove-Item -LiteralPath $keyPath
     $keyCreated = $false
 
-    $gateway = Start-TestChild $gatewayPython @($gatewayEntry, '--hybrid-only', '--semantic-context') @{
+    $gatewayArgs = @($gatewayEntry, '--semantic-context')
+    if ($PilotNode) {
+        $checkpoint = (Resolve-Path -LiteralPath (Join-Path $root 'models/laya-multilingual-d271d5625fc09acfb6e28398584275fdbec9134f')).Path
+        $gatewayArgs += @('--checkpoint', $checkpoint)
+    } else { $gatewayArgs += '--hybrid-only' }
+    $gateway = Start-TestChild $gatewayPython $gatewayArgs @{
         DUODECIM_GATEWAY_TOKEN = $gatewayKey
         DUODECIM_HYBRID_TOKEN = $backendKey
     }
@@ -204,6 +210,16 @@ try {
         EmbeddingDimensions = $dimensions
         GatewayChat = 200
     } | ConvertTo-Json -Compress
+    if ($PilotNode) {
+        $pilotTest = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../opendots-desktop/tests/local-threads.test.mjs')).Path
+        $pilot = Start-TestChild (Resolve-Path -LiteralPath $PilotNode).Path @(
+            '--test', '--test-name-pattern', 'real Hybrid', $pilotTest
+        ) @{ PHASE5_GATEWAY_TOKEN = $gatewayKey }
+        if (!$pilot.Process.WaitForExit(200000)) { throw 'The real local-thread test timed out.' }
+        $output = ($pilot.Output.Result + $pilot.Errors.Result).Replace($gatewayKey, '[redacted]').Replace($backendKey, '[redacted]')
+        Write-Output $output
+        if ($pilot.Process.ExitCode -ne 0) { throw 'The real local-thread test failed.' }
+    }
 } finally {
     $cleanupError = $null
     try {

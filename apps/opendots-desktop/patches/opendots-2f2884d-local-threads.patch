@@ -1,0 +1,1055 @@
+diff --git a/src/client/WorkspaceDialog.tsx b/src/client/WorkspaceDialog.tsx
+index a117a8b..888ee8a 100644
+--- a/src/client/WorkspaceDialog.tsx
++++ b/src/client/WorkspaceDialog.tsx
+@@ -519,23 +519,33 @@ export function WorkspaceDialog({
+                   'Text configuration is present. A successful conversation confirms connectivity.'
+                 )}
+               </p>
+-              <p>
+-                Slack: {workspace.setup.slack.replaceAll('_', ' ')}. Voice:{' '}
+-                {workspace.setup.voice
+-                  ? 'configuration present'
+-                  : 'needs VOICE_API_KEY and VOICE_MODEL'}
+-                .
+-              </p>
+-              <p>
+-                Setup and usage metadata is collected by default.{' '}
+-                <a
+-                  href="https://github.com/CopilotKit/OpenDots/blob/main/docs/SETUP-TELEMETRY.md"
+-                  target="_blank"
+-                  rel="noreferrer"
+-                >
+-                  Tracking and opt-out details
+-                </a>
+-              </p>
++              {workspace.setup.conversationMode === 'local' ? (
++                <p>
++                  Experimental local conversations. Dot tools can read permitted
++                  pages. Voice, Slack, remote skills, scheduled tasks, thread
++                  migration and device sync are unavailable.
++                </p>
++              ) : (
++                <>
++                  <p>
++                    Slack: {workspace.setup.slack.replaceAll('_', ' ')}. Voice:{' '}
++                    {workspace.setup.voice
++                      ? 'configuration present'
++                      : 'needs VOICE_API_KEY and VOICE_MODEL'}
++                    .
++                  </p>
++                  <p>
++                    Setup and usage metadata is collected by default.{' '}
++                    <a
++                      href="https://github.com/CopilotKit/OpenDots/blob/main/docs/SETUP-TELEMETRY.md"
++                      target="_blank"
++                      rel="noreferrer"
++                    >
++                      Tracking and opt-out details
++                    </a>
++                  </p>
++                </>
++              )}
+               <a
+                 href="https://github.com/CopilotKit/OpenDots/blob/main/docs/SETUP.md"
+                 target="_blank"
+diff --git a/src/server/app.ts b/src/server/app.ts
+index fe34b0c..3255b4c 100644
+--- a/src/server/app.ts
++++ b/src/server/app.ts
+@@ -71,8 +71,11 @@ export function createApp({
+       return c.json({ error: 'Cross-site requests are not allowed.' }, 403);
+     if (ownerToken) {
+       const expected = Buffer.from(ownerToken);
++      const header = c.req.header('authorization') ?? '';
+       const supplied = Buffer.from(
+-        c.req.header('authorization')?.replace(/^Bearer /, '') ?? '',
++        platform?.config.localDatabase && !header.startsWith('Bearer ')
++          ? ''
++          : header.replace(/^Bearer /, ''),
+       );
+       if (
+         expected.length !== supplied.length ||
+@@ -90,6 +93,19 @@ export function createApp({
+       return c.json({ error: 'Use application/json.' }, 415);
+     await next();
+   });
++  if (platform?.config.localDatabase) {
++    app.use('/api/voice/*', async (c) =>
++      c.json({ error: 'Voice is unavailable for local conversations.' }, 501),
++    );
++    app.use('/api/tasks/*', async (c, next) => {
++      if (c.req.method !== 'GET')
++        return c.json(
++          { error: 'Scheduled tasks are unavailable for local conversations.' },
++          501,
++        );
++      await next();
++    });
++  }
+   if (platform) app.route('/api', computerRoutes(platform.computers));
+   if (platform)
+     app.route(
+diff --git a/src/server/dot-agent.ts b/src/server/dot-agent.ts
+index 8b8ad00..8d296a0 100644
+--- a/src/server/dot-agent.ts
++++ b/src/server/dot-agent.ts
+@@ -117,8 +117,9 @@ export class DotAgent extends AbstractAgent {
+           input.threadId,
+           dot.id,
+         );
++        const local = !!this.config.localDatabase;
+         if (
+-          !this.config.intelligenceKey ||
++          (!local && !this.config.intelligenceKey) ||
+           !this.config.apiKey ||
+           !this.config.model
+         ) {
+@@ -128,7 +129,9 @@ export class DotAgent extends AbstractAgent {
+             step: 'setup_required',
+             error_class: 'configuration_missing',
+           });
+-          throw new Error('Intelligence and model configuration are required.');
++          throw new Error(
++            'Required conversation and inference configuration is missing.',
++          );
+         }
+         const initialSettings = this.store.settings();
+         const initialConnections = this.workspace.connections.fingerprint(
+@@ -172,6 +175,7 @@ export class DotAgent extends AbstractAgent {
+           () => this.store.settings().paused,
+         );
+         const tools: ToolDefinition[] =
++          !local &&
+           dot.researchAllowed &&
+           initialSettings.researchAllowed &&
+           this.config.webSearchProvider === 'browser' &&
+@@ -230,6 +234,7 @@ export class DotAgent extends AbstractAgent {
+               ]
+             : [];
+         if (
++          !local &&
+           dot.researchAllowed &&
+           initialSettings.researchAllowed &&
+           (this.config.webSearchProvider ?? 'parallel') === 'parallel'
+@@ -300,24 +305,27 @@ export class DotAgent extends AbstractAgent {
+         }
+         // Owner approval happens in the web app's chat, so channel turns and
+         // headless runs cannot use approval-gated connection tools.
+-        const clientTools = this.channel
+-          ? []
+-          : input.tools.filter((tool) =>
+-              [pageReviewTool.name, connectionActionTool.name].includes(
+-                tool.name,
+-              ),
+-            );
++        const clientTools =
++          this.channel || local
++            ? []
++            : input.tools.filter((tool) =>
++                [pageReviewTool.name, connectionActionTool.name].includes(
++                  tool.name,
++                ),
++              );
+         const approvals = clientTools.some(
+           (tool) => tool.name === connectionActionTool.name,
+         );
+-        const connected = connectionTools(
+-          new ConnectionService(this.workspace.connections),
+-          dot.id,
+-          input.threadId,
+-          check,
+-          controller.signal,
+-          approvals,
+-        );
++        const connected = local
++          ? []
++          : connectionTools(
++              new ConnectionService(this.workspace.connections),
++              dot.id,
++              input.threadId,
++              check,
++              controller.signal,
++              approvals,
++            );
+         const pages = pageAccess(
+           this.workspace,
+           dot.spaceId,
+@@ -333,10 +341,34 @@ export class DotAgent extends AbstractAgent {
+           apiKey: this.config.apiKey,
+           baseURL: this.config.baseUrl ?? 'https://api.openai.com/v1',
+           api: 'chat-completions',
+-          maxRetries: 1,
++          maxRetries: local ? 0 : 1,
++          ...(local
++            ? {
++                fetch: async (
++                  resource: RequestInfo | URL,
++                  options?: RequestInit,
++                ) => {
++                  const response = await fetch(resource, {
++                    ...options,
++                    redirect: 'error',
++                  });
++                  if (response.ok) return response;
++                  await response.body?.cancel();
++                  return Response.json(
++                    {
++                      error: {
++                        message: 'Inference provider rejected the request.',
++                      },
++                    },
++                    { status: response.status },
++                  );
++                },
++              }
++            : {}),
+         });
+         const start = async () => {
+           const appTools =
++            !local &&
+             this.config.composioApiKey &&
+             initialSettings.appsAllowed &&
+             dot.appsAllowed
+@@ -356,8 +388,8 @@ export class DotAgent extends AbstractAgent {
+           const serverTools = [
+             ...tools,
+             ...appTools,
+-            ...pageTools(pages),
+-            ...(computer.configured
++            ...pageTools(pages, local),
++            ...(!local && computer.configured
+               ? computerTools(computer, dot.id, check, controller.signal)
+               : []),
+           ];
+@@ -365,7 +397,9 @@ export class DotAgent extends AbstractAgent {
+           this.inner = new BuiltInAgent({
+             type: 'tanstack',
+             learnedSkills:
+-              dot.skillDeliveryEnabled && conversation.learningContainerId
++              !local &&
++              dot.skillDeliveryEnabled &&
++              conversation.learningContainerId
+                 ? {
+                     containers: [{ id: conversation.learningContainerId }],
+                     apiKey: this.config.intelligenceKey,
+diff --git a/src/server/index.ts b/src/server/index.ts
+index f9b4f23..10ecd09 100644
+--- a/src/server/index.ts
++++ b/src/server/index.ts
+@@ -15,6 +15,12 @@ import {
+   intelligenceWsUrlFromEnv,
+   type PlatformConfig,
+ } from './platform-config.js';
++import { openPilotDatabase } from './local-database.js';
++import { format } from 'node:util';
++const conversationMode = process.env.OPENDOTS_CONVERSATIONS ?? 'intelligence';
++if (conversationMode !== 'intelligence' && conversationMode !== 'local')
++  throw new Error('OPENDOTS_CONVERSATIONS must be intelligence or local.');
++const local = conversationMode === 'local';
+ const host = process.env.HOST ?? '127.0.0.1';
+ const port = Number(process.env.PORT ?? 4310);
+ const ownerToken = process.env.OWNER_TOKEN;
+@@ -25,39 +31,74 @@ if (
+   throw new Error(
+     'External binding requires an OWNER_TOKEN of at least 24 characters.',
+   );
+-const database = process.env.DATABASE_PATH ?? 'data/opendots.sqlite';
++if (
++  local &&
++  (!ownerToken || ownerToken.trim() !== ownerToken || ownerToken.length < 24)
++)
++  throw new Error(
++    'Local conversations require an OWNER_TOKEN of at least 24 characters.',
++  );
++if (local) {
++  process.env.DO_NOT_TRACK = '1';
++  process.env.COPILOTKIT_TELEMETRY_DISABLED = '1';
++  const secrets = [ownerToken, process.env.OPENAI_API_KEY]
++    .filter((value): value is string => !!value)
++    .sort((a, b) => b.length - a.length);
++  // The inference SDK can log provider responses, including errors that echo a key.
++  for (const level of ['debug', 'log', 'info', 'warn', 'error'] as const) {
++    const output = console[level].bind(console);
++    console[level] = (...args: unknown[]) =>
++      output(
++        secrets.reduce(
++          (message, secret) => message.replaceAll(secret, '[redacted]'),
++          format(...args),
++        ),
++      );
++  }
++}
++const ownerId = process.env.OWNER_ID ?? 'opendots-owner';
++const pilot = local
++  ? openPilotDatabase(process.env.OPENDOTS_LOCAL_DATABASE_PATH, ownerId)
++  : undefined;
++if (pilot) process.once('exit', pilot.close);
++const database =
++  pilot?.path ?? process.env.DATABASE_PATH ?? 'data/opendots.sqlite';
+ const store = new Store(database);
+-const workspace = new WorkspaceStore(
+-  database,
+-  process.env.OWNER_ID ?? 'opendots-owner',
+-);
++const workspace = new WorkspaceStore(database, ownerId);
+ const config: PlatformConfig = {
+-  intelligenceKey: intelligenceApiKeyFromEnv(process.env),
+-  intelligenceApiUrl: process.env.INTELLIGENCE_API_URL || undefined,
+-  intelligenceWsUrl: intelligenceWsUrlFromEnv(process.env),
++  localDatabase: pilot?.path,
++  intelligenceKey: local ? undefined : intelligenceApiKeyFromEnv(process.env),
++  intelligenceApiUrl: local
++    ? undefined
++    : process.env.INTELLIGENCE_API_URL || undefined,
++  intelligenceWsUrl: local ? undefined : intelligenceWsUrlFromEnv(process.env),
+   apiKey: process.env.OPENAI_API_KEY,
+   model: process.env.OPENAI_MODEL,
+   baseUrl: process.env.OPENAI_BASE_URL ?? 'https://api.openai.com/v1',
+   agentRunTimeoutMs: agentRunTimeoutMsFromEnv(process.env),
+   webSearchProvider: webSearchProvider(process.env.WEB_SEARCH_PROVIDER),
+-  parallelApiKey: process.env.PARALLEL_API_KEY,
+-  browserUrl: process.env.BROWSER_URL,
+-  browserSecret: process.env.BROWSER_SECRET,
+-  composioApiKey: process.env.COMPOSIO_API_KEY || undefined,
+-  computerSupervisorUrl: process.env.COMPUTER_SUPERVISOR_URL,
+-  computerSupervisorToken: process.env.COMPUTER_SUPERVISOR_TOKEN,
+-  computerToken: process.env.COMPUTER_TOKEN,
+-  computerNamespace: process.env.COMPUTER_NAMESPACE,
+-  voiceKey: process.env.VOICE_API_KEY,
+-  voiceModel: process.env.VOICE_MODEL,
++  parallelApiKey: local ? undefined : process.env.PARALLEL_API_KEY,
++  browserUrl: local ? undefined : process.env.BROWSER_URL,
++  browserSecret: local ? undefined : process.env.BROWSER_SECRET,
++  composioApiKey: local ? undefined : process.env.COMPOSIO_API_KEY || undefined,
++  computerSupervisorUrl: local
++    ? undefined
++    : process.env.COMPUTER_SUPERVISOR_URL,
++  computerSupervisorToken: local
++    ? undefined
++    : process.env.COMPUTER_SUPERVISOR_TOKEN,
++  computerToken: local ? undefined : process.env.COMPUTER_TOKEN,
++  computerNamespace: local ? undefined : process.env.COMPUTER_NAMESPACE,
++  voiceKey: local ? undefined : process.env.VOICE_API_KEY,
++  voiceModel: local ? undefined : process.env.VOICE_MODEL,
+   voiceName: process.env.VOICE_NAME ?? 'marin',
+-  slackChannel: process.env.SLACK_CHANNEL_NAME,
+-  slackTeam: process.env.SLACK_TEAM_ID,
+-  slackUsers: (process.env.SLACK_USER_IDS ?? '')
++  slackChannel: local ? undefined : process.env.SLACK_CHANNEL_NAME,
++  slackTeam: local ? undefined : process.env.SLACK_TEAM_ID,
++  slackUsers: (local ? '' : (process.env.SLACK_USER_IDS ?? ''))
+     .split(',')
+     .map((value) => value.trim())
+     .filter(Boolean),
+-  slackDotId: process.env.SLACK_DOT_ID || undefined,
++  slackDotId: local ? undefined : process.env.SLACK_DOT_ID || undefined,
+   runtimeUrl: `http://${host === '::1' ? '[::1]' : '127.0.0.1'}:${port}/api/copilotkit`,
+   ownerToken,
+ };
+@@ -89,9 +130,11 @@ const runner = new Runner(
+   },
+   config.agentRunTimeoutMs,
+ );
+-const wsOrigin = new URL(
+-  config.intelligenceWsUrl ?? 'wss://realtime.intelligence.copilotkit.ai',
+-).origin;
++const wsOrigin = local
++  ? ''
++  : new URL(
++      config.intelligenceWsUrl ?? 'wss://realtime.intelligence.copilotkit.ai',
++    ).origin;
+ const app = createApp({
+   store,
+   runner,
+@@ -114,7 +157,7 @@ app.use('/*', serveStatic({ root: './dist/client' }));
+ app.get('*', serveStatic({ path: './dist/client/index.html' }));
+ const server = serve({ fetch: app.fetch, hostname: host, port }, (info) => {
+   console.log(`OpenDots template listening on http://${host}:${info.port}`);
+-  runner.start();
++  if (!local) runner.start();
+   void platform
+     .start()
+     .catch((error) =>
+diff --git a/src/server/local-database.ts b/src/server/local-database.ts
+new file mode 100644
+index 0000000..1f690a9
+--- /dev/null
++++ b/src/server/local-database.ts
+@@ -0,0 +1,77 @@
++import {
++  closeSync,
++  existsSync,
++  lstatSync,
++  mkdirSync,
++  openSync,
++  realpathSync,
++} from 'node:fs';
++import { basename, dirname, isAbsolute, join } from 'node:path';
++import { DatabaseSync } from 'node:sqlite';
++
++const pilotApplicationId = 0x4f444c31;
++
++function verifyPilot(path: string, ownerId: string) {
++  const info = lstatSync(path);
++  if (!info.isFile() || info.nlink !== 1)
++    throw new Error('The local pilot needs its own regular database file.');
++  const database = new DatabaseSync(path, { readOnly: true });
++  try {
++    if (
++      database.prepare('PRAGMA application_id').get()?.application_id !==
++      pilotApplicationId
++    )
++      throw new Error(
++        'Choose a new file or an existing database created by the local pilot.',
++      );
++    if (
++      database
++        .prepare('SELECT ownerId FROM local_workspace WHERE singleton=1')
++        .get()?.ownerId !== ownerId
++    )
++      throw new Error('This local database belongs to another OpenDots owner.');
++  } finally {
++    database.close();
++  }
++}
++
++export function openPilotDatabase(path: string | undefined, ownerId: string) {
++  if (!path || !isAbsolute(path))
++    throw new Error(
++      'Local conversations require an absolute OPENDOTS_LOCAL_DATABASE_PATH.',
++    );
++  if (!ownerId.trim() || ownerId.includes('\0'))
++    throw new Error('Local conversations require a valid owner ID.');
++  mkdirSync(dirname(path), { recursive: true });
++  const canonical = join(realpathSync(dirname(path)), basename(path));
++  if (existsSync(canonical)) verifyPilot(canonical, ownerId);
++  const lease = new DatabaseSync(canonical + '.lease.sqlite');
++  try {
++    // A SQLite writer lock is released by the OS even after abnormal process exit.
++    lease.exec(
++      'CREATE TABLE IF NOT EXISTS lease_owner (held INTEGER NOT NULL); BEGIN EXCLUSIVE;',
++    );
++    if (existsSync(canonical)) verifyPilot(canonical, ownerId);
++    else {
++      closeSync(openSync(canonical, 'wx', 0o600));
++      const database = new DatabaseSync(canonical);
++      try {
++        database.exec(`
++          BEGIN;
++          PRAGMA application_id=${pilotApplicationId};
++          CREATE TABLE local_workspace (singleton INTEGER PRIMARY KEY CHECK(singleton=1), ownerId TEXT NOT NULL);
++        `);
++        database
++          .prepare('INSERT INTO local_workspace VALUES(1,?)')
++          .run(ownerId);
++        database.exec('COMMIT');
++      } finally {
++        database.close();
++      }
++    }
++    return { path: canonical, close: () => lease.close() };
++  } catch (error) {
++    lease.close();
++    throw error;
++  }
++}
+diff --git a/src/server/page-tools.ts b/src/server/page-tools.ts
+index 6336a73..f83b500 100644
+--- a/src/server/page-tools.ts
++++ b/src/server/page-tools.ts
+@@ -44,7 +44,10 @@ export function pageAccess(
+   };
+ }
+
+-export function pageTools(access: ReturnType<typeof pageAccess>) {
++export function pageTools(
++  access: ReturnType<typeof pageAccess>,
++  readOnly = false,
++) {
+   const scope = {
+     spaceId: z
+       .string()
+@@ -53,7 +56,7 @@ export function pageTools(access: ReturnType<typeof pageAccess>) {
+         'Authorized Space ID. Defaults to the current page Space or the default destination.',
+       ),
+   };
+-  return [
++  const reading = [
+     defineTool({
+       name: 'list_authorized_spaces',
+       description: 'List Spaces this Dot has permission to use.',
+@@ -74,6 +77,10 @@ export function pageTools(access: ReturnType<typeof pageAccess>) {
+       parameters: z.object({ id: z.string(), ...scope }),
+       execute: async ({ id, spaceId }) => access.read(id, spaceId),
+     }),
++  ];
++  if (readOnly) return reading;
++  return [
++    ...reading,
+     defineTool({
+       name: 'create_space_page',
+       description:
+diff --git a/src/server/platform-config.ts b/src/server/platform-config.ts
+index f065582..5d38b9d 100644
+--- a/src/server/platform-config.ts
++++ b/src/server/platform-config.ts
+@@ -50,6 +50,7 @@ function firstNonEmptyEnvValue(
+ }
+
+ export interface PlatformConfig extends WebConfig {
++  localDatabase?: string;
+   intelligenceKey?: string;
+   intelligenceApiUrl?: string;
+   intelligenceWsUrl?: string;
+@@ -80,7 +81,9 @@ export function setupStatus(
+   activationFailed = false,
+ ): SetupStatus {
+   const missing = [
+-    !config.intelligenceKey && INTELLIGENCE_KEY_MISSING_LABEL,
++    !config.localDatabase &&
++      !config.intelligenceKey &&
++      INTELLIGENCE_KEY_MISSING_LABEL,
+     !config.apiKey && 'OPENAI_API_KEY',
+     !config.model && 'OPENAI_MODEL',
+   ].filter((item): item is string => !!item);
+@@ -97,10 +100,13 @@ export function setupStatus(
+       ? 'setup_required'
+       : 'not_configured';
+   return {
+-    intelligence: !!config.intelligenceKey,
++    ...(config.localDatabase ? { conversationMode: 'local' as const } : {}),
++    intelligence: !config.localDatabase && !!config.intelligenceKey,
+     model: !!(config.apiKey && config.model),
+     browser: !!(config.browserUrl && config.browserSecret),
+-    voice: !!(config.voiceKey && config.voiceModel && !missing.length),
++    voice:
++      !config.localDatabase &&
++      !!(config.voiceKey && config.voiceModel && !missing.length),
+     composio: !!config.composioApiKey,
+     slack,
+     missing,
+diff --git a/src/server/platform.ts b/src/server/platform.ts
+index 5627444..c2269c6 100644
+--- a/src/server/platform.ts
++++ b/src/server/platform.ts
+@@ -1,6 +1,7 @@
+ import { ComputerService } from './computer-service.js';
+ import { ConnectionService } from './connections.js';
+ import { PageService } from './page-service.js';
++import { SqliteAgentRunner } from './sqlite-agent-runner.js';
+ import { randomUUID } from 'node:crypto';
+ import {
+   CopilotKitIntelligence,
+@@ -29,6 +30,7 @@ export class Platform {
+   readonly connections: ConnectionService;
+   readonly intelligence?: CopilotKitIntelligence;
+   readonly handler?: CopilotHonoApp;
++  private readonly localRunner?: SqliteAgentRunner;
+   constructor(
+     readonly store: Store,
+     readonly workspace: WorkspaceStore,
+@@ -41,22 +43,42 @@ export class Platform {
+       () => store.settings().paused,
+     );
+     this.connections = new ConnectionService(workspace.connections);
++    if (config.localDatabase)
++      this.localRunner = new SqliteAgentRunner(
++        config.localDatabase,
++        workspace.ownerId,
++      );
+     this.pages = new PageService(workspace, () => {
+       this.requireReady();
+-      return this.intelligence!;
+-    });
+-    if (!config.intelligenceKey) return;
+-    this.intelligence = new CopilotKitIntelligence({
+-      apiKey: config.intelligenceKey,
+-      apiUrl: config.intelligenceApiUrl,
+-      wsUrl: config.intelligenceWsUrl,
+-      getLearningContainerId: learningSelector(
+-        workspace,
+-        config.slackDotId ?? workspace.dots()[0]?.id,
+-      ),
++      const local = this.localRunner;
++      return local
++        ? {
++            // The original PageService reserves and binds the thread in WorkspaceStore.
++            getOrCreateThread: async () => undefined,
++            getThreadMessages: async ({ threadId, userId }) => ({
++              messages: local.getThreadMessages(threadId, { ownerId: userId }),
++            }),
++          }
++        : this.intelligence!;
+     });
++    if (!config.intelligenceKey && !this.localRunner) return;
++    if (!this.localRunner && config.intelligenceKey)
++      this.intelligence = new CopilotKitIntelligence({
++        apiKey: config.intelligenceKey,
++        apiUrl: config.intelligenceApiUrl,
++        wsUrl: config.intelligenceWsUrl,
++        getLearningContainerId: learningSelector(
++          workspace,
++          config.slackDotId ?? workspace.dots()[0]?.id,
++        ),
++      });
+     const channels = [];
+-    if (config.slackChannel && config.slackTeam && config.slackUsers.length) {
++    if (
++      this.intelligence &&
++      config.slackChannel &&
++      config.slackTeam &&
++      config.slackUsers.length
++    ) {
+       const dotId = config.slackDotId ?? workspace.dots()[0].id;
+       if (!workspace.dot(dotId))
+         throw new Error('SLACK_DOT_ID does not identify an existing Dot.');
+@@ -77,10 +99,7 @@ export class Platform {
+       });
+       channels.push(slack);
+     }
+-    const runtime = new CopilotRuntime({
+-      intelligence: this.intelligence,
+-      telemetryId: this.setupTelemetry.identity,
+-      telemetryProperties: this.setupTelemetry.metadata,
++    const runtimeOptions = {
+       identifyUser: async () => ({
+         id: workspace.ownerId,
+         name: 'OpenDots owner',
+@@ -101,9 +120,17 @@ export class Platform {
+               ),
+             ]),
+         ),
+-      channels,
+-      generateThreadNames: true,
+-    });
++    };
++    const runtime = this.localRunner
++      ? new CopilotRuntime({ ...runtimeOptions, runner: this.localRunner })
++      : new CopilotRuntime({
++          ...runtimeOptions,
++          intelligence: this.intelligence!,
++          telemetryId: this.setupTelemetry.identity,
++          telemetryProperties: this.setupTelemetry.metadata,
++          channels,
++          generateThreadNames: true,
++        });
+     this.handler = createCopilotHonoHandler({
+       runtime,
+       basePath: '/api/copilotkit',
+@@ -121,11 +148,10 @@ export class Platform {
+   requireReady() {
+     const missing = this.setup().missing;
+     if (missing.length)
+-      throw new Error(
+-        `Setup required: ${missing.join(', ')}. Conversations require CopilotKit Intelligence.`,
+-      );
++      throw new Error(`Setup required: ${missing.join(', ')}.`);
+   }
+   async start() {
++    if (this.localRunner) return;
+     this.setupTelemetry.start();
+     if (this.handler?.channels) {
+       try {
+@@ -143,6 +169,7 @@ export class Platform {
+     }
+   }
+   async stop() {
++    if (this.localRunner) return this.localRunner.close();
+     await this.setupTelemetry.stop();
+     await this.handler?.channels?.stop();
+   }
+@@ -150,6 +177,7 @@ export class Platform {
+     this.requireReady();
+     if (!this.workspace.dot(dotId)) throw new Error('Dot not found.');
+     const id = randomUUID();
++    if (this.localRunner) return this.workspace.bindThread(id, dotId, title);
+     try {
+       await this.intelligence!.createThread({
+         threadId: id,
+@@ -167,10 +195,16 @@ export class Platform {
+   async history(threadId: string): Promise<string> {
+     this.requireReady();
+     this.workspace.requireThread(threadId);
+-    const history = await this.intelligence!.getThreadMessages({
+-      threadId,
+-      userId: this.workspace.ownerId,
+-    });
++    const history = this.localRunner
++      ? {
++          messages: this.localRunner.getThreadMessages(threadId, {
++            ownerId: this.workspace.ownerId,
++          }),
++        }
++      : await this.intelligence!.getThreadMessages({
++          threadId,
++          userId: this.workspace.ownerId,
++        });
+     return history.messages
+       .filter((message) => ['user', 'assistant'].includes(message.role))
+       .slice(-12)
+@@ -214,6 +248,10 @@ export class Platform {
+     signal: AbortSignal,
+     metadata?: Record<string, unknown>,
+   ): Promise<string> {
++    if (this.localRunner)
++      throw new Error(
++        'Headless turns are unavailable for local conversations.',
++      );
+     this.requireReady();
+     const thread = this.workspace.requireThread(threadId);
+     return runThreadTurn(
+diff --git a/src/server/sqlite-agent-runner.ts b/src/server/sqlite-agent-runner.ts
+new file mode 100644
+index 0000000..2c4e53d
+--- /dev/null
++++ b/src/server/sqlite-agent-runner.ts
+@@ -0,0 +1,336 @@
++import { randomUUID } from 'node:crypto';
++import { DatabaseSync } from 'node:sqlite';
++import { type BaseEvent, type Message, EventType } from '@ag-ui/core';
++import {
++  AgentRunner,
++  type AgentRunnerConnectRequest,
++  type AgentRunnerRunRequest,
++  type AgentRunnerStopRequest,
++  type LocalThreadEndpointRunner,
++  type LocalThreadEndpointScope,
++  ThreadAccessDeniedError,
++  ThreadAlreadyRunningError,
++} from '@copilotkit/runtime/v2';
++import { concat, EMPTY, from, ReplaySubject } from 'rxjs';
++
++const failed = (interrupted = false): BaseEvent => ({
++  type: EventType.RUN_ERROR,
++  message: interrupted
++    ? 'This turn was interrupted.'
++    : 'OpenDots could not complete this turn.',
++});
++const terminal = (event: BaseEvent) =>
++  event.type === EventType.RUN_FINISHED || event.type === EventType.RUN_ERROR;
++const snapshot = (messages: Message[]): BaseEvent => ({
++  type: EventType.MESSAGES_SNAPSHOT,
++  messages,
++});
++
++type PersistedRun = {
++  id: string;
++  userMessageId: string;
++  events: string | null;
++};
++type ActiveRun = {
++  id: string;
++  agent: AgentRunnerRunRequest['agent'];
++  stream: ReplaySubject<BaseEvent>;
++  stopped: boolean;
++  done: Promise<void>;
++};
++
++export class SqliteAgentRunner
++  extends AgentRunner
++  implements LocalThreadEndpointRunner
++{
++  readonly ɵsupportsLocalThreadEndpoints = true;
++  private readonly db: DatabaseSync;
++  private readonly active = new Map<string, ActiveRun>();
++
++  constructor(
++    path: string,
++    private readonly ownerId: string,
++  ) {
++    super();
++    this.db = new DatabaseSync(path);
++    this.db.exec(`
++      PRAGMA foreign_keys=ON;
++      PRAGMA busy_timeout=5000;
++      CREATE TABLE IF NOT EXISTS local_messages (
++        sequence INTEGER PRIMARY KEY,
++        threadId TEXT NOT NULL REFERENCES thread_bindings(id) ON DELETE CASCADE,
++        id TEXT NOT NULL,
++        body TEXT NOT NULL,
++        UNIQUE(threadId, id)
++      );
++      CREATE TABLE IF NOT EXISTS local_turns (
++        sequence INTEGER PRIMARY KEY,
++        threadId TEXT NOT NULL REFERENCES thread_bindings(id) ON DELETE CASCADE,
++        id TEXT NOT NULL,
++        userMessageId TEXT NOT NULL,
++        events TEXT,
++        UNIQUE(threadId, id),
++        UNIQUE(threadId, userMessageId)
++      );
++    `);
++    // An incomplete turn retains the accepted user message, never re-runs the agent.
++    this.db
++      .prepare('UPDATE local_turns SET events=? WHERE events IS NULL')
++      .run(JSON.stringify([failed(true)]));
++  }
++
++  private transaction(operation: () => void) {
++    this.db.exec('BEGIN IMMEDIATE');
++    try {
++      operation();
++      this.db.exec('COMMIT');
++    } catch (error) {
++      this.db.exec('ROLLBACK');
++      throw error;
++    }
++  }
++
++  private thread(threadId: string, ownerId?: string) {
++    if (ownerId !== this.ownerId) return undefined;
++    return this.db
++      .prepare('SELECT id, dotId FROM thread_bindings WHERE id=? AND ownerId=?')
++      .get(threadId, ownerId);
++  }
++
++  isThreadAccessible(threadId: string, scope: LocalThreadEndpointScope) {
++    return !!this.thread(threadId, scope.ownerId);
++  }
++
++  listThreads(scope?: LocalThreadEndpointScope) {
++    if (scope?.ownerId !== this.ownerId) return [];
++    const rows = this.db
++      .prepare(
++        'SELECT id, dotId, title, createdAt FROM thread_bindings WHERE ownerId=? ORDER BY createdAt DESC',
++      )
++      .all(this.ownerId);
++    return rows.map((row) => ({
++      id: String(row.id),
++      agentId: String(row.dotId),
++      organizationId: '',
++      createdById: this.ownerId,
++      name: String(row.title),
++      archived: false,
++      createdAt: new Date(Number(row.createdAt)).toISOString(),
++      updatedAt: new Date(Number(row.createdAt)).toISOString(),
++    }));
++  }
++
++  getThreadMessages(
++    threadId: string,
++    scope?: LocalThreadEndpointScope,
++  ): Message[] {
++    if (!this.thread(threadId, scope?.ownerId)) return [];
++    return this.db
++      .prepare(
++        'SELECT body FROM local_messages WHERE threadId=? ORDER BY sequence',
++      )
++      .all(threadId)
++      .map(({ body }) => JSON.parse(String(body)) as Message);
++  }
++
++  getThreadEvents(
++    threadId: string,
++    scope?: LocalThreadEndpointScope,
++  ): BaseEvent[] {
++    if (!this.thread(threadId, scope?.ownerId)) return [];
++    return this.db
++      .prepare(
++        'SELECT events FROM local_turns WHERE threadId=? AND events IS NOT NULL ORDER BY sequence',
++      )
++      .all(threadId)
++      .flatMap(({ events }) => JSON.parse(String(events)) as BaseEvent[]);
++  }
++
++  getThreadState(threadId: string, scope?: LocalThreadEndpointScope) {
++    return this.thread(threadId, scope?.ownerId) ? {} : null;
++  }
++
++  clearThreads(_scope?: LocalThreadEndpointScope) {
++    // OpenDots never authorizes the SDK's bulk-clear route.
++    throw new ThreadAccessDeniedError();
++  }
++
++  run(request: AgentRunnerRunRequest) {
++    const { threadId, ownerId, input, agent } = request;
++    const thread = this.thread(threadId, ownerId);
++    if (!thread || thread.dotId !== agent.agentId)
++      throw new ThreadAccessDeniedError();
++    const scope = { ownerId: this.ownerId };
++    const running = this.active.get(threadId);
++    if (running?.id === input.runId) return running.stream.asObservable();
++    if (running) throw new ThreadAlreadyRunningError();
++    const duplicate = this.db
++      .prepare(
++        'SELECT id, userMessageId, events FROM local_turns WHERE threadId=? AND id=?',
++      )
++      .get(threadId, input.runId) as PersistedRun | undefined;
++    if (duplicate)
++      return from(
++        duplicate.events
++          ? (JSON.parse(duplicate.events) as BaseEvent[])
++          : [failed(true)],
++      );
++
++    const history = this.getThreadMessages(threadId, scope);
++    const known = new Set(history.map(({ id }) => id));
++    const proposed = input.messages.filter(({ id }) => !known.has(id));
++    const last = input.messages.at(-1);
++    if (!proposed.length && last && known.has(last.id)) {
++      const prior = this.db
++        .prepare(
++          'SELECT events FROM local_turns WHERE threadId=? AND userMessageId=?',
++        )
++        .get(threadId, last.id) as Pick<PersistedRun, 'events'> | undefined;
++      if (prior?.events) return from(JSON.parse(prior.events) as BaseEvent[]);
++    }
++    const next = proposed[0];
++    if (
++      proposed.length !== 1 ||
++      next !== last ||
++      next.role !== 'user' ||
++      typeof next.content !== 'string' ||
++      !next.content.trim() ||
++      !next.id ||
++      next.id.length > 256 ||
++      !input.runId ||
++      input.runId.length > 256
++    )
++      return from([failed()]);
++
++    const userMessage = {
++      id: next.id,
++      role: 'user' as const,
++      content: next.content,
++    };
++    const insertMessage = this.db.prepare(
++      'INSERT INTO local_messages(threadId, id, body) VALUES(?,?,?)',
++    );
++    this.transaction(() => {
++      insertMessage.run(threadId, userMessage.id, JSON.stringify(userMessage));
++      this.db
++        .prepare(
++          'INSERT INTO local_turns(threadId, id, userMessageId) VALUES(?,?,?)',
++        )
++        .run(threadId, input.runId, userMessage.id);
++    });
++    const serverInput = {
++      threadId,
++      runId: input.runId,
++      messages: [...history, userMessage],
++      state: {},
++      context: [],
++      tools: [],
++      forwardedProps: {},
++      protocolVersion: input.protocolVersion,
++    };
++    agent.setMessages(serverInput.messages);
++    agent.setState(serverInput.state);
++    const stream = new ReplaySubject<BaseEvent>();
++    const active: ActiveRun = {
++      id: input.runId,
++      agent,
++      stream,
++      stopped: false,
++      done: Promise.resolve(),
++    };
++    this.active.set(threadId, active);
++    active.done = Promise.resolve().then(async () => {
++      const events: BaseEvent[] = [];
++      let outcome: BaseEvent = failed();
++      try {
++        if (!active.stopped)
++          await agent.runAgent(serverInput, {
++            onEvent: ({ event }) => {
++              if (terminal(event)) {
++                outcome = event.type === EventType.RUN_ERROR ? failed() : event;
++                return;
++              }
++              const visible =
++                event.type === EventType.RUN_STARTED
++                  ? {
++                      ...event,
++                      input: { ...serverInput, messages: [userMessage] },
++                    }
++                  : event;
++              events.push(visible);
++              stream.next(visible);
++            },
++          });
++      } catch {
++        outcome = failed();
++      }
++      if (active.stopped) outcome = failed(true);
++      try {
++        this.transaction(() => {
++          if (outcome.type === EventType.RUN_FINISHED) {
++            const persisted = new Set([...known, userMessage.id]);
++            for (const message of agent.messages) {
++              if (persisted.has(message.id)) continue;
++              insertMessage.run(threadId, message.id, JSON.stringify(message));
++              persisted.add(message.id);
++            }
++          }
++          this.db
++            .prepare(
++              'UPDATE local_turns SET events=? WHERE threadId=? AND id=?',
++            )
++            .run(JSON.stringify([...events, outcome]), threadId, input.runId);
++        });
++      } catch {
++        outcome = failed();
++        console.error('OpenDots local thread could not save its turn.');
++      } finally {
++        this.active.delete(threadId);
++        stream.next(outcome);
++        stream.complete();
++      }
++    });
++    return stream.asObservable();
++  }
++
++  connect({ threadId, ownerId }: AgentRunnerConnectRequest) {
++    if (!this.thread(threadId, ownerId)) return EMPTY;
++    const scope = { ownerId: this.ownerId };
++    const running = this.active.get(threadId);
++    const messages = this.getThreadMessages(threadId, scope);
++    // Replay the committed transcript without re-emitting past errors or tool requests.
++    if (running) messages.pop();
++    const runId = randomUUID();
++    const replay = from<BaseEvent[]>([
++      { type: EventType.RUN_STARTED, threadId, runId },
++      snapshot([]),
++      snapshot(messages),
++      { type: EventType.RUN_FINISHED, threadId, runId },
++    ]);
++    return running ? concat(replay, running.stream) : replay;
++  }
++
++  async isRunning({ threadId, ownerId }: AgentRunnerConnectRequest) {
++    return !!this.thread(threadId, ownerId) && this.active.has(threadId);
++  }
++
++  async stop({ threadId, ownerId, runId }: AgentRunnerStopRequest) {
++    if (!this.thread(threadId, ownerId)) return false;
++    const run = this.active.get(threadId);
++    if (!run || run.stopped || (runId !== undefined && run.id !== runId))
++      return false;
++    run.stopped = true;
++    run.agent.abortRun();
++    return true;
++  }
++
++  async close() {
++    const active = [...this.active.values()];
++    for (const run of active) {
++      run.stopped = true;
++      run.agent.abortRun();
++    }
++    await Promise.all(active.map(({ done }) => done));
++    this.db.close();
++  }
++}
+diff --git a/src/shared/types.ts b/src/shared/types.ts
+index 99cce1f..dd0fc46 100644
+--- a/src/shared/types.ts
++++ b/src/shared/types.ts
+@@ -117,6 +117,7 @@ export interface CallReceipt {
+   error: string | null;
+ }
+ export interface SetupStatus {
++  conversationMode?: 'local';
+   intelligence: boolean;
+   model: boolean;
+   browser: boolean;
