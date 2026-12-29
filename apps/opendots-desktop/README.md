@@ -82,3 +82,9 @@ OPENDOTS_BUILD_KIT y OPENDOTS_GNU_BIN son opcionales si el toolchain ya está en
 npm test usa Node 24 con un npm asociado. Para comprobar el código real de OpenDots en producción, la bitácora documenta el ensayo separado con OPENDOTS_ISOLATED_ROOT.
 
 [Arquitectura y fases siguientes](ARCHITECTURE.md) · [Evidencia de Fase 3](../../docs/progress/2026-12-27-opendots-desktop-phase3.md) · [Validación gráfica y consumo](../../docs/progress/2026-12-28-opendots-desktop-phase31.md) · [Perfiles y conexiones](../../docs/progress/2026-12-28-opendots-desktop-phase4.md)
+
+## Actualizar una instalación Preview existente
+
+Cerrá Desktop desde la bandeja y compilá los artefactos de producción de OpenDots con el parche actualizado aplicado sobre `2f2884d`. Si la instalación ya tiene el parche anterior, conservá una copia de sus archivos de programa antes de actualizar. Copiá los módulos del cambio (`gateway_managed.py` y `native_tools.py`) a `apps/duodecim-agent-lab/` dentro de la carpeta del programa, y el parche actualizado a `patches/`. Las preferencias, el SQLite y los perfiles se conservan en AppData. El ejecutable no necesita recompilarse para este cambio.
+
+La búsqueda pública de un Dot en SQLite usa Parallel por defecto y requiere permisos de investigación. Si se selecciona el proveedor de navegador, la lectura web requiere su URL y credencial configuradas. [Validación de búsqueda, lectura y embeddings](../../docs/progress/2026-12-29-opendots-desktop-preview-update.md).

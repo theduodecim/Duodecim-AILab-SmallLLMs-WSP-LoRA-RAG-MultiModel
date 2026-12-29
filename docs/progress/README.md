@@ -24,6 +24,7 @@ Bitácora cronológica de ingeniería e investigación. Cada entrada registra ev
 | 2026-12-28 | [OpenDots Desktop · autenticación de Hybrid y propuesta de hilos locales](2026-12-28-opendots-desktop-phase5-followup.md) |
 | 2026-12-28 | [OpenDots Desktop · piloto SQLite e integración de servicios](2026-12-28-opendots-desktop-phase5-local-threads.md) |
 | 2026-12-29 | [OpenDots Desktop · experiencia de escritorio Windows](2026-12-29-opendots-desktop-phase6.md) |
+| 2026-12-29 | [OpenDots Desktop Preview · herramientas y búsqueda local](2026-12-29-opendots-desktop-preview-update.md) |
 
 ## Integración en main
 
