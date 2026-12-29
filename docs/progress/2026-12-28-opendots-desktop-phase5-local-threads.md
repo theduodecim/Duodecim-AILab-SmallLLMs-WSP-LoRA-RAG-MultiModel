@@ -50,3 +50,20 @@ Se compiló el ejecutable x64 de Desktop offline con el kit Rust ya disponible. 
 - Los hashes de `.env` personal y aislado se compararon con sus registros previos y coincidieron. La rama principal siguió en `ca2c002`.
 
 La [captura del acceso de propietario](../../apps/opendots-desktop/.local/phase5-ui/01-acceso-propietario.jpg) corresponde al visor real. El chat desbloqueado y el hilo «Validación gráfica de Fase 5» se identificaron en el árbol de accesibilidad. El visor quedó minimizado durante el relevo y el control de Windows solicitó restaurarlo antes de actuar. Quedan pendientes el envío de la consulta desde WebView2, la captura de esa respuesta y el cierre coordinado de los tres procesos en este ensayo. La sesión aislada se mantiene abierta para completar esas comprobaciones.
+
+## Cierre de la validación gráfica · 28 de diciembre de 2026
+
+Se retomó la sesión aislada del checkpoint `72c17a3` en el mismo binario x64. Después de la restauración manual de la ventana, se abrió el hilo «Validación gráfica de Fase 5» y se envió la consulta desde el cuadro de chat de la interfaz original en WebView2. La consulta pidió el código de una página sintética en un Space autorizado y no incluía el valor.
+
+| Comprobación | Resultado |
+|---|---|
+| Turno real desde WebView2 | El Dot completó un único turno con Hybrid + Laya. El registro persistido contiene una llamada `read_space_page`, un resultado con el mismo ID de herramienta y el evento final `RUN_FINISHED`. |
+| Respuesta visible | El chat mostró `FARO-5273` dentro del JSON completo de la página. La respuesta se basó en el resultado y fue más extensa que el código solicitado. |
+| Panel nativo | «Modelos y conexiones» mostró «SQLite local · experimental» y «Hybrid + Laya Open · disponible». |
+| Cierre iniciado desde la ventana principal | OpenDots salió tras Ctrl+C, según el registro del supervisor. El registro confirmó el cierre de OpenDots, Hybrid y el gateway. Los 24 procesos del árbol relevado antes del cierre, incluido el lanzador y los procesos WebView2 observados, ya no estaban en ejecución. |
+| Puertos después del cierre | Sin escuchas en `8092`, `8093` y `56743`. Fue posible abrir y cerrar una escucha exclusiva temporal en cada puerto y en `8091`, que permaneció libre durante el piloto. |
+| Persistencia tras el cierre | SQLite conservó un solo turno para el hilo gráfico, con el mensaje de usuario, la respuesta de asistente y el resultado de herramienta. `integrity_check = ok` y cero infracciones de claves foráneas. Los dos archivos `.env` conservaron sus hashes. |
+
+Las capturas se guardaron en los artefactos locales del árbol de trabajo. [Acceso de propietario](../../apps/opendots-desktop/.local/phase5-ui/01-acceso-propietario.jpg) · [Turno real en WebView2](../../apps/opendots-desktop/.local/phase5-ui/02-turno-real-webview2.jpg) · [Panel nativo](../../apps/opendots-desktop/.local/phase5-ui/03-panel-sqlite-hybrid-laya.jpg).
+
+Esta prueba comprobó el cierre del binario real por su ventana principal. La recuperación tras reiniciar se verificó con datos sintéticos en la prueba de API descrita arriba. Queda pendiente la aprobación de la Fase 5 antes de iniciar la Fase 6.
