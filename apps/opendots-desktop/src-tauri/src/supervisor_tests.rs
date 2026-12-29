@@ -134,7 +134,8 @@ fn switches_saved_profiles_and_recovers_the_previous_owned_server() {
     let observed: serde_json::Value = serde_json::from_slice(&fs::read(fixture.path().join("observed.json")).unwrap()).unwrap();
     assert_eq!(observed["original"], true);
     assert_eq!(fs::read(fixture.path().join(".env")).unwrap(), env_before);
-    supervisor.stop();
+    assert!(supervisor.stop());
+    wait_for(&supervisor, Phase::Idle, 15);
     free_again(port);
 }
 
