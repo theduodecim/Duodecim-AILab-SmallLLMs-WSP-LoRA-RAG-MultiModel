@@ -27,6 +27,7 @@ const html = fs.readFileSync('dist/client/index.html')
 const server = http.createServer((req, res) => {
   res.writeHead(200, { 'Content-Type': 'text/html', 'Content-Length': html.length })
   res.end(html)
+  if (req.url === '/fixture-crash') setTimeout(() => process.exit(43), 30)
 })
 function stop() {
   fs.writeFileSync('received-sigint', '')
@@ -238,6 +239,39 @@ fn recovers_from_failed_build_early_exit_and_startup_timeout() {
     supervisor.stop();
     wait_for(&supervisor, Phase::Idle, 15);
     free_again(port);
+}
+
+#[test]
+fn recovers_once_after_an_owned_listener_exits_unexpectedly() {
+    use std::{io::Read, net::TcpStream};
+    let project = Fixture::new();
+    let port = free_port();
+    write_project(&project, port);
+    let root = project.path();
+    let supervisor = Supervisor::new(root);
+    supervisor.start(selection(root), true, None).unwrap();
+    wait_for(&supervisor, Phase::Owned, 30);
+    let first = supervisor.endpoint().unwrap();
+    let fail = || {
+        let mut socket = TcpStream::connect(identity::address(port)).unwrap();
+        socket.set_read_timeout(Some(Duration::from_secs(2))).unwrap();
+        socket.write_all(b"GET /fixture-crash HTTP/1.0\r\n\r\n").unwrap();
+        let mut response = Vec::new();
+        socket.read_to_end(&mut response).unwrap();
+        assert!(response.starts_with(b"HTTP/1.1 200"));
+    };
+    fail();
+    wait_for(&supervisor, Phase::Recovering, 10);
+    wait_for(&supervisor, Phase::Owned, 20);
+    let second = supervisor.endpoint().unwrap();
+    assert_ne!(first, second);
+    assert_gone(first.pid);
+    fail();
+    let result = wait_for(&supervisor, Phase::Error, 12);
+    assert!(result.detail.contains("43"));
+    assert_eq!(result.events.iter().filter(|line| line.contains("un intento de recuperación")).count(), 1);
+    free_again(port);
+    assert_gone(second.pid);
 }
 
 struct ChildGuard(Child);
