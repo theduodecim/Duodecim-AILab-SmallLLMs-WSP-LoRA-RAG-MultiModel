@@ -2,6 +2,7 @@ use crate::{
     identity::{self, Port},
     installation::{self, Production},
     process::{self, Managed, Process},
+    services::{self, LaunchPreferences, Services},
     settings::Selection,
 };
 use serde::{Deserialize, Serialize};
@@ -75,6 +76,7 @@ pub struct Snapshot {
     pub detail: String,
     #[serde(skip)]
     pub(crate) model_revision: Option<u32>,
+    pub(crate) managed_inference: bool,
     port: Option<u16>,
     busy: bool,
     events: VecDeque<String>,
@@ -116,6 +118,7 @@ impl Supervisor {
                     detail: "Listo para iniciar una instalación guardada.".into(),
                     port: None,
                     model_revision: None,
+                    managed_inference: false,
                     busy: false,
                     events: VecDeque::new(),
                 },
@@ -125,6 +128,14 @@ impl Supervisor {
             })),
             startup_timeout: Duration::from_secs(45),
         }
+    }
+
+    pub(crate) fn preferences(&self) -> Result<LaunchPreferences, String> {
+        services::read_preferences(&self.log.with_file_name("launch-preferences.json"))
+    }
+
+    pub(crate) fn save_preferences(&self, preferences: LaunchPreferences) -> Result<(), String> {
+        services::save_preferences(&self.log.with_file_name("launch-preferences.json"), preferences)
     }
 
     pub fn snapshot(&self) -> Snapshot {
@@ -206,6 +217,7 @@ impl Supervisor {
             session.snapshot.busy = true;
             session.snapshot.port = None;
             session.snapshot.model_revision = None;
+            session.snapshot.managed_inference = false;
             self.record(&mut session.snapshot, Phase::Checking, "Comprobando la instalación y el puerto.");
         }
         let worker = self.clone();
@@ -214,6 +226,7 @@ impl Supervisor {
             let mut session = worker.session.lock().unwrap();
             session.cancel = None;
             session.snapshot.busy = false;
+            session.snapshot.managed_inference = false;
             if !matches!(result, Ok((Phase::External, _))) {
                 session.verified = None;
             }
@@ -259,6 +272,7 @@ impl Supervisor {
         &self, selection: &Selection, build_allowed: bool, model: Option<ModelEnvironment>,
         revision: Option<u32>, cancel: &AtomicBool,
     ) -> Result<(Phase, &'static str), String> {
+        let preferences = self.preferences()?;
         let project = installation::production(selection)?;
         let port = project.port;
         self.session.lock().unwrap().snapshot.port = Some(port);
@@ -268,6 +282,9 @@ impl Supervisor {
         }
         match identity::port_state(port).map_err(|_| "No se pudo consultar el puerto local.")? {
             Port::Loopback(pid) => {
+                if preferences.local_threads || preferences.services.is_some() {
+                    return Err(format!("Puerto {port} ocupado. La configuración elegida requiere un arranque propio."));
+                }
                 if let Some((entry, client)) = project.entries() {
                     let client = identity::client_bytes(&client)
                         .map_err(|_| "No se pudo comprobar la interfaz compilada.")?;
@@ -318,7 +335,29 @@ impl Supervisor {
             ("PORT", port.to_string().into()),
             ("NODE_ENV", "production".into()),
         ]);
-        if let Some(model) = model {
+        let mut managed = None;
+        if preferences.local_threads {
+            let marker = project.root.join("dist/server/server/sqlite-agent-runner.js");
+            if !dunce::canonicalize(marker).is_ok_and(|path| path.is_file() && path.starts_with(&project.root)) {
+                return Err("La instalación seleccionada requiere el parche compilado de hilos locales.".into());
+            }
+            let directory = self.log.parent().ok_or("No se encontró el directorio de datos de Desktop.")?;
+            // Each installation gets its own pilot database, regardless of inference profile.
+            let digest = <sha2::Sha256 as sha2::Digest>::digest(project.root.as_os_str().as_encoded_bytes());
+            let hex: String = digest.iter().map(|byte| format!("{byte:02x}")).collect();
+            let local_db = directory.join("threads").join(hex).join("pilot.sqlite");
+            env.extend([
+                ("OPENDOTS_CONVERSATIONS", "local".into()),
+                ("OPENDOTS_LOCAL_DATABASE_PATH", local_db.into_os_string()),
+            ]);
+        } else {
+            env.push(("OPENDOTS_CONVERSATIONS", "intelligence".into()));
+        }
+        if let Some(paths) = &preferences.services {
+            managed = Services::start(paths, cancel, |status| self.change(Phase::Starting, status))?;
+            if managed.is_none() { return Ok(cancelled_result()); }
+        }
+        if let Some(model) = managed.as_ref().map(Services::model).or(model) {
             model.append_to(&mut env);
             self.change(Phase::Starting, "Iniciando npm start con las variables de modelo de esta sesión.");
         } else {
@@ -366,11 +405,16 @@ impl Supervisor {
                 endpoint: Endpoint { installation: project.root, port, pid },
                 process: Arc::clone(&listener),
             });
-            session.snapshot.model_revision = revision;
+            session.snapshot.managed_inference = managed.is_some();
+            session.snapshot.model_revision = if managed.is_some() { None } else { revision };
             self.record(&mut session.snapshot, Phase::Owned,
                 format!("OpenDots disponible en 127.0.0.1:{port} (PID {pid})."));
         }
         while !cancelled(cancel) {
+            if managed.as_ref().is_some_and(|services| !services.available()) {
+                self.shutdown(&server, Some(pid));
+                return Err("Un servicio local perdió su escucha verificada. Se cerraron los procesos propios.".into());
+            }
             if let Some(code) = listener.exited().or_else(|| server.process.exited()) {
                 return Err(process_error("OpenDots", code, &server));
             }
@@ -380,6 +424,10 @@ impl Supervisor {
             thread::sleep(Duration::from_millis(200));
         }
         self.shutdown(&server, Some(pid));
+        if let Some(services) = managed {
+            services.close();
+            return Ok((Phase::Idle, "OpenDots, Hybrid y gateway detenidos."));
+        }
         Ok((Phase::Idle, "Servidor propio detenido."))
     }
 

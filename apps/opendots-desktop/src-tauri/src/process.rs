@@ -83,9 +83,16 @@ fn command_line(args: &[&OsStr]) -> Vec<u16> {
     result
 }
 
-fn environment(overrides: &[(&str, OsString)]) -> Vec<u16> {
+fn environment(overrides: &[(&str, OsString)], isolated: bool) -> Vec<u16> {
+    const SYSTEM: &[&str] = &["SYSTEMROOT", "SYSTEMDRIVE", "WINDIR", "PATH", "USERPROFILE",
+        "LOCALAPPDATA", "APPDATA", "TEMP", "TMP", "COMSPEC", "PATHEXT", "PROGRAMFILES",
+        "PROGRAMFILES(X86)", "PROGRAMW6432", "PROGRAMDATA", "COMMONPROGRAMFILES",
+        "COMMONPROGRAMFILES(X86)", "COMMONPROGRAMW6432", "ALLUSERSPROFILE",
+        "HOMEDRIVE", "HOMEPATH", "USERDOMAIN", "COMPUTERNAME",
+        "PROCESSOR_ARCHITECTURE", "NUMBER_OF_PROCESSORS"];
     let mut values: BTreeMap<_, _> = std::env::vars_os()
         .map(|(key, value)| (key.to_string_lossy().to_uppercase(), (key, value)))
+        .filter(|(key, _)| !isolated || SYSTEM.contains(&key.as_str()))
         .collect();
     for (key, value) in overrides {
         values.insert(key.to_uppercase(), (OsString::from(key), value.clone()));
@@ -180,6 +187,18 @@ impl Managed {
     pub fn start(executable: &Path, args: &[&OsStr], cwd: &Path, env: &[(&str, OsString)])
         -> windows::core::Result<Self>
     {
+        Self::start_with_environment(executable, args, cwd, env, false)
+    }
+
+    pub fn start_isolated(executable: &Path, args: &[&OsStr], cwd: &Path, env: &[(&str, OsString)])
+        -> windows::core::Result<Self>
+    {
+        Self::start_with_environment(executable, args, cwd, env, true)
+    }
+
+    fn start_with_environment(executable: &Path, args: &[&OsStr], cwd: &Path, env: &[(&str, OsString)], isolated: bool)
+        -> windows::core::Result<Self>
+    {
         let job = own(unsafe { CreateJobObjectW(None, PCWSTR::null())? });
         let mut limits = JOBOBJECT_EXTENDED_LIMIT_INFORMATION::default();
         limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
@@ -209,7 +228,7 @@ impl Managed {
         let mut line = command_line(&argv);
         let program = nul_terminated(executable.as_os_str());
         let directory = nul_terminated(cwd.as_os_str());
-        let environment = environment(env);
+        let environment = environment(env, isolated);
         let mut info = PROCESS_INFORMATION::default();
         let flags: PROCESS_CREATION_FLAGS =
             CREATE_NEW_CONSOLE | CREATE_UNICODE_ENVIRONMENT | EXTENDED_STARTUPINFO_PRESENT;

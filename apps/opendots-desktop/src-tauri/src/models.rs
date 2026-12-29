@@ -129,6 +129,7 @@ pub(crate) struct View {
     previous: Option<Choice>,
     phase: Phase,
     changing: bool,
+    managed_inference: bool,
 }
 
 pub(crate) struct Models {
@@ -169,7 +170,7 @@ impl Models {
     pub(crate) fn view(&self, supervisor: &Supervisor) -> Result<View, String> {
         let book = self.read()?;
         let status = supervisor.snapshot();
-        let applied = (status.phase == Phase::Owned
+        let applied = (!status.managed_inference && status.phase == Phase::Owned
             && status.model_revision == book.startup.revision()
             && supervisor.endpoint().is_some()).then(|| book.startup.choice());
         Ok(View {
@@ -179,6 +180,7 @@ impl Models {
             applied,
             phase: status.phase,
             changing: self.operation.try_lock().is_err(),
+            managed_inference: status.managed_inference,
         })
     }
 
@@ -253,6 +255,9 @@ impl Models {
         destination: Destination, confirmed: bool, build: bool,
     ) -> Result<(), String> {
         let _operation = self.lock_operation()?;
+        if supervisor.preferences()?.services.is_some() {
+            return Err("Desactivá el arranque administrado de Hybrid + Laya para aplicar otro proveedor.".into());
+        }
         let mut book = self.read()?;
         let target = match destination {
             Destination::Original => Target::Original,

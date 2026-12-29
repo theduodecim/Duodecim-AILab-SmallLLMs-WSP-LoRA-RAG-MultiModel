@@ -9,8 +9,8 @@
     remote: ['Proveedor remoto', '', '', ''],
     local: ['Servidor local', '', 'local', ''],
     llama: ['llama.cpp', 'http://127.0.0.1:8080/v1', 'local', ''],
-    hybrid: ['Duodecim Hybrid', 'http://127.0.0.1:8091/v1', 'local', ''],
-    laya: ['Hybrid + Laya Open', 'http://127.0.0.1:8092/v1', 'local', 'duodecim-hybrid-laya'],
+    hybrid: ['Duodecim Hybrid', 'http://127.0.0.1:8093/v1', '', ''],
+    laya: ['Hybrid + Laya Open', 'http://127.0.0.1:8092/v1', '', 'duodecim-hybrid-laya'],
   }
   const messages = {
     available: 'Disponible. Catálogo recibido.',
@@ -34,6 +34,7 @@
   let busy = false
   let loading
   let profileButtons = new Map()
+  let launchOptions
 
   const draft = () => ({
     id: selected,
@@ -50,7 +51,7 @@
 
   function controls() {
     const disabled = busy || !state || state.changing
-    const canApply = !disabled && view.saved && !['checking', 'building', 'starting', 'stopping', 'external'].includes(state.phase)
+    const canApply = !disabled && !launchOptions?.services && view.saved && !['checking', 'building', 'starting', 'stopping', 'external'].includes(state.phase)
     const fields = draft()
     $('model-fields').disabled = disabled
     $('profile-new').disabled = disabled
@@ -145,8 +146,10 @@
       const listChanged = !state || JSON.stringify([state.profiles, state.applied])
         !== JSON.stringify([next.profiles, next.applied])
       state = next
-      $('model-startup').textContent = description(state.startup)
-      $('model-applied').textContent = state.applied ? description(state.applied)
+      $('model-startup').textContent = launchOptions?.services
+        ? 'Hybrid + Laya Open · administrado' : description(state.startup)
+      $('model-applied').textContent = state.managedInference ? 'Hybrid + Laya Open · disponible'
+        : state.applied ? description(state.applied)
         : state.phase === 'external' ? 'Instancia externa · perfil sin verificar' : 'Ningún perfil confirmado'
       if (listChanged) renderProfiles()
       if (!initialized) {
@@ -249,8 +252,49 @@
       if (current) $(id).setAttribute('aria-current', 'page')
       else $(id).removeAttribute('aria-current')
     }
-    if (showModels) refreshProfiles()
+    if (showModels) {
+      if (!launchOptions) void loadLaunchOptions()
+      void refreshProfiles()
+    }
   }
+
+  async function loadLaunchOptions() {
+    try {
+      launchOptions = await invoke('launch_preferences')
+      $('conversation-mode').value = launchOptions.localThreads ? 'local' : 'intelligence'
+      $('managed-inference').checked = Boolean(launchOptions.services)
+      $('service-paths').hidden = !launchOptions.services
+      $('artifact-root').value = launchOptions.services?.artifactRoot ?? ''
+      $('gateway-root').value = launchOptions.services?.gatewayRoot ?? ''
+      await refreshProfiles(true)
+    } catch (error) {
+      $('launch-options-status').textContent = errorText(error)
+    }
+  }
+
+  $('managed-inference').addEventListener('change', () => {
+    $('service-paths').hidden = !$('managed-inference').checked
+  })
+  $('save-launch-options').addEventListener('click', async () => {
+    const button = $('save-launch-options')
+    const feedback = $('launch-options-status')
+    button.disabled = true
+    try {
+      const services = $('managed-inference').checked ? {
+        artifactRoot: $('artifact-root').value.trim(),
+        gatewayRoot: $('gateway-root').value.trim(),
+      } : null
+      await invoke('save_launch_preferences', {
+        preferences: { localThreads: $('conversation-mode').value === 'local', services },
+      })
+      await loadLaunchOptions()
+      feedback.textContent = 'Guardado. Se aplica al próximo arranque de OpenDots.'
+    } catch (error) {
+      feedback.textContent = errorText(error)
+    } finally {
+      button.disabled = false
+    }
+  })
 
   $('tab-setup').addEventListener('click', () => switchPanel(false))
   $('tab-models').addEventListener('click', () => switchPanel(true))

@@ -9,6 +9,7 @@ mod picker;
 mod process;
 mod runtime;
 mod settings;
+mod services;
 mod supervisor;
 
 use installation::Report;
@@ -280,6 +281,16 @@ async fn apply_model_profile(
     }).await.map_err(|_| "El cambio de perfil no pudo completarse.")?
 }
 
+#[tauri::command]
+fn launch_preferences(supervisor: State<'_, Supervisor>) -> Result<services::LaunchPreferences, String> {
+    supervisor.preferences()
+}
+
+#[tauri::command]
+fn save_launch_preferences(supervisor: State<'_, Supervisor>, preferences: services::LaunchPreferences) -> Result<(), String> {
+    supervisor.save_preferences(preferences)
+}
+
 fn run() -> Result<(), Box<dyn std::error::Error>> {
     let local = env::var_os("LOCALAPPDATA").map(PathBuf::from).filter(|p| p.is_absolute())
         .ok_or_else(|| std::io::Error::other("No se encontró el directorio LocalAppData."))?;
@@ -315,6 +326,8 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             delete_model_profile,
             probe_model_profile,
             apply_model_profile,
+            launch_preferences,
+            save_launch_preferences,
             show_settings
         ])
         .setup(move |app| {

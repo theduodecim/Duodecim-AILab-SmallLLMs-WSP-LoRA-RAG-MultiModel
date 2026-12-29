@@ -82,6 +82,27 @@
           </div>
         </div>
 
+        <fieldset class="pilot-options">
+          <legend>Conversaciones y servicios al arrancar</legend>
+          <label>Almacenamiento de conversaciones
+            <select id="conversation-mode">
+              <option value="intelligence">Intelligence · modo original</option>
+              <option value="local">SQLite local · experimental</option>
+            </select>
+          </label>
+          <label class="pilot-checkbox"><input id="managed-inference" type="checkbox"> Iniciar Hybrid + Laya Open</label>
+          <div id="service-paths" hidden>
+            <label>Carpeta del laboratorio con los modelos y runtimes
+              <input id="artifact-root" type="text" autocomplete="off" spellcheck="false">
+            </label>
+            <label>Árbol de trabajo con el gateway
+              <input id="gateway-root" type="text" autocomplete="off" spellcheck="false">
+            </label>
+          </div>
+          <button id="save-launch-options" type="button">Guardar para el próximo arranque</button>
+          <p id="launch-options-status" role="status"></p>
+        </fieldset>
+
         <dl class="model-overview">
           <div><dt>Aplicado al proceso</dt><dd id="model-applied">Consultando…</dd></div>
           <div><dt>Guardado para el arranque</dt><dd id="model-startup">Consultando…</dd></div>

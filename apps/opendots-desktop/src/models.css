@@ -42,6 +42,22 @@
   font-size: 1.35rem;
   font-weight: 650;
 }
+.pilot-options {
+  display: grid;
+  gap: 10px;
+  margin: 0 20px 15px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.pilot-options legend { font-size: .85rem; font-weight: 650; }
+.pilot-options label { display: grid; gap: 4px; font-size: .83rem; }
+.pilot-options .pilot-checkbox { display: flex; align-items: center; gap: 8px; }
+.pilot-options input[type="text"], .pilot-options select { width: 100%; }
+.pilot-options button { justify-self: start; }
+.pilot-options p { margin: 0; color: var(--muted); font-size: .8rem; }
+.pilot-options p:empty { display: none; }
+#service-paths:not([hidden]) { display: grid; gap: 8px; }
 .model-overview {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
