@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError
 
-from gateway_managed import ALIAS, Gateway
+from gateway_managed import ALIAS, Gateway, tool_answer
 from hybrid_backend import CATALOG, CHAT, EMBEDDINGS, HybridBackend
 from native_tools import select_tool
 from semantic_context import retrieve_context
@@ -87,6 +87,59 @@ class GatewayTests(unittest.TestCase):
             selector.assert_not_called()
         history[-1] = {**history[-1], "tool_call_id": "unknown"}
         self.assertEqual(self.request("/v1/chat/completions", self.completion(messages=history))[0], 400)
+
+    def test_ordinary_conversation_and_inventory_do_not_select_a_tool(self):
+        body = self.completion(messages=[{"role": "user", "content": "Explicame por qué llueve."}],
+                               tools=[TOOL])
+        with patch("gateway_managed.select_tool") as selector, \
+             patch("gateway_managed.Handler.forward_chat") as forward:
+            from gateway_managed import Handler
+            handler = object.__new__(Handler)
+            handler.run_completion(body["messages"], [TOOL], "auto", {"stream": False})
+            forward.assert_called_once()
+            selector.assert_not_called()
+        with patch("gateway_managed.select_tool") as selector:
+            body["messages"][0]["content"] = "Mostrame las herramientas disponibles, incluido read_item."
+            status, data = self.request(CHAT, body)
+            self.assertEqual(status, 200)
+            self.assertIn("read_item", json.loads(data)["choices"][0]["message"]["content"])
+            selector.assert_not_called()
+
+    def test_empty_list_and_tool_failure_have_different_normal_replies(self):
+        call = {**CALL, "function": {"name": "list_space_pages", "arguments": "{}"}}
+        history = [*MESSAGES, {"role": "assistant", "content": None, "tool_calls": [call]}]
+        for result, text in (("[]", "No hay páginas"), ('{"error":"failed"}', "no pudo completar")):
+            with patch("gateway_managed.Handler.forward_chat") as forward:
+                status, data = self.request(CHAT, self.completion(messages=[
+                    *history, {"role": "tool", "tool_call_id": "call_test", "content": result},
+                ]))
+                self.assertEqual(status, 200)
+                self.assertIn(text, json.loads(data)["choices"][0]["message"]["content"])
+                forward.assert_not_called()
+
+    def test_verified_page_and_web_results_present_readable_evidence(self):
+        page = {"name": "read_space_page", "content": json.dumps({"title": "Manual", "content": "La pieza es roja."})}
+        self.assertEqual(tool_answer(page, "Leé el manual."), "Manual\n\nLa pieza es roja.")
+        self.assertIsNone(tool_answer(page, "Resumí el manual."))
+        evidence = {"name": "read_public_page", "content": json.dumps({"sources": [
+            {"title": "Manual público", "text": "Información verificada.", "url": "https://example.org/manual"},
+        ]})}
+        self.assertIn("https://example.org/manual", tool_answer(evidence, "Leé esta página."))
+
+    def test_unknown_nullable_page_identifiers_are_left_to_the_authorized_client(self):
+        class Trial:
+            def hybrid(self, *_):
+                return '{"id":"invented-page","spaceId":"current"}'
+
+        nullable = {"type": ["string", "null"]}
+        tool = {"type": "function", "function": {"name": "read_space_page", "parameters": {
+            "type": "object", "properties": {"id": nullable, "spaceId": nullable},
+            "required": ["id", "spaceId"],
+        }}}
+        choice = {"type": "function", "function": {"name": "read_space_page"}}
+        call = select_tool(Trial(), [{"role": "user", "content": "Read the current page"}], [tool], choice,
+                           context=lambda *_args, **_kw: [], verbose=False, ground_optional_ids=True)
+        self.assertEqual(json.loads(call["function"]["arguments"]), {"id": None, "spaceId": None})
 
     def test_schemas_sizes_and_unknown_tools_are_rejected_before_inference(self):
         missing = {"type": "function", "function": {"name": "unavailable"}}

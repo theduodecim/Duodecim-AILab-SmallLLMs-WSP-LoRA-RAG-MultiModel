@@ -138,14 +138,18 @@ def select_tool(trial, messages, tools, tool_choice=None, *, context=retrieve_co
 
     # Generic native tool argument generation
     else:
-        records = context(prompt, messages[:-1], top_k=3)
+        # External search arguments describe only the current request; never attach workspace evidence.
+        records = [] if decision in ("search_web", "read_public_page") else context(
+            prompt, messages[:-1], top_k=3,
+        )
         raw = trial.hybrid(
             "native_tool_arguments",
             "Extract arguments from the user request. "
             "Preserve exact titles, content and identifiers. "
-            "Never invent identifiers. "
+            "Never invent identifiers or web URLs. "
             "Use JSON null for unknown nullable fields. "
-            "Never use the strings 'null' or 'default' as IDs. "
+            "Never use placeholders as IDs. For a page title, preserve the requested title exactly. "
+            "For page reads with no title or identifier in the request or context, use JSON null. "
             "Return only a JSON object.",
             json.dumps(
                 {
@@ -159,6 +163,15 @@ def select_tool(trial, messages, tools, tool_choice=None, *, context=retrieve_co
         )
 
         arguments = json.loads(raw)
+        if ground_optional_ids and decision == "search_web":
+            queries = arguments.get("search_queries")
+            if isinstance(queries, list) and all(isinstance(query, str) for query in queries):
+                cleaned = [re.sub(r"^\W+", "", query).strip() for query in queries]
+                arguments["search_queries"] = [query for query in cleaned if query] or [prompt[:200]]
+        if ground_optional_ids and decision == "read_public_page":
+            url = arguments.get("url")
+            if not isinstance(url, str) or not url.startswith(("https://", "http://")) or url not in prompt:
+                raise ValueError("A public page must be explicitly identified in the request")
 
         for key, definition in properties.items():
             nullable = "null" in definition.get(
@@ -169,6 +182,23 @@ def select_tool(trial, messages, tools, tool_choice=None, *, context=retrieve_co
             )
 
             value = arguments.get(key)
+
+            if ground_optional_ids and nullable and key == "title" and decision == "read_space_page":
+                if not isinstance(value, str) or not value.strip() or value.casefold() not in prompt.casefold():
+                    arguments[key] = None
+
+            if (ground_optional_ids and nullable and key.lower().endswith("id")
+                    and isinstance(value, str)):
+                explicit = re.search(rf"(?<![\w-]){re.escape(value)}(?![\w-])", prompt, re.IGNORECASE)
+                grounded = any(json.loads(record).get(key) == value for record in records)
+                if key != "id":
+                    explicit = re.search(
+                        rf'(?<!\w)(?i:{re.escape(key)})["\s:=]+["\s]*{re.escape(value)}(?![\w-])',
+                        prompt,
+                    )
+                if not re.fullmatch(r"[A-Za-z0-9]+(?:[-_][A-Za-z0-9]+)+", value) or not (explicit or grounded):
+                    arguments[key] = None
+                continue
 
             if key.lower().endswith("id") and isinstance(value, str):
                 # A value grounded for one field is not evidence for another

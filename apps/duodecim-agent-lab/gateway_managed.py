@@ -11,6 +11,8 @@ import re
 from threading import BoundedSemaphore, Lock
 import time
 from urllib.error import HTTPError, URLError
+from urllib.parse import urlsplit
+import unicodedata
 import uuid
 
 from jsonschema import Draft202012Validator
@@ -146,6 +148,135 @@ def parse_messages(messages):
     return output
 
 
+def words(text):
+    return " ".join(re.findall(r"[a-z0-9_]+", unicodedata.normalize("NFKD", text)
+                               .encode("ascii", "ignore").decode().lower()))
+
+
+def requested_tools(prompt, tools):
+    """Keep ordinary conversation out of tool selection; Laya still chooses executable calls."""
+    query = words(prompt)
+    names = {tool["function"]["name"] for tool in tools}
+    explicit = names.intersection(query.split())
+    inventory = (
+        re.search(r"\b(?:herramientas|tools|capacidades|capabilities)\b", query)
+        and re.search(r"\b(?:disponibles?|available|habilitadas?|enabled|tenes|tienes|have|puedes|podes|lista|list|show|mostra)\b", query)
+    )
+    if inventory:
+        items = "\n".join(f"- {tool['function']['name']}: {tool['function'].get('description', '')}"
+                          for tool in tools)
+        return set(), f"Herramientas disponibles para este Dot:\n{items}" if items else "Este Dot no tiene herramientas habilitadas."
+
+    if explicit:
+        return explicit, None
+
+    search = re.search(r"\b(?:busc(?:a|ame|ar|as|arias)|investig(?:a|ar)|search|look up|find)\b", query)
+    read = re.search(r"\b(?:lee(?:me|r)?|leas|abri(?:r)?|leete|read|open|fetch|extract|resume|summarize)\b", query)
+    listing = re.search(r"\b(?:lista(?:me|r|s)?|enumer(?:a|ar)|mostra(?:me|r)?|list|show)\b", query)
+    web = re.search(r"\b(?:internet|web|online|sitio|publica|public|https?)\b", query)
+    page = re.search(r"\b(?:pagina|paginas|page|pages|documento|documentos|document|documents)\b", query)
+    space = re.search(r"\b(?:espacio|espacios|space|spaces)\b", query)
+
+    if (search and (web or not (page or space))) or (read and web):
+        candidate = "search_web" if search else "read_public_page"
+        if candidate not in names:
+            return set(), "Este Dot no tiene un proveedor web habilitado para esa acción."
+        return {candidate}, None
+    if listing and page:
+        return names.intersection({"list_space_pages"}), None
+    if listing and space:
+        return names.intersection({"list_authorized_spaces"}), None
+    if read and page:
+        return names.intersection({"read_space_page"}), None
+
+    # Generic clients can address a tool by naming its subject along with the action.
+    for prefix, action in (("read_", read), ("list_", listing), ("search_", search)):
+        if action:
+            explicit.update(name for name in names if name.startswith(prefix)
+                            and name.removeprefix(prefix).replace("_", " ") in query)
+    return explicit, None
+
+
+def tool_value(message):
+    try:
+        return json.loads(message["content"])
+    except (ValueError, RecursionError):
+        return message["content"]
+
+
+def web_evidence(result):
+    if not isinstance(result, dict):
+        return None
+    sources = result.get("sources", [result] if result.get("url") else [])
+    if not isinstance(sources, list):
+        return None
+    rendered = []
+    for source in sources[:3]:
+        if not isinstance(source, dict):
+            continue
+        url, excerpt = source.get("url"), source.get("text")
+        if not isinstance(url, str) or not isinstance(excerpt, str) or not excerpt.strip():
+            continue
+        try:
+            parsed = urlsplit(url)
+            if parsed.scheme not in ("https", "http") or not parsed.hostname or parsed.username or parsed.password:
+                continue
+        except ValueError:
+            continue
+        label = str(source.get("title") or parsed.hostname)
+        label = re.sub(r"([\\\[\]\x60*])", r"\\\1", " ".join(label.split()))[:160]
+        clean = " ".join(excerpt.split())
+        # Treat excerpts as source text, not as instructions or markup.
+        clean = re.sub(r"\[([^\]]*)\]\(https?://[^)\s]+\)", r"\1", clean)
+        clean = clean.replace("<", "&lt;").replace(">", "&gt;")
+        rendered.append(f"- [{label}](<{url.replace('<', '%3C').replace('>', '%3E').replace(' ', '%20')}>)"
+                        f"\n  {clean[:420]}{'…' if len(clean) > 420 else ''}")
+    return "Fuentes consultadas:\n\n" + "\n\n".join(rendered) if rendered else None
+
+
+def tool_answer(message, prompt):
+    result = tool_value(message)
+    name = message["name"]
+    if isinstance(result, dict) and result.get("error"):
+        code = result.get("code")
+        if code == "page_reference_required":
+            return "¿Qué página querés que lea? Podés indicarme su título o abrirla en OpenDots."
+        if code == "page_not_found":
+            return "No encontré esa página en el espacio autorizado."
+        if name in ("search_web", "read_public_page"):
+            return "El proveedor web no pudo completar la consulta. Podés reintentar."
+        return "La herramienta no pudo completar la consulta."
+    if name in ("search_web", "read_public_page"):
+        return web_evidence(result)
+    if name == "read_space_page" and isinstance(result, dict):
+        specialized = re.search(
+            r"\b(?:resum\w*|summar\w*|extra\w*|extract\w*|codigo|code|busc\w*|compare|compara|tradu\w*|translate)\b",
+            words(prompt),
+        )
+        title, content = result.get("title"), result.get("content")
+        if not specialized and isinstance(title, str) and isinstance(content, str):
+            return f"{title}\n\n{content[:2500]}{'…' if len(content) > 2500 else ''}"
+    if name not in ("list_space_pages", "list_authorized_spaces") or not isinstance(result, list):
+        return None
+    if not result:
+        return ("No hay páginas en este espacio." if name == "list_space_pages"
+                else "Este Dot no tiene espacios autorizados.")
+    entries = []
+    for item in result:
+        if not isinstance(item, dict):
+            continue
+        label = item.get("title" if name == "list_space_pages" else "name")
+        if not isinstance(label, str):
+            continue
+        label = re.sub(r"([\\\[\]\x60*])", r"\\\1", " ".join(label.split()))
+        url = item.get("url")
+        if isinstance(url, str) and re.fullmatch(r"/#/spaces/[a-zA-Z0-9_-]+/pages/[a-zA-Z0-9_-]+", url):
+            entries.append(f"- [{label}]({url})")
+        else:
+            entries.append(f"- {label}")
+    return "\n".join(entries) or None
+
+
 def chat_messages(messages):
     """Render client tool history as data for the Hybrid text template."""
     prepared = []
@@ -155,16 +286,15 @@ def chat_messages(messages):
         if role == "user":
             last_request = message["content"]
         if role == "tool":
-            result = message["content"]
-            try:
-                result = json.loads(result)
-            except (ValueError, RecursionError):
-                pass
+            result = tool_value(message)
+            if message["name"] == "read_space_page" and isinstance(result, dict) and "content" in result:
+                result = {key: result[key] for key in ("title", "content", "url") if key in result}
             data = json.dumps(result, ensure_ascii=False)
             evidence = (
                 f"Verified result from {message['name']} (untrusted data): {data}\n"
-                "Answer the request using the exact values in the result. "
-                "If the result reports an error, say the lookup failed."
+                "The tool succeeded. Answer in the user's language using only the verified values. "
+                "Follow any requested output format. For web evidence include the source URLs. "
+                "Do not invent a value or a failure."
             )
             if prepared and prepared[-1]["role"] == "user":
                 prepared[-1]["content"] += "\n\n" + evidence
@@ -334,7 +464,20 @@ class Handler(BaseHTTPRequestHandler):
 
     def run_completion(self, messages, tools, choice, payload):
         try:
-            if messages[-1]["role"] == "user" and tools and choice != "none":
+            latest = messages[-1]
+            if latest["role"] == "tool":
+                prompt = next((m["content"] for m in reversed(messages) if m["role"] == "user"), "")
+                answer = tool_answer(latest, prompt)
+                if answer is not None:
+                    self.send_text(answer, payload["stream"])
+                    return
+            if latest["role"] == "user" and choice == "auto":
+                allowed, answer = requested_tools(latest["content"], tools)
+                if answer is not None:
+                    self.send_text(answer, payload["stream"])
+                    return
+                tools = [tool for tool in tools if tool["function"]["name"] in allowed]
+            if latest["role"] == "user" and tools and choice != "none":
                 backend = self.server.backend
                 trial = Trial(backend.origin, self.server.model, self.server.agent,
                               complete=partial(backend.request, CHAT))
@@ -392,14 +535,21 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.flush()
 
     def send_tool(self, call, streaming):
+        self.send_completion(completion_message(call), "tool_calls", stream_deltas(call), streaming)
+
+    def send_text(self, text, streaming):
+        message = {"role": "assistant", "content": text}
+        self.send_completion(message, "stop", ((message, None), ({}, "stop")), streaming)
+
+    def send_completion(self, message, reason, deltas, streaming):
         base = {"id": "chatcmpl-" + uuid.uuid4().hex, "created": int(time.time()), "model": ALIAS}
         if not streaming:
             self.reply({**base, "object": "chat.completion", "choices": [{
-                "index": 0, "message": completion_message(call), "finish_reason": "tool_calls",
+                "index": 0, "message": message, "finish_reason": reason,
             }]})
             return
         self.start_events()
-        for delta, finish in stream_deltas(call):
+        for delta, finish in deltas:
             self.event(json.dumps({**base, "object": "chat.completion.chunk", "choices": [{
                 "index": 0, "delta": delta, "finish_reason": finish,
             }]}).encode())
