@@ -1941,6 +1941,7 @@ dependencies = [
  "sha2",
  "tauri",
  "tauri-build",
+ "tray-icon",
  "webview2-com",
  "windows",
 ]

@@ -7,6 +7,8 @@ mod model_probe;
 mod models;
 mod picker;
 mod process;
+mod preferences;
+mod tray;
 mod runtime;
 mod settings;
 mod services;
@@ -291,6 +293,45 @@ fn save_launch_preferences(supervisor: State<'_, Supervisor>, preferences: servi
     supervisor.save_preferences(preferences)
 }
 
+#[derive(Serialize)]
+struct DesktopView {
+    preferences: preferences::DesktopPreferences,
+    autostart: Option<preferences::Autostart>,
+}
+
+#[tauri::command]
+fn desktop_preferences(preferences: State<'_, preferences::Preferences>) -> DesktopView {
+    DesktopView { preferences: preferences.get(), autostart: preferences::autostart_status().ok() }
+}
+
+#[tauri::command]
+fn save_desktop_preferences(
+    state: State<'_, preferences::Preferences>, preferences: preferences::DesktopPreferences,
+) -> Result<(), String> {
+    state.save(preferences)
+}
+
+#[tauri::command]
+fn set_desktop_autostart(enabled: bool) -> Result<preferences::Autostart, String> {
+    preferences::set_autostart(enabled).and_then(|()| preferences::autostart_status())
+        .map_err(|error| format!("No se pudo actualizar el inicio con Windows. {error}"))
+}
+
+#[tauri::command]
+fn open_desktop_logs(app: AppHandle) -> Result<(), String> {
+    desktop::open_logs(&app)
+}
+
+fn retry_from_tray(app: AppHandle) {
+    let supervisor = app.state::<Supervisor>();
+    let result = retry_server(app.clone(), app.state::<SetupState>(), supervisor.clone(),
+        app.state::<Models>(), false);
+    if let Err(message) = result {
+        if !supervisor.active() { supervisor.startup_error(message); }
+    }
+    desktop::restore(&app);
+}
+
 fn run() -> Result<(), Box<dyn std::error::Error>> {
     let local = env::var_os("LOCALAPPDATA").map(PathBuf::from).filter(|p| p.is_absolute())
         .ok_or_else(|| std::io::Error::other("No se encontró el directorio LocalAppData."))?;
@@ -304,12 +345,16 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         Err(error) => return Err(error.into()),
     };
 
+    let background = env::args_os().skip(1).any(|argument| argument == "--background");
+    let (preferences, invalid_preferences) = preferences::Preferences::new(&directory);
     let supervisor = Supervisor::new(&directory);
     let on_exit = supervisor.clone();
     let app = tauri::Builder::default()
         .manage(supervisor)
         .manage(Models::new(&directory))
-        .manage(desktop::Desktop::new(directory.clone()))
+        .manage(preferences)
+        .manage(desktop::Desktop::new(directory.clone(), background))
+        .on_menu_event(|app, event| tray::menu_event(app, event.id().as_ref()))
         .invoke_handler(tauri::generate_handler![
             inspect_setup,
             choose_installation,
@@ -328,9 +373,21 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             apply_model_profile,
             launch_preferences,
             save_launch_preferences,
+            desktop_preferences,
+            save_desktop_preferences,
+            set_desktop_autostart,
+            open_desktop_logs,
             show_settings
         ])
         .setup(move |app| {
+            let tray_result = tray::install(app.handle(), &directory);
+            desktop::tray_ready(app.handle(), tray_result.is_ok());
+            if let Err(error) = tray_result {
+                app.state::<desktop::Desktop>().log(format_args!("bandeja: no disponible: {error}"));
+            }
+            if invalid_preferences {
+                app.state::<desktop::Desktop>().log("escritorio: preferencias ilegibles, se aplicaron los valores predeterminados");
+            }
             let file = directory.join("settings.json");
             let (mut saved, mut warning) = match settings::load(&file) {
                 Ok(saved) => (saved, None),
@@ -364,14 +421,19 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         .build(tauri::generate_context!())?;
     let closing = AtomicBool::new(false);
     app.run(move |handle, event| {
-        if let RunEvent::WindowEvent { label, event: tauri::WindowEvent::CloseRequested { .. }, .. } = &event {
+        if let RunEvent::WindowEvent { label, event: tauri::WindowEvent::CloseRequested { api, .. }, .. } = &event {
             if label == desktop::OPENDOTS || label == desktop::STARTUP {
-                handle.state::<desktop::Desktop>().quit();
-                handle.exit(0);
+                api.prevent_close();
+                desktop::close_main(handle);
             }
         }
-        if let RunEvent::ExitRequested { api, .. } = event {
-            handle.state::<desktop::Desktop>().quit();
+        if let RunEvent::ExitRequested { api, code, .. } = &event {
+            let desktop = handle.state::<desktop::Desktop>();
+            if code.is_none() && desktop.has_tray() && !desktop.is_quitting() {
+                api.prevent_exit();
+                return;
+            }
+            desktop.quit();
             if on_exit.close() {
                 api.prevent_exit();
                 if !closing.swap(true, Ordering::AcqRel) {
@@ -386,6 +448,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
                 }
             }
         }
+        if let RunEvent::Exit = event { tray::remove(); }
     });
     Ok(())
 }

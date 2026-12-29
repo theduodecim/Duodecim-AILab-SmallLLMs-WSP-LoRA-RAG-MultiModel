@@ -18,6 +18,10 @@ fn main() {
         "apply_model_profile",
         "launch_preferences",
         "save_launch_preferences",
+        "desktop_preferences",
+        "save_desktop_preferences",
+        "set_desktop_autostart",
+        "open_desktop_logs",
     ]);
     tauri_build::try_build(tauri_build::Attributes::new().app_manifest(manifest))
         .expect("failed to build OpenDots Desktop");

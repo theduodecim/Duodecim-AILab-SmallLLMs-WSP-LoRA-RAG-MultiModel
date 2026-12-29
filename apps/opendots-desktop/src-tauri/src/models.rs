@@ -156,6 +156,10 @@ impl Models {
         self.operation.try_lock().map_err(|_| BUSY.into())
     }
 
+    pub(crate) fn wait_operation(&self) -> MutexGuard<'_, ()> {
+        self.operation.lock().unwrap()
+    }
+
     fn read(&self) -> Result<Book, String> {
         self.book.lock().map_err(|_| STORE_ERROR.to_owned())?.clone()
     }

@@ -1,4 +1,4 @@
-use crate::supervisor::{Endpoint, Supervisor};
+use crate::{preferences::Preferences, supervisor::{Endpoint, Supervisor}, tray};
 use sha2::{Digest, Sha256};
 use std::{
     fs::OpenOptions,
@@ -35,15 +35,19 @@ pub struct Desktop {
     view_error: Mutex<Option<&'static str>>,
     windows: Mutex<()>,
     quitting: AtomicBool,
+    hidden: AtomicBool,
+    tray: AtomicBool,
 }
 
 impl Desktop {
-    pub fn new(directory: PathBuf) -> Self {
+    pub fn new(directory: PathBuf, background: bool) -> Self {
         Self {
             directory,
             view_error: Mutex::new(None),
             windows: Mutex::new(()),
             quitting: AtomicBool::new(false),
+            hidden: AtomicBool::new(background),
+            tray: AtomicBool::new(false),
         }
     }
 
@@ -55,7 +59,11 @@ impl Desktop {
         self.quitting.store(true, Ordering::Release);
     }
 
-    fn is_quitting(&self) -> bool {
+    pub(crate) fn has_tray(&self) -> bool {
+        self.tray.load(Ordering::Acquire)
+    }
+
+    pub(crate) fn is_quitting(&self) -> bool {
         self.quitting.load(Ordering::Acquire)
     }
 
@@ -67,7 +75,7 @@ impl Desktop {
         *self.view_error.lock().unwrap() = None;
     }
 
-    fn log(&self, message: impl std::fmt::Display) {
+    pub(crate) fn log(&self, message: impl std::fmt::Display) {
         let timestamp = SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().as_millis();
         let path = self.directory.join("desktop.log");
         if let Ok(mut log) = OpenOptions::new().create(true).write(true).append(true).open(path) {
@@ -77,6 +85,73 @@ impl Desktop {
             let _ = writeln!(log, "{timestamp} {message}");
         }
     }
+}
+
+pub(crate) fn tray_ready(app: &AppHandle, ready: bool) {
+    let desktop = app.state::<Desktop>();
+    desktop.tray.store(ready, Ordering::Release);
+    if !ready { desktop.hidden.store(false, Ordering::Release); }
+}
+
+pub(crate) fn exit(app: &AppHandle) {
+    app.state::<Desktop>().quit();
+    app.exit(0);
+}
+
+pub(crate) fn hide_main(app: &AppHandle) {
+    let desktop = app.state::<Desktop>();
+    if !desktop.tray.load(Ordering::Acquire) || desktop.is_quitting() { return; }
+    if desktop.hidden.swap(true, Ordering::AcqRel) { return; }
+    for label in [OPENDOTS, STARTUP] {
+        if let Some(window) = app.get_webview_window(label) { let _ = window.hide(); }
+    }
+    desktop.log("ventana: oculta en la bandeja");
+}
+
+pub(crate) fn close_main(app: &AppHandle) {
+    if !app.state::<Desktop>().tray.load(Ordering::Acquire) {
+        exit(app);
+        return;
+    }
+    hide_main(app);
+    if !app.state::<Preferences>().get().keep_running_on_close {
+        let app = app.clone();
+        thread::spawn(move || {
+            let models = app.state::<crate::Models>();
+            let _operation = models.wait_operation();
+            app.state::<Supervisor>().stop();
+        });
+    }
+}
+
+pub(crate) fn restore(app: &AppHandle) {
+    let desktop = app.state::<Desktop>();
+    if desktop.is_quitting() { return; }
+    desktop.hidden.store(false, Ordering::Release);
+    for label in [OPENDOTS, STARTUP] {
+        if let Some(window) = app.get_webview_window(label) {
+            if window.show().is_ok() {
+                let _ = window.unminimize();
+                let _ = window.set_focus();
+                desktop.log("ventana: restaurada desde la bandeja");
+                return;
+            }
+        }
+    }
+    if let Some(endpoint) = app.state::<Supervisor>().endpoint() {
+        reconcile(app, Some(endpoint));
+    } else if crate::saved_selection(&app.state::<crate::SetupState>()).is_ok() {
+        let _ = show_startup(app);
+    } else {
+        let _ = show_setup(app);
+    }
+}
+
+pub(crate) fn open_logs(app: &AppHandle) -> Result<(), String> {
+    let path = HSTRING::from(app.state::<Desktop>().directory.as_os_str());
+    let result = unsafe { ShellExecuteW(None, w!("open"), &path, PCWSTR::null(), PCWSTR::null(), SW_SHOWNORMAL) };
+    if result.0 as isize <= 32 { return Err("No se pudo abrir la carpeta de registros.".into()); }
+    Ok(())
 }
 
 pub fn show_setup(app: &AppHandle) -> tauri::Result<()> {
@@ -96,12 +171,15 @@ pub fn show_setup(app: &AppHandle) -> tauri::Result<()> {
 }
 
 pub fn show_startup(app: &AppHandle) -> tauri::Result<()> {
+    let desktop = app.state::<Desktop>();
+    let visible = !desktop.hidden.load(Ordering::Acquire);
     if let Some(window) = app.get_webview_window(STARTUP) {
-        return window.show();
+        return if visible { window.show() } else { window.hide() };
     }
-    let directory = &app.state::<Desktop>().directory;
+    let directory = &desktop.directory;
     local_window(app, STARTUP, "startup.html", directory.join("webview-startup"))
         .title("OpenDots Desktop · Inicio")
+        .visible(visible)
         .inner_size(500.0, 320.0)
         .min_inner_size(400.0, 290.0)
         .build()?;
@@ -139,11 +217,26 @@ pub fn launching(app: &AppHandle) -> tauri::Result<()> {
 pub fn watch(app: AppHandle, supervisor: Supervisor) {
     thread::spawn(move || {
         let mut previous = None;
-        while !app.state::<Desktop>().is_quitting() {
+        let mut previous_status = None;
+        let desktop = app.state::<Desktop>();
+        while !desktop.is_quitting() {
+            if desktop.tray.load(Ordering::Acquire) && !desktop.hidden.load(Ordering::Acquire)
+                && app.state::<Preferences>().get().minimize_to_tray
+                && [OPENDOTS, STARTUP].iter().any(|label| app.get_webview_window(label)
+                    .is_some_and(|window| window.is_minimized().unwrap_or(false)))
+            {
+                hide_main(&app);
+            }
             let current = supervisor.endpoint();
             if current != previous {
                 reconcile(&app, current.clone());
                 previous = current;
+            }
+            let status = supervisor.snapshot();
+            let indicator = (status.phase, status.managed_inference, desktop.view_error().is_some());
+            if previous_status != Some(indicator) {
+                tray::update(&app, indicator.0, indicator.1, indicator.2);
+                previous_status = Some(indicator);
             }
             thread::sleep(Duration::from_millis(450));
         }
@@ -159,8 +252,7 @@ fn reconcile(app: &AppHandle, expected: Option<Endpoint>) {
     if let Some(window) = app.get_webview_window(OPENDOTS) {
         // Keep a bundled window alive before destroying the viewer.
         if show_startup(app).is_err() {
-            app.exit(1);
-            return;
+            desktop.log("visor: no se pudo mostrar la pantalla de estado");
         }
         let _ = window.destroy();
     }
@@ -215,7 +307,9 @@ fn open_view(app: &AppHandle, endpoint: Endpoint) -> Result<(), Box<dyn std::err
     let authorized = endpoint.clone();
     let settings = MenuItem::with_id(app, "settings", "Configuración…", true, Some("Ctrl+,"))?;
     let reload = MenuItem::with_id(app, "reload", "Recargar", true, Some("F5"))?;
-    let menu = Submenu::with_items(app, "OpenDots", true, &[&settings, &reload])?;
+    let minimize = MenuItem::with_id(app, "hide-window", "Minimizar a la bandeja", desktop.tray.load(Ordering::Acquire), None::<&str>)?;
+    let quit_item = MenuItem::with_id(app, "exit-desktop", "Salir de OpenDots Desktop", true, None::<&str>)?;
+    let menu = Submenu::with_items(app, "OpenDots", true, &[&settings, &reload, &minimize, &quit_item])?;
     let menu = Menu::with_items(app, &[&menu])?;
     let profile_length = data.as_os_str().encode_wide().count();
     desktop.log(format_args!("visor: inicializando WebView2, ruta del perfil {profile_length} caracteres"));
@@ -228,6 +322,8 @@ fn open_view(app: &AppHandle, endpoint: Endpoint) -> Result<(), Box<dyn std::err
                 let app = window.app_handle().clone();
                 thread::spawn(move || { let _ = show_setup(&app); });
             }
+            "hide-window" => hide_main(window.app_handle()),
+            "exit-desktop" => exit(window.app_handle()),
             "reload" => {
                 if let Some(view) = window.app_handle().get_webview_window(OPENDOTS) {
                     let _ = view.reload();
@@ -235,6 +331,7 @@ fn open_view(app: &AppHandle, endpoint: Endpoint) -> Result<(), Box<dyn std::err
             }
             _ => {}
         })
+        .visible(!desktop.hidden.load(Ordering::Acquire))
         .inner_size(1240.0, 820.0)
         .min_inner_size(700.0, 500.0)
         .data_directory(data)
@@ -272,7 +369,12 @@ fn open_view(app: &AppHandle, endpoint: Endpoint) -> Result<(), Box<dyn std::err
         let _ = window.destroy();
         return Err(error.into());
     }
-    let _ = window.set_focus();
+    if desktop.hidden.load(Ordering::Acquire) {
+        let _ = window.hide();
+    } else {
+        let _ = window.show();
+        let _ = window.set_focus();
+    }
     if let Some(startup) = app.get_webview_window(STARTUP) {
         let _ = startup.destroy();
     }

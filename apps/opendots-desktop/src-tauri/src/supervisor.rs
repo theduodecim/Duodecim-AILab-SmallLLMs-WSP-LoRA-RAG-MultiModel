@@ -21,7 +21,7 @@ use std::{
     time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
 
-#[derive(Deserialize)]
+#[derive(Clone, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ModelEnvironment {
     pub(crate) base_url: String,
@@ -64,10 +64,29 @@ pub enum Phase {
     Building,
     NeedsBuild,
     Starting,
+    Recovering,
     Owned,
     External,
     Stopping,
     Error,
+}
+
+#[derive(Clone, Copy, Default, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub(crate) enum ServiceStatus {
+    #[default]
+    Stopped,
+    Starting,
+    Ready,
+    External,
+    Failed,
+}
+
+#[derive(Clone, Copy, Default, Serialize)]
+struct ServiceIndicators {
+    opendots: ServiceStatus,
+    hybrid: ServiceStatus,
+    gateway: ServiceStatus,
 }
 
 #[derive(Clone, Serialize)]
@@ -77,6 +96,7 @@ pub struct Snapshot {
     #[serde(skip)]
     pub(crate) model_revision: Option<u32>,
     pub(crate) managed_inference: bool,
+    services: ServiceIndicators,
     port: Option<u16>,
     busy: bool,
     events: VecDeque<String>,
@@ -119,6 +139,7 @@ impl Supervisor {
                     port: None,
                     model_revision: None,
                     managed_inference: false,
+                    services: ServiceIndicators::default(),
                     busy: false,
                     events: VecDeque::new(),
                 },
@@ -156,6 +177,7 @@ impl Supervisor {
         }
         if session.snapshot.phase == Phase::External {
             session.verified = None;
+            session.snapshot.services.opendots = ServiceStatus::Failed;
             self.record(&mut session.snapshot, Phase::Error, "La instancia externa dejó de estar disponible.");
         }
         None
@@ -218,11 +240,32 @@ impl Supervisor {
             session.snapshot.port = None;
             session.snapshot.model_revision = None;
             session.snapshot.managed_inference = false;
+            session.snapshot.services = ServiceIndicators::default();
             self.record(&mut session.snapshot, Phase::Checking, "Comprobando la instalación y el puerto.");
         }
         let worker = self.clone();
         if thread::Builder::new().name("opendots-supervisor".into()).spawn(move || {
-            let result = worker.run(&selection, build_allowed, model, revision, &cancel);
+            let result = worker.run(&selection, build_allowed, model.clone(), revision, &cancel);
+            let retry = {
+                let mut session = worker.session.lock().unwrap();
+                let retry = result.is_err() && session.verified.is_some() && !cancelled(&cancel);
+                if retry {
+                    session.verified = None;
+                    session.snapshot.managed_inference = false;
+                    session.snapshot.services = ServiceIndicators::default();
+                    worker.record(&mut session.snapshot, Phase::Recovering,
+                        "Un servicio propio se interrumpió. Se realizará un intento de recuperación.");
+                }
+                retry
+            };
+            let result = if retry {
+                for _ in 0..20 {
+                    if cancelled(&cancel) { break; }
+                    thread::sleep(Duration::from_millis(100));
+                }
+                if cancelled(&cancel) { Ok(cancelled_result()) }
+                else { worker.run(&selection, false, model, revision, &cancel) }
+            } else { result };
             let mut session = worker.session.lock().unwrap();
             session.cancel = None;
             session.snapshot.busy = false;
@@ -231,8 +274,21 @@ impl Supervisor {
                 session.verified = None;
             }
             match result {
-                Ok((phase, detail)) => worker.record(&mut session.snapshot, phase, detail),
-                Err(error) => worker.record(&mut session.snapshot, Phase::Error, error),
+                Ok((phase, detail)) => {
+                    session.snapshot.services = ServiceIndicators::default();
+                    if phase == Phase::External { session.snapshot.services.opendots = ServiceStatus::External; }
+                    worker.record(&mut session.snapshot, phase, detail);
+                }
+                Err(error) => {
+                    let services = &mut session.snapshot.services;
+                    for status in [&mut services.opendots, &mut services.hybrid, &mut services.gateway] {
+                        *status = match status {
+                            ServiceStatus::Starting => ServiceStatus::Failed,
+                            _ => ServiceStatus::Stopped,
+                        };
+                    }
+                    worker.record(&mut session.snapshot, Phase::Error, error);
+                }
             }
         }).is_err() {
             let mut session = self.session.lock().unwrap();
@@ -354,9 +410,20 @@ impl Supervisor {
             env.push(("OPENDOTS_CONVERSATIONS", "intelligence".into()));
         }
         if let Some(paths) = &preferences.services {
-            managed = Services::start(paths, cancel, |status| self.change(Phase::Starting, status))?;
+            managed = Services::start(paths, cancel, |stage, detail| {
+                let mut session = self.session.lock().unwrap();
+                let (hybrid, gateway) = match stage {
+                    services::Stage::HybridStarting => (ServiceStatus::Starting, ServiceStatus::Stopped),
+                    services::Stage::GatewayStarting => (ServiceStatus::Ready, ServiceStatus::Starting),
+                    services::Stage::Ready => (ServiceStatus::Ready, ServiceStatus::Ready),
+                };
+                session.snapshot.services.hybrid = hybrid;
+                session.snapshot.services.gateway = gateway;
+                self.record(&mut session.snapshot, Phase::Starting, detail);
+            })?;
             if managed.is_none() { return Ok(cancelled_result()); }
         }
+        self.session.lock().unwrap().snapshot.services.opendots = ServiceStatus::Starting;
         if let Some(model) = managed.as_ref().map(Services::model).or(model) {
             model.append_to(&mut env);
             self.change(Phase::Starting, "Iniciando npm start con las variables de modelo de esta sesión.");
@@ -406,6 +473,7 @@ impl Supervisor {
                 process: Arc::clone(&listener),
             });
             session.snapshot.managed_inference = managed.is_some();
+            session.snapshot.services.opendots = ServiceStatus::Ready;
             session.snapshot.model_revision = if managed.is_some() { None } else { revision };
             self.record(&mut session.snapshot, Phase::Owned,
                 format!("OpenDots disponible en 127.0.0.1:{port} (PID {pid})."));

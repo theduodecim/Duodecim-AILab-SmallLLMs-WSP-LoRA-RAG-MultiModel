@@ -58,6 +58,18 @@
 .pilot-options p { margin: 0; color: var(--muted); font-size: .8rem; }
 .pilot-options p:empty { display: none; }
 #service-paths:not([hidden]) { display: grid; gap: 8px; }
+.desktop-panel { padding: 20px; }
+.desktop-panel h2 { font-size: 1.3rem; margin-bottom: 14px; }
+.desktop-panel h3 { margin: 14px 0 8px; }
+.desktop-options { display: grid; gap: 10px; border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin: 0 0 16px; }
+.desktop-options legend { font-weight: 650; }
+.desktop-options label { display: flex; align-items: center; gap: 8px; }
+.desktop-options p, #desktop-service-detail { margin: 0; color: var(--muted); font-size: .85rem; }
+#desktop-feedback:empty { display: none; }
+.desktop-services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 12px; }
+.desktop-services div { padding: 8px; background: #edf6f1; border-radius: 6px; }
+.desktop-services dd { margin: 3px 0 0; font-weight: 650; }
+#open-desktop-logs { margin-top: 12px; }
 .model-overview {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

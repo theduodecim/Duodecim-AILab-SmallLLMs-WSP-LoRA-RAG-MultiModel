@@ -9,6 +9,7 @@
     <script src="setup.js" defer></script>
     <link rel="stylesheet" href="models.css">
     <script src="models.js" defer></script>
+    <script src="desktop.js" defer></script>
   </head>
   <body>
     <main>
@@ -23,6 +24,7 @@
       <nav class="settings-nav" aria-label="Configuración">
         <button type="button" id="tab-setup" aria-controls="setup-panel" aria-current="page">Instalación</button>
         <button type="button" id="tab-models" aria-controls="models-panel">Modelos y conexiones</button>
+        <button type="button" id="tab-desktop" aria-controls="desktop-panel">Escritorio</button>
       </nav>
       <div id="setup-panel">
       <section class="installation" aria-labelledby="installation-title">
@@ -172,6 +174,34 @@
           <p id="profile-status" role="status" aria-live="polite"></p>
           <p class="key-note">Un Dot con modelo propio puede usar un modelo diferente al global.</p>
         </div>
+      </section>
+
+      <section id="desktop-panel" class="model-panel desktop-panel" aria-labelledby="desktop-title" hidden>
+        <h2 id="desktop-title">Escritorio</h2>
+        <fieldset class="desktop-options">
+          <legend>Comportamiento de la ventana</legend>
+          <label><input id="minimize-to-tray" type="checkbox"> Enviar a la bandeja al minimizar</label>
+          <label><input id="keep-running-on-close" type="checkbox"> Mantener servicios activos al cerrar la ventana</label>
+          <label><input id="desktop-notifications" type="checkbox"> Mostrar notificaciones de Windows</label>
+          <p>Al cerrar la ventana, Desktop queda en la bandeja. Para terminar la aplicación y sus servicios, elegí Salir de OpenDots Desktop.</p>
+          <div><button id="save-desktop" type="button">Guardar preferencias</button></div>
+          <p id="desktop-feedback" role="status"></p>
+        </fieldset>
+        <fieldset class="desktop-options">
+          <legend>Inicio con Windows</legend>
+          <p id="autostart-status" role="status">Consultando…</p>
+          <div><button id="toggle-autostart" type="button" disabled>Activar inicio automático</button></div>
+        </fieldset>
+        <section aria-labelledby="service-title">
+          <h3 id="service-title">Servicios</h3>
+          <dl class="desktop-services">
+            <div><dt>OpenDots</dt><dd id="svc-opendots">Consultando…</dd></div>
+            <div><dt>Hybrid</dt><dd id="svc-hybrid">Consultando…</dd></div>
+            <div><dt>Gateway y Laya</dt><dd id="svc-gateway">Consultando…</dd></div>
+          </dl>
+          <p id="desktop-service-detail" role="status"></p>
+          <button id="open-desktop-logs" type="button">Abrir carpeta de registros</button>
+        </section>
       </section>
 
       <dialog id="model-confirm" aria-labelledby="confirm-title">

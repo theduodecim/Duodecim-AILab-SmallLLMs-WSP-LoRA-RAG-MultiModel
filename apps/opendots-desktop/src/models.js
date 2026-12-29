@@ -51,7 +51,7 @@
 
   function controls() {
     const disabled = busy || !state || state.changing
-    const canApply = !disabled && !launchOptions?.services && view.saved && !['checking', 'building', 'starting', 'stopping', 'external'].includes(state.phase)
+    const canApply = !disabled && !launchOptions?.services && view.saved && !['checking', 'building', 'starting', 'recovering', 'stopping', 'external'].includes(state.phase)
     const fields = draft()
     $('model-fields').disabled = disabled
     $('profile-new').disabled = disabled
@@ -245,17 +245,21 @@
     }
   }
 
-  function switchPanel(showModels) {
+  function switchPanel(selectedPanel) {
+    const showModels = selectedPanel === 'models'
     panel.hidden = !showModels
-    $('setup-panel').hidden = showModels
-    for (const [id, current] of [['tab-setup', !showModels], ['tab-models', showModels]]) {
-      if (current) $(id).setAttribute('aria-current', 'page')
-      else $(id).removeAttribute('aria-current')
+    $('setup-panel').hidden = selectedPanel !== 'setup'
+    $('desktop-panel').hidden = selectedPanel !== 'desktop'
+    for (const id of ['setup', 'models', 'desktop']) {
+      const current = id === selectedPanel
+      if (current) $('tab-' + id).setAttribute('aria-current', 'page')
+      else $('tab-' + id).removeAttribute('aria-current')
     }
     if (showModels) {
       if (!launchOptions) void loadLaunchOptions()
       void refreshProfiles()
     }
+    document.dispatchEvent(new CustomEvent('settings-tab', { detail: selectedPanel }))
   }
 
   async function loadLaunchOptions() {
@@ -296,8 +300,9 @@
     }
   })
 
-  $('tab-setup').addEventListener('click', () => switchPanel(false))
-  $('tab-models').addEventListener('click', () => switchPanel(true))
+  for (const id of ['setup', 'models', 'desktop']) {
+    $('tab-' + id).addEventListener('click', () => switchPanel(id))
+  }
   $('profile-new').addEventListener('click', () => edit(null))
   $('profile-save').addEventListener('click', () => action(async () => {
     const id = await invoke('save_model_profile', { draft: draft() })

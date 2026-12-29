@@ -66,6 +66,13 @@ fn session_key() -> Result<String, String> {
     Ok(bytes.iter().map(|byte| format!("{byte:02x}")).collect())
 }
 
+#[derive(Clone, Copy)]
+pub(crate) enum Stage {
+    HybridStarting,
+    GatewayStarting,
+    Ready,
+}
+
 pub(crate) struct Services {
     gateway: Managed,
     engine: Managed,
@@ -85,7 +92,7 @@ fn isolated_environment() -> Vec<(&'static str, OsString)> {
 
 impl Services {
     pub(crate) fn start(
-        paths: &Paths, cancel: &AtomicBool, status: impl Fn(&str),
+        paths: &Paths, cancel: &AtomicBool, status: impl Fn(Stage, &str),
     ) -> Result<Option<Self>, String> {
         let artifacts = configured_root(&paths.artifact_root)?;
         let code = configured_root(&paths.gateway_root)?;
@@ -107,7 +114,7 @@ impl Services {
         ensure_no_llama()?;
         let backend_key = session_key()?;
         let gateway_key = session_key()?;
-        status("Iniciando Hybrid en 8093 con chat y embeddings.");
+        status(Stage::HybridStarting, "Iniciando Hybrid en 8093 con chat y embeddings.");
         let mut engine_env = isolated_environment();
         engine_env.extend([
             ("LLAMA_API_KEY", backend_key.clone().into()),
@@ -122,7 +129,7 @@ impl Services {
         let Some(engine_pid) = wait_for_listener(&engine, ENGINE_PORT, Some(&engine_image), cancel, || {
             response_status(ENGINE_PORT, "/health", None).ok() == Some(200)
         })? else { return Ok(None) };
-        status("Iniciando el gateway autenticado y Laya Open en 8092.");
+        status(Stage::GatewayStarting, "Iniciando el gateway autenticado y Laya Open en 8092.");
         let mut gateway_env = isolated_environment();
         gateway_env.extend([
             ("DUODECIM_HYBRID_TOKEN", backend_key.into()),
@@ -136,7 +143,7 @@ impl Services {
             response_status(GATEWAY_PORT, "/v1/models", None).ok() == Some(401)
                 && response_status(GATEWAY_PORT, "/v1/models", Some(&gateway_key)).ok() == Some(200)
         })? else { return Ok(None) };
-        status("Hybrid y el gateway autenticado están disponibles.");
+        status(Stage::Ready, "Hybrid y el gateway autenticado están disponibles.");
         Ok(Some(Self { gateway, engine, gateway_key, engine_pid, gateway_pid }))
     }
 

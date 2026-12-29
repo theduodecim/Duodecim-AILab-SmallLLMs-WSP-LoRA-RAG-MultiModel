@@ -17,6 +17,10 @@
     "allow-probe-model-profile",
     "allow-apply-model-profile",
     "allow-launch-preferences",
-    "allow-save-launch-preferences"
+    "allow-save-launch-preferences",
+    "allow-desktop-preferences",
+    "allow-save-desktop-preferences",
+    "allow-set-desktop-autostart",
+    "allow-open-desktop-logs"
   ]
 }
