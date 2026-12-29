@@ -1,5 +1,5 @@
 {
-  "productName": "OpenDots Desktop",
+  "productName": "OpenDots Desktop Preview",
   "version": "0.1.0",
   "identifier": "lab.duodecim.opendots-desktop",
   "build": { "frontendDist": "../src" },
@@ -11,5 +11,26 @@
       "csp": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src ipc: http://ipc.localhost; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
     }
   },
-  "bundle": { "active": false, "icon": ["icons/icon.ico"] }
+  "bundle": {
+    "active": true,
+    "publisher": "Duodecim AI Lab",
+    "targets": ["nsis"],
+    "icon": ["icons/icon.ico"],
+    "resources": {
+      "../patches/opendots-2f2884d-local-threads.patch": "patches/opendots-2f2884d-local-threads.patch",
+      "../../duodecim-agent-lab/gateway_managed.py": "apps/duodecim-agent-lab/gateway_managed.py",
+      "../../duodecim-agent-lab/experiment.py": "apps/duodecim-agent-lab/experiment.py",
+      "../../duodecim-agent-lab/hybrid_backend.py": "apps/duodecim-agent-lab/hybrid_backend.py",
+      "../../duodecim-agent-lab/native_tools.py": "apps/duodecim-agent-lab/native_tools.py",
+      "../../duodecim-agent-lab/semantic_context.py": "apps/duodecim-agent-lab/semantic_context.py"
+    },
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper", "silent": true },
+      "nsis": {
+        "installMode": "currentUser",
+        "installerHooks": "installer/hooks.nsh",
+        "languages": ["Spanish", "English"]
+      }
+    }
+  }
 }

@@ -1,9 +1,21 @@
-# OpenDots Desktop 0.1.0
+# OpenDots Desktop v0.1.0 Preview
 
 Aplicación Windows x64 que abre la interfaz original de una instalación externa de OpenDots en WebView2 y supervisa su servidor local.
 
-## Uso
+## Instalar en Windows x64
 
+1. Cerrá cualquier instancia anterior de Desktop con **Salir de OpenDots Desktop**. Ejecutá el instalador NSIS y abrí **OpenDots Desktop Preview** desde el menú Inicio. En la última pantalla podés elegir el acceso directo de escritorio.
+2. Seleccioná una carpeta de OpenDots compatible. El diagnóstico comprueba Node 24 con npm, la instalación y la compilación de producción. Podés seleccionar el `node.exe` de fnm si la detección automática no lo encuentra. **Guardar y abrir** inicia una compilación existente. Si falta, autorizá **Compilar e iniciar** una vez que estén disponibles las dependencias de esa instalación.
+3. En **OpenDots → Configuración → Modelos y conexiones** elegí la configuración original, un perfil de inferencia OpenAI-compatible o Hybrid + Laya administrados. Para Hybrid elegí la carpeta con los modelos y runtimes locales ya preparados. Dejá vacío el campo del gateway para usar el incluido con el instalador. Reiniciá OpenDots para aplicar las opciones de arranque.
+4. Para usar SQLite local, seguí los pasos del piloto más abajo con una copia separada. Para cambiar las preferencias de bandeja, abrí **Configuración → Escritorio**.
+
+Requiere Windows x64, WebView2 Evergreen y una instalación de OpenDots con Node 24 y npm. Con WebView2 ausente, NSIS solicita el instalador oficial de Microsoft y requiere conexión a Internet para ese paso. Para Hybrid + Laya hacen falta además los runtimes, los entornos Python y los pesos locales preparados en el laboratorio. El instalador incluye el código del gateway y el parche de SQLite. Los modelos y runtimes se seleccionan aparte.
+
+La instalación es por usuario y guarda sus archivos en `%LOCALAPPDATA%\OpenDots Desktop Preview` por defecto. La configuración, los perfiles protegidos, el historial SQLite local y los registros viven en `%LOCALAPPDATA%\OpenDots Desktop`. Desinstalar conserva esa carpeta y la instalación de OpenDots seleccionada. Para terminar los servicios antes de desinstalar, usá **Salir de OpenDots Desktop** en la bandeja.
+
+El instalador Preview carece de firma Authenticode. El inicio con Windows se activa explícitamente. Para reabrir una sesión protegida, OpenDots pide el token de propietario nuevamente.
+
+## Uso
 1. Abrí el ejecutable. La primera vez, elegí la carpeta de OpenDots, revisá el diagnóstico y pulsá **Guardar y abrir**.
 2. Las aperturas siguientes recuperan esa instalación, detectan o inician el servidor y muestran directamente su interfaz. Si falta la compilación de producción, **Compilar e iniciar** autoriza npm run build. Si falla el arranque, la ventana de inicio muestra el motivo y permite reintentar.
 3. El menú **OpenDots → Configuración** abre una ventana independiente con el diagnóstico y el registro. Para cambiar de instalación, detené primero el servidor propio desde esa ventana.
@@ -30,7 +42,7 @@ El ensayo local de Hybrid + Laya verificó inferencia, herramientas de lectura y
 
 ### Piloto de conversaciones locales
 
-El modo local requiere una copia aislada de OpenDots `2f2884d`, las dependencias ya instaladas y Node 24. Aplicá el parche sólo en la copia e instalala como destino de Desktop después de compilar. [Parche reproducible](patches/opendots-2f2884d-local-threads.patch).
+El modo local requiere una copia aislada de OpenDots `2f2884d`, las dependencias ya instaladas y Node 24. Aplicá el parche sólo en la copia y elegí esa carpeta desde Desktop después de compilar. El instalador deja una copia del parche en el subdirectorio `patches` de la carpeta del programa. [Parche reproducible](patches/opendots-2f2884d-local-threads.patch).
 
 ```powershell
 git apply --check $patch
@@ -40,7 +52,7 @@ npm run build
 
 `$patch` debe contener la ruta absoluta al parche. Para revertirlo en la copia, usá `git apply --reverse $patch` y volvé a compilar. Seleccioná **SQLite local · experimental** y proporcioná un `OWNER_TOKEN` de al menos 24 caracteres en el entorno del proceso. Desktop asigna un archivo SQLite en su directorio de datos propio para cada instalación. Para un arranque directo, definí en el entorno `OPENDOTS_CONVERSATIONS=local` y una ruta absoluta nueva en `OPENDOTS_LOCAL_DATABASE_PATH`. Los tres parámetros de inferencia se conservan.
 
-El arranque administrado necesita la carpeta del laboratorio que contiene los artefactos existentes y el árbol de código que contiene este gateway. Verifica el puerto antes de iniciar servicios e introduce credenciales efímeras en los entornos de los procesos. Voz, Slack, habilidades remotas y tareas programadas quedan fuera del piloto. [Resultados y limitaciones de Fase 5](../../docs/progress/2026-12-28-opendots-desktop-phase5-local-threads.md).
+El arranque administrado necesita la carpeta del laboratorio que contiene los artefactos existentes. La versión instalada usa el gateway incluido. El árbol de código del gateway sigue disponible como opción explícita para desarrollo. Verifica el puerto antes de iniciar servicios e introduce credenciales efímeras en los entornos de los procesos. Voz, Slack, habilidades remotas y tareas programadas quedan fuera del piloto. [Resultados y limitaciones de Fase 5](../../docs/progress/2026-12-28-opendots-desktop-phase5-local-threads.md).
 
 ## Bandeja y preferencias de Windows
 
@@ -62,10 +74,10 @@ $env:OPENDOTS_BUILD_KIT = '<directorio del kit Rust de Studio>'
 $env:OPENDOTS_GNU_BIN = '<directorio bin de MinGW GNU>'
 $env:CARGO_NET_OFFLINE = 'true'
 npm test
-npm run build -- --target x86_64-pc-windows-gnu
+npm run build:preview -- --target x86_64-pc-windows-gnu
 ~~~
 
-OPENDOTS_BUILD_KIT y OPENDOTS_GNU_BIN son opcionales si el toolchain ya está en PATH. CARGO_HOME y CARGO_TARGET_DIR admiten directorios propios para aislar el caché y los artefactos. La salida predeterminada del comando de compilación va a src-tauri/target/x86_64-pc-windows-gnu/release/opendots-desktop.exe.
+OPENDOTS_BUILD_KIT y OPENDOTS_GNU_BIN son opcionales si el toolchain ya está en PATH. CARGO_HOME y CARGO_TARGET_DIR admiten directorios propios para aislar el caché y los artefactos. El instalador queda en `src-tauri/target/x86_64-pc-windows-gnu/release/bundle/nsis/`. `npm run build` conserva la compilación sin instalador.
 
 npm test usa Node 24 con un npm asociado. Para comprobar el código real de OpenDots en producción, la bitácora documenta el ensayo separado con OPENDOTS_ISOLATED_ROOT.
 

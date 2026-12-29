@@ -66,3 +66,9 @@ Después de perder una escucha propia verificada, el supervisor libera los Jobs 
 | 5 | Perfil Hybrid + Laya, arranque autorizado e integración con el gateway existente. Validar seguridad, ciclo de herramientas y fallos. |
 | 6 | Bandeja, activación de la ventana existente al lanzar otra copia, inicio opcional con Windows, notificaciones y preferencias de cierre. |
 | 7 | Pruebas complementarias, compilación x64, instalador y evidencia de aceptación. |
+
+## Fase 7 · instalación Preview
+
+Tauri 2 genera un NSIS por usuario, con acceso desde Inicio y opción de acceso directo en el escritorio. El instalador detecta WebView2 y usa el bootstrapper oficial si falta. La carpeta de programa predeterminada es `%LOCALAPPDATA%\OpenDots Desktop Preview`. El estado de la aplicación sigue en `%LOCALAPPDATA%\OpenDots Desktop` y se conserva al desinstalar. Si el inicio automático apunta al ejecutable que se desinstala, el instalador retira esa entrada de Windows.
+
+Los recursos empaquetados incluyen el parche de SQLite y los módulos reutilizados del gateway. El supervisor localiza esa copia junto al ejecutable o usa el árbol de código elegido explícitamente. La instalación externa de OpenDots, los entornos Python y los artefactos del modelo siguen siendo requisitos locales. El inicio de Hybrid conserva un solo servidor para chat y embeddings. La instalación mantiene el asistente, los perfiles DPAPI y los controles de la bandeja.

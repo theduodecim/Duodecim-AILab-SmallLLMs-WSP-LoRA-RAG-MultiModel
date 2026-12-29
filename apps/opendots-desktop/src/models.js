@@ -286,7 +286,7 @@
     try {
       const services = $('managed-inference').checked ? {
         artifactRoot: $('artifact-root').value.trim(),
-        gatewayRoot: $('gateway-root').value.trim(),
+        gatewayRoot: $('gateway-root').value.trim() || null,
       } : null
       await invoke('save_launch_preferences', {
         preferences: { localThreads: $('conversation-mode').value === 'local', services },

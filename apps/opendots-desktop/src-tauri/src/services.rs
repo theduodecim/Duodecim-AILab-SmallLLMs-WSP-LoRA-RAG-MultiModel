@@ -22,7 +22,8 @@ pub(crate) struct LaunchPreferences {
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub(crate) struct Paths {
     artifact_root: PathBuf,
-    gateway_root: PathBuf,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    gateway_root: Option<PathBuf>,
 }
 
 pub(crate) fn read_preferences(file: &Path) -> Result<LaunchPreferences, String> {
@@ -37,7 +38,10 @@ pub(crate) fn read_preferences(file: &Path) -> Result<LaunchPreferences, String>
 pub(crate) fn save_preferences(file: &Path, mut preferences: LaunchPreferences) -> Result<(), String> {
     if let Some(paths) = &mut preferences.services {
         paths.artifact_root = configured_root(&paths.artifact_root)?;
-        paths.gateway_root = configured_root(&paths.gateway_root)?;
+        if let Some(root) = &mut paths.gateway_root {
+            *root = configured_root(root)?;
+        }
+        gateway_location(paths.gateway_root.as_deref())?;
     }
     settings::save(file, &preferences).map_err(|_| "No se pudo guardar la configuración de arranque.".into())
 }
@@ -57,6 +61,27 @@ fn file(root: &Path, relative: &str) -> Result<PathBuf, String> {
         return Err(format!("El archivo local no pertenece a la carpeta configurada: {relative}."));
     }
     Ok(path)
+}
+
+fn gateway_location(override_root: Option<&Path>) -> Result<(PathBuf, PathBuf), String> {
+    const ENTRY: &str = "apps/duodecim-agent-lab/gateway_managed.py";
+    let root = match override_root {
+        Some(root) => configured_root(root)?,
+        None => {
+            let executable = std::env::current_exe()
+                .map_err(|_| "No se pudo localizar el ejecutable de OpenDots Desktop.")?;
+            let parent = executable.parent().ok_or("No se encontró la carpeta de OpenDots Desktop.")?;
+            configured_root(parent)?
+        }
+    };
+    let entry = file(&root, ENTRY).map_err(|error| {
+        if override_root.is_none() {
+            "Falta el gateway incluido. Abrí la versión instalada o elegí un árbol con el gateway.".to_owned()
+        } else {
+            error
+        }
+    })?;
+    Ok((root, entry))
 }
 
 fn session_key() -> Result<String, String> {
@@ -95,7 +120,7 @@ impl Services {
         paths: &Paths, cancel: &AtomicBool, status: impl Fn(Stage, &str),
     ) -> Result<Option<Self>, String> {
         let artifacts = configured_root(&paths.artifact_root)?;
-        let code = configured_root(&paths.gateway_root)?;
+        let (code, gateway_entry) = gateway_location(paths.gateway_root.as_deref())?;
         let launch_python = file(&artifacts, ".venv/Scripts/python.exe")?;
         let gateway_python = file(&artifacts, "apps/duodecim-agent-lab/.venv/Scripts/python.exe")?;
         let launcher = file(&artifacts, "next_lab/launch.py")?;
@@ -105,7 +130,6 @@ impl Services {
         if !checkpoint.is_dir() {
             return Err("Falta el checkpoint local fijado de Laya Open.".into());
         }
-        let gateway_entry = file(&code, "apps/duodecim-agent-lab/gateway_managed.py")?;
         for port in [8091, GATEWAY_PORT, ENGINE_PORT] {
             if identity::port_state(port).ok() != Some(Port::Free) {
                 return Err(format!("Puerto {port} ocupado. Se conservó el proceso existente."));
