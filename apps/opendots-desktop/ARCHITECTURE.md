@@ -51,6 +51,14 @@ El gateway `8092` y el único proceso de Hybrid `8093` usan credenciales efímer
 
 El modo local experimental usa el runtime SSE instalado y guarda mensajes y turnos en un SQLite propio de la instalación. Cada turno conserva el mensaje de entrada y persiste mensajes y eventos en una transacción al terminar. Si el proceso cae, el nuevo proceso marca el turno interrumpido y conserva su entrada. La reconexión a un turno activo recibe sus eventos y el historial confirmado se recupera a partir de los mensajes persistidos. El supervisor distingue la elección del almacenamiento de la del proveedor, y puede iniciar el gateway y una sola instancia autenticada de Hybrid mediante Job Objects propios. [Piloto de Fase 5](../../docs/progress/2026-12-28-opendots-desktop-phase5-local-threads.md).
 
+## Fase 6 · experiencia de Windows
+
+La bandeja nativa y las ventanas se administran desde Rust. Ocultar conserva la misma WebView2 y su estado. El indicador de bandeja y el panel muestran el estado saneado del supervisor. Si Windows no admite la bandeja, Desktop mantiene la ventana accesible y el cierre normal del lanzador.
+
+El panel guarda preferencias en `desktop-preferences.json` bajo AppData. El inicio con Windows es una opción independiente, registrada para la cuenta actual con el argumento `--background` y sin información de autenticación. Las capacidades nuevas quedan restringidas al panel de configuración incluido.
+
+Después de perder una escucha propia verificada, el supervisor libera los Jobs de esa sesión y aplica un reintento con espera. El cierre explícito y la cancelación inhiben reintentos. El bloqueo de instalación, el origen del visor y la verificación de procesos y credenciales conservan los controles de Fase 5. [Validación de Fase 6](../../docs/progress/2026-12-29-opendots-desktop-phase6.md).
+
 ## Fases siguientes
 
 | Fase | Entrega |

@@ -1,4 +1,4 @@
-# OpenDots Desktop 0.1.0 · Fase 4
+# OpenDots Desktop 0.1.0
 
 Aplicación Windows x64 que abre la interfaz original de una instalación externa de OpenDots en WebView2 y supervisa su servidor local.
 
@@ -41,6 +41,14 @@ npm run build
 `$patch` debe contener la ruta absoluta al parche. Para revertirlo en la copia, usá `git apply --reverse $patch` y volvé a compilar. Seleccioná **SQLite local · experimental** y proporcioná un `OWNER_TOKEN` de al menos 24 caracteres en el entorno del proceso. Desktop asigna un archivo SQLite en su directorio de datos propio para cada instalación. Para un arranque directo, definí en el entorno `OPENDOTS_CONVERSATIONS=local` y una ruta absoluta nueva en `OPENDOTS_LOCAL_DATABASE_PATH`. Los tres parámetros de inferencia se conservan.
 
 El arranque administrado necesita la carpeta del laboratorio que contiene los artefactos existentes y el árbol de código que contiene este gateway. Verifica el puerto antes de iniciar servicios e introduce credenciales efímeras en los entornos de los procesos. Voz, Slack, habilidades remotas y tareas programadas quedan fuera del piloto. [Resultados y limitaciones de Fase 5](../../docs/progress/2026-12-28-opendots-desktop-phase5-local-threads.md).
+
+## Bandeja y preferencias de Windows
+
+En **Configuración → Escritorio** podés elegir si el botón de minimizar oculta la ventana en la bandeja, si al cerrar la ventana se mantienen los servicios activos y si Windows recibe avisos. De forma predeterminada, el botón de minimizar usa la barra de tareas y cerrar la ventana detiene los servicios propios. Desktop queda disponible en la bandeja. Cuando los servicios se mantienen activos, la restauración vuelve a la misma ventana de chat.
+
+El ícono de la bandeja permite abrir OpenDots, acceder a la configuración y los registros, reintentar servicios y salir. **Salir de OpenDots Desktop** termina el lanzador y su árbol de procesos. Si se interrumpe una sesión propia que ya estaba disponible, el supervisor realiza un intento automático. Los errores posteriores quedan visibles para reintentar desde la bandeja o la pantalla de estado.
+
+El inicio con Windows está desactivado por defecto. Activarlo registra el ejecutable actual para la cuenta de Windows y abre Desktop en la bandeja después de iniciar sesión. Si movés el ejecutable, podés actualizar la entrada desde la nueva ubicación. [Validación y mediciones de Fase 6](../../docs/progress/2026-12-29-opendots-desktop-phase6.md).
 
 ## Compilar y probar
 
