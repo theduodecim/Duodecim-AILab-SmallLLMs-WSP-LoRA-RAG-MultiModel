@@ -26,7 +26,21 @@ Cada instalación tiene un perfil persistente de WebView2. El tema y el almacena
 
 El registro de esta sesión aparece en el panel. El historial local del supervisor está en `%LOCALAPPDATA%\OpenDots Desktop\supervisor.log`. `desktop.log`, en la misma carpeta, registra la creación del visor, la longitud de la ruta del perfil y el fin de la navegación local.
 
-El ensayo local de Hybrid + Laya verificó inferencia, herramientas de lectura y embeddings del mismo Hybrid. El enlace del gateway con Hybrid requiere autenticación. El arranque desde el panel y los hilos locales en la interfaz original siguen pendientes. [Resultados de Fase 5](../../docs/progress/2026-12-28-opendots-desktop-phase5.md) · [Prueba de seguridad y propuesta de hilos locales](../../docs/progress/2026-12-28-opendots-desktop-phase5-followup.md).
+El ensayo local de Hybrid + Laya verificó inferencia, herramientas de lectura y embeddings del mismo Hybrid. El enlace del gateway con Hybrid requiere autenticación. En **Modelos y conexiones**, elegí el almacenamiento de conversaciones y, opcionalmente, el arranque administrado de Hybrid + Laya Open. Las preferencias se guardan para el próximo arranque de OpenDots. Cada opción de almacenamiento puede utilizar el proveedor original o un perfil OpenAI-compatible. El gateway administrado tiene prioridad cuando se activa.
+
+### Piloto de conversaciones locales
+
+El modo local requiere una copia aislada de OpenDots `2f2884d`, las dependencias ya instaladas y Node 24. Aplicá el parche sólo en la copia e instalala como destino de Desktop después de compilar. [Parche reproducible](patches/opendots-2f2884d-local-threads.patch).
+
+```powershell
+git apply --check $patch
+git apply $patch
+npm run build
+```
+
+`$patch` debe contener la ruta absoluta al parche. Para revertirlo en la copia, usá `git apply --reverse $patch` y volvé a compilar. Seleccioná **SQLite local · experimental** y proporcioná un `OWNER_TOKEN` de al menos 24 caracteres en el entorno del proceso. Desktop asigna un archivo SQLite en su directorio de datos propio para cada instalación. Para un arranque directo, definí en el entorno `OPENDOTS_CONVERSATIONS=local` y una ruta absoluta nueva en `OPENDOTS_LOCAL_DATABASE_PATH`. Los tres parámetros de inferencia se conservan.
+
+El arranque administrado necesita la carpeta del laboratorio que contiene los artefactos existentes y el árbol de código que contiene este gateway. Verifica el puerto antes de iniciar servicios e introduce credenciales efímeras en los entornos de los procesos. Voz, Slack, habilidades remotas y tareas programadas quedan fuera del piloto. [Resultados y limitaciones de Fase 5](../../docs/progress/2026-12-28-opendots-desktop-phase5-local-threads.md).
 
 ## Compilar y probar
 
