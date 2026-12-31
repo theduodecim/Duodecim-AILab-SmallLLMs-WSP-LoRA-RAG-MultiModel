@@ -112,3 +112,9 @@ footer { display: flex; align-items: center; justify-content: space-between; gap
   #checks { grid-template-columns: 1fr; }
   #checks li:nth-child(even) { border-left: 0; }
 }
+
+#bundled { padding: 18px; margin-bottom: 14px; }
+#bundled p { margin-top: 6px; font-size: .9rem; }
+#bundled-form { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-top: 14px; }
+#bundled-form label { flex: 1; min-width: 190px; }
+#owner { display: block; margin-top: 4px; padding: 8px; border: 1px solid #97adbd; border-radius: 6px; width: 100%; }

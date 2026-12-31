@@ -4,8 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "check:preview": "node scripts/check-resources.mjs preview",
+    "check:standalone": "node scripts/check-resources.mjs standalone",
     "build": "node scripts/toolchain.mjs tauri build --no-bundle",
     "build:preview": "node scripts/toolchain.mjs tauri build --bundles nsis",
-    "test": "node scripts/toolchain.mjs cargo test --locked && node --test tests/environment.test.mjs tests/phase3-transport.test.mjs tests/model-probe.test.mjs"
+    "test": "node scripts/toolchain.mjs cargo test --locked && node --test tests/resources.test.mjs tests/environment.test.mjs tests/phase3-transport.test.mjs tests/model-probe.test.mjs"
   }
 }

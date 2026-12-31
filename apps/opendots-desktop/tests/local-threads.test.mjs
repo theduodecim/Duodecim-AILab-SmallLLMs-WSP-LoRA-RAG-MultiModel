@@ -5,19 +5,25 @@ import { once } from 'node:events'
 import { mkdtemp, readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { join } from 'node:path'
+import { tmpdir } from 'node:os'
 import { DatabaseSync } from 'node:sqlite'
 import { test } from 'node:test'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { setTimeout as delay } from 'node:timers/promises'
 
-const local = fileURLToPath(new URL('../.local/', import.meta.url))
-const clone = join(local, 'phase2 smoke', 'OpenDots isolated clone')
+const local = process.env.OPENDOTS_ISOLATED_ROOT ? tmpdir() : fileURLToPath(new URL('../.local/', import.meta.url))
+const clone = process.env.OPENDOTS_ISOLATED_ROOT || join(local, 'phase2 smoke', 'OpenDots isolated clone')
 const built = (file) => pathToFileURL(join(clone, 'dist/server/server', file)).href
 const token = randomBytes(32).toString('hex')
 const modelToken = randomBytes(32).toString('hex')
 const currentOwner = 'synthetic-owner'
 const contentMarker = 'PAG-' + randomBytes(4).toString('hex')
 const model = 'synthetic-sse'
+// Fictional research log. Preserve unknowns, measured zero and provenance separately.
+const report = [
+  contentMarker, 'source=https://example.invalid/lesson', 'day1.views=0',
+  'day2.views=N/D', 'intent=course inquiry', 'approval=pending',
+].join('\n')
 const cleanEnv = Object.fromEntries(Object.entries(process.env).filter(([key]) =>
   /^(systemroot|windir|path|temp|tmp|comspec|userprofile|localappdata|appdata)$/i.test(key)
 ))
@@ -89,7 +95,7 @@ function launch(database, inferencePort, ownerId = currentOwner, extra = {}) {
     closed,
     get output() { return output },
     async ready() {
-      for (let i = 0; i < 100; i += 1) {
+      for (let i = 0; i < 250; i += 1) {
         if (origin) return origin
         if (child.exitCode !== null) break
         await delay(100)
@@ -136,10 +142,16 @@ const turn = (threadId, runId, messages) => ({
 })
 const user = content => ({ id: randomUUID(), role: 'user', content })
 const textDeltas = list => list.filter(event => event.type === 'TEXT_MESSAGE_CONTENT').map(event => event.delta).join('')
+const readTools = Array.from({ length: 10 }, (_, i) => ({
+  name: i ? 'demo_' + i : 'get_reddit_post', enabled: true, readOnly: true,
+  requiresApproval: false, title: 'Test', description: 'Synthetic read',
+  inputSchema: { type: 'object', properties: {} },
+}))
+
 const createConversation = (origin, dotId, title) =>
   json(api(origin, 'conversations', { method: 'POST', body: { dotId, title } }), 201)
 
-test('OpenDots SQLite pilot uses authoritative history, permissions and replay after a process restart', { timeout: 75000 }, async () => {
+test('OpenDots SQLite pilot uses authoritative history, permissions and replay after a process restart', { timeout: 120000 }, async () => {
   const directory = await mkdtemp(join(local, 'phase5-local-'))
   const database = join(directory, 'pilot.sqlite')
   const foreignDatabase = join(directory, 'separate-owner.sqlite')
@@ -164,8 +176,9 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
       assert.equal(input.model, model)
       assert.equal(input.stream, true)
       assert.deepEqual(input.tools.map(tool => tool.function.name).sort(), [
-        'list_authorized_spaces', 'list_space_pages', 'read_space_page',
-      ])
+        'list_authorized_spaces', 'list_space_pages', 'read_public_page', 'read_space_page', 'search_web',
+        ...readTools.map(tool => 'test__' + tool.name),
+      ].sort())
       ledger.calls += 1
       const latest = input.messages.findLast(message => message.role === 'user')?.content
       const toolOutput = input.messages.at(-1)
@@ -197,7 +210,7 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
         const callId = latest === 'read fixture page' ? 'call_allowed' : 'call_denied'
         if (toolOutput.role === 'tool' && toolOutput.tool_call_id === callId) {
           if (callId === 'call_allowed') {
-            ledger.matched = JSON.stringify(toolOutput.content).includes(contentMarker)
+            ledger.matched = report.split('\n').every(field => JSON.stringify(toolOutput.content).includes(field))
             send({ content: 'Page code ' + contentMarker })
           } else {
             ledger.denied = /not granted|revoked/i.test(JSON.stringify(toolOutput.content)) &&
@@ -207,7 +220,7 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
         } else {
           const spaceId = callId === 'call_allowed' ? page.spaceId : outsideSpace
           send({ tool_calls: [{ index: 0, id: callId, type: 'function',
-            function: { name: 'read_space_page', arguments: JSON.stringify({ id: page.id, spaceId }) } }] })
+            function: { name: 'read_space_page', arguments: JSON.stringify({ id: page.id, title: null, spaceId }) } }] })
           send({}, 'tool_calls')
           response.end('data: [DONE]\n\n')
           return
@@ -246,12 +259,27 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
     assert.equal((await api(origin, 'tasks', { method: 'POST', body: { prompt: 'fixture' } })).status, 501)
     assert.equal((await api(origin, 'voice/calls', { method: 'POST', body: {} })).status, 501)
     const dot = workspace.dots[0]
+    const db = new DatabaseSync(database)
+    try {
+      const insert = db.prepare('INSERT INTO mcp_connections VALUES (?, ?, ?, ?, ?, ?, NULL, ?, ?)')
+      const save = (id, tools) => insert.run(randomUUID(), id, 'Test', 'https://example.invalid/mcp',
+        null, JSON.stringify(tools), Date.now(), Date.now())
+      save(dot.id, [
+        ...readTools,
+        { ...readTools[0], name: 'disabled', enabled: false },
+        { ...readTools[0], name: 'gated', requiresApproval: true },
+        { ...readTools[0], name: 'write', readOnly: false },
+      ])
+      save(randomUUID(), [{ ...readTools[0], name: 'other_dot' }])
+    } finally {
+      db.close()
+    }
     const [home] = workspace.spaces
     outsideSpace = (await json(api(origin, 'spaces', {
       method: 'POST', body: { name: 'Unassigned Space' },
     }), 201)).id
     page = await json(api(origin, 'spaces/' + home.id + '/pages', {
-      method: 'POST', body: { title: 'Synthetic page', content: contentMarker },
+      method: 'POST', body: { title: 'Synthetic page', content: report },
     }), 201)
     const pageConversation = await json(api(origin, 'spaces/' + home.id + '/pages/' + page.id + '/conversation', {
       method: 'POST', body: { dotId: dot.id },
@@ -321,6 +349,16 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
     assert.match(interruptedReplay.at(-1).message, /interrupted/)
     assert.equal(ledger.calls, beforeRetry)
     assert.equal(textDeltas(await run(reopened, turn(id, randomUUID(), [user('recovered')]))), 'fixture reply')
+    ledger.matched = false
+    // A new conversation cannot rely on the previous conversation's tool response.
+    const next = await createConversation(reopened, dot.id, 'Daily research follow-up')
+    const followUp = turn(next.id, randomUUID(), [user('read fixture page')])
+    const answer = await run(reopened, followUp)
+    assert.ok(answer.some(event => event.type === 'TOOL_CALL_RESULT'))
+    assert.equal(ledger.matched, true)
+    const requests = ledger.calls
+    await run(reopened, followUp)
+    assert.equal(ledger.calls, requests)
     await restarted.close()
     const sqlite = new DatabaseSync(database, { readOnly: true })
     try {

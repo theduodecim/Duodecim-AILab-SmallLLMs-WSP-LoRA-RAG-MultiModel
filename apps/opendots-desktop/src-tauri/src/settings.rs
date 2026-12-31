@@ -11,6 +11,8 @@ pub struct Selection {
     pub installation: PathBuf,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub node_override: Option<PathBuf>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub bundled_owner: Option<Vec<u8>>,
 }
 
 pub fn load(file: &Path) -> io::Result<Option<Selection>> {
@@ -51,7 +53,7 @@ mod tests {
         let fixture = Fixture::new();
         let file = fixture.path().join("app data/settings.json");
         assert_eq!(load(&file).unwrap(), None);
-        let mut selection = Selection { installation: fixture.path().join("OpenDots installation"), node_override: None };
+        let mut selection = Selection { installation: fixture.path().join("OpenDots installation"), node_override: None, bundled_owner: None };
         save(&file, &selection).unwrap();
         assert_eq!(load(&file).unwrap(), Some(selection.clone()));
         selection.node_override = Some(fixture.path().join("Node runtime/node.exe"));

@@ -1,0 +1,88 @@
+name: OpenDots Desktop Preview (Windows x64)
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/opendots-preview.yml
+      - apps/opendots-desktop/**
+      - apps/duodecim-agent-lab/*.py
+      - apps/duodecim-studio/package*.json
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: apps/opendots-desktop
+        shell: pwsh
+    env:
+      OPENDOTS_TAURI_CLI: ${{ github.workspace }}/apps/duodecim-studio/node_modules/@tauri-apps/cli/tauri.js
+      RUST_TEST_THREADS: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Check Preview resources
+        run: |
+          'Preview with OpenDots, Node and SQLite. Hybrid + Laya still needs separate runtimes and weights.' >> $env:GITHUB_STEP_SUMMARY
+          npm run check:preview
+      - name: Use the locked Studio Tauri CLI
+        run: npm ci --prefix ../duodecim-studio --include=dev --include=optional --ignore-scripts --no-audit --no-fund
+      - name: Select Rust for Windows x64
+        run: |
+          # The default checkout path puts release libraries at MSVC's MAX_PATH limit.
+          "CARGO_TARGET_DIR=$env:RUNNER_TEMP/opendots" >> $env:GITHUB_ENV
+          rustup default stable-x86_64-pc-windows-msvc
+      # identity.rs uses Windows PowerShell with a three-second probe deadline.
+      # Initialize CIM on the fresh runner without changing the supervisor's checks.
+      - name: Check Windows process inspection
+        shell: powershell
+        run: |
+          $self = Get-CimInstance -ClassName Win32_Process -Filter "ProcessId=$PID"
+          if (-not $self.CommandLine) { throw 'Win32_Process command line unavailable' }
+      - name: Test Desktop with synthetic services
+        run: npm test
+      - name: Build pinned OpenDots and prepare Node x64
+        run: ./scripts/prepare-managed.ps1
+      - name: Build upgrade fixture with previous resources
+        run: |
+          $fixture = Get-Content src-tauri/tauri.managed.conf.json -Raw | ConvertFrom-Json
+          $fixture.version = '0.2.0'
+          $fixture.bundle.resources = @{ '../.local/duodecim-managed.tar.gz' = 'duodecim-managed.tar.gz' }
+          $fixture | ConvertTo-Json -Depth 10 | Set-Content .local/fixture.json
+          npm run build:preview -- --config .local/fixture.json --target x86_64-pc-windows-msvc -- --locked
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $dir = Join-Path $env:CARGO_TARGET_DIR 'x86_64-pc-windows-msvc/release/bundle/nsis'
+          Move-Item "$dir/*_0.2.0_x64-setup.exe" "$env:RUNNER_TEMP/previous.exe"
+      - name: Build NSIS Preview with bundled backend
+        run: npm run build:preview -- --config src-tauri/tauri.managed.conf.json --target x86_64-pc-windows-msvc -- --locked
+      - name: Install NSIS and test SQLite and supervisor without global Node
+        run: ./tests/installed.ps1
+      - name: Verify single installer and write SHA-256
+        run: |
+          $dir = Join-Path $env:CARGO_TARGET_DIR 'x86_64-pc-windows-msvc/release/bundle/nsis'
+          $files = @(Get-ChildItem -LiteralPath $dir -File -Filter '*.exe')
+          if ($files.Count -ne 1 -or $files[0].Length -eq 0) { throw 'Expected one nonempty NSIS installer' }
+          $file = $files[0]
+          $hash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $($file.Name)" | Set-Content -LiteralPath "$($file.FullName).sha256" -Encoding utf8NoBOM
+          Write-Output "$hash  $($file.Name)"
+          "SHA-256: $hash" >> $env:GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: opendots-desktop-managed-preview-windows-x64-${{ github.sha }}
+          if-no-files-found: error
+          retention-days: 7
+          path: |
+            ${{ runner.temp }}/opendots/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe
+            ${{ runner.temp }}/opendots/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe.sha256

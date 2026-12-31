@@ -27,6 +27,17 @@
         <button type="button" id="tab-desktop" aria-controls="desktop-panel">Escritorio</button>
       </nav>
       <div id="setup-panel">
+      <section id="bundled" class="installation" hidden>
+        <h2>OpenDots incluido · SQLite local</h2>
+        <p>Creá una clave de propietario de 24 a 256 caracteres sin espacios ni tildes. Guardala para ingresar a OpenDots. Windows protege la copia que usa el servidor.</p>
+        <form id="bundled-form">
+          <label>Clave de propietario
+            <input id="owner" type="password" autocomplete="new-password" required minlength="24" maxlength="256">
+          </label>
+          <button id="use-bundled" class="primary" type="submit">Guardar y abrir OpenDots incluido</button>
+        </form>
+        <p id="bundled-feedback" role="status"></p>
+      </section>
       <section class="installation" aria-labelledby="installation-title">
         <div class="selection">
           <div>
@@ -92,13 +103,13 @@
               <option value="local">SQLite local · experimental</option>
             </select>
           </label>
-          <label class="pilot-checkbox"><input id="managed-inference" type="checkbox"> Iniciar Hybrid + Laya Open</label>
+          <label class="pilot-checkbox"><input id="managed-inference" type="checkbox"> Iniciar Hybrid + Laya desde el laboratorio externo</label>
           <div id="service-paths" hidden>
             <label>Carpeta del laboratorio con los modelos y runtimes
               <input id="artifact-root" type="text" autocomplete="off" spellcheck="false">
             </label>
-            <label>Árbol de trabajo con el gateway (opcional)
-              <input id="gateway-root" type="text" placeholder="Usar el gateway incluido" autocomplete="off" spellcheck="false">
+            <label>Carpeta externa del gateway
+              <input id="gateway-root" type="text" placeholder="Raíz del laboratorio" autocomplete="off" spellcheck="false">
             </label>
           </div>
           <button id="save-launch-options" type="button">Guardar para el próximo arranque</button>

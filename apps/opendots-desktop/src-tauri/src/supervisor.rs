@@ -328,7 +328,9 @@ impl Supervisor {
         &self, selection: &Selection, build_allowed: bool, model: Option<ModelEnvironment>,
         revision: Option<u32>, cancel: &AtomicBool,
     ) -> Result<(Phase, &'static str), String> {
-        let preferences = self.preferences()?;
+        let mut preferences = self.preferences()?;
+        let bundled = selection.bundled_owner.is_some();
+        if bundled { preferences.local_threads = true; }
         let project = installation::production(selection)?;
         let port = project.port;
         self.session.lock().unwrap().snapshot.port = Some(port);
@@ -367,8 +369,13 @@ impl Supervisor {
         }
         ensure_available(port)?;
         let npm = project.node.npm_cli();
-        let mut env = process::npm_environment(&project.node.executable)
-            .map_err(|_| "No se pudo preparar el entorno de npm.")?;
+        let mut env = if bundled {
+            vec![("OWNER_TOKEN", crate::bundled::owner(selection)?.into()),
+                ("DO_NOT_TRACK", "1".into()), ("COPILOTKIT_TELEMETRY_DISABLED", "1".into())]
+        } else {
+            process::npm_environment(&project.node.executable)
+                .map_err(|_| "No se pudo preparar el entorno de npm.")?
+        };
         if project.entries().is_none() || build_marker.exists() {
             if !project.can_build {
                 return Err("Faltan los artefactos de producción y esta instalación no ofrece un script de compilación compatible.".into());
@@ -401,7 +408,8 @@ impl Supervisor {
             // Each installation gets its own pilot database, regardless of inference profile.
             let digest = <sha2::Sha256 as sha2::Digest>::digest(project.root.as_os_str().as_encoded_bytes());
             let hex: String = digest.iter().map(|byte| format!("{byte:02x}")).collect();
-            let local_db = directory.join("threads").join(hex).join("pilot.sqlite");
+            let namespace = if bundled { "bundled".to_owned() } else { hex };
+            let local_db = directory.join("threads").join(namespace).join("pilot.sqlite");
             env.extend([
                 ("OPENDOTS_CONVERSATIONS", "local".into()),
                 ("OPENDOTS_LOCAL_DATABASE_PATH", local_db.into_os_string()),
@@ -426,12 +434,14 @@ impl Supervisor {
         self.session.lock().unwrap().snapshot.services.opendots = ServiceStatus::Starting;
         if let Some(model) = managed.as_ref().map(Services::model).or(model) {
             model.append_to(&mut env);
-            self.change(Phase::Starting, "Iniciando npm start con las variables de modelo de esta sesión.");
-        } else {
-            self.change(Phase::Starting, "Iniciando npm start con la configuración original del modelo.");
         }
-        let server = Managed::start(&project.node.executable, &[npm.as_os_str(), "start".as_ref()], &project.root, &env)
-            .map_err(|error| format!("Windows no pudo iniciar npm start dentro del Job Object ({:#x}).", error.code().0))?;
+        let command = if bundled { "Node incluido" } else { "npm start" };
+        self.change(Phase::Starting, format!("Iniciando OpenDots con {command}."));
+        let server = if bundled {
+            Managed::start_isolated(&project.node.executable, &[installation::SERVER_ENTRY.as_ref()], &project.root, &env)
+        } else {
+            Managed::start(&project.node.executable, &[npm.as_os_str(), "start".as_ref()], &project.root, &env)
+        }.map_err(|error| format!("Windows no pudo iniciar {command} dentro del Job Object ({:#x}).", error.code().0))?;
         drop(env);
         let deadline = Instant::now() + self.startup_timeout;
         let (pid, listener) = loop {
@@ -440,7 +450,7 @@ impl Supervisor {
                 return Ok(cancelled_result());
             }
             if let Some(code) = server.process.exited() {
-                return Err(process_error("npm start", code, &server));
+                return Err(process_error(command, code, &server));
             }
             match identity::port_state(port).map_err(|_| "No se pudo verificar el propietario del puerto.")? {
                 Port::Loopback(pid) => {

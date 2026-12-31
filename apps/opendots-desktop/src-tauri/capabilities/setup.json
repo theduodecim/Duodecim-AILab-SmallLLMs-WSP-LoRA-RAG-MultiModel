@@ -5,6 +5,7 @@
   "permissions": [
     "allow-inspect-setup",
     "allow-choose-installation",
+    "allow-choose-bundled",
     "allow-choose-node",
     "allow-use-automatic-node",
     "allow-save-setup",

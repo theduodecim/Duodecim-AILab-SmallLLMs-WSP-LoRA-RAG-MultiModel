@@ -2,6 +2,7 @@ fn main() {
     let manifest = tauri_build::AppManifest::new().commands(&[
         "inspect_setup",
         "choose_installation",
+        "choose_bundled",
         "choose_node",
         "use_automatic_node",
         "save_setup",

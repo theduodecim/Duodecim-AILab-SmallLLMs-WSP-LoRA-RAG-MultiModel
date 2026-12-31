@@ -1,0 +1,19 @@
+{
+  "version": "0.2.2",
+  "bundle": {
+    "resources": {
+      "../.local/duodecim-managed.tar.gz": "duodecim-managed.tar.gz",
+      "../../duodecim-agent-lab/gateway_managed.py": null,
+      "../../duodecim-agent-lab/experiment.py": null,
+      "../../duodecim-agent-lab/hybrid_backend.py": null,
+      "../../duodecim-agent-lab/native_tools.py": null,
+      "../../duodecim-agent-lab/semantic_context.py": null
+    },
+    "windows": {
+      "nsis": {
+        "compression": "zlib",
+        "installerHooks": "installer/managed.nsh"
+      }
+    }
+  }
+}
