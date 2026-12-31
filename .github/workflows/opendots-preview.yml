@@ -40,6 +40,13 @@ jobs:
         run: npm ci --prefix ../duodecim-studio --include=dev --include=optional --ignore-scripts --no-audit --no-fund
       - name: Select Rust for Windows x64
         run: rustup default stable-x86_64-pc-windows-msvc
+      # identity.rs uses Windows PowerShell with a three-second probe deadline.
+      # Initialize CIM on the fresh runner without changing the supervisor's checks.
+      - name: Check Windows process inspection
+        shell: powershell
+        run: |
+          $self = Get-CimInstance -ClassName Win32_Process -Filter "ProcessId=$PID"
+          if (-not $self.CommandLine) { throw 'Win32_Process command line unavailable' }
       - name: Test Desktop with synthetic services
         run: npm test
       - name: Build NSIS Preview
