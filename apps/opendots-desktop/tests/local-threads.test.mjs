@@ -142,6 +142,12 @@ const turn = (threadId, runId, messages) => ({
 })
 const user = content => ({ id: randomUUID(), role: 'user', content })
 const textDeltas = list => list.filter(event => event.type === 'TEXT_MESSAGE_CONTENT').map(event => event.delta).join('')
+const readTools = Array.from({ length: 10 }, (_, i) => ({
+  name: i ? 'demo_' + i : 'get_reddit_post', enabled: true, readOnly: true,
+  requiresApproval: false, title: 'Test', description: 'Synthetic read',
+  inputSchema: { type: 'object', properties: {} },
+}))
+
 const createConversation = (origin, dotId, title) =>
   json(api(origin, 'conversations', { method: 'POST', body: { dotId, title } }), 201)
 
@@ -171,7 +177,8 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
       assert.equal(input.stream, true)
       assert.deepEqual(input.tools.map(tool => tool.function.name).sort(), [
         'list_authorized_spaces', 'list_space_pages', 'read_public_page', 'read_space_page', 'search_web',
-      ])
+        ...readTools.map(tool => 'test__' + tool.name),
+      ].sort())
       ledger.calls += 1
       const latest = input.messages.findLast(message => message.role === 'user')?.content
       const toolOutput = input.messages.at(-1)
@@ -252,6 +259,21 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
     assert.equal((await api(origin, 'tasks', { method: 'POST', body: { prompt: 'fixture' } })).status, 501)
     assert.equal((await api(origin, 'voice/calls', { method: 'POST', body: {} })).status, 501)
     const dot = workspace.dots[0]
+    const db = new DatabaseSync(database)
+    try {
+      const insert = db.prepare('INSERT INTO mcp_connections VALUES (?, ?, ?, ?, ?, ?, NULL, ?, ?)')
+      const save = (id, tools) => insert.run(randomUUID(), id, 'Test', 'https://example.invalid/mcp',
+        null, JSON.stringify(tools), Date.now(), Date.now())
+      save(dot.id, [
+        ...readTools,
+        { ...readTools[0], name: 'disabled', enabled: false },
+        { ...readTools[0], name: 'gated', requiresApproval: true },
+        { ...readTools[0], name: 'write', readOnly: false },
+      ])
+      save(randomUUID(), [{ ...readTools[0], name: 'other_dot' }])
+    } finally {
+      db.close()
+    }
     const [home] = workspace.spaces
     outsideSpace = (await json(api(origin, 'spaces', {
       method: 'POST', body: { name: 'Unassigned Space' },

@@ -90,8 +90,35 @@ index fe34b0c..3255b4c 100644
    if (platform) app.route('/api', computerRoutes(platform.computers));
    if (platform)
      app.route(
+diff --git a/src/server/connection-tools.ts b/src/server/connection-tools.ts
+index 86b7da0..9a11cdf 100644
+--- a/src/server/connection-tools.ts
++++ b/src/server/connection-tools.ts
+@@ -11,8 +11,12 @@ export function connectionTools(
+   check: () => void,
+   signal: AbortSignal,
+   approvals: boolean,
++  localReadOnly = false,
+ ) {
+-  return connections.tools(dotId).map((exposed) =>
++  const allowed = ({ tool }: ReturnType<ConnectionService['resolve']>) =>
++    !localReadOnly ||
++    (tool.readOnly === true && tool.requiresApproval === false);
++  return connections.tools(dotId).filter(allowed).map((exposed) =>
+     toolDefinition({
+       name: exposed.name,
+       description:
+@@ -25,6 +29,8 @@ export function connectionTools(
+       check();
+       // Re-resolve so a tool the owner just disabled or gated is honored.
+       const current = connections.resolve(dotId, exposed.name);
++      if (!allowed(current))
++        return { status: 'unavailable', message: 'Tool permissions changed.' };
+       const input = (args ?? {}) as Record<string, unknown>;
+       if (current.tool.requiresApproval)
+         return approvals
 diff --git a/src/server/dot-agent.ts b/src/server/dot-agent.ts
-index 8b8ad00..2f98f04 100644
+index 8b8ad00..304aa69 100644
 --- a/src/server/dot-agent.ts
 +++ b/src/server/dot-agent.ts
 @@ -117,8 +117,9 @@ export class DotAgent extends AbstractAgent {
@@ -157,7 +184,7 @@ index 8b8ad00..2f98f04 100644
            };
            tools.push(
              defineTool({
-@@ -300,24 +311,27 @@ export class DotAgent extends AbstractAgent {
+@@ -300,13 +311,14 @@ export class DotAgent extends AbstractAgent {
          }
          // Owner approval happens in the web app's chat, so channel turns and
          // headless runs cannot use approval-gated connection tools.
@@ -179,28 +206,15 @@ index 8b8ad00..2f98f04 100644
          const approvals = clientTools.some(
            (tool) => tool.name === connectionActionTool.name,
          );
--        const connected = connectionTools(
--          new ConnectionService(this.workspace.connections),
--          dot.id,
--          input.threadId,
--          check,
--          controller.signal,
--          approvals,
--        );
-+        const connected = local
-+          ? []
-+          : connectionTools(
-+              new ConnectionService(this.workspace.connections),
-+              dot.id,
-+              input.threadId,
-+              check,
-+              controller.signal,
-+              approvals,
-+            );
+@@ -317,6 +329,7 @@ export class DotAgent extends AbstractAgent {
+           check,
+           controller.signal,
+           approvals,
++          local,
+         );
          const pages = pageAccess(
            this.workspace,
-           dot.spaceId,
-@@ -333,10 +347,34 @@ export class DotAgent extends AbstractAgent {
+@@ -333,10 +346,34 @@ export class DotAgent extends AbstractAgent {
            apiKey: this.config.apiKey,
            baseURL: this.config.baseUrl ?? 'https://api.openai.com/v1',
            api: 'chat-completions',
@@ -236,7 +250,7 @@ index 8b8ad00..2f98f04 100644
              this.config.composioApiKey &&
              initialSettings.appsAllowed &&
              dot.appsAllowed
-@@ -356,16 +394,18 @@ export class DotAgent extends AbstractAgent {
+@@ -356,16 +393,18 @@ export class DotAgent extends AbstractAgent {
            const serverTools = [
              ...tools,
              ...appTools,
