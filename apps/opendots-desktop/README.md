@@ -1,6 +1,6 @@
 # OpenDots Desktop Preview para Windows x64
 
-La Preview 0.2.5 de Actions incorpora OpenDots con el parche de Duodecim, Node 24 y las dependencias de producción. El supervisor de Tauri 2 abre la interfaz original en WebView2. También admite una instalación externa.
+La Preview 0.2.6 de Actions incorpora OpenDots con el parche de Duodecim, Node 24 y las dependencias de producción. El supervisor de Tauri 2 abre la interfaz original en WebView2. También admite una instalación externa.
 
 La Preview 0.2.4 normaliza los mensajes de herramientas y, ante un rechazo HTTP 400 o 422 al devolver resultados, pide al modelo que termine sin ofrecer más herramientas. Los errores del chat local indican la etapa y el estado HTTP disponible.
 

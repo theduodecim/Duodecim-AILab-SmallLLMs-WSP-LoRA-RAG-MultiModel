@@ -16,6 +16,20 @@
   StrCpy $0 "$WINDIR\Sysnative\tar.exe"
   IfFileExists "$0" +2
   StrCpy $0 "$SYSDIR\tar.exe"
+  IfFileExists "$INSTDIR\duodecim-managed.new\.opendots-installed" 0 check_old
+  !insertmacro RemoveManagedTree "duodecim-managed.new"
+  IfErrors managed_failed
+check_old:
+  IfFileExists "$INSTDIR\duodecim-managed.old\.opendots-installed" 0 check_staging
+  IfFileExists "$INSTDIR\duodecim-managed\.opendots-installed" 0 restore_previous
+  !insertmacro RemoveManagedTree "duodecim-managed.old"
+  IfErrors managed_failed
+  Goto check_staging
+restore_previous:
+  ClearErrors
+  Rename "$INSTDIR\duodecim-managed.old" "$INSTDIR\duodecim-managed"
+  IfErrors managed_failed
+check_staging:
   IfFileExists "$INSTDIR\duodecim-managed.new\*.*" managed_failed
   IfFileExists "$INSTDIR\duodecim-managed.old\*.*" managed_failed
   IfFileExists "$INSTDIR\duodecim-managed\*.*" 0 managed_prepare
@@ -24,6 +38,9 @@ managed_prepare:
   ClearErrors
   CreateDirectory "$INSTDIR\duodecim-managed.new"
   IfErrors managed_failed
+  FileOpen $1 "$INSTDIR\duodecim-managed.new\.opendots-installed" w
+  IfErrors managed_failed
+  FileClose $1
   DetailPrint "Instalando OpenDots y Node.js..."
   nsExec::Exec '"$0" -xzf "$INSTDIR\duodecim-managed.tar.gz" -C "$INSTDIR\duodecim-managed.new"'
   Pop $1
@@ -48,6 +65,7 @@ managed_activate:
   Rename "$INSTDIR\apps\duodecim-agent-lab" "$INSTDIR\apps\duodecim-agent-lab.previous"
 managed_remove_old:
   !insertmacro RemoveManagedTree "duodecim-managed.old"
+  IfErrors managed_failed
 managed_finish:
   Delete "$INSTDIR\duodecim-managed.tar.gz"
   Goto managed_done
