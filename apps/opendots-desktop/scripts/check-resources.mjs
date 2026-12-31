@@ -124,7 +124,7 @@ if (import.meta.main ?? (process.argv[1] === fileURLToPath(import.meta.url))) {
   const mode = process.argv[2]
   if (!['preview', 'standalone'].includes(mode)) throw new Error('Usar preview o standalone.')
   const errors = previewErrors(JSON.parse(readFileSync(join(tauri, 'tauri.conf.json'), 'utf8')))
-  if (mode === 'standalone') errors.push(...standaloneErrors(join(app, '.local/standalone')))
+  if (mode === 'standalone') errors.push(...standaloneErrors(process.argv[3] ?? join(app, '.local/standalone')))
   if (errors.length) {
     for (const error of errors) console.error(error)
     process.exitCode = 1

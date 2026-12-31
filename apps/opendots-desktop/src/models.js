@@ -265,7 +265,7 @@
   async function loadLaunchOptions() {
     try {
       launchOptions = await invoke('launch_preferences')
-      $('conversation-mode').value = launchOptions.localThreads ? 'local' : 'intelligence'
+      $('conversation-mode').value = $('conversation-mode').disabled || launchOptions.localThreads ? 'local' : 'intelligence'
       $('managed-inference').checked = Boolean(launchOptions.services)
       $('service-paths').hidden = !launchOptions.services
       $('artifact-root').value = launchOptions.services?.artifactRoot ?? ''
@@ -289,7 +289,7 @@
         gatewayRoot: $('gateway-root').value.trim() || null,
       } : null
       await invoke('save_launch_preferences', {
-        preferences: { localThreads: $('conversation-mode').value === 'local', services },
+        preferences: { localThreads: $('conversation-mode').disabled ? launchOptions.localThreads : $('conversation-mode').value === 'local', services },
       })
       await loadLaunchOptions()
       feedback.textContent = 'Guardado. Se aplica al próximo arranque de OpenDots.'

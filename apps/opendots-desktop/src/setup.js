@@ -18,6 +18,7 @@ let serverTimer
 
 function buttons() {
   choose.disabled = busy || server.busy || updatingServer
+  get('use-bundled').disabled = choose.disabled
   refresh.disabled = busy
   chooseNode.disabled = busy || server.busy || updatingServer
   autoNode.disabled = busy || server.busy || updatingServer
@@ -36,7 +37,13 @@ function render() {
   get('path').textContent = report?.path ?? 'Sin carpeta seleccionada'
   get('diagnostics').hidden = !report
   get('server').hidden = !view.saved && !server.busy
-  get('node-options').hidden = !report?.recognized
+  get('bundled').hidden = !view.bundled_available
+  get('bundled-feedback').textContent = view.bundled_selected && view.saved
+    ? 'Motor incluido activo. Solo ingresá una nueva clave para cambiarla.' : ''
+  get('node-options').hidden = !report?.recognized || view.bundled_selected
+  get('build-allowed').parentElement.hidden = view.bundled_selected
+  get('conversation-mode').disabled = view.bundled_selected
+  if (view.bundled_selected) get('conversation-mode').value = 'local'
   autoNode.hidden = !report?.nodeOverride
   const checks = (report?.checks ?? []).map((check) => {
     const row = document.createElement('li')
@@ -105,6 +112,21 @@ async function serverAction(command, parameters) {
     buttons()
   }
 }
+
+get('bundled-form').addEventListener('submit', event => {
+  event.preventDefault()
+  if (get('use-bundled').disabled) return
+  update(async () => {
+    const owner = get('owner').value
+    get('owner').value = ''
+    await invoke('choose_bundled', { owner })
+    await invoke('save_setup')
+    view = await invoke('inspect_setup')
+    render()
+    await invoke('start_server', { buildAllowed: false })
+    return true
+  })
+})
 
 choose.addEventListener('click', () => update(() => invoke('choose_installation')))
 refresh.addEventListener('click', () => update())

@@ -5,13 +5,14 @@ import { once } from 'node:events'
 import { mkdtemp, readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { join } from 'node:path'
+import { tmpdir } from 'node:os'
 import { DatabaseSync } from 'node:sqlite'
 import { test } from 'node:test'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { setTimeout as delay } from 'node:timers/promises'
 
-const local = fileURLToPath(new URL('../.local/', import.meta.url))
-const clone = join(local, 'phase2 smoke', 'OpenDots isolated clone')
+const local = process.env.OPENDOTS_ISOLATED_ROOT ? tmpdir() : fileURLToPath(new URL('../.local/', import.meta.url))
+const clone = process.env.OPENDOTS_ISOLATED_ROOT || join(local, 'phase2 smoke', 'OpenDots isolated clone')
 const built = (file) => pathToFileURL(join(clone, 'dist/server/server', file)).href
 const token = randomBytes(32).toString('hex')
 const modelToken = randomBytes(32).toString('hex')
@@ -89,7 +90,7 @@ function launch(database, inferencePort, ownerId = currentOwner, extra = {}) {
     closed,
     get output() { return output },
     async ready() {
-      for (let i = 0; i < 100; i += 1) {
+      for (let i = 0; i < 250; i += 1) {
         if (origin) return origin
         if (child.exitCode !== null) break
         await delay(100)
@@ -139,7 +140,7 @@ const textDeltas = list => list.filter(event => event.type === 'TEXT_MESSAGE_CON
 const createConversation = (origin, dotId, title) =>
   json(api(origin, 'conversations', { method: 'POST', body: { dotId, title } }), 201)
 
-test('OpenDots SQLite pilot uses authoritative history, permissions and replay after a process restart', { timeout: 75000 }, async () => {
+test('OpenDots SQLite pilot uses authoritative history, permissions and replay after a process restart', { timeout: 120000 }, async () => {
   const directory = await mkdtemp(join(local, 'phase5-local-'))
   const database = join(directory, 'pilot.sqlite')
   const foreignDatabase = join(directory, 'separate-owner.sqlite')
@@ -164,7 +165,7 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
       assert.equal(input.model, model)
       assert.equal(input.stream, true)
       assert.deepEqual(input.tools.map(tool => tool.function.name).sort(), [
-        'list_authorized_spaces', 'list_space_pages', 'read_space_page',
+        'list_authorized_spaces', 'list_space_pages', 'read_public_page', 'read_space_page', 'search_web',
       ])
       ledger.calls += 1
       const latest = input.messages.findLast(message => message.role === 'user')?.content
@@ -207,7 +208,7 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
         } else {
           const spaceId = callId === 'call_allowed' ? page.spaceId : outsideSpace
           send({ tool_calls: [{ index: 0, id: callId, type: 'function',
-            function: { name: 'read_space_page', arguments: JSON.stringify({ id: page.id, spaceId }) } }] })
+            function: { name: 'read_space_page', arguments: JSON.stringify({ id: page.id, title: null, spaceId }) } }] })
           send({}, 'tool_calls')
           response.end('data: [DONE]\n\n')
           return

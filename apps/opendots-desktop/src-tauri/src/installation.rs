@@ -129,6 +129,7 @@ impl Production {
 }
 
 pub fn production(selection: &Selection) -> Result<Production, &'static str> {
+    crate::bundled::verify(selection)?;
     let root = recognized_root(&selection.installation)
         .ok_or("La instalación seleccionada ya no está disponible.")?;
     let package = read_package(&root).ok_or("No se pudo leer package.json.")?;
@@ -144,6 +145,9 @@ pub fn production(selection: &Selection) -> Result<Production, &'static str> {
         .filter(|node| requirement.matches(&node.version) && node.npm.is_some())
         .ok_or("No se encontró un Node compatible con npm. Revisá el diagnóstico.")?;
 
+    if selection.bundled_owner.is_some() {
+        return Ok(Production { root, node, port: 4310, can_build: false });
+    }
     let dotenv = match fs::symlink_metadata(root.join(".env")) {
         Ok(_) => {
             let path = local_file(&root, ".env").ok_or("El .env queda fuera de la instalación.")?;
@@ -237,6 +241,10 @@ pub fn inspect(selection: &Selection) -> Report {
         }
     }
 
+    if selection.bundled_owner.is_some() {
+        report.check("SQLite local", Status::Ready, "Datos de la cuenta de Windows en AppData. Puerto local 4310.");
+        return report;
+    }
     let dotenv = local_file(&root, ".env");
     report.found("Archivo .env", dotenv.is_some(), "Presente en la instalación.", "No se encontró un .env dentro de la instalación.");
     let parsed = dotenv.as_ref().zip(node.as_ref()).and_then(|(path, node)| read_env(node, path));

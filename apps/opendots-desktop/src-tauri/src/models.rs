@@ -407,7 +407,7 @@ fn open_key(entry: &Stored) -> Result<String, String> {
     String::from_utf8(bytes).map_err(|_| KEY_ERROR.into())
 }
 
-fn dpapi(data: &[u8], decrypt: bool) -> Result<Vec<u8>, String> {
+pub(crate) fn dpapi(data: &[u8], decrypt: bool) -> Result<Vec<u8>, String> {
     let input = CRYPT_INTEGER_BLOB {
         cbData: u32::try_from(data.len()).map_err(|_| KEY_ERROR)?,
         pbData: data.as_ptr().cast_mut(),

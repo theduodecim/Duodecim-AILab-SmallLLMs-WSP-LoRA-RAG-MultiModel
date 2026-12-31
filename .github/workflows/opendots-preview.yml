@@ -30,11 +30,11 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
-          node-version: '24'
+          node-version: '24.24.0'
           package-manager-cache: false
       - name: Check Preview resources
         run: |
-          'Preview only. Requires an external OpenDots installation, Node and npm. Hybrid + Laya needs separate runtimes.' >> $env:GITHUB_STEP_SUMMARY
+          'Preview with OpenDots, Node and SQLite. Hybrid + Laya still needs separate runtimes and weights.' >> $env:GITHUB_STEP_SUMMARY
           npm run check:preview
       - name: Use the locked Studio Tauri CLI
         run: npm ci --prefix ../duodecim-studio --include=dev --include=optional --ignore-scripts --no-audit --no-fund
@@ -52,8 +52,12 @@ jobs:
           if (-not $self.CommandLine) { throw 'Win32_Process command line unavailable' }
       - name: Test Desktop with synthetic services
         run: npm test
-      - name: Build NSIS Preview
-        run: npm run build:preview -- --target x86_64-pc-windows-msvc -- --locked
+      - name: Build pinned OpenDots and prepare Node x64
+        run: ./scripts/prepare-managed.ps1
+      - name: Build NSIS Preview with bundled backend
+        run: npm run build:preview -- --config src-tauri/tauri.managed.conf.json --target x86_64-pc-windows-msvc -- --locked
+      - name: Install NSIS and test SQLite and supervisor without global Node
+        run: ./tests/installed.ps1
       - name: Verify single installer and write SHA-256
         run: |
           $dir = Join-Path $env:CARGO_TARGET_DIR 'x86_64-pc-windows-msvc/release/bundle/nsis'
@@ -66,7 +70,7 @@ jobs:
           "SHA-256: $hash" >> $env:GITHUB_STEP_SUMMARY
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: opendots-desktop-preview-windows-x64-${{ github.sha }}
+          name: opendots-desktop-managed-preview-windows-x64-${{ github.sha }}
           if-no-files-found: error
           retention-days: 7
           path: |

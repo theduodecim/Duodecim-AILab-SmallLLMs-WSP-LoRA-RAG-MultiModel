@@ -1,5 +1,6 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod bundled;
 mod desktop;
 mod identity;
 mod installation;
@@ -39,6 +40,8 @@ struct Setup {
 
 #[derive(Serialize)]
 struct SetupView {
+    bundled_available: bool,
+    bundled_selected: bool,
     report: Option<Report>,
     saved: bool,
     warning: Option<&'static str>,
@@ -57,11 +60,14 @@ async fn inspect_setup(state: State<'_, SetupState>) -> Result<SetupView, String
             setup.warning,
         )
     };
+    let bundled_selected = draft.as_ref().is_some_and(|s| s.bundled_owner.is_some());
     let report =
         tauri::async_runtime::spawn_blocking(move || draft.as_ref().map(installation::inspect))
             .await
             .map_err(|_| "No se pudo completar el diagnóstico.")?;
     Ok(SetupView {
+        bundled_available: bundled::available(),
+        bundled_selected,
         report,
         saved,
         warning,
@@ -87,10 +93,11 @@ fn choose_installation(window: WebviewWindow, state: State<'_, SetupState>) -> R
             .setup
             .lock()
             .map_err(|_| "No se pudo acceder a la configuración.")?;
-        let node_override = setup.draft.as_ref().and_then(|draft| draft.node_override.clone());
+        let node_override = setup.draft.as_ref().filter(|s| s.bundled_owner.is_none()).and_then(|s| s.node_override.clone());
         setup.draft = Some(Selection {
             installation,
             node_override,
+            bundled_owner: None,
         });
         return Ok(true);
     }
@@ -146,6 +153,14 @@ fn use_automatic_node(state: State<'_, SetupState>) -> Result<(), String> {
 }
 
 #[tauri::command]
+fn choose_bundled(state: State<'_, SetupState>, owner: String) -> Result<(), String> {
+    let draft = bundled::select(&owner)?;
+    let mut setup = state.setup.lock().map_err(|_| "No se pudo acceder a la configuración.")?;
+    setup.draft = Some(draft);
+    Ok(())
+}
+
+#[tauri::command]
 fn save_setup(state: State<'_, SetupState>, supervisor: State<'_, Supervisor>, models: State<'_, Models>) -> Result<(), String> {
     let _operation = models.lock_operation()?;
     if supervisor.active() {
@@ -161,6 +176,10 @@ fn save_setup(state: State<'_, SetupState>, supervisor: State<'_, Supervisor>, m
         .ok_or("Seleccioná primero la instalación.")?;
     selection.installation = installation::recognized_root(&selection.installation)
         .ok_or("La carpeta ya no se reconoce como una instalación de OpenDots.")?;
+    if selection.bundled_owner.is_none() && bundled::contains(&selection.installation) {
+        return Err("Para usar el motor incluido, configurá la clave de propietario.".into());
+    }
+    bundled::verify(&selection)?;
     settings::save(&state.file, &selection)
         .map_err(|_| "No se pudo guardar la configuración local.")?;
     setup.draft = Some(selection.clone());
@@ -358,6 +377,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         .invoke_handler(tauri::generate_handler![
             inspect_setup,
             choose_installation,
+            choose_bundled,
             choose_node,
             use_automatic_node,
             save_setup,
@@ -393,7 +413,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
                 Ok(saved) => (saved, None),
                 Err(_) => (None, Some("No se pudo leer la configuración guardada. Seleccioná una instalación para volver a guardarla.")),
             };
-            if saved.as_ref().is_some_and(|selection| installation::recognized_root(&selection.installation).is_none()) {
+            if saved.as_ref().is_some_and(|selection| bundled::verify(selection).is_err() || installation::recognized_root(&selection.installation).is_none()) {
                 warning = Some("La instalación guardada ya no está disponible. Elegí otra carpeta de OpenDots.");
                 saved = None;
             }

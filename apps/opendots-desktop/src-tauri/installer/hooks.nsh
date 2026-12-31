@@ -1,6 +1,10 @@
 !macro NSIS_HOOK_PREUNINSTALL
   ; Always preserve user data, including during silent uninstall.
   StrCpy $DeleteAppDataCheckboxState 0
+  !ifdef DUODECIM_MANAGED
+    IfFileExists "$INSTDIR\duodecim-managed\.opendots-installed" 0 +2
+    RMDir /r "$INSTDIR\duodecim-managed"
+  !endif
 !macroend
 
 !macro NSIS_HOOK_POSTUNINSTALL

@@ -73,7 +73,7 @@ if (fs.existsSync('fail-build')) process.exit(8)
 }
 
 fn selection(root: &Path) -> Selection {
-    Selection { installation: root.into(), node_override: Some(node()) }
+    Selection { installation: root.into(), node_override: Some(node()), bundled_owner: None }
 }
 
 fn wait_for(supervisor: &Supervisor, phase: Phase, seconds: u64) -> Snapshot {
@@ -430,4 +430,33 @@ fn upstream_production_on_isolated_sqlite() {
     free_again(port);
     assert_eq!(fs::read(env_file).unwrap(), before);
     println!("Isolated production on {port}: startup, owned shutdown, conflict, external identity, timeout/retry, .env preserved.");
+}
+
+#[test]
+#[ignore = "runs from the installed NSIS directory with the bundled runtime"]
+fn installed_backend_uses_private_sqlite_and_stops() {
+    let data = Fixture::new();
+    let path = data.path().join("settings.json");
+    let key = "synthetic-owner-credential-for-ci-only";
+    assert!(crate::bundled::select("short").is_err());
+    let selected = crate::bundled::select(key).unwrap();
+    crate::settings::save(&path, &selected).unwrap();
+    assert!(!fs::read_to_string(&path).unwrap().contains(key));
+    let mut wrong = selected.clone();
+    wrong.node_override = None;
+    assert!(crate::bundled::owner(&wrong).is_err());
+    let db = data.path().join("threads/bundled/pilot.sqlite");
+    for _ in 0..2 {
+        let restored = crate::settings::load(&path).unwrap().unwrap();
+        assert_eq!(crate::bundled::owner(&restored).unwrap(), key);
+        let supervisor = Supervisor::new(data.path());
+        supervisor.start(restored, false, None).unwrap();
+        let status = wait_for(&supervisor, Phase::Owned, 55);
+        assert!(db.is_file());
+        assert!(!selected.installation.join("data/opendots.sqlite").exists());
+        supervisor.stop();
+        wait_for(&supervisor, Phase::Idle, 18);
+        free_again(status.port.unwrap());
+        assert!(!fs::read_to_string(data.path().join("supervisor.log")).unwrap().contains(key));
+    }
 }

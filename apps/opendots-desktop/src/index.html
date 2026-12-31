@@ -27,6 +27,17 @@
         <button type="button" id="tab-desktop" aria-controls="desktop-panel">Escritorio</button>
       </nav>
       <div id="setup-panel">
+      <section id="bundled" class="installation" hidden>
+        <h2>OpenDots incluido · SQLite local</h2>
+        <p>Creá una clave de propietario de 24 a 256 caracteres sin espacios ni tildes. Guardala para ingresar a OpenDots. Windows protege la copia que usa el servidor.</p>
+        <form id="bundled-form">
+          <label>Clave de propietario
+            <input id="owner" type="password" autocomplete="new-password" required minlength="24" maxlength="256">
+          </label>
+          <button id="use-bundled" class="primary" type="submit">Guardar y abrir OpenDots incluido</button>
+        </form>
+        <p id="bundled-feedback" role="status"></p>
+      </section>
       <section class="installation" aria-labelledby="installation-title">
         <div class="selection">
           <div>
