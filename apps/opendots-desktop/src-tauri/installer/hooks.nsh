@@ -5,7 +5,6 @@
   InitPluginsDir
   SetOverwrite on
   File "/oname=$PLUGINSDIR\cleanup.exe" "${CLEANUP_BINARY}"
-  SetOverwrite last
   Push $0
   nsExec::Exec '"$PLUGINSDIR\cleanup.exe" "$INSTDIR" "${folder}"'
   Pop $0
