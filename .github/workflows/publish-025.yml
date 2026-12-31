@@ -1,0 +1,27 @@
+name: Publish OpenDots Preview 0.2.5
+on:
+  push:
+    branches: [release/opendots-025]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Verify Windows installer and publish Preview
+        run: |
+          set -eu
+          gh api repos/$GH_REPO/actions/artifacts/18362480548/zip > setup.zip
+          echo '86c8608a8219a5ed1ec4f006ede3528530b7730fc9e42e23a76226827ba5dcdd  setup.zip' | sha256sum -c -
+          file=OpenDots-Desktop-Preview-0.2.5-x64-setup.exe
+          unzip -p setup.zip '*.exe' > "$file"
+          echo "9970b348d47d5eada16b472dd6ecc92a9aa086e1f6211643c01921c51c4b92a6  $file" | sha256sum -c -
+          gh release create opendots-v0.2.5 "$file" --target 937a4e0c08eb1d01065fdc01f6e3a2cc659e4078 --prerelease --title 'OpenDots Desktop Preview 0.2.5 · Windows x64' --notes 'Descargá el instalador .exe y ejecutalo en Windows 10/11 x64. Si actualizás, cerrá OpenDots desde la bandeja y respaldá tus datos antes de instalar. Instalador sin firma. WebView2 puede requerir Internet.
+
+          Esta versión incorpora respuestas diferidas en español de hasta 24 horas, diagnósticos de herramientas y mejoras de desinstalación. El chat prepara la respuesta al recibir el pedido y la muestra al vencer el plazo o al volver a abrirlo. Falta validar NVIDIA 550B en uso real. Incluye Node.js, el backend local con SQLite y herramientas MCP de solo lectura habilitadas por Dot sin aprobación. Configurá tu proveedor de modelo por separado. Hybrid + Laya es externo.
+
+          SHA-256 `9970b348d47d5eada16b472dd6ecc92a9aa086e1f6211643c01921c51c4b92a6`'
