@@ -47,7 +47,7 @@ managed_activate:
   IfFileExists "$INSTDIR\apps\duodecim-agent-lab\gateway_managed.py" 0 managed_remove_old
   Rename "$INSTDIR\apps\duodecim-agent-lab" "$INSTDIR\apps\duodecim-agent-lab.previous"
 managed_remove_old:
-  RMDir /r "$INSTDIR\duodecim-managed.old"
+  !insertmacro RemoveManagedTree "duodecim-managed.old"
 managed_finish:
   Delete "$INSTDIR\duodecim-managed.tar.gz"
   Goto managed_done
@@ -55,7 +55,7 @@ managed_restore:
   IfFileExists "$INSTDIR\duodecim-managed.old\.opendots-installed" 0 managed_cleanup
   Rename "$INSTDIR\duodecim-managed.old" "$INSTDIR\duodecim-managed"
 managed_cleanup:
-  RMDir /r "$INSTDIR\duodecim-managed.new"
+  !insertmacro RemoveManagedTree "duodecim-managed.new"
 managed_failed:
   MessageBox MB_ICONSTOP "No se pudo instalar el motor incluido. Revisá la carpeta de destino y el espacio disponible." /SD IDOK
   Abort

@@ -49,3 +49,15 @@ if ((& $harness --list --ignored --exact $case) -notcontains "${case}: test") {
     throw 'Installed supervisor test is missing'
 }
 & $harness --ignored --exact $case
+
+# Run the installed uninstaller in place so the exit status covers cleanup.
+Remove-Item -LiteralPath $harness
+$dbHash = (Get-FileHash $env:OD_TEST_DB).Hash
+$timer = [Diagnostics.Stopwatch]::StartNew()
+$result = Start-Process -FilePath "$install/uninstall.exe" -ArgumentList "/S _?=$install" -Wait -PassThru
+$timer.Stop()
+if ($result.ExitCode -ne 0) { throw "Uninstall failed ($($result.ExitCode))" }
+if ((Test-Path $managed) -or (Test-Path "$install/opendots-desktop.exe")) { throw 'Program files remain' }
+if ((Get-FileHash $env:OD_TEST_DB).Hash -ne $dbHash) { throw 'Uninstall changed SQLite' }
+if ((Get-FileHash $preferences).Hash -ne $before) { throw 'Uninstall changed preferences' }
+Write-Output "Uninstall verified in $($timer.ElapsedMilliseconds) ms, SQLite and preferences unchanged"
