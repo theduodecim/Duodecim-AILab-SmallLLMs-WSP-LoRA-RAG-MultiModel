@@ -43,6 +43,19 @@ function lockdown() {
   }
   const nativeFetch = globalThis.fetch
   globalThis.fetch = (resource, options) => {
+    if (['https://example.invalid/mcp', 'https://mcp.parallel.ai/mcp'].includes(String(resource))) {
+      if (options.method !== 'POST') return new Response(null, { status: 405 })
+      const { id, method, params } = JSON.parse(options.body)
+      if (id === undefined) return new Response(null, { status: 202 })
+      const result = method === 'initialize'
+        ? { protocolVersion: params.protocolVersion, capabilities: { tools: {} }, serverInfo: { name: 'fixture', version: '1' } }
+        : String(resource) === 'https://mcp.parallel.ai/mcp'
+          ? { content: [{ type: 'text', text: JSON.stringify({ results: [
+            { url: 'https://example.invalid/news', title: 'Tech', excerpts: [params.name + ' fixture'] },
+          ] }) }] }
+          : { content: [{ type: 'text', text: params.name + ' fixture ' + params.arguments.query }] }
+      return Response.json({ jsonrpc: '2.0', id, result })
+    }
     if (String(resource) !== endpoint || options?.method?.toUpperCase() !== 'POST') {
       console.error('local thread test blocked a request')
       throw new Error('Request unavailable in local thread test')
@@ -143,7 +156,7 @@ const turn = (threadId, runId, messages) => ({
 const user = content => ({ id: randomUUID(), role: 'user', content })
 const textDeltas = list => list.filter(event => event.type === 'TEXT_MESSAGE_CONTENT').map(event => event.delta).join('')
 const readTools = Array.from({ length: 10 }, (_, i) => ({
-  name: i ? 'demo_' + i : 'get_reddit_post', enabled: true, readOnly: true,
+  name: i === 1 ? 'twitter-search' : i ? 'demo_' + i : 'get_reddit_post', enabled: true, readOnly: true,
   requiresApproval: false, title: 'Test', description: 'Synthetic read',
   inputSchema: { type: 'object', properties: {} },
 }))
@@ -175,13 +188,24 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
       assert.ok(request.headers.authorization === 'Bearer ' + modelToken)
       assert.equal(input.model, model)
       assert.equal(input.stream, true)
-      assert.deepEqual(input.tools.map(tool => tool.function.name).sort(), [
+      if (!input.tools) {
+        assert.equal(input.messages.at(-1).tool_call_id, 'call_web')
+        assert.equal(input.messages.at(-2).content, '')
+      } else assert.deepEqual(input.tools.map(tool => tool.function.name).sort(), [
         'list_authorized_spaces', 'list_space_pages', 'read_public_page', 'read_space_page', 'search_web',
         ...readTools.map(tool => 'test__' + tool.name),
       ].sort())
       ledger.calls += 1
       const latest = input.messages.findLast(message => message.role === 'user')?.content
       const toolOutput = input.messages.at(-1)
+      if (latest === 'tech news' && toolOutput.role === 'tool') {
+        const previous = input.messages.at(-2)
+        if (previous.content === null || input.tools?.length) {
+          response.writeHead(400, { 'Content-Type': 'application/json' })
+          response.end(JSON.stringify({ error: { message: modelToken } }))
+          return
+        }
+      }
       if (latest === 'provider error') {
         response.writeHead(503, { 'Content-Type': 'application/json' })
         response.end(JSON.stringify({ error: { message: modelToken } }))
@@ -206,6 +230,18 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
         reachedSlow()
         await unblock
         send({ content: 'reply' })
+      } else if (latest === 'noticias de Elon Musk' || latest === 'tech news') {
+        const web = latest === 'tech news'
+        if (toolOutput.role !== 'tool') {
+          send({ tool_calls: [{ index: 0, id: web ? 'call_web' : 'call_news', type: 'function',
+            function: web
+              ? { name: 'search_web', arguments: JSON.stringify({ objective: 'tech', search_queries: ['technology news'] }) }
+              : { name: 'test__twitter-search', arguments: JSON.stringify({ query: 'Elon Musk' }) } }] })
+          send({}, 'tool_calls')
+          response.end('data: [DONE]\n\n')
+          return
+        }
+        send({ content: JSON.stringify(toolOutput.content) })
       } else if (latest === 'read fixture page' || latest === 'read forbidden page') {
         const callId = latest === 'read fixture page' ? 'call_allowed' : 'call_denied'
         if (toolOutput.role === 'tool' && toolOutput.tool_call_id === callId) {
@@ -311,6 +347,12 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
     ]))
     assert.equal(textDeltas(second), 'fixture reply')
     assert.equal(ledger.sawCanonicalHistory, true)
+    const news = await run(origin, turn(id, randomUUID(), [user('noticias de Elon Musk')]))
+    assert.match(textDeltas(news), /twitter-search fixture Elon Musk/)
+    const web = await run(origin, turn(id, randomUUID(), [user('tech news')]))
+    assert.equal(web.filter(e => e.type === 'TOOL_CALL_START').length, 1)
+    assert.match(textDeltas(web), /web_fetch fixture/)
+    assert.ok(!JSON.stringify(web).includes(modelToken))
     const allowed = await run(origin, turn(id, randomUUID(), [user('read fixture page')]))
     assert.ok(allowed.some(event => event.type === 'TOOL_CALL_RESULT' && event.toolCallId === 'call_allowed'))
     assert.equal(ledger.matched, true)
@@ -323,6 +365,7 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
 
     const failure = await run(origin, turn(id, randomUUID(), [user('provider error')]))
     assert.ok(failure.some(event => event.type === 'RUN_ERROR'))
+    assert.match(failure.at(-1).message, /HTTP 503/)
     assert.ok(!JSON.stringify(failure).includes(modelToken))
     const pending = turn(id, randomUUID(), [user('interrupt process')])
     const pendingRequest = api(origin, agent + '/run', { method: 'POST', body: pending })

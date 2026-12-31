@@ -1,12 +1,14 @@
 # OpenDots Desktop Preview para Windows x64
 
-La Preview 0.2.3 de Actions incorpora OpenDots con el parche de Duodecim, Node 24 y las dependencias de producción. El supervisor de Tauri 2 abre la interfaz original en WebView2. También admite una instalación externa.
+La Preview 0.2.4 de Actions incorpora OpenDots con el parche de Duodecim, Node 24 y las dependencias de producción. El supervisor de Tauri 2 abre la interfaz original en WebView2. También admite una instalación externa.
+
+La Preview 0.2.4 normaliza los mensajes de herramientas y, ante un rechazo HTTP 400 o 422 al devolver resultados, pide al modelo que termine sin ofrecer más herramientas. Los errores del chat local indican la etapa y el estado HTTP disponible.
 
 ## Empezar con el motor incluido
 
 1. Cerrá la aplicación anterior desde la bandeja con **Salir de OpenDots Desktop**. Ejecutá el instalador por usuario y abrí **OpenDots Desktop Preview** desde Inicio.
 2. En **Instalación → OpenDots incluido**, creá y guardá una clave de propietario de 24 a 256 caracteres ASCII visibles, sin espacios. Pulsá **Guardar y abrir OpenDots incluido**. Ingresá esa misma clave cuando OpenDots pida el token de propietario. La clave del servidor queda protegida con DPAPI de tu cuenta de Windows.
-3. En **Configuración → Modelos y conexiones**, configurá y aplicá un perfil compatible con OpenAI para usar el chat. El motor incluido utiliza SQLite local y escucha en `127.0.0.1:4310`. Para usar Hybrid + Laya como proveedor externo elegí su endpoint compatible. La Preview 0.2.3 excluye los módulos Python del gateway. Si utilizabas el arranque administrado, configurá el árbol externo del gateway antes de actualizar o desactivá ese arranque.
+3. En **Configuración → Modelos y conexiones**, configurá y aplicá un perfil compatible con OpenAI para usar el chat. El motor incluido utiliza SQLite local y escucha en `127.0.0.1:4310`. Para usar Hybrid + Laya como proveedor externo elegí su endpoint compatible. La Preview 0.2.4 excluye los módulos Python del gateway. Si utilizabas el arranque administrado, configurá el árbol externo del gateway antes de actualizar o desactivá ese arranque.
 4. Las aperturas siguientes recuperan la selección guardada. Si ya tenías una instalación externa, conservás esa selección. Para cambiar al motor incluido, detené el servidor propio desde Configuración. Cada instalación externa mantiene su historial separado. El cambio no migra conversaciones.
 
 El chat local ofrece al modelo solo las herramientas MCP habilitadas para ese Dot que el servidor marca como de solo lectura y que no requieren aprobación. Usá servidores de confianza. Para comprobar los cambios, actualizá las herramientas de la conexión y abrí un chat nuevo con ese Dot.
@@ -65,7 +67,7 @@ npm run build
 
 `$patch` debe contener la ruta absoluta al parche. Para revertirlo en la copia, usá `git apply --reverse $patch` y volvé a compilar. Seleccioná **SQLite local · experimental** y proporcioná un `OWNER_TOKEN` de al menos 24 caracteres en el entorno del proceso. Desktop asigna un archivo SQLite en su directorio de datos propio para cada instalación. Para un arranque directo, definí en el entorno `OPENDOTS_CONVERSATIONS=local` y una ruta absoluta nueva en `OPENDOTS_LOCAL_DATABASE_PATH`. Los tres parámetros de inferencia se conservan.
 
-El arranque administrado necesita la carpeta del laboratorio que contiene los artefactos existentes. La versión 0.2.3 requiere un gateway externo. El árbol de código del gateway sigue disponible como opción explícita para desarrollo. Verifica el puerto antes de iniciar servicios e introduce credenciales efímeras en los entornos de los procesos. Voz, Slack, habilidades remotas y tareas programadas quedan fuera del piloto. [Resultados y limitaciones de Fase 5](../../docs/progress/2026-12-28-opendots-desktop-phase5-local-threads.md).
+El arranque administrado necesita la carpeta del laboratorio que contiene los artefactos existentes. La versión 0.2.4 requiere un gateway externo. El árbol de código del gateway sigue disponible como opción explícita para desarrollo. Verifica el puerto antes de iniciar servicios e introduce credenciales efímeras en los entornos de los procesos. Voz, Slack, habilidades remotas y tareas programadas quedan fuera del piloto. [Resultados y limitaciones de Fase 5](../../docs/progress/2026-12-28-opendots-desktop-phase5-local-threads.md).
 
 ## Bandeja y preferencias de Windows
 
