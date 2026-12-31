@@ -1,0 +1,63 @@
+name: OpenDots Desktop Preview (Windows x64)
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/opendots-preview.yml
+      - apps/opendots-desktop/**
+      - apps/duodecim-agent-lab/*.py
+      - apps/duodecim-studio/package*.json
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: apps/opendots-desktop
+        shell: pwsh
+    env:
+      OPENDOTS_TAURI_CLI: ${{ github.workspace }}/apps/duodecim-studio/node_modules/@tauri-apps/cli/tauri.js
+      RUST_TEST_THREADS: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check Preview resources
+        run: |
+          'Preview only. Requires an external OpenDots installation, Node and npm. Hybrid + Laya needs separate runtimes.' >> $env:GITHUB_STEP_SUMMARY
+          npm run check:preview
+      - name: Use the locked Studio Tauri CLI
+        run: npm ci --prefix ../duodecim-studio --include=dev --include=optional --ignore-scripts --no-audit --no-fund
+      - name: Select Rust for Windows x64
+        run: rustup default stable-x86_64-pc-windows-msvc
+      - name: Test Desktop with synthetic services
+        run: npm test
+      - name: Build NSIS Preview
+        run: npm run build:preview -- --target x86_64-pc-windows-msvc -- --locked
+      - name: Verify single installer and write SHA-256
+        run: |
+          $dir = 'src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis'
+          $files = @(Get-ChildItem -LiteralPath $dir -File -Filter '*.exe')
+          if ($files.Count -ne 1 -or $files[0].Length -eq 0) { throw 'Expected one nonempty NSIS installer' }
+          $file = $files[0]
+          $hash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $($file.Name)" | Set-Content -LiteralPath "$($file.FullName).sha256" -Encoding utf8NoBOM
+          "SHA-256: $hash" >> $env:GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: opendots-desktop-preview-windows-x64-${{ github.sha }}
+          if-no-files-found: error
+          retention-days: 7
+          path: |
+            apps/opendots-desktop/src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe
+            apps/opendots-desktop/src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe.sha256
