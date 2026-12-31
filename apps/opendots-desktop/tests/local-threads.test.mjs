@@ -296,7 +296,7 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
     assert.equal(workspace.setup.intelligence, false)
     assert.deepEqual(workspace.setup.missing, [])
     assert.equal((await json(api(origin, 'copilotkit/info'))).mode, 'sse')
-    assert.equal((await api(origin, 'tasks', { method: 'POST', body: { prompt: 'fixture' } })).status, 501)
+    assert.equal((await api(origin, 'tasks', { method: 'POST', body: { prompt: 'fixture' } })).status, 400)
     assert.equal((await api(origin, 'voice/calls', { method: 'POST', body: {} })).status, 501)
     const dot = workspace.dots[0]
     const db = new DatabaseSync(database)
@@ -375,6 +375,12 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
     assert.ok(failure.some(event => event.type === 'RUN_ERROR'))
     assert.match(failure.at(-1).message, /HTTP 503/)
     assert.ok(!JSON.stringify(failure).includes(modelToken))
+    const clock = await createConversation(origin, dot.id, 'Local schedule')
+    const taskBody = { prompt: 'decime feliz año ahora en 1 minuto', threadId: clock.id, intervalSeconds: 60, firstDelaySeconds: 60 }
+    assert.equal((await api(origin, 'tasks', { method: 'POST', body: { ...taskBody, threadId: randomUUID() } })).status, 403)
+    const task = await json(api(origin, 'tasks', { method: 'POST', body: taskBody }), 201)
+    assert.equal(task.status, 'queued')
+    assert.equal(task.nextRunAt - task.createdAt, 60000)
     const scheduled = turn(id, randomUUID(), [user('mandame cuanto es 1+1 en un minuto plz')])
     const started = Date.now()
     const elapsedStart = performance.now()
@@ -431,7 +437,26 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
     assert.ok(performance.now() - elapsedStart >= 60000)
     assert.equal((await delivered()).length, 1)
     assert.equal((await delivered()).length, 1)
-    assert.equal(ledger.calls, requests)
+    const detail = () => json(api(reopened, 'tasks/' + task.id))
+    let result = await detail()
+    for (let n = 0; n < 40 && ['queued', 'running'].includes(result.task.status); n++) {
+      await delay(250)
+      result = await detail()
+    }
+    assert.equal(result.task.status, 'completed', result.task.error)
+    assert.equal(result.runs.length, 1)
+    assert.ok(result.runs[0].startedAt >= task.nextRunAt)
+    assert.equal(result.runs[0].result.text, 'fixture reply')
+    assert.ok(result.task.nextRunAt >= result.runs[0].startedAt + 60000)
+    const transcript = await json(api(reopened, 'copilotkit/threads/' + clock.id + '/messages'))
+    assert.match(transcript.messages[0].id, /^opendots:scheduled_task:/)
+    assert.equal(transcript.messages.at(-1).content, 'fixture reply')
+    assert.equal(ledger.calls, requests + 1)
+    for (const action of ['pause', 'cancel']) {
+      const change = await json(api(reopened, 'tasks/' + task.id + '/actions', { method: 'POST', body: { action } }))
+      assert.equal(change.status, action === 'pause' ? 'paused' : 'cancelled')
+    }
+    console.log('SQLite scheduled task verified after restart, including reply, recurrence, pause and cancellation')
     await restarted.close()
     const sqlite = new DatabaseSync(database, { readOnly: true })
     try {

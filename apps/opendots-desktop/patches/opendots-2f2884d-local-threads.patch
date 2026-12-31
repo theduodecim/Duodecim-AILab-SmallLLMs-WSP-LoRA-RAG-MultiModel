@@ -1,11 +1,62 @@
+diff --git a/src/client/App.tsx b/src/client/App.tsx
+index e5cc646..528a18e 100644
+--- a/src/client/App.tsx
++++ b/src/client/App.tsx
+@@ -624,6 +624,8 @@ export function App() {
+                   dot={dot}
+                   initialPrompt={pendingPrompt}
+                   onConsumed={() => setPendingPrompt(undefined)}
++                  taskRevision={workspace.setup.conversationMode === 'local'
++                    ? state.tasks.map(task => task.id + ':' + task.updatedAt).join(',') : ''}
+                   voiceReady={workspace.setup.voice}
+                   calls={workspace.calls.filter(
+                     (call) => call.threadId === thread.id,
 diff --git a/src/client/Chat.tsx b/src/client/Chat.tsx
-index 54f6bf2..4baa3c3 100644
+index 54f6bf2..37b617f 100644
 --- a/src/client/Chat.tsx
 +++ b/src/client/Chat.tsx
-@@ -244,6 +244,37 @@ export function Chat({
+@@ -43,6 +43,7 @@ export function Chat({
+   dot,
+   initialPrompt,
+   onConsumed,
++  taskRevision,
+   voiceReady,
+   calls,
+   paused,
+@@ -54,6 +55,7 @@ export function Chat({
+   dot: Dot;
+   initialPrompt?: string;
+   onConsumed: () => void;
++  taskRevision?: string;
+   voiceReady: boolean;
+   calls: CallReceipt[];
+   paused: boolean;
+@@ -244,6 +246,59 @@ export function Chat({
      },
      [dot.id, dot.name, running, latestBrowserCall?.id, onComputer],
    );
++  // The existing /state refresh tells us when a background turn changes.
++  // Fetch the owner-scoped transcript without re-running the task.
++  useEffect(() => {
++    if (!loaded || running || paused || !taskRevision) return;
++    const controller = new AbortController();
++    void api<{ messages: typeof agent.messages }>(
++      '/copilotkit/threads/' + encodeURIComponent(thread.id) + '/messages',
++      'GET', undefined, controller.signal,
++    ).then(({ messages }) => {
++      if (controller.signal.aborted || agent.isRunning) return;
++      const known = new Set(agent.messages.map(m => m.id));
++      let scheduled = false;
++      for (const message of messages) {
++        if (message.role === 'user') scheduled = message.id.startsWith('opendots:scheduled_task:');
++        if (scheduled && !known.has(message.id)) agent.addMessage(message);
++      }
++    }).catch(() => {
++      if (!controller.signal.aborted) setError('Could not refresh scheduled messages. Reconnect to retry.');
++    });
++    return () => controller.abort();
++  }, [agent, taskRevision, loaded, running, paused, thread.id]);
++
 +  // Only poll while this conversation has undelivered confirmations.
 +  const pending = agent.messages.flatMap((message) => {
 +    const match = message.role === 'assistant' && /^scheduled:(\d+):([a-f0-9-]{36})$/.exec(message.id);
@@ -40,11 +91,73 @@ index 54f6bf2..4baa3c3 100644
    const visible = agent.messages.filter(
      (message) =>
        !isInternalVoiceReceipt(message) &&
+diff --git a/src/client/TaskPresentation.tsx b/src/client/TaskPresentation.tsx
+index 05e78f3..06519c9 100644
+--- a/src/client/TaskPresentation.tsx
++++ b/src/client/TaskPresentation.tsx
+@@ -16,7 +16,7 @@ const relative = (value: number) => {
+         : new Date(value).toLocaleDateString();
+ };
+ const statusLabel = (task: Task) =>
+-  task.status === 'completed' && task.nextRunAt
++  (task.status === 'completed' || task.status === 'queued') && task.nextRunAt
+     ? 'Scheduled'
+     : task.status.charAt(0).toUpperCase() + task.status.slice(1);
+ function Status({ task }: { task: Task }) {
+@@ -52,7 +52,7 @@ export function TaskRow({
+           {task.intervalSeconds
+             ? `Repeats every ${task.intervalSeconds < 3600 ? task.intervalSeconds / 60 + ' min' : task.intervalSeconds / 3600 + ' hr'} · `
+             : ''}
+-          {relative(task.updatedAt)}
++          {task.nextRunAt ? 'Next run ' + new Date(task.nextRunAt).toLocaleString() : relative(task.updatedAt)}
+         </span>
+       </div>
+       <Status task={task} />
 diff --git a/src/client/WorkspaceDialog.tsx b/src/client/WorkspaceDialog.tsx
-index a117a8b..888ee8a 100644
+index a117a8b..39a01dc 100644
 --- a/src/client/WorkspaceDialog.tsx
 +++ b/src/client/WorkspaceDialog.tsx
-@@ -519,23 +519,33 @@ export function WorkspaceDialog({
+@@ -201,7 +201,9 @@ export function WorkspaceDialog({
+               body = {
+                 prompt: text,
+                 threadId: dialog.threadId,
+-                intervalSeconds: Number(interval),
++                intervalSeconds: interval === 'once' ? null : Number(interval),
++                ...(workspace.setup.conversationMode === 'local'
++                  ? { firstDelaySeconds: interval === 'once' ? 60 : Number(interval) } : {}),
+               };
+             }
+             if (await mutate(path, method, body)) onClose();
+@@ -454,21 +456,25 @@ export function WorkspaceDialog({
+           {dialog.type === 'schedule' && (
+             <>
+               <label className="field-label" htmlFor="schedule-interval">
+-                Repeat after each successful run
++                {workspace.setup.conversationMode === 'local'
++                  ? 'First run and repeat interval' : 'Repeat after each successful run'}
+               </label>
+               <select
+                 id="schedule-interval"
+                 value={interval}
+                 onChange={(e) => setInterval(e.target.value)}
+               >
++                {workspace.setup.conversationMode === 'local' &&
++                  <option value="once">Once in one minute</option>}
+                 <option value="60">Every minute (testing)</option>
+                 <option value="3600">Every hour</option>
+                 <option value="86400">Every day</option>
+                 <option value="604800">Every week</option>
+               </select>
+               <p className="muted">
+-                Runs on the server in this same conversation, even with the tab
+-                closed. Failed or interrupted runs wait for manual retry. Review
++                {workspace.setup.conversationMode === 'local'
++                  ? 'The first run waits for the selected interval. Keep the local server running. Results appear in this chat.'
++                  : 'Runs on the server in this same conversation, even with the tab closed.'} Failed or interrupted runs wait for manual retry. Review
+                 completed work before retrying an interrupted run.
+               </p>
+             </>
+@@ -519,23 +525,33 @@ export function WorkspaceDialog({
                    'Text configuration is present. A successful conversation confirms connectivity.'
                  )}
                </p>
@@ -68,7 +181,7 @@ index a117a8b..888ee8a 100644
 +              {workspace.setup.conversationMode === 'local' ? (
 +                <p>
 +                  Experimental local conversations. Dot tools can read permitted
-+                  pages. Voice, Slack, remote skills, scheduled tasks, thread
++                  pages. Scheduled tasks run while the local server is active. Voice, Slack, remote skills, thread
 +                  migration and device sync are unavailable.
 +                </p>
 +              ) : (
@@ -96,7 +209,7 @@ index a117a8b..888ee8a 100644
                  href="https://github.com/CopilotKit/OpenDots/blob/main/docs/SETUP.md"
                  target="_blank"
 diff --git a/src/server/app.ts b/src/server/app.ts
-index fe34b0c..3255b4c 100644
+index fe34b0c..b9dc546 100644
 --- a/src/server/app.ts
 +++ b/src/server/app.ts
 @@ -71,8 +71,11 @@ export function createApp({
@@ -112,7 +225,7 @@ index fe34b0c..3255b4c 100644
        );
        if (
          expected.length !== supplied.length ||
-@@ -90,6 +93,19 @@ export function createApp({
+@@ -90,6 +93,11 @@ export function createApp({
        return c.json({ error: 'Use application/json.' }, 415);
      await next();
    });
@@ -120,18 +233,27 @@ index fe34b0c..3255b4c 100644
 +    app.use('/api/voice/*', async (c) =>
 +      c.json({ error: 'Voice is unavailable for local conversations.' }, 501),
 +    );
-+    app.use('/api/tasks/*', async (c, next) => {
-+      if (c.req.method !== 'GET')
-+        return c.json(
-+          { error: 'Scheduled tasks are unavailable for local conversations.' },
-+          501,
-+        );
-+      await next();
-+    });
 +  }
    if (platform) app.route('/api', computerRoutes(platform.computers));
    if (platform)
      app.route(
+@@ -112,6 +120,8 @@ export function createApp({
+       .object({
+         prompt: z.string().trim().min(3).max(4000),
+         intervalSeconds: interval.optional(),
++        ...(platform?.config.localDatabase
++          ? { firstDelaySeconds: interval.optional() } : {}),
+         threadId: z.string().optional(),
+       })
+       .strict()
+@@ -149,6 +159,7 @@ export function createApp({
+     const task = store.createTask(
+       parsed.data.prompt,
+       parsed.data.intervalSeconds,
++      typeof parsed.data.firstDelaySeconds === "number" ? parsed.data.firstDelaySeconds : undefined,
+     );
+     if (platform && parsed.data.threadId)
+       platform.workspace.bindTask(task.id, parsed.data.threadId);
 diff --git a/src/server/connection-tools.ts b/src/server/connection-tools.ts
 index 86b7da0..9a11cdf 100644
 --- a/src/server/connection-tools.ts
@@ -390,7 +512,7 @@ index 8b8ad00..d8494dc 100644
                    ...connected,
                    ...converted.tools,
 diff --git a/src/server/index.ts b/src/server/index.ts
-index f9b4f23..b0431ea 100644
+index f9b4f23..ed8cff9 100644
 --- a/src/server/index.ts
 +++ b/src/server/index.ts
 @@ -15,6 +15,12 @@ import {
@@ -499,6 +621,18 @@ index f9b4f23..b0431ea 100644
    runtimeUrl: `http://${host === '::1' ? '[::1]' : '127.0.0.1'}:${port}/api/copilotkit`,
    ownerToken,
  };
+@@ -79,9 +120,9 @@ const runner = new Runner(
+     const threadId = workspace.taskThread(claim.id);
+     if (!threadId)
+       throw new Error(
+-        'This legacy task has no Intelligence conversation. Create a new scheduled task from a conversation.',
++        'This legacy task has no linked conversation. Create a new scheduled task from a conversation.',
+       );
+-    progress('Running this task in its Intelligence conversation.');
++    progress('Running this task in its linked conversation.');
+     const text = await platform.turn(threadId, claim.prompt, signal, {
+       opendotsSource: 'scheduled_task',
+     });
 @@ -89,9 +130,11 @@ const runner = new Runner(
    },
    config.agentRunTimeoutMs,
@@ -514,15 +648,6 @@ index f9b4f23..b0431ea 100644
  const app = createApp({
    store,
    runner,
-@@ -114,7 +157,7 @@ app.use('/*', serveStatic({ root: './dist/client' }));
- app.get('*', serveStatic({ path: './dist/client/index.html' }));
- const server = serve({ fetch: app.fetch, hostname: host, port }, (info) => {
-   console.log(`OpenDots template listening on http://${host}:${info.port}`);
--  runner.start();
-+  if (!local) runner.start();
-   void platform
-     .start()
-     .catch((error) =>
 diff --git a/src/server/local-database.ts b/src/server/local-database.ts
 new file mode 100644
 index 0000000..1f690a9
@@ -741,7 +866,7 @@ index f065582..5d38b9d 100644
      slack,
      missing,
 diff --git a/src/server/platform.ts b/src/server/platform.ts
-index 5627444..c2269c6 100644
+index 5627444..2a07891 100644
 --- a/src/server/platform.ts
 +++ b/src/server/platform.ts
 @@ -1,6 +1,7 @@
@@ -899,23 +1024,28 @@ index 5627444..c2269c6 100644
      return history.messages
        .filter((message) => ['user', 'assistant'].includes(message.role))
        .slice(-12)
-@@ -214,6 +248,10 @@ export class Platform {
-     signal: AbortSignal,
-     metadata?: Record<string, unknown>,
+@@ -216,6 +250,14 @@ export class Platform {
    ): Promise<string> {
-+    if (this.localRunner)
-+      throw new Error(
-+        'Headless turns are unavailable for local conversations.',
-+      );
      this.requireReady();
      const thread = this.workspace.requireThread(threadId);
++    if (this.localRunner) {
++      if (metadata?.opendotsSource !== 'scheduled_task')
++        throw new Error('Local background turns require a scheduled task.');
++      const agent = new DotAgent(this.store, this.workspace, this.config,
++        thread.dotId, false, this.setupTelemetry);
++      agent.threadId = threadId;
++      return this.localRunner.runScheduled(agent, threadId, prompt, signal);
++    }
      return runThreadTurn(
+       this.config.runtimeUrl,
+       this.config.ownerToken
 diff --git a/src/server/sqlite-agent-runner.ts b/src/server/sqlite-agent-runner.ts
 new file mode 100644
-index 0000000..02b5c70
+index 0000000..1eeb72d
 --- /dev/null
 +++ b/src/server/sqlite-agent-runner.ts
-@@ -0,0 +1,399 @@
+@@ -0,0 +1,439 @@
++import { scheduledTaskMessagePrefix } from '../shared/scheduled-message.js';
 +import { delayedReply } from './delayed-reply.js';
 +import { inference } from './local-inference.js';
 +import { randomUUID } from 'node:crypto';
@@ -931,7 +1061,7 @@ index 0000000..02b5c70
 +  ThreadAccessDeniedError,
 +  ThreadAlreadyRunningError,
 +} from '@copilotkit/runtime/v2';
-+import { concat, EMPTY, from, ReplaySubject } from 'rxjs';
++import { concat, EMPTY, from, lastValueFrom, ReplaySubject } from 'rxjs';
 +
 +const failed = (interrupted = false): BaseEvent => ({
 +  type: EventType.RUN_ERROR,
@@ -1095,6 +1225,45 @@ index 0000000..02b5c70
 +  }
 +
 +  run(request: AgentRunnerRunRequest) {
++    return this.runTurn(request);
++  }
++
++  async runScheduled(agent: AgentRunnerRunRequest['agent'], threadId: string,
++    prompt: string, signal: AbortSignal) {
++    signal.throwIfAborted();
++    const runId = randomUUID();
++    const id = scheduledTaskMessagePrefix + runId;
++    const input = { threadId, runId, messages: [{ id, role: 'user' as const, content: prompt }],
++      tools: [], context: [], state: {}, forwardedProps: {} };
++    const stop = () => {
++      const active = this.active.get(threadId);
++      if (active?.id === runId) {
++        active.stopped = true;
++        agent.abortRun();
++      }
++    };
++    signal.addEventListener('abort', stop, { once: true });
++    try {
++      const terminal = await lastValueFrom(this.runTurn({
++        agent, threadId, input, ownerId: this.ownerId,
++      }, true));
++      signal.throwIfAborted();
++      if (terminal.type !== EventType.RUN_FINISHED)
++        throw new Error('Scheduled conversation failed. Review the chat before retrying.');
++      const messages = agent.messages;
++      const start = messages.findIndex(m => m.id === id);
++      const answer = messages.at(-1);
++      if (start < 0 || answer?.role !== 'assistant' ||
++          typeof answer.content !== 'string' || !answer.content.trim())
++        throw new Error('Scheduled turn returned no answer.');
++      return answer.content;
++    } finally {
++      signal.removeEventListener('abort', stop);
++    }
++  }
++
++  private runTurn(request: Pick<AgentRunnerRunRequest, 'agent' | 'threadId' | 'input' | 'ownerId'>,
++    fromClock = false) {
 +    const { threadId, ownerId, input, agent } = request;
 +    const thread = this.thread(threadId, ownerId);
 +    if (!thread || thread.dotId !== agent.agentId)
@@ -1168,7 +1337,7 @@ index 0000000..02b5c70
 +      protocolVersion: input.protocolVersion,
 +    };
 +    const previous = history.at(-1);
-+    const scheduled = delayedReply(userMessage.content,
++    const scheduled = !fromClock && delayedReply(userMessage.content,
 +      previous?.role === 'assistant' && !previous.id.startsWith('scheduled:') &&
 +      typeof previous.content === 'string' && !!previous.content.trim());
 +    if (scheduled) serverInput.messages = [...history, { ...userMessage, content: scheduled.prompt }];
@@ -1315,6 +1484,52 @@ index 0000000..02b5c70
 +    this.db.close();
 +  }
 +}
+diff --git a/src/server/store.ts b/src/server/store.ts
+index 05d7d86..5bda0f1 100644
+--- a/src/server/store.ts
++++ b/src/server/store.ts
+@@ -110,14 +110,14 @@ export class Store {
+       .prepare('SELECT * FROM tasks WHERE id=?')
+       .get(id) as unknown as Task | undefined;
+   }
+-  createTask(prompt: string, intervalSeconds: number | null = null): Task {
++  createTask(prompt: string, intervalSeconds: number | null = null, firstDelaySeconds?: number | null): Task {
+     const now = Date.now();
+     const id = randomUUID();
+     this.db
+       .prepare(
+-        "INSERT INTO tasks VALUES (?, ?, 'queued', ?, NULL, ?, ?, NULL, NULL, NULL)",
++        "INSERT INTO tasks VALUES (?, ?, 'queued', ?, ?, ?, ?, NULL, NULL, NULL)",
+       )
+-      .run(id, prompt, intervalSeconds, now, now);
++      .run(id, prompt, intervalSeconds, firstDelaySeconds ? now + firstDelaySeconds * 1000 : null, now, now);
+     this.event(id, null, 'Task added to the queue.');
+     return this.task(id)!;
+   }
+@@ -190,9 +190,9 @@ export class Store {
+     const task = this.task(id);
+     if (!task) return undefined;
+     const next =
+-      intervalSeconds && task.status === 'completed'
++      intervalSeconds && (task.status === 'completed' || (task.status === 'queued' && task.nextRunAt))
+         ? Date.now() + intervalSeconds * 1000
+-        : null;
++        : task.status === 'queued' ? task.nextRunAt : null;
+     this.db
+       .prepare(
+         'UPDATE tasks SET intervalSeconds=?, nextRunAt=?, updatedAt=? WHERE id=?',
+@@ -225,9 +225,9 @@ export class Store {
+         );
+       const task = this.db
+         .prepare(
+-          "SELECT * FROM tasks WHERE status='queued' OR (status='completed' AND nextRunAt IS NOT NULL AND nextRunAt<=?) ORDER BY createdAt LIMIT 1",
++          "SELECT * FROM tasks WHERE (status='queued' AND (nextRunAt IS NULL OR nextRunAt<=?)) OR (status='completed' AND nextRunAt IS NOT NULL AND nextRunAt<=?) ORDER BY createdAt LIMIT 1",
+         )
+-        .get(now) as unknown as Task | undefined;
++        .get(now, now) as unknown as Task | undefined;
+       if (!task) return null;
+       const lease = randomUUID();
+       this.db
 diff --git a/src/shared/types.ts b/src/shared/types.ts
 index 99cce1f..dd0fc46 100644
 --- a/src/shared/types.ts

@@ -1,12 +1,18 @@
 # OpenDots Desktop Preview para Windows x64
 
-La Preview 0.2.6 de Actions incorpora OpenDots con el parche de Duodecim, Node 24 y las dependencias de producción. El supervisor de Tauri 2 abre la interfaz original en WebView2. También admite una instalación externa.
+La Preview 0.2.7 de Actions incorpora OpenDots con el parche de Duodecim, Node 24 y las dependencias de producción. El supervisor de Tauri 2 abre la interfaz original en WebView2. También admite una instalación externa.
 
 La Preview 0.2.4 normaliza los mensajes de herramientas y, ante un rechazo HTTP 400 o 422 al devolver resultados, pide al modelo que termine sin ofrecer más herramientas. Los errores del chat local indican la etapa y el estado HTTP disponible.
 
 En 0.2.6 el chat local omite los eventos de razonamiento intermedio del proveedor que interrumpían las llamadas web y MCP. Acepta plazos con «plz» o «por favor» y una corrección como «en un minuto» después de una respuesta de texto.
 
 El desinstalador 0.2.6 utiliza un auxiliar nativo para quitar el motor marcado. Si hay archivos bloqueados, cerrá OpenDots desde la bandeja y reintentá. Esta mejora se aplica al desinstalador que instala 0.2.6. Una versión anterior puede usar su desinstalador previo al actualizar.
+
+## Tareas locales con el reloj
+
+Desde un chat, pulsá el reloj y elegí **Once in one minute** para una sola ejecución o **Every minute (testing)** para repetir después de cada éxito. El primer turno espera el intervalo seleccionado. El motor ejecuta el pedido con el modelo configurado en ese momento y guarda la respuesta en el mismo chat. El texto del pedido no modifica el intervalo del reloj.
+
+Mantené el motor activo, incluso si ocultás la ventana. Si está apagado, las tareas pendientes esperan al próximo inicio. En **Scheduled & activity** podés pausar, cancelar o reintentar una tarea. La investigación debe estar habilitada. Un chat ocupado o una ejecución interrumpida pueden requerir reintento manual.
 
 ## Respuestas diferidas en el chat local
 
