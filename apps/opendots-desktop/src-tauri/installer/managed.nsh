@@ -16,20 +16,46 @@
   StrCpy $0 "$WINDIR\Sysnative\tar.exe"
   IfFileExists "$0" +2
   StrCpy $0 "$SYSDIR\tar.exe"
-  IfFileExists "$INSTDIR\duodecim-managed\*.*" managed_failed
-  CreateDirectory "$INSTDIR\duodecim-managed"
-  DetailPrint "Instalando OpenDots y Node.js..."
-  nsExec::Exec '"$0" -xzf "$INSTDIR\duodecim-managed.tar.gz" -C "$INSTDIR\duodecim-managed"'
-  Pop $1
-  StrCmp $1 "0" 0 managed_failed
-  IfFileExists "$INSTDIR\duodecim-managed\runtime\node.exe" 0 managed_failed
-  IfFileExists "$INSTDIR\duodecim-managed\opendots\dist\server\server\index.js" 0 managed_failed
+  IfFileExists "$INSTDIR\duodecim-managed.new\*.*" managed_failed
+  IfFileExists "$INSTDIR\duodecim-managed.old\*.*" managed_failed
+  IfFileExists "$INSTDIR\duodecim-managed\*.*" 0 managed_prepare
+  IfFileExists "$INSTDIR\duodecim-managed\.opendots-installed" 0 managed_failed
+managed_prepare:
   ClearErrors
-  FileOpen $1 "$INSTDIR\duodecim-managed\.opendots-installed" w
+  CreateDirectory "$INSTDIR\duodecim-managed.new"
   IfErrors managed_failed
+  DetailPrint "Instalando OpenDots y Node.js..."
+  nsExec::Exec '"$0" -xzf "$INSTDIR\duodecim-managed.tar.gz" -C "$INSTDIR\duodecim-managed.new"'
+  Pop $1
+  StrCmp $1 "0" 0 managed_cleanup
+  IfFileExists "$INSTDIR\duodecim-managed.new\runtime\node.exe" 0 managed_cleanup
+  IfFileExists "$INSTDIR\duodecim-managed.new\opendots\dist\server\server\index.js" 0 managed_cleanup
+  ClearErrors
+  FileOpen $1 "$INSTDIR\duodecim-managed.new\.opendots-installed" w
+  IfErrors managed_cleanup
   FileClose $1
+  ClearErrors
+  IfFileExists "$INSTDIR\duodecim-managed\.opendots-installed" 0 managed_activate
+  Rename "$INSTDIR\duodecim-managed" "$INSTDIR\duodecim-managed.old"
+  IfErrors managed_cleanup
+managed_activate:
+  ClearErrors
+  Rename "$INSTDIR\duodecim-managed.new" "$INSTDIR\duodecim-managed"
+  IfErrors managed_restore
+  IfFileExists "$INSTDIR\duodecim-managed.old\.opendots-installed" 0 managed_finish
+  ; Preserve locally edited gateway modules from the former installation.
+  IfFileExists "$INSTDIR\apps\duodecim-agent-lab\gateway_managed.py" 0 managed_remove_old
+  Rename "$INSTDIR\apps\duodecim-agent-lab" "$INSTDIR\apps\duodecim-agent-lab.previous"
+managed_remove_old:
+  RMDir /r "$INSTDIR\duodecim-managed.old"
+managed_finish:
   Delete "$INSTDIR\duodecim-managed.tar.gz"
   Goto managed_done
+managed_restore:
+  IfFileExists "$INSTDIR\duodecim-managed.old\.opendots-installed" 0 managed_cleanup
+  Rename "$INSTDIR\duodecim-managed.old" "$INSTDIR\duodecim-managed"
+managed_cleanup:
+  RMDir /r "$INSTDIR\duodecim-managed.new"
 managed_failed:
   MessageBox MB_ICONSTOP "No se pudo instalar el motor incluido. Revisá la carpeta de destino y el espacio disponible." /SD IDOK
   Abort
