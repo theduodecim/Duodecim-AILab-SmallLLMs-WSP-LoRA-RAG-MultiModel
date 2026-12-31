@@ -26,6 +26,7 @@ Bitácora cronológica de ingeniería e investigación. Cada entrada registra ev
 | 2026-12-29 | [OpenDots Desktop · experiencia de escritorio Windows](2026-12-29-opendots-desktop-phase6.md) |
 | 2026-12-29 | [OpenDots Desktop Preview · herramientas y búsqueda local](2026-12-29-opendots-desktop-preview-update.md) |
 | 2026-12-31 | [OpenDots Desktop · fase 1 de distribución](2026-12-31-opendots-distribution.md) |
+| 2026-12-31 | [OpenDots Desktop · fase 2 de distribución con motor incluido](2026-12-31-opendots-managed.md) |
 
 ## Integración en main
 

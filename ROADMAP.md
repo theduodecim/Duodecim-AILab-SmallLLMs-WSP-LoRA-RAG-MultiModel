@@ -170,3 +170,5 @@ La Fase 3.1 confirmó la apertura de la interfaz original en WebView2, el arranq
 La Preview de Windows x64 se empaquetó con NSIS. La actualización de la versión instalada corrigió el enrutamiento de herramientas y verificó búsqueda pública, lectura y persistencia local con Hybrid + Laya. La recuperación semántica reutiliza los embeddings del servidor de chat y conserva la limitación observada con una paráfrasis. [Evidencia de la Preview](docs/progress/2026-12-29-opendots-desktop-preview-update.md).
 
 La [fase 1 de distribución](docs/progress/2026-12-31-opendots-distribution.md) separa la compilación de la Preview de la verificación de recursos autónomos. La integración queda pendiente de sincronizar el backend modificado y confirmar sus dependencias de producción.
+
+La [fase 2 de distribución](docs/progress/2026-12-31-opendots-managed.md) utiliza la revisión oficial fijada y el parche conservado en GitHub. Siguen pendientes la distribución de los runtimes de inferencia opcionales y la validación de actualizaciones desde la Preview anterior.

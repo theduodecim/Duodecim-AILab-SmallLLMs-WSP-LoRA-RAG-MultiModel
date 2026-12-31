@@ -1,8 +1,19 @@
-# OpenDots Desktop v0.1.0 Preview
+# OpenDots Desktop Preview para Windows x64
 
-Aplicación Windows x64 que abre la interfaz original de una instalación externa de OpenDots en WebView2 y supervisa su servidor local.
+La Preview 0.2.0 de Actions incorpora OpenDots con el parche de Duodecim, Node 24 y las dependencias de producción. El supervisor de Tauri 2 abre la interfaz original en WebView2. También admite una instalación externa.
 
-## Instalar en Windows x64
+## Empezar con el motor incluido
+
+1. Cerrá la aplicación anterior desde la bandeja con **Salir de OpenDots Desktop**. Ejecutá el instalador por usuario y abrí **OpenDots Desktop Preview** desde Inicio.
+2. En **Instalación → OpenDots incluido**, creá y guardá una clave de propietario de 24 a 256 caracteres ASCII visibles, sin espacios. Pulsá **Guardar y abrir OpenDots incluido**. Ingresá esa misma clave cuando OpenDots pida el token de propietario. La clave del servidor queda protegida con DPAPI de tu cuenta de Windows.
+3. En **Configuración → Modelos y conexiones**, configurá y aplicá un perfil compatible con OpenAI para usar el chat. El motor incluido utiliza SQLite local y escucha en `127.0.0.1:4310`. Hybrid + Laya es opcional y requiere los entornos Python, llama-server y pesos del laboratorio.
+4. Las aperturas siguientes recuperan la selección guardada. Si ya tenías una instalación externa, conservás esa selección. Para cambiar al motor incluido, detené el servidor propio desde Configuración. Cada instalación externa mantiene su historial separado. El cambio no migra conversaciones.
+
+El instalador usa `tar.exe` de Windows 10/11 y WebView2 Evergreen. Si falta WebView2 requiere conexión para el instalador de Microsoft. La Preview está sin firmar. La carpeta `duodecim-managed` dentro del programa contiene únicamente archivos reemplazables. Nunca guardes datos o claves allí. El historial del motor incluido se guarda en `%LOCALAPPDATA%\OpenDots Desktop\threads\bundled\pilot.sqlite`, fuera del programa.
+
+[Origen, compilación y pruebas del paquete](../../docs/progress/2026-12-31-opendots-managed.md)
+
+## Usar una instalación externa de OpenDots
 
 1. Cerrá cualquier instancia anterior de Desktop con **Salir de OpenDots Desktop**. Ejecutá el instalador NSIS y abrí **OpenDots Desktop Preview** desde el menú Inicio. En la última pantalla podés elegir el acceso directo de escritorio.
 2. Seleccioná una carpeta de OpenDots compatible. El diagnóstico comprueba Node 24 con npm, la instalación y la compilación de producción. Podés seleccionar el `node.exe` de fnm si la detección automática no lo encuentra. **Guardar y abrir** inicia una compilación existente. Si falta, autorizá **Compilar e iniciar** una vez que estén disponibles las dependencias de esa instalación.
@@ -15,7 +26,7 @@ La instalación es por usuario y guarda sus archivos en `%LOCALAPPDATA%\OpenDots
 
 El instalador Preview carece de firma Authenticode. El inicio con Windows se activa explícitamente. Para reabrir una sesión protegida, OpenDots pide el token de propietario nuevamente.
 
-## Uso
+## Uso con una instalación externa
 1. Abrí el ejecutable. La primera vez, elegí la carpeta de OpenDots, revisá el diagnóstico y pulsá **Guardar y abrir**.
 2. Las aperturas siguientes recuperan esa instalación, detectan o inician el servidor y muestran directamente su interfaz. Si falta la compilación de producción, **Compilar e iniciar** autoriza npm run build. Si falla el arranque, la ventana de inicio muestra el motivo y permite reintentar.
 3. El menú **OpenDots → Configuración** abre una ventana independiente con el diagnóstico y el registro. Para cambiar de instalación, detené primero el servidor propio desde esa ventana.
@@ -66,6 +77,8 @@ El inicio con Windows está desactivado por defecto. Activarlo registra el ejecu
 
 Requisitos de compilación en Windows x64: Tauri CLI 2.13.1, Rust para el destino Windows y el toolchain de ese destino. La ventana usa WebView2 Evergreen. Para comprobar y arrancar esta versión de OpenDots se necesita Node 24 o posterior, según engines.node del proyecto seleccionado.
 
+El siguiente procedimiento genera la Preview liviana 0.1.0 para una instalación externa. Para la variante con motor incluido consultá el [flujo de CI](../../.github/workflows/opendots-preview.yml).
+
 Desde esta carpeta, usá una CLI existente y un caché de Cargo con las dependencias del lockfile. Si reutilizás el kit GNU de Studio, indicá también el directorio que contiene gcc y dlltool.
 
 ~~~powershell
@@ -83,7 +96,7 @@ npm test usa Node 24 con un npm asociado. Para comprobar el código real de Open
 
 [Arquitectura y fases siguientes](ARCHITECTURE.md) · [Evidencia de Fase 3](../../docs/progress/2026-12-27-opendots-desktop-phase3.md) · [Validación gráfica y consumo](../../docs/progress/2026-12-28-opendots-desktop-phase31.md) · [Perfiles y conexiones](../../docs/progress/2026-12-28-opendots-desktop-phase4.md)
 
-## Actualizar una instalación Preview existente
+## Actualizar el parche de una instalación externa
 
 Cerrá Desktop desde la bandeja y compilá los artefactos de producción de OpenDots con el parche actualizado aplicado sobre `2f2884d`. Si la instalación ya tiene el parche anterior, conservá una copia de sus archivos de programa antes de actualizar. Copiá los módulos del cambio (`gateway_managed.py` y `native_tools.py`) a `apps/duodecim-agent-lab/` dentro de la carpeta del programa, y el parche actualizado a `patches/`. Las preferencias, el SQLite y los perfiles se conservan en AppData. El ejecutable no necesita recompilarse para este cambio.
 

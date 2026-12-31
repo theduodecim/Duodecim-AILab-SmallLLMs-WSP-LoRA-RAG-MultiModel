@@ -47,4 +47,4 @@ node "$app/scripts/check-resources.mjs" standalone $stage
 $identity = & "$runtime/node.exe" -p 'process.platform + "/" + process.arch + "/" + process.version'
 if ($identity -ne 'win32/x64/v24.24.0') { throw 'Unexpected Node target or version' }
 & "$runtime/node.exe" "$runtime/node_modules/npm/bin/npm-cli.js" --version
-tar.exe -czf $archive -C $stage runtime opendots LICENSE-Duodecim
+& "$runtime/node.exe" "$app/scripts/archive-managed.cjs" $stage $archive
