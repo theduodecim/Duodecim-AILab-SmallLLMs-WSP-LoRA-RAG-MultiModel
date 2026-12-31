@@ -1,3 +1,45 @@
+diff --git a/src/client/Chat.tsx b/src/client/Chat.tsx
+index 54f6bf2..4baa3c3 100644
+--- a/src/client/Chat.tsx
++++ b/src/client/Chat.tsx
+@@ -244,6 +244,37 @@ export function Chat({
+     },
+     [dot.id, dot.name, running, latestBrowserCall?.id, onComputer],
+   );
++  // Only poll while this conversation has undelivered confirmations.
++  const pending = agent.messages.flatMap((message) => {
++    const match = message.role === 'assistant' && /^scheduled:(\d+):([a-f0-9-]{36})$/.exec(message.id);
++    return match && !agent.messages.some(m => m.id === match[2]) ? [Number(match[1])] : [];
++  });
++  const due = Math.min(...pending);
++  useEffect(() => {
++    if (!loaded || running || paused || !Number.isFinite(due)) return;
++    const controller = new AbortController();
++    let timer: number;
++    const poll = async () => {
++      try {
++        const { messages } = await api<{ messages: typeof agent.messages }>(
++          '/copilotkit/threads/' + encodeURIComponent(thread.id) + '/messages',
++          'GET', undefined, controller.signal,
++        );
++        if (controller.signal.aborted) return;
++        const ids = new Set(agent.messages.filter(m => m.role === 'assistant' &&
++          m.id.startsWith('scheduled:')).map(m => m.id.split(':')[2]));
++        for (const message of messages) {
++          if (message.role === 'assistant' && ids.has(message.id) &&
++              !agent.messages.some(m => m.id === message.id)) agent.addMessage(message);
++        }
++      } catch {
++        // Reconnect after a transient local server restart.
++      }
++      if (!controller.signal.aborted) timer = window.setTimeout(poll, 3000);
++    };
++    timer = window.setTimeout(poll, Math.max(0, due - Date.now()));
++    return () => { controller.abort(); window.clearTimeout(timer); };
++  }, [agent, due, loaded, paused, running, thread.id]);
+   const visible = agent.messages.filter(
+     (message) =>
+       !isInternalVoiceReceipt(message) &&
 diff --git a/src/client/WorkspaceDialog.tsx b/src/client/WorkspaceDialog.tsx
 index a117a8b..888ee8a 100644
 --- a/src/client/WorkspaceDialog.tsx
@@ -117,8 +159,37 @@ index 86b7da0..9a11cdf 100644
        const input = (args ?? {}) as Record<string, unknown>;
        if (current.tool.requiresApproval)
          return approvals
+diff --git a/src/server/delayed-reply.ts b/src/server/delayed-reply.ts
+new file mode 100644
+index 0000000..d4978da
+--- /dev/null
++++ b/src/server/delayed-reply.ts
+@@ -0,0 +1,23 @@
++// Accept explicit, one-off requests addressed to this chat only.
++export function delayedReply(text: string) {
++  const request = text.trim().match(
++    /^[¿¡]?(?:me\s+(?:mand[aá]s|envi[aá]s|dec[ií]s|respond[eé]s)|(?:mand[aá]|envi[aá]|dec[ií]|respond[eé])me|record[aá]me|recu[eé]rdame)\s+(.+)$/iu,
++  );
++  if (!request) return;
++  const duration = '(un|una|[1-9][0-9]{0,4})\\s+(segundos?|minutos?|horas?)';
++  const body = request[1].replace(/[?.!\s]+$/, '');
++  const suffix = body.match(new RegExp('^(.+?)\\s+en\\s+' + duration + '$', 'iu'));
++  const prefix = body.match(new RegExp('^en\\s+' + duration + '[, :]+(.+)$', 'iu'));
++  if (!suffix && !prefix) return;
++  const [payload, count, unit] = suffix ? suffix.slice(1) : [prefix![3], prefix![1], prefix![2]];
++  const amount = Number(count) || 1;
++  const seconds = amount * (/^h/i.test(unit) ? 3600 : /^m/i.test(unit) ? 60 : 1);
++  if (seconds > 86400 || !payload.trim()) return;
++  return {
++    due: Date.now() + seconds * 1000,
++    label: count + ' ' + unit,
++    prompt: /^.*?re(?:cord|cu[eé]rd)/iu.test(text.trim().split(/\s/)[0])
++      ? 'Repetí este recordatorio literalmente: ' + payload
++      : 'Respondé directamente en este chat, sin herramientas, a este pedido: ' + payload,
++  };
++}
 diff --git a/src/server/dot-agent.ts b/src/server/dot-agent.ts
-index 8b8ad00..3c09a4e 100644
+index 8b8ad00..d9acd64 100644
 --- a/src/server/dot-agent.ts
 +++ b/src/server/dot-agent.ts
 @@ -1,3 +1,4 @@
@@ -299,6 +370,15 @@ index 8b8ad00..3c09a4e 100644
                  ? {
                      containers: [{ id: conversation.learningContainerId }],
                      apiKey: this.config.intelligenceKey,
+@@ -408,7 +469,7 @@ export class DotAgent extends AbstractAgent {
+                     ? 10
+                     : 5,
+                 ),
+-                tools: [
++                tools: inference.getStore()?.delayed ? [] : [
+                   ...tanstackTools(serverTools),
+                   ...connected,
+                   ...converted.tools,
 diff --git a/src/server/index.ts b/src/server/index.ts
 index f9b4f23..b0431ea 100644
 --- a/src/server/index.ts
@@ -518,14 +598,14 @@ index 0000000..1f690a9
 +}
 diff --git a/src/server/local-inference.ts b/src/server/local-inference.ts
 new file mode 100644
-index 0000000..e41cc5e
+index 0000000..65d4a4b
 --- /dev/null
 +++ b/src/server/local-inference.ts
 @@ -0,0 +1,4 @@
 +import { AsyncLocalStorage } from 'node:async_hooks';
 +
 +// Keep diagnostics per turn. Never expose response bodies or request headers.
-+export const inference = new AsyncLocalStorage<{ status?: number }>();
++export const inference = new AsyncLocalStorage<{ status?: number; delayed?: boolean }>();
 diff --git a/src/server/page-tools.ts b/src/server/page-tools.ts
 index 6336a73..e0a0b98 100644
 --- a/src/server/page-tools.ts
@@ -822,10 +902,11 @@ index 5627444..c2269c6 100644
      return runThreadTurn(
 diff --git a/src/server/sqlite-agent-runner.ts b/src/server/sqlite-agent-runner.ts
 new file mode 100644
-index 0000000..57be739
+index 0000000..c9a6725
 --- /dev/null
 +++ b/src/server/sqlite-agent-runner.ts
-@@ -0,0 +1,353 @@
+@@ -0,0 +1,396 @@
++import { delayedReply } from './delayed-reply.js';
 +import { inference } from './local-inference.js';
 +import { randomUUID } from 'node:crypto';
 +import { DatabaseSync } from 'node:sqlite';
@@ -885,6 +966,13 @@ index 0000000..57be739
 +    this.db.exec(`
 +      PRAGMA foreign_keys=ON;
 +      PRAGMA busy_timeout=5000;
++      CREATE TABLE IF NOT EXISTS delayed_replies (
++        id TEXT PRIMARY KEY,
++        threadId TEXT NOT NULL REFERENCES thread_bindings(id) ON DELETE CASCADE,
++        due INTEGER NOT NULL,
++        body TEXT NOT NULL
++      );
++      CREATE INDEX IF NOT EXISTS delayed_due ON delayed_replies(threadId, due);
 +      CREATE TABLE IF NOT EXISTS local_messages (
 +        sequence INTEGER PRIMARY KEY,
 +        threadId TEXT NOT NULL REFERENCES thread_bindings(id) ON DELETE CASCADE,
@@ -954,6 +1042,18 @@ index 0000000..57be739
 +    scope?: LocalThreadEndpointScope,
 +  ): Message[] {
 +    if (!this.thread(threadId, scope?.ownerId)) return [];
++    // Materialize due messages on authenticated reads, including after restart.
++    const now = Date.now();
++    if (!this.active.has(threadId) && this.db.prepare(
++      'SELECT 1 FROM delayed_replies WHERE threadId=? AND due<=?',
++    ).get(threadId, now)) {
++      this.transaction(() => {
++        this.db.prepare(`INSERT INTO local_messages(threadId,id,body)
++          SELECT threadId,id,body FROM delayed_replies WHERE threadId=? AND due<=? ORDER BY due,rowid`)
++          .run(threadId, now);
++        this.db.prepare('DELETE FROM delayed_replies WHERE threadId=? AND due<=?').run(threadId, now);
++      });
++    }
 +    return this.db
 +      .prepare(
 +        'SELECT body FROM local_messages WHERE threadId=? ORDER BY sequence',
@@ -1057,6 +1157,8 @@ index 0000000..57be739
 +      forwardedProps: {},
 +      protocolVersion: input.protocolVersion,
 +    };
++    const scheduled = delayedReply(userMessage.content);
++    if (scheduled) serverInput.messages = [...history, { ...userMessage, content: scheduled.prompt }];
 +    agent.setMessages(serverInput.messages);
 +    agent.setState(serverInput.state);
 +    const stream = new ReplaySubject<BaseEvent>();
@@ -1068,7 +1170,7 @@ index 0000000..57be739
 +      done: Promise.resolve(),
 +    };
 +    this.active.set(threadId, active);
-+    const context: { status?: number } = {};
++    const context: { status?: number; delayed: boolean } = { delayed: !!scheduled };
 +    active.done = Promise.resolve().then(() => inference.run(context, async () => {
 +      const events: BaseEvent[] = [];
 +      let stage = 'inicio del turno';
@@ -1095,6 +1197,7 @@ index 0000000..57be739
 +                  ? diagnostic() : event;
 +                return;
 +              }
++              if (scheduled && event.type !== EventType.RUN_STARTED) return;
 +              const visible =
 +                event.type === EventType.RUN_STARTED
 +                  ? {
@@ -1110,9 +1213,27 @@ index 0000000..57be739
 +        outcome = diagnostic();
 +      }
 +      if (active.stopped) outcome = failed(true);
++      const confirmation: BaseEvent[] = [];
 +      try {
 +        this.transaction(() => {
-+          if (outcome.type === EventType.RUN_FINISHED) {
++          if (scheduled && outcome.type === EventType.RUN_FINISHED) {
++            const reply = agent.messages.findLast(m => m.role === 'assistant' && !known.has(m.id));
++            if (!reply || typeof reply.content !== 'string' || !reply.content.trim())
++              throw new Error('Missing delayed answer');
++            const id = randomUUID();
++            const messageId = 'scheduled:' + scheduled.due + ':' + id;
++            const content = 'Te lo mando en este chat en ' + scheduled.label + '.';
++            insertMessage.run(threadId, messageId, JSON.stringify({ id: messageId, role: 'assistant', content }));
++            this.db.prepare('INSERT INTO delayed_replies(id,threadId,due,body) VALUES(?,?,?,?)')
++              .run(id, threadId, scheduled.due, JSON.stringify({ id, role: 'assistant', content: reply.content }));
++            confirmation.push(
++              { type: EventType.TEXT_MESSAGE_START, messageId, role: 'assistant' } as BaseEvent,
++              { type: EventType.TEXT_MESSAGE_CONTENT, messageId, delta: content } as BaseEvent,
++              { type: EventType.TEXT_MESSAGE_END, messageId } as BaseEvent,
++            );
++            events.push(...confirmation);
++            outcome = { type: EventType.RUN_FINISHED, threadId, runId: input.runId } as BaseEvent;
++          } else if (outcome.type === EventType.RUN_FINISHED) {
 +            const persisted = new Set([...known, userMessage.id]);
 +            for (const message of agent.messages) {
 +              if (persisted.has(message.id)) continue;
@@ -1131,6 +1252,8 @@ index 0000000..57be739
 +        console.error('OpenDots local thread could not save its turn.');
 +      } finally {
 +        this.active.delete(threadId);
++        if (outcome.type === EventType.RUN_FINISHED)
++          for (const event of confirmation) stream.next(event);
 +        stream.next(outcome);
 +        stream.complete();
 +      }

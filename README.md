@@ -619,6 +619,8 @@ The [remote experiment](RAG/docs/v11-investigacion.md) compares generation, styl
 
 ## OpenDots Desktop
 
+La Preview 0.2.5 permite pedir respuestas diferidas en el chat local. SQLite conserva el resultado preparado hasta la entrega.
+
 La Preview 0.2.4 agrega compatibilidad con proveedores que rechazan resultados de herramientas y diagnósticos por etapa.
 
 La Preview 0.2.3 evita el listado por archivo al eliminar el motor incluido. La CI comprueba la conservación de SQLite y preferencias tras desinstalar.

@@ -188,7 +188,9 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
       assert.ok(request.headers.authorization === 'Bearer ' + modelToken)
       assert.equal(input.model, model)
       assert.equal(input.stream, true)
-      if (!input.tools) {
+      const delayed = input.messages.at(-1).content?.endsWith('sin herramientas, a este pedido: 1 + 1')
+      if (delayed) assert.equal(input.tools?.length ?? 0, 0)
+      else if (!input.tools) {
         assert.equal(input.messages.at(-1).tool_call_id, 'call_web')
         assert.equal(input.messages.at(-2).content, '')
       } else assert.deepEqual(input.tools.map(tool => tool.function.name).sort(), [
@@ -225,7 +227,8 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
         choices: [{ index: 0, delta, finish_reason }],
       }) + '\n\n')
       send({ role: 'assistant' })
-      if (latest === 'first message') {
+      if (delayed) send({ content: 'Respuesta diferida = 2' })
+      else if (latest === 'first message') {
         send({ content: 'first ' })
         reachedSlow()
         await unblock
@@ -367,6 +370,15 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
     assert.ok(failure.some(event => event.type === 'RUN_ERROR'))
     assert.match(failure.at(-1).message, /HTTP 503/)
     assert.ok(!JSON.stringify(failure).includes(modelToken))
+    const scheduled = turn(id, randomUUID(), [user('me mandas 1 + 1 en un minuto ?')])
+    const started = Date.now()
+    const confirmation = await run(origin, scheduled)
+    assert.match(textDeltas(confirmation), /en un minuto/)
+    assert.ok(!JSON.stringify(confirmation).includes('Respuesta diferida'))
+    const receipt = (await messages(origin)).messages.at(-1)
+    const due = Number(receipt.id.split(':')[1])
+    assert.ok(due >= started + 60000 && due <= Date.now() + 60000)
+    assert.equal(textDeltas(await run(origin, scheduled)), textDeltas(confirmation))
     const pending = turn(id, randomUUID(), [user('interrupt process')])
     const pendingRequest = api(origin, agent + '/run', { method: 'POST', body: pending })
     await Promise.race([interrupted, delay(5500, undefined, { ref: false }).then(() => { throw new Error('Interrupted turn did not reach fixture') })])
@@ -401,6 +413,12 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
     assert.equal(ledger.matched, true)
     const requests = ledger.calls
     await run(reopened, followUp)
+    assert.equal(ledger.calls, requests)
+    const delivered = async () => (await messages(reopened)).messages.filter(m => m.content === 'Respuesta diferida = 2')
+    assert.equal((await delivered()).length, 0)
+    await delay(Math.max(0, due - Date.now() + 100))
+    assert.equal((await delivered()).length, 1)
+    assert.equal((await delivered()).length, 1)
     assert.equal(ledger.calls, requests)
     await restarted.close()
     const sqlite = new DatabaseSync(database, { readOnly: true })

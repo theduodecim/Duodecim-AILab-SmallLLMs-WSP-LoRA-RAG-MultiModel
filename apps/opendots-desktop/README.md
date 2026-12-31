@@ -1,8 +1,12 @@
 # OpenDots Desktop Preview para Windows x64
 
-La Preview 0.2.4 de Actions incorpora OpenDots con el parche de Duodecim, Node 24 y las dependencias de producción. El supervisor de Tauri 2 abre la interfaz original en WebView2. También admite una instalación externa.
+La Preview 0.2.5 de Actions incorpora OpenDots con el parche de Duodecim, Node 24 y las dependencias de producción. El supervisor de Tauri 2 abre la interfaz original en WebView2. También admite una instalación externa.
 
 La Preview 0.2.4 normaliza los mensajes de herramientas y, ante un rechazo HTTP 400 o 422 al devolver resultados, pide al modelo que termine sin ofrecer más herramientas. Los errores del chat local indican la etapa y el estado HTTP disponible.
+
+## Respuestas diferidas en el chat local
+
+Probá «me mandás 1 + 1 en un minuto?» o «recordame en 10 minutos tomar agua». El motor prepara la respuesta con el modelo al recibir el pedido, sin herramientas, y guarda el resultado en SQLite. El chat abierto lo recupera al vencer el plazo. Si está cerrado, lo muestra cuando volvés a entrar. Admite pedidos únicos con segundos, minutos u horas hasta 24 horas, sin notificación externa, recurrencia ni tareas en segundo plano.
 
 ## Empezar con el motor incluido
 
