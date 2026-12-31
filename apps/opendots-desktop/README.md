@@ -4,6 +4,10 @@ La Preview 0.2.6 de Actions incorpora OpenDots con el parche de Duodecim, Node 2
 
 La Preview 0.2.4 normaliza los mensajes de herramientas y, ante un rechazo HTTP 400 o 422 al devolver resultados, pide al modelo que termine sin ofrecer más herramientas. Los errores del chat local indican la etapa y el estado HTTP disponible.
 
+En 0.2.6 el chat local omite los eventos de razonamiento intermedio del proveedor que interrumpían las llamadas web y MCP. Acepta plazos con «plz» o «por favor» y una corrección como «en un minuto» después de una respuesta de texto.
+
+El desinstalador 0.2.6 utiliza un auxiliar nativo para quitar el motor marcado. Si hay archivos bloqueados, cerrá OpenDots desde la bandeja y reintentá. Esta mejora se aplica al desinstalador que instala 0.2.6. Una versión anterior puede usar su desinstalador previo al actualizar.
+
 ## Respuestas diferidas en el chat local
 
 Probá «me mandás 1 + 1 en un minuto?» o «recordame en 10 minutos tomar agua». El motor prepara la respuesta con el modelo al recibir el pedido, sin herramientas, y guarda el resultado en SQLite. El chat abierto lo recupera al vencer el plazo. Si está cerrado, lo muestra cuando volvés a entrar. Admite pedidos únicos con segundos, minutos u horas hasta 24 horas, sin notificación externa, recurrencia ni tareas en segundo plano.

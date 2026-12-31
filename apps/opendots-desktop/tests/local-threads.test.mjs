@@ -188,7 +188,7 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
       assert.ok(request.headers.authorization === 'Bearer ' + modelToken)
       assert.equal(input.model, model)
       assert.equal(input.stream, true)
-      const delayed = input.messages.at(-1).content?.endsWith('sin herramientas, a este pedido: 1 + 1')
+      const delayed = input.messages.at(-1).content?.endsWith('sin herramientas, a este pedido: cuanto es 1+1')
       if (delayed) assert.equal(input.tools?.length ?? 0, 0)
       else if (!input.tools) {
         assert.equal(input.messages.at(-1).tool_call_id, 'call_web')
@@ -235,6 +235,7 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
         send({ content: 'reply' })
       } else if (latest === 'noticias de Elon Musk' || latest === 'tech news') {
         const web = latest === 'tech news'
+        send({ reasoning_content: 'private fixture' })
         if (toolOutput.role !== 'tool') {
           send({ tool_calls: [{ index: 0, id: web ? 'call_web' : 'call_news', type: 'function',
             function: web
@@ -351,9 +352,13 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
     assert.equal(textDeltas(second), 'fixture reply')
     assert.equal(ledger.sawCanonicalHistory, true)
     const news = await run(origin, turn(id, randomUUID(), [user('noticias de Elon Musk')]))
+    assert.ok(news.some(e => e.type === 'TOOL_CALL_RESULT' && e.toolCallId === 'call_news'))
+    assert.ok(!JSON.stringify(news).includes('private fixture'))
     assert.match(textDeltas(news), /twitter-search fixture Elon Musk/)
     const web = await run(origin, turn(id, randomUUID(), [user('tech news')]))
     assert.equal(web.filter(e => e.type === 'TOOL_CALL_START').length, 1)
+    assert.ok(web.some(e => e.type === 'TOOL_CALL_RESULT' && e.toolCallId === 'call_web'))
+    assert.ok(!JSON.stringify(web).includes('private fixture'))
     assert.match(textDeltas(web), /web_fetch fixture/)
     assert.ok(!JSON.stringify(web).includes(modelToken))
     const allowed = await run(origin, turn(id, randomUUID(), [user('read fixture page')]))
@@ -370,7 +375,7 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
     assert.ok(failure.some(event => event.type === 'RUN_ERROR'))
     assert.match(failure.at(-1).message, /HTTP 503/)
     assert.ok(!JSON.stringify(failure).includes(modelToken))
-    const scheduled = turn(id, randomUUID(), [user('me mandas 1 + 1 en un minuto ?')])
+    const scheduled = turn(id, randomUUID(), [user('mandame cuanto es 1+1 en un minuto plz')])
     const started = Date.now()
     const elapsedStart = performance.now()
     const confirmation = await run(origin, scheduled)

@@ -161,18 +161,23 @@ index 86b7da0..9a11cdf 100644
          return approvals
 diff --git a/src/server/delayed-reply.ts b/src/server/delayed-reply.ts
 new file mode 100644
-index 0000000..d4978da
+index 0000000..63cb80a
 --- /dev/null
 +++ b/src/server/delayed-reply.ts
-@@ -0,0 +1,23 @@
+@@ -0,0 +1,28 @@
 +// Accept explicit, one-off requests addressed to this chat only.
-+export function delayedReply(text: string) {
++export function delayedReply(text: string, canRepeat = false) {
++  if (canRepeat && /^en\s+(?:un|una|[1-9]\d{0,4})\s+(?:segundos?|minutos?|horas?)[!.?\s]*$/iu.test(text.trim())) {
++    text = 'mandame otra vez tu respuesta anterior ' + text.trim();
++  }
 +  const request = text.trim().match(
 +    /^[¿¡]?(?:me\s+(?:mand[aá]s|envi[aá]s|dec[ií]s|respond[eé]s)|(?:mand[aá]|envi[aá]|dec[ií]|respond[eé])me|record[aá]me|recu[eé]rdame)\s+(.+)$/iu,
 +  );
 +  if (!request) return;
 +  const duration = '(un|una|[1-9][0-9]{0,4})\\s+(segundos?|minutos?|horas?)';
-+  const body = request[1].replace(/[?.!\s]+$/, '');
++  const body = request[1]
++    .replace(/[\s,!.?]+(?:plz|pls|porfa|por favor|gracias)[?.!\s]*$/iu, '')
++    .replace(/[?.!\s]+$/, '');
 +  const suffix = body.match(new RegExp('^(.+?)\\s+en\\s+' + duration + '$', 'iu'));
 +  const prefix = body.match(new RegExp('^en\\s+' + duration + '[, :]+(.+)$', 'iu'));
 +  if (!suffix && !prefix) return;
@@ -189,7 +194,7 @@ index 0000000..d4978da
 +  };
 +}
 diff --git a/src/server/dot-agent.ts b/src/server/dot-agent.ts
-index 8b8ad00..d9acd64 100644
+index 8b8ad00..d8494dc 100644
 --- a/src/server/dot-agent.ts
 +++ b/src/server/dot-agent.ts
 @@ -1,3 +1,4 @@
@@ -290,7 +295,7 @@ index 8b8ad00..d9acd64 100644
          );
          const pages = pageAccess(
            this.workspace,
-@@ -333,10 +347,55 @@ export class DotAgent extends AbstractAgent {
+@@ -333,10 +347,60 @@ export class DotAgent extends AbstractAgent {
            apiKey: this.config.apiKey,
            baseURL: this.config.baseUrl ?? 'https://api.openai.com/v1',
            api: 'chat-completions',
@@ -340,6 +345,11 @@ index 8b8ad00..d9acd64 100644
 +                },
 +              }
 +            : {}),
++        });
++        // The local AG-UI bridge rejects tool calls following reasoning events.
++        // Suppress only the optional reasoning hook on this turn's adapter.
++        if (local) Object.defineProperty(adapter, 'extractReasoning', {
++          value: () => undefined,
          });
          const start = async () => {
            const appTools =
@@ -347,7 +357,7 @@ index 8b8ad00..d9acd64 100644
              this.config.composioApiKey &&
              initialSettings.appsAllowed &&
              dot.appsAllowed
-@@ -356,16 +415,18 @@ export class DotAgent extends AbstractAgent {
+@@ -356,16 +420,18 @@ export class DotAgent extends AbstractAgent {
            const serverTools = [
              ...tools,
              ...appTools,
@@ -370,7 +380,7 @@ index 8b8ad00..d9acd64 100644
                  ? {
                      containers: [{ id: conversation.learningContainerId }],
                      apiKey: this.config.intelligenceKey,
-@@ -408,7 +469,7 @@ export class DotAgent extends AbstractAgent {
+@@ -408,7 +474,7 @@ export class DotAgent extends AbstractAgent {
                      ? 10
                      : 5,
                  ),
@@ -902,10 +912,10 @@ index 5627444..c2269c6 100644
      return runThreadTurn(
 diff --git a/src/server/sqlite-agent-runner.ts b/src/server/sqlite-agent-runner.ts
 new file mode 100644
-index 0000000..c9a6725
+index 0000000..02b5c70
 --- /dev/null
 +++ b/src/server/sqlite-agent-runner.ts
-@@ -0,0 +1,396 @@
+@@ -0,0 +1,399 @@
 +import { delayedReply } from './delayed-reply.js';
 +import { inference } from './local-inference.js';
 +import { randomUUID } from 'node:crypto';
@@ -1157,7 +1167,10 @@ index 0000000..c9a6725
 +      forwardedProps: {},
 +      protocolVersion: input.protocolVersion,
 +    };
-+    const scheduled = delayedReply(userMessage.content);
++    const previous = history.at(-1);
++    const scheduled = delayedReply(userMessage.content,
++      previous?.role === 'assistant' && !previous.id.startsWith('scheduled:') &&
++      typeof previous.content === 'string' && !!previous.content.trim());
 +    if (scheduled) serverInput.messages = [...history, { ...userMessage, content: scheduled.prompt }];
 +    agent.setMessages(serverInput.messages);
 +    agent.setState(serverInput.state);
