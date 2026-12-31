@@ -23,8 +23,12 @@ $env:OPENDOTS_ISOLATED_ROOT = Join-Path $managed 'opendots'
 
 # The supervisor locates the runtime relative to its own executable. Copy the
 # test harness beside the installed app only on this throw-away CI machine.
-$tests = @(Get-ChildItem "$env:CARGO_TARGET_DIR/debug/deps/opendots_desktop-*.exe")
+$tests = @(Get-ChildItem -LiteralPath "$env:CARGO_TARGET_DIR/debug" -File -Recurse -Filter 'opendots_desktop-*.exe')
 if ($tests.Count -ne 1) { throw 'Expected one Desktop test binary' }
 $harness = Join-Path $install 'supervisor-test.exe'
 Copy-Item -LiteralPath $tests[0].FullName -Destination $harness
-& $harness --ignored --exact supervisor::tests::installed_backend_uses_private_sqlite_and_stops
+$case = 'supervisor::tests::installed_backend_uses_private_sqlite_and_stops'
+if ((& $harness --list --ignored --exact $case) -notcontains "${case}: test") {
+    throw 'Installed supervisor test is missing'
+}
+& $harness --ignored --exact $case
