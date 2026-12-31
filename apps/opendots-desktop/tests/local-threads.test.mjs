@@ -19,6 +19,11 @@ const modelToken = randomBytes(32).toString('hex')
 const currentOwner = 'synthetic-owner'
 const contentMarker = 'PAG-' + randomBytes(4).toString('hex')
 const model = 'synthetic-sse'
+// Fictional research log. Preserve unknowns, measured zero and provenance separately.
+const report = [
+  contentMarker, 'source=https://example.invalid/lesson', 'day1.views=0',
+  'day2.views=N/D', 'intent=course inquiry', 'approval=pending',
+].join('\n')
 const cleanEnv = Object.fromEntries(Object.entries(process.env).filter(([key]) =>
   /^(systemroot|windir|path|temp|tmp|comspec|userprofile|localappdata|appdata)$/i.test(key)
 ))
@@ -198,7 +203,7 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
         const callId = latest === 'read fixture page' ? 'call_allowed' : 'call_denied'
         if (toolOutput.role === 'tool' && toolOutput.tool_call_id === callId) {
           if (callId === 'call_allowed') {
-            ledger.matched = JSON.stringify(toolOutput.content).includes(contentMarker)
+            ledger.matched = report.split('\n').every(field => JSON.stringify(toolOutput.content).includes(field))
             send({ content: 'Page code ' + contentMarker })
           } else {
             ledger.denied = /not granted|revoked/i.test(JSON.stringify(toolOutput.content)) &&
@@ -252,7 +257,7 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
       method: 'POST', body: { name: 'Unassigned Space' },
     }), 201)).id
     page = await json(api(origin, 'spaces/' + home.id + '/pages', {
-      method: 'POST', body: { title: 'Synthetic page', content: contentMarker },
+      method: 'POST', body: { title: 'Synthetic page', content: report },
     }), 201)
     const pageConversation = await json(api(origin, 'spaces/' + home.id + '/pages/' + page.id + '/conversation', {
       method: 'POST', body: { dotId: dot.id },
@@ -322,6 +327,16 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
     assert.match(interruptedReplay.at(-1).message, /interrupted/)
     assert.equal(ledger.calls, beforeRetry)
     assert.equal(textDeltas(await run(reopened, turn(id, randomUUID(), [user('recovered')]))), 'fixture reply')
+    ledger.matched = false
+    // A new conversation cannot rely on the previous conversation's tool response.
+    const next = await createConversation(reopened, dot.id, 'Daily research follow-up')
+    const followUp = turn(next.id, randomUUID(), [user('read fixture page')])
+    const answer = await run(reopened, followUp)
+    assert.ok(answer.some(event => event.type === 'TOOL_CALL_RESULT'))
+    assert.equal(ledger.matched, true)
+    const requests = ledger.calls
+    await run(reopened, followUp)
+    assert.equal(ledger.calls, requests)
     await restarted.close()
     const sqlite = new DatabaseSync(database, { readOnly: true })
     try {

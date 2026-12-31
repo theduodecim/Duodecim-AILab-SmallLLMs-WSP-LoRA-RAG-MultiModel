@@ -6,11 +6,28 @@ $installer = @(Get-ChildItem -LiteralPath $dir -File -Filter '*.exe')
 if ($installer.Count -ne 1) { throw 'Expected one installer' }
 $install = Join-Path $env:RUNNER_TEMP 'OpenDots Desktop Test'
 if (Test-Path $install) { throw 'Expected an empty installation target' }
-$result = Start-Process -FilePath $installer[0].FullName -ArgumentList "/S /D=$install" -Wait -PassThru
-if ($result.ExitCode -ne 0) { throw "NSIS failed ($($result.ExitCode))" }
+function Install-Preview($exe, $flags) {
+    $result = Start-Process -FilePath $exe -ArgumentList "/S $flags /D=$install" -Wait -PassThru
+    if ($result.ExitCode -ne 0) { throw "NSIS failed ($($result.ExitCode))" }
+}
+Install-Preview "$env:RUNNER_TEMP/previous.exe" ''
 $managed = Join-Path $install 'duodecim-managed'
 $node = Join-Path $managed 'runtime/node.exe'
-foreach ($file in @('opendots-desktop.exe','apps/duodecim-agent-lab/gateway_managed.py',
+$gateway = Join-Path $install 'apps/duodecim-agent-lab/gateway_managed.py'
+if (!(Test-Path $gateway)) { throw 'Missing previous gateway fixture' }
+$data = Join-Path $env:LOCALAPPDATA 'OpenDots Desktop'
+if (Test-Path $data) { throw 'Expected a clean CI profile' }
+New-Item -ItemType Directory -Path "$data/threads/bundled" | Out-Null
+$env:OD_TEST_DB = "$data/threads/bundled/pilot.sqlite"
+$preferences = "$data/desktop-preferences.json"
+'{"notifications":false}' | Set-Content $preferences
+& $node tests/upgrade-db.mjs seed
+$before = (Get-FileHash $preferences).Hash
+Install-Preview $installer[0].FullName '/UPDATE'
+if (Test-Path $gateway) { throw 'External gateway unexpectedly installed' }
+if ((Get-FileHash $preferences).Hash -ne $before) { throw 'Preferences changed' }
+& $node tests/upgrade-db.mjs verify
+foreach ($file in @('opendots-desktop.exe',
                     'duodecim-managed/.opendots-installed','duodecim-managed/runtime/LICENSE',
                     'duodecim-managed/opendots/LICENSE','duodecim-managed/LICENSE-Duodecim')) {
     if (!(Test-Path -LiteralPath (Join-Path $install $file) -PathType Leaf)) { throw "Missing $file" }

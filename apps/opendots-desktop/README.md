@@ -1,12 +1,12 @@
 # OpenDots Desktop Preview para Windows x64
 
-La Preview 0.2.0 de Actions incorpora OpenDots con el parche de Duodecim, Node 24 y las dependencias de producción. El supervisor de Tauri 2 abre la interfaz original en WebView2. También admite una instalación externa.
+La Preview 0.2.1 de Actions incorpora OpenDots con el parche de Duodecim, Node 24 y las dependencias de producción. El supervisor de Tauri 2 abre la interfaz original en WebView2. También admite una instalación externa.
 
 ## Empezar con el motor incluido
 
 1. Cerrá la aplicación anterior desde la bandeja con **Salir de OpenDots Desktop**. Ejecutá el instalador por usuario y abrí **OpenDots Desktop Preview** desde Inicio.
 2. En **Instalación → OpenDots incluido**, creá y guardá una clave de propietario de 24 a 256 caracteres ASCII visibles, sin espacios. Pulsá **Guardar y abrir OpenDots incluido**. Ingresá esa misma clave cuando OpenDots pida el token de propietario. La clave del servidor queda protegida con DPAPI de tu cuenta de Windows.
-3. En **Configuración → Modelos y conexiones**, configurá y aplicá un perfil compatible con OpenAI para usar el chat. El motor incluido utiliza SQLite local y escucha en `127.0.0.1:4310`. Hybrid + Laya es opcional y requiere los entornos Python, llama-server y pesos del laboratorio.
+3. En **Configuración → Modelos y conexiones**, configurá y aplicá un perfil compatible con OpenAI para usar el chat. El motor incluido utiliza SQLite local y escucha en `127.0.0.1:4310`. Para usar Hybrid + Laya como proveedor externo elegí su endpoint compatible. La Preview 0.2.1 excluye los módulos Python del gateway. Si utilizabas el arranque administrado, configurá el árbol externo del gateway antes de actualizar o desactivá ese arranque.
 4. Las aperturas siguientes recuperan la selección guardada. Si ya tenías una instalación externa, conservás esa selección. Para cambiar al motor incluido, detené el servidor propio desde Configuración. Cada instalación externa mantiene su historial separado. El cambio no migra conversaciones.
 
 El instalador usa `tar.exe` de Windows 10/11 y WebView2 Evergreen. Si falta WebView2 requiere conexión para el instalador de Microsoft. La Preview está sin firmar. La carpeta `duodecim-managed` dentro del programa contiene únicamente archivos reemplazables. Nunca guardes datos o claves allí. El historial del motor incluido se guarda en `%LOCALAPPDATA%\OpenDots Desktop\threads\bundled\pilot.sqlite`, fuera del programa.
@@ -17,10 +17,10 @@ El instalador usa `tar.exe` de Windows 10/11 y WebView2 Evergreen. Si falta WebV
 
 1. Cerrá cualquier instancia anterior de Desktop con **Salir de OpenDots Desktop**. Ejecutá el instalador NSIS y abrí **OpenDots Desktop Preview** desde el menú Inicio. En la última pantalla podés elegir el acceso directo de escritorio.
 2. Seleccioná una carpeta de OpenDots compatible. El diagnóstico comprueba Node 24 con npm, la instalación y la compilación de producción. Podés seleccionar el `node.exe` de fnm si la detección automática no lo encuentra. **Guardar y abrir** inicia una compilación existente. Si falta, autorizá **Compilar e iniciar** una vez que estén disponibles las dependencias de esa instalación.
-3. En **OpenDots → Configuración → Modelos y conexiones** elegí la configuración original, un perfil de inferencia OpenAI-compatible o Hybrid + Laya administrados. Para Hybrid elegí la carpeta con los modelos y runtimes locales ya preparados. Dejá vacío el campo del gateway para usar el incluido con el instalador. Reiniciá OpenDots para aplicar las opciones de arranque.
+3. En **OpenDots → Configuración → Modelos y conexiones** elegí la configuración original, un perfil de inferencia OpenAI-compatible o Hybrid + Laya administrados. Para Hybrid elegí la carpeta con los modelos y runtimes locales ya preparados. Indicá la raíz externa del proyecto que contiene el gateway. Reiniciá OpenDots para aplicar las opciones de arranque.
 4. Para usar SQLite local, seguí los pasos del piloto más abajo con una copia separada. Para cambiar las preferencias de bandeja, abrí **Configuración → Escritorio**.
 
-Requiere Windows x64, WebView2 Evergreen y una instalación de OpenDots con Node 24 y npm. Con WebView2 ausente, NSIS solicita el instalador oficial de Microsoft y requiere conexión a Internet para ese paso. Para Hybrid + Laya hacen falta además los runtimes, los entornos Python y los pesos locales preparados en el laboratorio. El instalador incluye el código del gateway y el parche de SQLite. Los modelos y runtimes se seleccionan aparte.
+Requiere Windows x64, WebView2 Evergreen y una instalación de OpenDots con Node 24 y npm. Con WebView2 ausente, NSIS solicita el instalador oficial de Microsoft y requiere conexión a Internet para ese paso. Para Hybrid + Laya hacen falta además los runtimes, los entornos Python y los pesos locales preparados en el laboratorio. El instalador 0.1.0 incluye el código del gateway y el parche de SQLite. Los modelos y runtimes se seleccionan aparte.
 
 La instalación es por usuario y guarda sus archivos en `%LOCALAPPDATA%\OpenDots Desktop Preview` por defecto. La configuración, los perfiles protegidos, el historial SQLite local y los registros viven en `%LOCALAPPDATA%\OpenDots Desktop`. Desinstalar conserva esa carpeta y la instalación de OpenDots seleccionada. Para terminar los servicios antes de desinstalar, usá **Salir de OpenDots Desktop** en la bandeja.
 
@@ -63,7 +63,7 @@ npm run build
 
 `$patch` debe contener la ruta absoluta al parche. Para revertirlo en la copia, usá `git apply --reverse $patch` y volvé a compilar. Seleccioná **SQLite local · experimental** y proporcioná un `OWNER_TOKEN` de al menos 24 caracteres en el entorno del proceso. Desktop asigna un archivo SQLite en su directorio de datos propio para cada instalación. Para un arranque directo, definí en el entorno `OPENDOTS_CONVERSATIONS=local` y una ruta absoluta nueva en `OPENDOTS_LOCAL_DATABASE_PATH`. Los tres parámetros de inferencia se conservan.
 
-El arranque administrado necesita la carpeta del laboratorio que contiene los artefactos existentes. La versión instalada usa el gateway incluido. El árbol de código del gateway sigue disponible como opción explícita para desarrollo. Verifica el puerto antes de iniciar servicios e introduce credenciales efímeras en los entornos de los procesos. Voz, Slack, habilidades remotas y tareas programadas quedan fuera del piloto. [Resultados y limitaciones de Fase 5](../../docs/progress/2026-12-28-opendots-desktop-phase5-local-threads.md).
+El arranque administrado necesita la carpeta del laboratorio que contiene los artefactos existentes. La versión 0.2.1 requiere un gateway externo. El árbol de código del gateway sigue disponible como opción explícita para desarrollo. Verifica el puerto antes de iniciar servicios e introduce credenciales efímeras en los entornos de los procesos. Voz, Slack, habilidades remotas y tareas programadas quedan fuera del piloto. [Resultados y limitaciones de Fase 5](../../docs/progress/2026-12-28-opendots-desktop-phase5-local-threads.md).
 
 ## Bandeja y preferencias de Windows
 

@@ -54,6 +54,16 @@ jobs:
         run: npm test
       - name: Build pinned OpenDots and prepare Node x64
         run: ./scripts/prepare-managed.ps1
+      - name: Build upgrade fixture with previous resources
+        run: |
+          $fixture = Get-Content src-tauri/tauri.managed.conf.json -Raw | ConvertFrom-Json
+          $fixture.version = '0.2.0'
+          $fixture.bundle.resources = @{ '../.local/duodecim-managed.tar.gz' = 'duodecim-managed.tar.gz' }
+          $fixture | ConvertTo-Json -Depth 10 | Set-Content .local/fixture.json
+          npm run build:preview -- --config .local/fixture.json --target x86_64-pc-windows-msvc -- --locked
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $dir = Join-Path $env:CARGO_TARGET_DIR 'x86_64-pc-windows-msvc/release/bundle/nsis'
+          Move-Item "$dir/*_0.2.0_x64-setup.exe" "$env:RUNNER_TEMP/previous.exe"
       - name: Build NSIS Preview with bundled backend
         run: npm run build:preview -- --config src-tauri/tauri.managed.conf.json --target x86_64-pc-windows-msvc -- --locked
       - name: Install NSIS and test SQLite and supervisor without global Node
