@@ -1,0 +1,27 @@
+name: Publish OpenDots Preview 0.2.2
+on:
+  push:
+    branches: [release/opendots-022]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Verify Windows installer and publish Preview
+        run: |
+          set -eu
+          gh api repos/$GH_REPO/actions/artifacts/18354168874/zip > setup.zip
+          echo '7358b543dad194cd8b020e514c03aecf1886c6920adc0341d3e417061e4036dc  setup.zip' | sha256sum -c -
+          file=OpenDots-Desktop-Preview-0.2.2-x64-setup.exe
+          unzip -p setup.zip '*.exe' > "$file"
+          echo "17363211f30bd6b9d87f1ae726a691c6ad8d2c2c0ff28fe8649d8847b2bed4b9  $file" | sha256sum -c -
+          gh release create opendots-v0.2.2 "$file" --target 5bd90d118a4c9ad3d80315bdb59be64d7ffef57a --prerelease --title 'OpenDots Desktop Preview 0.2.2 · Windows x64' --notes 'Descargá el instalador .exe y ejecutalo en Windows 10/11 x64. Si actualizás, cerrá OpenDots desde la bandeja y respaldá tus datos antes de instalar. Instalador sin firma. WebView2 puede requerir Internet.
+
+          Incluye Node.js, el backend local con SQLite y herramientas MCP de solo lectura habilitadas por Dot sin aprobación. Configurá tu proveedor de modelo por separado. Hybrid + Laya es externo.
+
+          SHA-256 `17363211f30bd6b9d87f1ae726a691c6ad8d2c2c0ff28fe8649d8847b2bed4b9`'
