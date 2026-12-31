@@ -39,7 +39,10 @@ jobs:
       - name: Use the locked Studio Tauri CLI
         run: npm ci --prefix ../duodecim-studio --include=dev --include=optional --ignore-scripts --no-audit --no-fund
       - name: Select Rust for Windows x64
-        run: rustup default stable-x86_64-pc-windows-msvc
+        run: |
+          # The default checkout path puts release libraries at MSVC's MAX_PATH limit.
+          "CARGO_TARGET_DIR=$env:RUNNER_TEMP/opendots" >> $env:GITHUB_ENV
+          rustup default stable-x86_64-pc-windows-msvc
       # identity.rs uses Windows PowerShell with a three-second probe deadline.
       # Initialize CIM on the fresh runner without changing the supervisor's checks.
       - name: Check Windows process inspection
@@ -53,12 +56,13 @@ jobs:
         run: npm run build:preview -- --target x86_64-pc-windows-msvc -- --locked
       - name: Verify single installer and write SHA-256
         run: |
-          $dir = 'src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis'
+          $dir = Join-Path $env:CARGO_TARGET_DIR 'x86_64-pc-windows-msvc/release/bundle/nsis'
           $files = @(Get-ChildItem -LiteralPath $dir -File -Filter '*.exe')
           if ($files.Count -ne 1 -or $files[0].Length -eq 0) { throw 'Expected one nonempty NSIS installer' }
           $file = $files[0]
           $hash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
           "$hash  $($file.Name)" | Set-Content -LiteralPath "$($file.FullName).sha256" -Encoding utf8NoBOM
+          Write-Output "$hash  $($file.Name)"
           "SHA-256: $hash" >> $env:GITHUB_STEP_SUMMARY
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
@@ -66,5 +70,5 @@ jobs:
           if-no-files-found: error
           retention-days: 7
           path: |
-            apps/opendots-desktop/src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe
-            apps/opendots-desktop/src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe.sha256
+            ${{ runner.temp }}/opendots/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe
+            ${{ runner.temp }}/opendots/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe.sha256
