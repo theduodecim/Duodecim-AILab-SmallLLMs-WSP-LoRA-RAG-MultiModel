@@ -6,6 +6,7 @@ mod identity;
 mod installation;
 mod model_probe;
 mod models;
+mod openbot;
 mod picker;
 mod process;
 mod preferences;

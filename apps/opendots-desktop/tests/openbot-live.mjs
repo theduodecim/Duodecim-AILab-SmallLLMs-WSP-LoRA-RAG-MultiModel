@@ -29,6 +29,7 @@ async function page(route) {
       res.end('<button onclick="this.innerText=123">Press</button><p>'+ (req.headers.cookie||'guest')+'</p>')
     }).listen(8199,'127.0.0.1')`])
   await delay(1000)
+  await act('snapshot')
   await act('navigate', { url: 'http://127.0.0.1:8199/' + route })
 }
 try {
@@ -61,6 +62,10 @@ try {
   paused = false
   await service.permissions(a,{shell:false})
   await assert.rejects(act('exec',{command:'true'}), /permission/)
+  execFileSync(process.execPath, ['--test', new URL('./local-threads.test.mjs', import.meta.url).pathname], {
+    stdio:'inherit', env:{...process.env, OPENDOTS_ISOLATED_ROOT:process.cwd(), OPENDOTS_TEST_COMPUTER:'live',
+      COMPUTER_NAMESPACE:ns, COMPUTER_TOKEN:config.computerToken, COMPUTER_SUPERVISOR_TOKEN:config.computerSupervisorToken},
+  })
   console.log('OpenBot live Docker isolation, terminal, files, browser, control and persistent cookie passed')
 } finally {
   lifecycle('stop')

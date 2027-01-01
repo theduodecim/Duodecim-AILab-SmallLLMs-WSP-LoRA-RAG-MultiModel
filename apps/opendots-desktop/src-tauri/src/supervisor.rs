@@ -425,6 +425,11 @@ impl Supervisor {
                 env.push(("DATABASE_PATH", directory.join("threads/bundled/intelligence.sqlite").into_os_string()));
             }
         }
+        let openbot = if bundled && preferences.local_openbot {
+            self.change(Phase::Building, "Preparando OpenBot con Docker. La primera descarga puede tardar varios minutos.");
+            let data = self.log.parent().ok_or("Falta la carpeta de datos.")?;
+            Some(crate::openbot::Local::start(&project.node.executable, &project.root, data, &mut env, cancel)?)
+        } else { None };
         let mut managed = None;
         if preferences.local_threads {
             let marker = project.root.join("dist/server/server/sqlite-agent-runner.js");
@@ -529,6 +534,10 @@ impl Supervisor {
             thread::sleep(Duration::from_millis(200));
         }
         self.shutdown(&server, Some(pid));
+        if let Some(local) = openbot {
+            self.change(Phase::Stopping, "Deteniendo OpenBot y conservando perfiles y archivos.");
+            local.stop()?;
+        }
         if let Some(services) = managed {
             services.close();
             return Ok((Phase::Idle, "OpenDots, Hybrid y gateway detenidos."));
