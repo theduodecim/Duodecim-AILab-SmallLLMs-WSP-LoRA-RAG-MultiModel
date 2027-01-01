@@ -1,0 +1,31 @@
+name: Publish OpenDots Preview 0.3.1
+on:
+  push:
+    branches: [release/opendots-031]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Verify Windows installer and publish Preview
+        run: |
+          set -eu
+          gh api repos/$GH_REPO/actions/artifacts/18425786940/zip > setup.zip
+          echo '11308c733e7b6bdac5234851df6b3fb2a62191936a5f44fa9d3e7774ab1d1dfb  setup.zip' | sha256sum -c -
+          file=OpenDots-Desktop-Preview-0.3.1-x64-setup.exe
+          unzip -p setup.zip '*.exe' > "$file"
+          echo "a92b7ae9022730043c164b750ae3ca5481a5f4e3f76a9324a15ba8ff563fa39c  $file" | sha256sum -c -
+          gh release create opendots-v0.3.1 "$file" --target 6cbbf9b1f9c6be84f7fc15029b2845d4120fd24c --latest --title 'OpenDots Desktop Preview 0.3.1 · Windows x64' --notes 'Descargá el único instalador .exe para Windows 10/11 x64. Si actualizás, cerrá OpenDots desde la bandeja y respaldá tus datos antes de instalar. Instalador sin firma. WebView2 puede requerir Internet.
+
+          Incluye Node.js, el motor OpenDots, SQLite, tareas programadas, investigación por objetivos, revisión de páginas y aprobaciones MCP. Configurá tu modelo por separado. Hybrid + Laya sigue siendo externo.
+
+          OpenBot local es opcional y requiere Docker Desktop con WSL2 y contenedores Linux. El primer arranque descarga las imágenes. [Guía de activación](https://github.com/theduodecim/Duodecim-AILab-SmallLLMs-WSP-LoRA-RAG-MultiModel/blob/opendots-v0.3.1/apps/opendots-desktop/OPENBOT.md).
+
+          [Pruebas de CI](https://github.com/theduodecim/Duodecim-AILab-SmallLLMs-WSP-LoRA-RAG-MultiModel/actions/runs/53198003750). El instalador Windows y los contenedores Linux se probaron por separado. Queda pendiente validar el recorrido completo en Windows con WSL2.
+
+          SHA-256 `a92b7ae9022730043c164b750ae3ca5481a5f4e3f76a9324a15ba8ff563fa39c`'
