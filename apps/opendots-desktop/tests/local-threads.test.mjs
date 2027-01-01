@@ -567,7 +567,8 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
     assert.ok(result.task.nextRunAt >= result.runs[0].startedAt + 60000)
     const transcript = await json(api(reopened, 'copilotkit/threads/' + clock.id + '/messages'))
     assert.match(transcript.messages[0].id, /^opendots:scheduled_task:/)
-    assert.equal(transcript.messages.at(-1).content, 'fixture reply')
+    assert.equal(transcript.messages.findLast(m => m.role === 'assistant').content, 'fixture reply')
+    if (withDocker) assert.equal(transcript.messages.filter(m => m.role === 'tool').length, 6)
     assert.equal(ledger.calls, requests + (withDocker ? 7 : 1))
     for (const action of ['pause', 'cancel']) {
       const change = await json(api(reopened, 'tasks/' + task.id + '/actions', { method: 'POST', body: { action } }))

@@ -57,6 +57,11 @@ try {
   assert.match(JSON.stringify(await act('files_read',{path:'proof.txt'})), /durable/)
   await page('check')
   assert.match(JSON.stringify(await act('read')), /demo=retained/)
+  const fresh = await act('snapshot')
+  assert.ok(fresh.elements[0]?.ref)
+  await act('click', {ref:fresh.elements[0].ref, snapshotId:fresh.snapshotId})
+  assert.match(JSON.stringify(await act('read')), /123/)
+  console.log('Real Chromium navigation, owner handoff, cookie restart and agent click verified')
   paused = true
   await assert.rejects(act('exec',{command:'true'}), /paused/)
   paused = false

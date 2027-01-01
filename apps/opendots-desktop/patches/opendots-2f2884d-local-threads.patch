@@ -108,7 +108,7 @@ index 54f6bf2..7b4eb59 100644
              onKeyDown={(e) => {
                if (shouldSubmitComposerOnKeyDown(e)) {
 diff --git a/src/client/ComputerPanel.tsx b/src/client/ComputerPanel.tsx
-index ff769e8..c732b24 100644
+index ff769e8..d98b7d2 100644
 --- a/src/client/ComputerPanel.tsx
 +++ b/src/client/ComputerPanel.tsx
 @@ -247,7 +247,11 @@ export function ComputerPanel({ dot }: { dot: Dot }) {
@@ -143,7 +143,7 @@ index ff769e8..c732b24 100644
                          browser: 'Browser',
                          files: 'Workspace files',
                          shell: 'Terminal commands',
-+                        scheduled: 'Allow scheduled tasks to start and use this computer with these permissions',
++                        scheduled: 'Allow scheduled tasks to start and use this computer and any authorized direct page writes',
                        }[permission]
                      }
                    </label>
@@ -436,7 +436,7 @@ index 0000000..63cb80a
 +  };
 +}
 diff --git a/src/server/dot-agent.ts b/src/server/dot-agent.ts
-index 8b8ad00..8b31bf6 100644
+index 8b8ad00..a5cfd71 100644
 --- a/src/server/dot-agent.ts
 +++ b/src/server/dot-agent.ts
 @@ -1,3 +1,6 @@
@@ -645,7 +645,7 @@ index 8b8ad00..8b31bf6 100644
              ...appTools,
 -            ...pageTools(pages),
 -            ...(computer.configured
-+            ...pageTools(pages, local && !((interactive || scheduledTask) && this.config.pageWriterDots?.includes(dot.id)), local),
++            ...pageTools(pages, local && !((interactive || (scheduledTask && computerReady)) && this.config.pageWriterDots?.includes(dot.id)), local),
 +            ...(computerReady
                ? computerTools(computer, dot.id, check, controller.signal)
                : []),
@@ -1317,10 +1317,10 @@ index 0000000..0a1cee9
 +}
 diff --git a/src/server/sqlite-agent-runner.ts b/src/server/sqlite-agent-runner.ts
 new file mode 100644
-index 0000000..d1b228e
+index 0000000..0e6f3e1
 --- /dev/null
 +++ b/src/server/sqlite-agent-runner.ts
-@@ -0,0 +1,453 @@
+@@ -0,0 +1,462 @@
 +import { pageReviewTool } from '../shared/page-review.js';
 +import { connectionActionTool } from '../shared/connection-types.js';
 +import { scheduledTaskMessagePrefix } from '../shared/scheduled-message.js';
@@ -1339,7 +1339,7 @@ index 0000000..d1b228e
 +  ThreadAccessDeniedError,
 +  ThreadAlreadyRunningError,
 +} from '@copilotkit/runtime/v2';
-+import { concat, EMPTY, from, lastValueFrom, ReplaySubject } from 'rxjs';
++import { concat, EMPTY, from, lastValueFrom, tap, ReplaySubject } from 'rxjs';
 +
 +const failed = (interrupted = false): BaseEvent => ({
 +  type: EventType.RUN_ERROR,
@@ -1522,15 +1522,24 @@ index 0000000..d1b228e
 +    };
 +    signal.addEventListener('abort', stop, { once: true });
 +    try {
++      // AG-UI can merge the final answer into the assistant message that
++      // owns the calls. Its tool results then come last in the transcript.
++      // Require fresh text after the last tool, never an earlier progress note.
++      let answerId: string | undefined;
 +      const terminal = await lastValueFrom(this.runTurn({
 +        agent, threadId, input, ownerId: this.ownerId,
-+      }, true, !voice));
++      }, true, !voice).pipe(tap(event => {
++        if (event.type === EventType.TOOL_CALL_START || event.type === EventType.TOOL_CALL_RESULT)
++          answerId = undefined;
++        if (event.type === EventType.TEXT_MESSAGE_CONTENT)
++          answerId = (event as { messageId?: string }).messageId;
++      })));
 +      signal.throwIfAborted();
 +      if (terminal.type !== EventType.RUN_FINISHED)
 +        throw new Error('Background conversation failed. Review the chat before retrying.');
 +      const messages = agent.messages;
 +      const start = messages.findIndex(m => m.id === id);
-+      const answer = messages.at(-1);
++      const answer = messages.slice(start + 1).findLast(m => m.id === answerId);
 +      if (start < 0 || answer?.role !== 'assistant' ||
 +          typeof answer.content !== 'string' || !answer.content.trim())
 +        throw new Error('Background turn returned no answer.');

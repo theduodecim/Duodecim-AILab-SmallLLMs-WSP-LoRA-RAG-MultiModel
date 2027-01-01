@@ -35,8 +35,16 @@ try {
   process.exitCode = 11
   const socket = docker(['context', 'inspect', '--format', '{{.Endpoints.docker.Host}}'])
   if (!(windows ? ['npipe:////./pipe/docker_engine', 'npipe:////./pipe/dockerDesktopLinuxEngine'].includes(socket)
-    : socket.startsWith('unix:/')) || docker(['info', '--format', '{{.OSType}}']) !== 'linux')
-    throw Error('Local Linux engine required')
+    : socket.startsWith('unix:/'))) throw Error('Local engine required')
+  const engine = () => docker(['info', '--format', '{{.OSType}}'])
+  let os
+  try { os = engine() }
+  catch (error) {
+    if (!windows || process.argv[2] !== 'up') throw error
+    docker(['desktop', 'start', '--timeout', '90'], 95000)
+    os = engine()
+  }
+  if (os !== 'linux') throw Error('Linux containers required')
   if (process.argv[2] === 'up') up()
   else if (process.argv[2] === 'stop') stop()
   else throw Error('Invalid operation')

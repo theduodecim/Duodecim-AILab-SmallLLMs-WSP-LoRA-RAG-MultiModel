@@ -1,6 +1,6 @@
 # OpenDots Desktop Preview para Windows x64
 
-La Preview 0.3.0 de Actions incorpora OpenDots con el parche de Duodecim, Node 24 y las dependencias de producción. El supervisor de Tauri 2 abre la interfaz original en WebView2. También admite una instalación externa.
+La Preview 0.3.1 de Actions incorpora OpenDots con el parche de Duodecim, Node 24 y las dependencias de producción. El supervisor de Tauri 2 abre la interfaz original en WebView2. También admite una instalación externa.
 
 La Preview 0.2.4 normaliza los mensajes de herramientas y, ante un rechazo HTTP 400 o 422 al devolver resultados, pide al modelo que termine sin ofrecer más herramientas. Los errores del chat local indican la etapa y el estado HTTP disponible.
 
@@ -35,6 +35,10 @@ Probá «me mandás 1 + 1 en un minuto?» o «recordame en 10 minutos tomar agua
 
 El chat local permite revisar borradores nuevos y aprobar acciones MCP. Activá cada herramienta en el Dot. Revisá los argumentos de la tarjeta antes de aprobar. En SQLite las operaciones sin marca de lectura requieren aprobación incluso si la conexión no la pide. El reloj y la voz conservan acceso de lectura MCP y a páginas autorizadas. Usá servidores de confianza, ya que un servidor puede declarar incorrectamente una operación como lectura.
 
+## Computadora de cada Dot
+
+[Activar OpenBot local con Docker y WSL2](OPENBOT.md) o conservar el servicio externo. El modelo de inferencia puede seguir siendo remoto.
+
 ## Integraciones opcionales
 
 El motor incluido toma las siguientes variables del entorno del proceso Desktop. Cerrá la aplicación desde la bandeja antes de relanzarla. Anteponé `OPENDOTS_DESKTOP_` a **cada nombre** de la tabla. Por ejemplo, para voz se usan `OPENDOTS_DESKTOP_VOICE_API_KEY` y `OPENDOTS_DESKTOP_VOICE_MODEL`. Las variables de entorno pueden ser visibles para procesos de tu usuario. Usá valores temporales y nunca incluyas secretos en el repositorio.
@@ -45,7 +49,7 @@ El motor incluido toma las siguientes variables del entorno del proceso Desktop.
 | Navegación interactiva, archivos y terminal | `COMPUTER_SUPERVISOR_URL`, `COMPUTER_SUPERVISOR_TOKEN`, `COMPUTER_TOKEN`, opcional `COMPUTER_NAMESPACE` | [OpenBot aislado](https://github.com/CopilotKit/OpenDots/blob/2f2884d/docs/COMPUTERS.md) externo con dos secretos distintos. Iniciá la computadora y autorizá solo los permisos necesarios. |
 | Apps | `COMPOSIO_API_KEY` | Habilitá apps en configuración y en el Dot. Revisá los permisos de cada cuenta. Composio puede ejecutar acciones reales sin tarjeta MCP. |
 | Lectura web | `WEB_SEARCH_PROVIDER` | `parallel` por defecto con `PARALLEL_API_KEY` opcional, o `browser` con `BROWSER_URL` y `BROWSER_SECRET` para leer URLs públicas. |
-| Crear y editar directamente | `PAGE_WRITER_DOTS` | IDs de Dots separados por coma. Solo en chat interactivo local y Spaces autorizados. Permite cambios sin revisión. Dejá vacío para requerir revisión de borradores. |
+| Crear y editar directamente | `PAGE_WRITER_DOTS` | IDs de Dots separados por coma. En chat local y reloj de SQLite, en Spaces autorizados. Permite cambios sin revisión. Dejá vacío para requerir revisión de borradores. |
 | Aprendizaje automático | `MODE` con valor `intelligence` e `INTELLIGENCE_API_KEY` | Proyecto CopilotKit Intelligence, contenedor de aprendizaje y entrega de habilidades habilitada en el Dot. |
 | Slack | `SLACK_CHANNEL_NAME`, `SLACK_TEAM_ID`, `SLACK_USER_IDS`, opcional `SLACK_DOT_ID` | Modo Intelligence y canal configurado en el servicio. Limitá los usuarios por ID, separados por coma. |
 
