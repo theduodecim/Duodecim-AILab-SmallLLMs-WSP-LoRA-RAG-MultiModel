@@ -619,6 +619,8 @@ The [remote experiment](RAG/docs/v11-investigacion.md) compares generation, styl
 
 ## OpenDots Desktop
 
+La Preview 0.2.9 orienta al Dot para investigar objetivos con varias fuentes y distinguir enlaces ya vistos en el chat.
+
 La Preview 0.2.8 calcula en el chat local un resumen de indicadores de captación pegados desde Excel mediante `/embudo`.
 
 La Preview 0.2.7 conecta el reloj de tareas al historial SQLite y al ejecutor local del Dot.

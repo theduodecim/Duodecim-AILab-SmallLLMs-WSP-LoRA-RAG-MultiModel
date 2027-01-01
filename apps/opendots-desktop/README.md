@@ -1,12 +1,16 @@
 # OpenDots Desktop Preview para Windows x64
 
-La Preview 0.2.8 de Actions incorpora OpenDots con el parche de Duodecim, Node 24 y las dependencias de producción. El supervisor de Tauri 2 abre la interfaz original en WebView2. También admite una instalación externa.
+La Preview 0.2.9 de Actions incorpora OpenDots con el parche de Duodecim, Node 24 y las dependencias de producción. El supervisor de Tauri 2 abre la interfaz original en WebView2. También admite una instalación externa.
 
 La Preview 0.2.4 normaliza los mensajes de herramientas y, ante un rechazo HTTP 400 o 422 al devolver resultados, pide al modelo que termine sin ofrecer más herramientas. Los errores del chat local indican la etapa y el estado HTTP disponible.
 
 En 0.2.6 el chat local omite los eventos de razonamiento intermedio del proveedor que interrumpían las llamadas web y MCP. Acepta plazos con «plz» o «por favor» y una corrección como «en un minuto» después de una respuesta de texto.
 
 El desinstalador 0.2.6 utiliza un auxiliar nativo para quitar el motor marcado. Si hay archivos bloqueados, cerrá OpenDots desde la bandeja y reintentá. Esta mejora se aplica al desinstalador que instala 0.2.6. Una versión anterior puede usar su desinstalador previo al actualizar.
+
+## Investigación por objetivo
+
+En un Dot con investigación autorizada, indicá el objetivo y el perfil buscado en **Role instructions**. El modelo decide qué fuentes públicas consultar y cómo reformular la búsqueda según la evidencia. La búsqueda informa cuántos dominios y enlaces sin observar encontró. Compara con los resultados de herramientas de los últimos 100 mensajes del mismo chat e ignora fragmentos y parámetros comunes de seguimiento. Dos enlaces diferentes pueden describir el mismo pedido. La vigencia debe verificarse en la fuente. Para continuar cada día usá el reloj del mismo chat.
 
 ## Resumen de captación
 

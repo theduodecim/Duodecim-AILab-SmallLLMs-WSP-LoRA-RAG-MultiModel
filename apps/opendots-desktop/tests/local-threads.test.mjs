@@ -377,6 +377,7 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
     assert.ok(web.some(e => e.type === 'TOOL_CALL_RESULT' && e.toolCallId === 'call_web'))
     assert.ok(!JSON.stringify(web).includes('private fixture'))
     assert.match(textDeltas(web), /web_fetch fixture/)
+    assert.match(textDeltas(web), /unseenLinks/)
     assert.ok(!JSON.stringify(web).includes(modelToken))
     const allowed = await run(origin, turn(id, randomUUID(), [user('read fixture page')]))
     assert.ok(allowed.some(event => event.type === 'TOOL_CALL_RESULT' && event.toolCallId === 'call_allowed'))
@@ -550,4 +551,21 @@ test('real Hybrid and Laya complete an authorized read in OpenDots local mode', 
     assert.ok(!server.output.includes(key) && !server.output.includes(token))
     assert.ok(!server.output.includes('local thread test blocked'))
   }
+})
+
+test('Local research uses evidence across channels and separates repeated links by thread', async () => {
+  const { researchContext } = await import(built('research-context.js'))
+  const forum = { title: 'Tutor wanted', url: 'https://forum.example/thread?id=1', text: 'A'.repeat(5500) }
+  const market = { ...forum, url: 'https://jobs.example/post' }
+  const history = [{ role: 'tool', content: JSON.stringify({ sources: [forum] }) }]
+  const observe = researchContext(history)
+  const result = observe([{ ...forum, url: forum.url + '&utm_medium=abc#top' }, market], false)
+  assert.equal(result.distinctHosts, 2)
+  assert.equal(result.unseenLinks, 1)
+  assert.equal(result.sources[0].previouslySeen, true)
+  assert.equal(result.sources[0].text.length, 1200)
+  assert.equal(observe([market], true).sources[0].text.length, 5000)
+  assert.equal(observe([market], true).unseenLinks, 0)
+  assert.equal(observe([{ ...forum, url: 'https://forum.example/thread?id=2' }], true).unseenLinks, 1)
+  assert.equal(researchContext([])([forum], false).unseenLinks, 1)
 })
