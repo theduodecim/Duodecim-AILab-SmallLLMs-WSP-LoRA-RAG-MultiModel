@@ -1,12 +1,16 @@
 # OpenDots Desktop Preview para Windows x64
 
-La Preview 0.2.7 de Actions incorpora OpenDots con el parche de Duodecim, Node 24 y las dependencias de producción. El supervisor de Tauri 2 abre la interfaz original en WebView2. También admite una instalación externa.
+La Preview 0.2.8 de Actions incorpora OpenDots con el parche de Duodecim, Node 24 y las dependencias de producción. El supervisor de Tauri 2 abre la interfaz original en WebView2. También admite una instalación externa.
 
 La Preview 0.2.4 normaliza los mensajes de herramientas y, ante un rechazo HTTP 400 o 422 al devolver resultados, pide al modelo que termine sin ofrecer más herramientas. Los errores del chat local indican la etapa y el estado HTTP disponible.
 
 En 0.2.6 el chat local omite los eventos de razonamiento intermedio del proveedor que interrumpían las llamadas web y MCP. Acepta plazos con «plz» o «por favor» y una corrección como «en un minuto» después de una respuesta de texto.
 
 El desinstalador 0.2.6 utiliza un auxiliar nativo para quitar el motor marcado. Si hay archivos bloqueados, cerrá OpenDots desde la bandeja y reintentá. Esta mejora se aplica al desinstalador que instala 0.2.6. Una versión anterior puede usar su desinstalador previo al actualizar.
+
+## Resumen de captación
+
+En un chat local sin página ni enlace adjunto, escribí `/embudo`, hacé un salto de línea con Mayús + Enter y pegá desde Excel las columnas A a H de `Indicadores_Embudo`, con encabezados y sin filas de totales. Usá una fila por fecha (AAAA-MM-DD o DD/MM/AAAA), hasta 4000 caracteres por pedido. El cálculo local diferencia ceros, faltantes y conteos parciales. Excluye avisos condicionados del total elegible y rechaza fechas duplicadas. El pedido y su respuesta se guardan en el historial SQLite. El comando no abre archivos XLSX ni consulta redes sociales.
 
 ## Tareas locales con el reloj
 

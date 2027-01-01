@@ -187,6 +187,8 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
       assert.equal(request.url, '/v1/chat/completions')
       assert.ok(request.headers.authorization === 'Bearer ' + modelToken)
       assert.equal(input.model, model)
+      assert.ok(!JSON.stringify(input.messages).includes('/embudo'))
+      assert.ok(!JSON.stringify(input.messages).includes('Embudo del 2025'))
       assert.equal(input.stream, true)
       const delayed = input.messages.at(-1).content?.endsWith('sin herramientas, a este pedido: cuanto es 1+1')
       if (delayed) assert.equal(input.tools?.length ?? 0, 0)
@@ -331,6 +333,21 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
     const run = (url, input) => events(api(url, agent + '/run', { method: 'POST', body: input }))
     const connect = url => events(api(url, agent + '/connect', { method: 'POST', body: turn(id, randomUUID(), []) }))
     const messages = url => json(api(url, 'copilotkit/threads/' + id + '/messages'))
+    const columns = ['Fecha (ART)', 'Nuevas oportunidades laborales', 'Contactos realizados',
+      'Respuestas recibidas', 'Consultas de potenciales alumnos', 'Reuniones conseguidas',
+      'Nuevos alumnos', 'Backlinks publicados y verificados'].join('\t')
+    const row = '2025-01-01\t3\t2\t0\t1 (parcial)\t0\tN/D\t0'
+    const reportInput = '/embudo\n' + columns + '\n' + row + '\n'
+    const analyze = text => run(origin, turn(id, randomUUID(), [user(text)]))
+    const summary = textDeltas(await analyze(reportInput + '02/01/2025\t0 elegibles; 2 avisos condicionados\t1\t1\tN/D\t0\tN/D\t0'))
+    assert.match(summary, /Oportunidades laborales · \*\*3\*\*/)
+    assert.match(summary, /Contactos realizados · \*\*3\*\*/)
+    assert.match(summary, /al menos 1/)
+    assert.match(summary, /Nuevos alumnos · \*\*N\/D/)
+    assert.match(summary, /excluidos del total de oportunidades · 2/)
+    assert.match(textDeltas(await analyze(reportInput + row)), /Fecha duplicada/)
+    assert.equal(ledger.calls, 0)
+    console.log('Local funnel report verified without inference')
     const first = user('first message')
     const payload = turn(id, randomUUID(), [first])
     const request = api(origin, agent + '/run', { method: 'POST', body: payload })

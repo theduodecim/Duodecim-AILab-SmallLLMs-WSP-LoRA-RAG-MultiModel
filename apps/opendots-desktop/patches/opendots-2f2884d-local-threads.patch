@@ -12,7 +12,7 @@ index e5cc646..528a18e 100644
                    calls={workspace.calls.filter(
                      (call) => call.threadId === thread.id,
 diff --git a/src/client/Chat.tsx b/src/client/Chat.tsx
-index 54f6bf2..37b617f 100644
+index 54f6bf2..7b4eb59 100644
 --- a/src/client/Chat.tsx
 +++ b/src/client/Chat.tsx
 @@ -43,6 +43,7 @@ export function Chat({
@@ -91,6 +91,22 @@ index 54f6bf2..37b617f 100644
    const visible = agent.messages.filter(
      (message) =>
        !isInternalVoiceReceipt(message) &&
+@@ -451,6 +506,15 @@ export function Chat({
+             rows={1}
+             value={draft}
+             maxLength={4000}
++            onPaste={(e) => {
++              const text = e.clipboardData.getData('text/plain').replace(/\r\n?/g, '\n');
++              const box = e.currentTarget;
++              const next = draft.slice(0, box.selectionStart) + text + draft.slice(box.selectionEnd);
++              if (/^\s*\/embudo(?:\s|$)/i.test(next) && next.length > 4000) {
++                e.preventDefault();
++                setError('El bloque supera 4000 caracteres. Pegá menos filas con los encabezados.');
++              }
++            }}
+             onChange={(e) => setDraft(e.target.value)}
+             onKeyDown={(e) => {
+               if (shouldSubmitComposerOnKeyDown(e)) {
 diff --git a/src/client/TaskPresentation.tsx b/src/client/TaskPresentation.tsx
 index 05e78f3..06519c9 100644
 --- a/src/client/TaskPresentation.tsx
@@ -316,15 +332,16 @@ index 0000000..63cb80a
 +  };
 +}
 diff --git a/src/server/dot-agent.ts b/src/server/dot-agent.ts
-index 8b8ad00..d8494dc 100644
+index 8b8ad00..2f5bf85 100644
 --- a/src/server/dot-agent.ts
 +++ b/src/server/dot-agent.ts
-@@ -1,3 +1,4 @@
+@@ -1,3 +1,5 @@
++import { funnelReport } from './funnel.js';
 +import { inference } from './local-inference.js';
  import { parallelSources } from './parallel.js';
  import { pageReviewTool } from '../shared/page-review.js';
  import { ComputerService } from './computer-service.js';
-@@ -117,8 +118,9 @@ export class DotAgent extends AbstractAgent {
+@@ -117,8 +119,9 @@ export class DotAgent extends AbstractAgent {
            input.threadId,
            dot.id,
          );
@@ -335,7 +352,7 @@ index 8b8ad00..d8494dc 100644
            !this.config.apiKey ||
            !this.config.model
          ) {
-@@ -128,7 +130,9 @@ export class DotAgent extends AbstractAgent {
+@@ -128,7 +131,9 @@ export class DotAgent extends AbstractAgent {
              step: 'setup_required',
              error_class: 'configuration_missing',
            });
@@ -346,7 +363,30 @@ index 8b8ad00..d8494dc 100644
          }
          const initialSettings = this.store.settings();
          const initialConnections = this.workspace.connections.fingerprint(
-@@ -175,6 +179,7 @@ export class DotAgent extends AbstractAgent {
+@@ -159,6 +164,22 @@ export class DotAgent extends AbstractAgent {
+           controller.signal.throwIfAborted();
+         };
+         check();
++        const last = input.messages.at(-1);
++        if (local && last?.role === 'user' && typeof last.content === 'string' &&
++            /^\s*\/embudo(?:\s|$)/i.test(last.content)) {
++          const messageId = 'local-funnel:' + crypto.randomUUID();
++          const delta = funnelReport(last.content);
++          const { threadId, runId } = input;
++          for (const event of [
++            { type: EventType.RUN_STARTED, threadId, runId },
++            { type: EventType.TEXT_MESSAGE_START, messageId, role: 'assistant' },
++            { type: EventType.TEXT_MESSAGE_CONTENT, messageId, delta },
++            { type: EventType.TEXT_MESSAGE_END, messageId },
++            { type: EventType.RUN_FINISHED, threadId, runId },
++          ]) subscriber.next(event);
++          subscriber.complete();
++          return;
++        }
+         watcher = setInterval(() => {
+           try {
+             check();
+@@ -175,6 +196,7 @@ export class DotAgent extends AbstractAgent {
            dot.researchAllowed &&
            initialSettings.researchAllowed &&
            this.config.webSearchProvider === 'browser' &&
@@ -354,7 +394,7 @@ index 8b8ad00..d8494dc 100644
            !computer.configured
              ? [
                  defineTool({
-@@ -245,14 +250,18 @@ export class DotAgent extends AbstractAgent {
+@@ -245,14 +267,18 @@ export class DotAgent extends AbstractAgent {
                {
                  objective,
                  urls,
@@ -375,7 +415,7 @@ index 8b8ad00..d8494dc 100644
              this.workspace.saveCapture(input.threadId, {
                sample: false,
                text:
-@@ -268,7 +277,10 @@ export class DotAgent extends AbstractAgent {
+@@ -268,7 +294,10 @@ export class DotAgent extends AbstractAgent {
                  excerpt: page.text.slice(0, 320),
                })),
              });
@@ -387,7 +427,7 @@ index 8b8ad00..d8494dc 100644
            };
            tools.push(
              defineTool({
-@@ -300,13 +312,14 @@ export class DotAgent extends AbstractAgent {
+@@ -300,13 +329,14 @@ export class DotAgent extends AbstractAgent {
          }
          // Owner approval happens in the web app's chat, so channel turns and
          // headless runs cannot use approval-gated connection tools.
@@ -409,7 +449,7 @@ index 8b8ad00..d8494dc 100644
          const approvals = clientTools.some(
            (tool) => tool.name === connectionActionTool.name,
          );
-@@ -317,6 +330,7 @@ export class DotAgent extends AbstractAgent {
+@@ -317,6 +347,7 @@ export class DotAgent extends AbstractAgent {
            check,
            controller.signal,
            approvals,
@@ -417,7 +457,7 @@ index 8b8ad00..d8494dc 100644
          );
          const pages = pageAccess(
            this.workspace,
-@@ -333,10 +347,60 @@ export class DotAgent extends AbstractAgent {
+@@ -333,10 +364,60 @@ export class DotAgent extends AbstractAgent {
            apiKey: this.config.apiKey,
            baseURL: this.config.baseUrl ?? 'https://api.openai.com/v1',
            api: 'chat-completions',
@@ -479,7 +519,7 @@ index 8b8ad00..d8494dc 100644
              this.config.composioApiKey &&
              initialSettings.appsAllowed &&
              dot.appsAllowed
-@@ -356,16 +420,18 @@ export class DotAgent extends AbstractAgent {
+@@ -356,16 +437,18 @@ export class DotAgent extends AbstractAgent {
            const serverTools = [
              ...tools,
              ...appTools,
@@ -502,7 +542,7 @@ index 8b8ad00..d8494dc 100644
                  ? {
                      containers: [{ id: conversation.learningContainerId }],
                      apiKey: this.config.intelligenceKey,
-@@ -408,7 +474,7 @@ export class DotAgent extends AbstractAgent {
+@@ -408,7 +491,7 @@ export class DotAgent extends AbstractAgent {
                      ? 10
                      : 5,
                  ),
@@ -511,6 +551,67 @@ index 8b8ad00..d8494dc 100644
                    ...tanstackTools(serverTools),
                    ...connected,
                    ...converted.tools,
+diff --git a/src/server/funnel.ts b/src/server/funnel.ts
+new file mode 100644
+index 0000000..a12a72c
+--- /dev/null
++++ b/src/server/funnel.ts
+@@ -0,0 +1,55 @@
++// Explicit local command. Only accept the dated counts, never the evidence column.
++const header = ['Fecha (ART)', 'Nuevas oportunidades laborales', 'Contactos realizados',
++  'Respuestas recibidas', 'Consultas de potenciales alumnos', 'Reuniones conseguidas',
++  'Nuevos alumnos', 'Backlinks publicados y verificados'];
++const labels = ['Oportunidades laborales', ...header.slice(2)];
++const usage = 'Pegá /embudo y debajo las columnas A a H de Indicadores_Embudo, con encabezados y una fila por fecha.';
++
++export function funnelReport(input: string) {
++  const lines = input.replace(/\r/g, '').split('\n').filter(line => line.trim());
++  if (lines[0]?.trim().toLowerCase() === '/embudo') lines.shift();
++  if (lines.length < 2 || lines.shift()!.split('\t').map(s => s.trim()).join('\t') !== header.join('\t'))
++    return usage;
++  const dates = new Set<string>();
++  const metrics = labels.map(() => ({ sum: 0, missing: 0, partial: 0 }));
++  let conditional = 0;
++  for (const [index, line] of lines.entries()) {
++    const [raw, ...values] = line.split('\t').map(value => value.trim());
++    const date = raw.replace(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/,
++      (_, d, m, y) => y + '-' + m.padStart(2, '0') + '-' + d.padStart(2, '0'));
++    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date)) ||
++        new Date(date).toISOString().slice(0, 10) !== date)
++      return 'Fecha inválida en la fila ' + (index + 2) + '. Usá AAAA-MM-DD o DD/MM/AAAA.';
++    if (dates.has(date)) return 'Fecha duplicada (' + date + '). Revisá las filas antes de sumar.';
++    dates.add(date);
++    if (values.length !== labels.length) return usage;
++    for (const [i, value] of values.entries()) {
++      const metric = metrics[i];
++      if (/^(?:N\/D|—|-|N\/A|No disponible)?$/iu.test(value)) {
++        metric.missing++;
++        continue;
++      }
++      const eligible = i === 0 && /^(\d{1,9}) elegibles?;\s*(\d{1,9}) avisos? condicionados?$/iu.exec(value);
++      if (eligible) {
++        metric.sum += Number(eligible[1]);
++        conditional += Number(eligible[2]);
++        continue;
++      }
++      const count = /^(\d{1,9})(\s*\(parcial\))?$/iu.exec(value);
++      if (!count) return 'Revisá ' + labels[i] + ' del ' + date + '. No se sumaron valores ambiguos.';
++      metric.sum += Number(count[1]);
++      if (count[2]) metric.partial++;
++    }
++  }
++  const days = [...dates].sort();
++  const rows = metrics.map(({ sum, missing, partial }, i) => {
++    const amount = missing === days.length ? 'N/D' : (partial || missing ? 'al menos ' : '') + sum;
++    const coverage = missing || partial
++      ? ' (' + (days.length - missing - partial) + ' días completos, ' + partial + ' parciales, ' + missing + ' sin datos)' : '';
++    return '- ' + labels[i] + ' · **' + amount + '**' + coverage;
++  });
++  return ['**Embudo del ' + days[0] + ' al ' + days.at(-1) + ' (ART)**',
++    days.length + ' fechas registradas', rows.join('\n'),
++    conditional ? 'Avisos condicionados excluidos del total de oportunidades · ' + conditional : '',
++  ].filter(Boolean).join('\n\n');
++}
 diff --git a/src/server/index.ts b/src/server/index.ts
 index f9b4f23..ed8cff9 100644
 --- a/src/server/index.ts
@@ -1041,10 +1142,10 @@ index 5627444..2a07891 100644
        this.config.ownerToken
 diff --git a/src/server/sqlite-agent-runner.ts b/src/server/sqlite-agent-runner.ts
 new file mode 100644
-index 0000000..1eeb72d
+index 0000000..beaa860
 --- /dev/null
 +++ b/src/server/sqlite-agent-runner.ts
-@@ -0,0 +1,439 @@
+@@ -0,0 +1,444 @@
 +import { scheduledTaskMessagePrefix } from '../shared/scheduled-message.js';
 +import { delayedReply } from './delayed-reply.js';
 +import { inference } from './local-inference.js';
@@ -1326,10 +1427,15 @@ index 0000000..1eeb72d
 +        )
 +        .run(threadId, input.runId, userMessage.id);
 +    });
++    // Preserve the local report in SQLite but exclude its table and output
++    // from subsequent chat-completion requests.
++    const modelHistory = history.filter(m =>
++      !(m.role === 'user' && typeof m.content === 'string' && /^\s*\/embudo(?:\s|$)/i.test(m.content)) &&
++      !(m.role === 'assistant' && m.id.startsWith('local-funnel:')));
 +    const serverInput = {
 +      threadId,
 +      runId: input.runId,
-+      messages: [...history, userMessage],
++      messages: [...modelHistory, userMessage],
 +      state: {},
 +      context: [],
 +      tools: [],
@@ -1340,7 +1446,7 @@ index 0000000..1eeb72d
 +    const scheduled = !fromClock && delayedReply(userMessage.content,
 +      previous?.role === 'assistant' && !previous.id.startsWith('scheduled:') &&
 +      typeof previous.content === 'string' && !!previous.content.trim());
-+    if (scheduled) serverInput.messages = [...history, { ...userMessage, content: scheduled.prompt }];
++    if (scheduled) serverInput.messages = [...modelHistory, { ...userMessage, content: scheduled.prompt }];
 +    agent.setMessages(serverInput.messages);
 +    agent.setState(serverInput.state);
 +    const stream = new ReplaySubject<BaseEvent>();

@@ -165,6 +165,8 @@ Prueba de concepto independiente con Laya multilingüe para decidir y revisar, H
 
 ## OpenDots Desktop
 
+La Preview 0.2.8 calcula en el chat local un resumen de indicadores de captación pegados desde Excel mediante `/embudo`.
+
 La Preview 0.2.7 conecta el reloj de tareas al historial SQLite y al ejecutor local del Dot.
 
 La Preview 0.2.6 usa limpieza nativa para el motor incluido y prueba el asistente de desinstalación en Windows.
