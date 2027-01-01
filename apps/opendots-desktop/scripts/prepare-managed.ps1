@@ -15,6 +15,8 @@ if ((Test-Path $work) -or (Test-Path $archive)) { throw 'Use a fresh staging dir
 New-Item -Type Directory -Path $source,$backend,$runtime | Out-Null
 New-Item -Type Directory -Path (Split-Path $archive) -Force | Out-Null
 
+rustc --edition=2021 -O "$app/src-tauri/installer/cleanup.rs" -o "$app/.local/cleanup.exe"
+
 # LF is required for the patch against the pinned upstream Git blobs.
 $patch = Join-Path $work 'local.patch'
 (Get-Content -Raw "$app/patches/opendots-2f2884d-local-threads.patch").Replace("`r`n","`n") |
@@ -31,6 +33,9 @@ try {
     npm ci --ignore-scripts --no-audit --no-fund
     npm run build
     Copy-Item -Path 'dist','package.json','package-lock.json','LICENSE' -Destination $backend -Recurse
+    $bot = New-Item -Type Directory -Path (Join-Path $backend 'openbot')
+    Copy-Item -Path 'compose.computers.yml','deployment',"$app/scripts/openbot.mjs","$app/scripts/desktop.yml" -Destination $bot.FullName -Recurse
+    New-Item -Type File -Path (Join-Path $bot.FullName 'desktop.env') | Out-Null
 } finally { Pop-Location }
 Push-Location $backend
 try {

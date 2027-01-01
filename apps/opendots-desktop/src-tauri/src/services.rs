@@ -15,6 +15,7 @@ const CATALOG_MODEL: &str = "duodecim-hybrid-laya";
 #[serde(default, rename_all = "camelCase", deny_unknown_fields)]
 pub(crate) struct LaunchPreferences {
     pub local_threads: bool,
+    pub local_openbot: bool,
     pub services: Option<Paths>,
 }
 
@@ -84,7 +85,7 @@ fn gateway_location(override_root: Option<&Path>) -> Result<(PathBuf, PathBuf), 
     Ok((root, entry))
 }
 
-fn session_key() -> Result<String, String> {
+pub(crate) fn session_key() -> Result<String, String> {
     let mut bytes = [0_u8; 32];
     unsafe { BCryptGenRandom(None, &mut bytes, BCRYPT_USE_SYSTEM_PREFERRED_RNG) }
         .ok().map_err(|_| "Windows no pudo generar una credencial de sesión.")?;

@@ -103,6 +103,13 @@
               <option value="local">SQLite local · experimental</option>
             </select>
           </label>
+          <label>OpenBot · motor incluido
+            <select id="openbot-mode">
+              <option value="external">Externo configurado o desactivado</option>
+              <option value="local">Local · Docker Desktop con WSL2</option>
+            </select>
+          </label>
+          <p>El modo local descarga imágenes al iniciar. El supervisor administra Docker. En Computer autorizá cada Dot antes de iniciar su navegador, archivos o terminal.</p>
           <label class="pilot-checkbox"><input id="managed-inference" type="checkbox"> Iniciar Hybrid + Laya desde el laboratorio externo</label>
           <div id="service-paths" hidden>
             <label>Carpeta del laboratorio con los modelos y runtimes

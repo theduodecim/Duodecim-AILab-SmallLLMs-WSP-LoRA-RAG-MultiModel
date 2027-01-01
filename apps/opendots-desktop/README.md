@@ -1,8 +1,26 @@
 # OpenDots Desktop Preview para Windows x64
 
-La Preview 0.2.5 de Actions incorpora OpenDots con el parche de Duodecim, Node 24 y las dependencias de producción. El supervisor de Tauri 2 abre la interfaz original en WebView2. También admite una instalación externa.
+La Preview 0.3.1 de Actions incorpora OpenDots con el parche de Duodecim, Node 24 y las dependencias de producción. El supervisor de Tauri 2 abre la interfaz original en WebView2. También admite una instalación externa.
 
 La Preview 0.2.4 normaliza los mensajes de herramientas y, ante un rechazo HTTP 400 o 422 al devolver resultados, pide al modelo que termine sin ofrecer más herramientas. Los errores del chat local indican la etapa y el estado HTTP disponible.
+
+En 0.2.6 el chat local omite los eventos de razonamiento intermedio del proveedor que interrumpían las llamadas web y MCP. Acepta plazos con «plz» o «por favor» y una corrección como «en un minuto» después de una respuesta de texto.
+
+El desinstalador 0.2.6 utiliza un auxiliar nativo para quitar el motor marcado. Si hay archivos bloqueados, cerrá OpenDots desde la bandeja y reintentá. Esta mejora se aplica al desinstalador que instala 0.2.6. Una versión anterior puede usar su desinstalador previo al actualizar.
+
+## Investigación por objetivo
+
+En un Dot con investigación autorizada, indicá el objetivo y el perfil buscado en **Role instructions**. El modelo decide qué fuentes públicas consultar y cómo reformular la búsqueda según la evidencia. La búsqueda informa cuántos dominios y enlaces sin observar encontró. Compara con los resultados de herramientas de los últimos 100 mensajes del mismo chat e ignora fragmentos y parámetros comunes de seguimiento. Dos enlaces diferentes pueden describir el mismo pedido. La vigencia debe verificarse en la fuente. Para continuar cada día usá el reloj del mismo chat.
+
+## Resumen de captación
+
+En un chat local sin página ni enlace adjunto, escribí `/embudo`, hacé un salto de línea con Mayús + Enter y pegá desde Excel las columnas A a H de `Indicadores_Embudo`, con encabezados y sin filas de totales. Usá una fila por fecha (AAAA-MM-DD o DD/MM/AAAA), hasta 4000 caracteres por pedido. El cálculo local diferencia ceros, faltantes y conteos parciales. Excluye avisos condicionados del total elegible y rechaza fechas duplicadas. El pedido y su respuesta se guardan en el historial SQLite. El comando no abre archivos XLSX ni consulta redes sociales.
+
+## Tareas locales con el reloj
+
+Desde un chat, pulsá el reloj y elegí **Once in one minute** para una sola ejecución o **Every minute (testing)** para repetir después de cada éxito. El primer turno espera el intervalo seleccionado. El motor ejecuta el pedido con el modelo configurado en ese momento y guarda la respuesta en el mismo chat. El texto del pedido no modifica el intervalo del reloj.
+
+Mantené el motor activo, incluso si ocultás la ventana. Si está apagado, las tareas pendientes esperan al próximo inicio. En **Scheduled & activity** podés pausar, cancelar o reintentar una tarea. La investigación debe estar habilitada. Un chat ocupado o una ejecución interrumpida pueden requerir reintento manual.
 
 ## Respuestas diferidas en el chat local
 
@@ -15,7 +33,27 @@ Probá «me mandás 1 + 1 en un minuto?» o «recordame en 10 minutos tomar agua
 3. En **Configuración → Modelos y conexiones**, configurá y aplicá un perfil compatible con OpenAI para usar el chat. El motor incluido utiliza SQLite local y escucha en `127.0.0.1:4310`. Para usar Hybrid + Laya como proveedor externo elegí su endpoint compatible. La Preview 0.2.4 excluye los módulos Python del gateway. Si utilizabas el arranque administrado, configurá el árbol externo del gateway antes de actualizar o desactivá ese arranque.
 4. Las aperturas siguientes recuperan la selección guardada. Si ya tenías una instalación externa, conservás esa selección. Para cambiar al motor incluido, detené el servidor propio desde Configuración. Cada instalación externa mantiene su historial separado. El cambio no migra conversaciones.
 
-El chat local ofrece al modelo solo las herramientas MCP habilitadas para ese Dot que el servidor marca como de solo lectura y que no requieren aprobación. Usá servidores de confianza. Para comprobar los cambios, actualizá las herramientas de la conexión y abrí un chat nuevo con ese Dot.
+El chat local permite revisar borradores nuevos y aprobar acciones MCP. Activá cada herramienta en el Dot. Revisá los argumentos de la tarjeta antes de aprobar. En SQLite las operaciones sin marca de lectura requieren aprobación incluso si la conexión no la pide. El reloj y la voz conservan acceso de lectura MCP y a páginas autorizadas. Usá servidores de confianza, ya que un servidor puede declarar incorrectamente una operación como lectura.
+
+## Computadora de cada Dot
+
+[Activar OpenBot local con Docker y WSL2](OPENBOT.md) o conservar el servicio externo. El modelo de inferencia puede seguir siendo remoto.
+
+## Integraciones opcionales
+
+El motor incluido toma las siguientes variables del entorno del proceso Desktop. Cerrá la aplicación desde la bandeja antes de relanzarla. Anteponé `OPENDOTS_DESKTOP_` a **cada nombre** de la tabla. Por ejemplo, para voz se usan `OPENDOTS_DESKTOP_VOICE_API_KEY` y `OPENDOTS_DESKTOP_VOICE_MODEL`. Las variables de entorno pueden ser visibles para procesos de tu usuario. Usá valores temporales y nunca incluyas secretos en el repositorio.
+
+| Función | Variables sin prefijo | Requisitos |
+| --- | --- | --- |
+| Voz | `VOICE_API_KEY`, `VOICE_MODEL`, opcional `VOICE_NAME` | OpenAI Realtime, micrófono y modelo de texto. Se envía audio al proveedor. |
+| Navegación interactiva, archivos y terminal | `COMPUTER_SUPERVISOR_URL`, `COMPUTER_SUPERVISOR_TOKEN`, `COMPUTER_TOKEN`, opcional `COMPUTER_NAMESPACE` | [OpenBot aislado](https://github.com/CopilotKit/OpenDots/blob/2f2884d/docs/COMPUTERS.md) externo con dos secretos distintos. Iniciá la computadora y autorizá solo los permisos necesarios. |
+| Apps | `COMPOSIO_API_KEY` | Habilitá apps en configuración y en el Dot. Revisá los permisos de cada cuenta. Composio puede ejecutar acciones reales sin tarjeta MCP. |
+| Lectura web | `WEB_SEARCH_PROVIDER` | `parallel` por defecto con `PARALLEL_API_KEY` opcional, o `browser` con `BROWSER_URL` y `BROWSER_SECRET` para leer URLs públicas. |
+| Crear y editar directamente | `PAGE_WRITER_DOTS` | IDs de Dots separados por coma. En chat local y reloj de SQLite, en Spaces autorizados. Permite cambios sin revisión. Dejá vacío para requerir revisión de borradores. |
+| Aprendizaje automático | `MODE` con valor `intelligence` e `INTELLIGENCE_API_KEY` | Proyecto CopilotKit Intelligence, contenedor de aprendizaje y entrega de habilidades habilitada en el Dot. |
+| Slack | `SLACK_CHANNEL_NAME`, `SLACK_TEAM_ID`, `SLACK_USER_IDS`, opcional `SLACK_DOT_ID` | Modo Intelligence y canal configurado en el servicio. Limitá los usuarios por ID, separados por coma. |
+
+SQLite sigue siendo el modo predeterminado. **Intelligence envía conversaciones al servicio externo** y usa un espacio separado en `threads/bundled/intelligence.sqlite`. Al quitar `OPENDOTS_DESKTOP_MODE` y reiniciar volvés a tu historial local. No se migran conversaciones. El instalador no provisiona cuentas, servicios ni credenciales.
 
 El instalador usa `tar.exe` de Windows 10/11 y WebView2 Evergreen. Si falta WebView2 requiere conexión para el instalador de Microsoft. La Preview está sin firmar. La carpeta `duodecim-managed` dentro del programa contiene únicamente archivos reemplazables. Nunca guardes datos o claves allí. El historial del motor incluido se guarda en `%LOCALAPPDATA%\OpenDots Desktop\threads\bundled\pilot.sqlite`, fuera del programa.
 

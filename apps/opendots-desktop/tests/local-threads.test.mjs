@@ -14,6 +14,7 @@ import { setTimeout as delay } from 'node:timers/promises'
 const local = process.env.OPENDOTS_ISOLATED_ROOT ? tmpdir() : fileURLToPath(new URL('../.local/', import.meta.url))
 const clone = process.env.OPENDOTS_ISOLATED_ROOT || join(local, 'phase2 smoke', 'OpenDots isolated clone')
 const built = (file) => pathToFileURL(join(clone, 'dist/server/server', file)).href
+const withDocker = process.env.OPENDOTS_TEST_COMPUTER === 'live'
 const token = randomBytes(32).toString('hex')
 const modelToken = randomBytes(32).toString('hex')
 const currentOwner = 'synthetic-owner'
@@ -35,7 +36,8 @@ function lockdown() {
   const connect = net.Socket.prototype.connect
   net.Socket.prototype.connect = function (...args) {
     const [target] = Array.isArray(args[0]) ? args[0] : args
-    if (target?.host !== '127.0.0.1' || Number(target?.port) !== port) {
+    if (target?.host !== '127.0.0.1' || (Number(target?.port) !== port &&
+        !(process.env.OPENDOTS_TEST_COMPUTER === 'live' && Number(target.port) >= 1024))) {
       console.error('local thread test blocked a socket')
       throw new Error('Socket unavailable in local thread test')
     }
@@ -56,6 +58,9 @@ function lockdown() {
           : { content: [{ type: 'text', text: params.name + ' fixture ' + params.arguments.query }] }
       return Response.json({ jsonrpc: '2.0', id, result })
     }
+    if (process.env.OPENDOTS_TEST_COMPUTER === 'live' && /^http:\/\/127\.0\.0\.1:[0-9]+\//.test(String(resource)) &&
+        options?.headers?.Authorization?.startsWith('Bearer ') && options.redirect === 'error')
+      return nativeFetch(resource, options)
     if (String(resource) !== endpoint || options?.method?.toUpperCase() !== 'POST') {
       console.error('local thread test blocked a request')
       throw new Error('Request unavailable in local thread test')
@@ -187,14 +192,25 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
       assert.equal(request.url, '/v1/chat/completions')
       assert.ok(request.headers.authorization === 'Bearer ' + modelToken)
       assert.equal(input.model, model)
+      assert.ok(!JSON.stringify(input.messages).includes('/embudo'))
+      assert.ok(!JSON.stringify(input.messages).includes('Embudo del 2025'))
       assert.equal(input.stream, true)
-      const delayed = input.messages.at(-1).content?.endsWith('sin herramientas, a este pedido: 1 + 1')
+      const mixed = withDocker && input.messages.some(m => m.content === 'OpenBot combined research')
+      const delayed = input.messages.at(-1).content?.endsWith('sin herramientas, a este pedido: cuanto es 1+1')
       if (delayed) assert.equal(input.tools?.length ?? 0, 0)
       else if (!input.tools) {
         assert.equal(input.messages.at(-1).tool_call_id, 'call_web')
         assert.equal(input.messages.at(-2).content, '')
+      } else if (mixed) {
+        const names = input.tools.map(t => t.function.name)
+        for (const name of ['computer_files_write', 'computer_files_read', 'test__twitter-search', 'search_web', 'create_space_page', 'edit_space_page'])
+          assert.ok(names.includes(name), name)
+        assert.ok(!names.includes('test__write'))
       } else assert.deepEqual(input.tools.map(tool => tool.function.name).sort(), [
         'list_authorized_spaces', 'list_space_pages', 'read_public_page', 'read_space_page', 'search_web',
+        ...(input.messages.some(m => m.content === 'review fixture')
+          ? ['test__write', 'test__gated', 'request_connection_action', 'review_space_page'] : []),
+        ...(withDocker && ledger.restarted ? ['create_space_page','edit_space_page'] : []),
         ...readTools.map(tool => 'test__' + tool.name),
       ].sort())
       ledger.calls += 1
@@ -227,7 +243,55 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
         choices: [{ index: 0, delta, finish_reason }],
       }) + '\n\n')
       send({ role: 'assistant' })
-      if (delayed) send({ content: 'Respuesta diferida = 2' })
+      if (mixed) {
+        const results = input.messages.filter(m => m.role === 'tool')
+        const steps = [
+          ['search_web', { objective: 'tech', search_queries: ['technology news'] }],
+          ['test__twitter-search', {query:'research'}],
+          ['computer_files_write', { path:'report.txt', contents:'research-proof' }],
+          ['computer_files_read', { path:'report.txt' }],
+          ['create_space_page', {title:'Research', content:'first', spaceId:page.spaceId}],
+        ]
+        if (results.length >= 5) {
+          const created = JSON.parse(results[4].content)
+          steps.push(['edit_space_page', { id:created.id, expectedRevision:created.revision,
+            content:'verified-edit', spaceId:page.spaceId }])
+        }
+        if (steps[results.length]) {
+          const [name, args] = steps[results.length]
+          send({tool_calls:[{index:0,id:'combined_' + results.length,type:'function',
+            function:{name,arguments:JSON.stringify(args)}}]})
+          send({}, 'tool_calls')
+          response.end('data: [DONE]\n\n')
+          return
+        }
+        assert.match(results[0].content,/example.invalid/)
+        assert.match(results[1].content,/fixture research/)
+        assert.match(results[3].content,/research-proof/)
+        assert.match(results[5].content,/verified-edit/)
+        send({content:'fixture reply'})
+      }
+      else if (delayed) send({ content: 'Respuesta diferida = 2' })
+      else if (latest === 'write fixture') {
+        const approval = toolOutput.role === 'tool' ? JSON.parse(toolOutput.content) : null
+        if (approval) assert.equal(approval.status, 'approval_required')
+        send({ tool_calls: [{ index: 0, id: approval ? 'action_call' : 'write_call', type: 'function',
+          function: approval ? { name: 'request_connection_action', arguments: JSON.stringify({
+            approvalId: approval.approvalId, summary: 'Confirm fixture',
+          }) } : { name: 'test__write', arguments: JSON.stringify({ query: 'example' }) } }] })
+        send({}, 'tool_calls')
+        response.end('data: [DONE]\n\n')
+        return
+      }
+      else if (latest === 'review fixture' && toolOutput.role !== 'tool') {
+        send({ tool_calls: [{ index: 0, id: 'review_call', type: 'function',
+          function: { name: 'review_space_page', arguments: JSON.stringify({
+            spaceId: page.spaceId, title: 'Draft', content: 'Proposed',
+          }) } }] })
+        send({}, 'tool_calls')
+        response.end('data: [DONE]\n\n')
+        return
+      }
       else if (latest === 'first message') {
         send({ content: 'first ' })
         reachedSlow()
@@ -235,6 +299,7 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
         send({ content: 'reply' })
       } else if (latest === 'noticias de Elon Musk' || latest === 'tech news') {
         const web = latest === 'tech news'
+        send({ reasoning_content: 'private fixture' })
         if (toolOutput.role !== 'tool') {
           send({ tool_calls: [{ index: 0, id: web ? 'call_web' : 'call_news', type: 'function',
             function: web
@@ -295,7 +360,7 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
     assert.equal(workspace.setup.intelligence, false)
     assert.deepEqual(workspace.setup.missing, [])
     assert.equal((await json(api(origin, 'copilotkit/info'))).mode, 'sse')
-    assert.equal((await api(origin, 'tasks', { method: 'POST', body: { prompt: 'fixture' } })).status, 501)
+    assert.equal((await api(origin, 'tasks', { method: 'POST', body: { prompt: 'fixture' } })).status, 400)
     assert.equal((await api(origin, 'voice/calls', { method: 'POST', body: {} })).status, 501)
     const dot = workspace.dots[0]
     const db = new DatabaseSync(database)
@@ -330,6 +395,44 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
     const run = (url, input) => events(api(url, agent + '/run', { method: 'POST', body: input }))
     const connect = url => events(api(url, agent + '/connect', { method: 'POST', body: turn(id, randomUUID(), []) }))
     const messages = url => json(api(url, 'copilotkit/threads/' + id + '/messages'))
+    const review = await createConversation(origin, dot.id, 'Approval')
+    const interactive = message => run(origin, {
+      ...turn(review.id, randomUUID(), [message]),
+      tools: ['request_connection_action', 'review_space_page', 'arbitrary'].map(name =>
+        ({ name, description: 'untrusted', parameters: {} })),
+    })
+    const proposal = await interactive(user('review fixture'))
+    assert.equal(proposal.at(-1).type, 'RUN_FINISHED', JSON.stringify(proposal.slice(-2)))
+    assert.ok(proposal.some(e => e.toolCallName === 'review_space_page'))
+    const decline = { id: randomUUID(), role: 'tool', toolCallId: 'review_call', content: 'declined' }
+    assert.equal((await interactive({ ...decline, toolCallId: 'forged' })).at(-1).type, 'RUN_ERROR')
+    assert.equal(textDeltas(await interactive(decline)), 'fixture reply')
+    assert.equal((await interactive({ ...decline, id: randomUUID() })).at(-1).type, 'RUN_ERROR')
+    const gated = await interactive(user('write fixture'))
+    assert.ok(gated.some(e => e.toolCallName === 'request_connection_action'), JSON.stringify(gated.slice(-3)))
+    const { approvalId } = JSON.parse(gated.find(e => e.type === 'TOOL_CALL_RESULT').content)
+    const route = 'conversations/' + review.id + '/connection-actions'
+    assert.equal(await json(api(origin, route + '/action_call')), null)
+    const approve = toolCallId => api(origin, route, { method: 'POST', body: { approvalId, toolCallId } })
+    assert.match((await json(approve('action_call'))).text, /write fixture example/)
+    assert.equal((await approve('different_call')).status, 409)
+    console.log('Local page review and one-time MCP approval verified')
+    const initialCalls = ledger.calls
+    const columns = ['Fecha (ART)', 'Nuevas oportunidades laborales', 'Contactos realizados',
+      'Respuestas recibidas', 'Consultas de potenciales alumnos', 'Reuniones conseguidas',
+      'Nuevos alumnos', 'Backlinks publicados y verificados'].join('\t')
+    const row = '2025-01-01\t3\t2\t0\t1 (parcial)\t0\tN/D\t0'
+    const reportInput = '/embudo\n' + columns + '\n' + row + '\n'
+    const analyze = text => run(origin, turn(id, randomUUID(), [user(text)]))
+    const summary = textDeltas(await analyze(reportInput + '02/01/2025\t0 elegibles; 2 avisos condicionados\t1\t1\tN/D\t0\tN/D\t0'))
+    assert.match(summary, /Oportunidades laborales · \*\*3\*\*/)
+    assert.match(summary, /Contactos realizados · \*\*3\*\*/)
+    assert.match(summary, /al menos 1/)
+    assert.match(summary, /Nuevos alumnos · \*\*N\/D/)
+    assert.match(summary, /excluidos del total de oportunidades · 2/)
+    assert.match(textDeltas(await analyze(reportInput + row)), /Fecha duplicada/)
+    assert.equal(ledger.calls, initialCalls)
+    console.log('Local funnel report verified without inference')
     const first = user('first message')
     const payload = turn(id, randomUUID(), [first])
     const request = api(origin, agent + '/run', { method: 'POST', body: payload })
@@ -351,10 +454,15 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
     assert.equal(textDeltas(second), 'fixture reply')
     assert.equal(ledger.sawCanonicalHistory, true)
     const news = await run(origin, turn(id, randomUUID(), [user('noticias de Elon Musk')]))
+    assert.ok(news.some(e => e.type === 'TOOL_CALL_RESULT' && e.toolCallId === 'call_news'))
+    assert.ok(!JSON.stringify(news).includes('private fixture'))
     assert.match(textDeltas(news), /twitter-search fixture Elon Musk/)
     const web = await run(origin, turn(id, randomUUID(), [user('tech news')]))
     assert.equal(web.filter(e => e.type === 'TOOL_CALL_START').length, 1)
+    assert.ok(web.some(e => e.type === 'TOOL_CALL_RESULT' && e.toolCallId === 'call_web'))
+    assert.ok(!JSON.stringify(web).includes('private fixture'))
     assert.match(textDeltas(web), /web_fetch fixture/)
+    assert.match(textDeltas(web), /unseenLinks/)
     assert.ok(!JSON.stringify(web).includes(modelToken))
     const allowed = await run(origin, turn(id, randomUUID(), [user('read fixture page')]))
     assert.ok(allowed.some(event => event.type === 'TOOL_CALL_RESULT' && event.toolCallId === 'call_allowed'))
@@ -370,7 +478,13 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
     assert.ok(failure.some(event => event.type === 'RUN_ERROR'))
     assert.match(failure.at(-1).message, /HTTP 503/)
     assert.ok(!JSON.stringify(failure).includes(modelToken))
-    const scheduled = turn(id, randomUUID(), [user('me mandas 1 + 1 en un minuto ?')])
+    const clock = await createConversation(origin, dot.id, 'Local schedule')
+    const taskBody = { prompt: withDocker ? 'OpenBot combined research' : 'decime feliz año ahora en 1 minuto', threadId: clock.id, intervalSeconds: 60, firstDelaySeconds: 60 }
+    assert.equal((await api(origin, 'tasks', { method: 'POST', body: { ...taskBody, threadId: randomUUID() } })).status, 403)
+    const task = await json(api(origin, 'tasks', { method: 'POST', body: taskBody }), 201)
+    assert.equal(task.status, 'queued')
+    assert.equal(task.nextRunAt - task.createdAt, 60000)
+    const scheduled = turn(id, randomUUID(), [user('mandame cuanto es 1+1 en un minuto plz')])
     const started = Date.now()
     const elapsedStart = performance.now()
     const confirmation = await run(origin, scheduled)
@@ -395,8 +509,20 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
     const otherOrigin = await other.ready()
     assert.equal((await api(otherOrigin, 'copilotkit/threads/' + id + '/messages')).status, 401)
     assert.equal((await api(otherOrigin, 'copilotkit/threads/' + id + '/messages', { key: 'second-' + token })).status, 403)
-    const restarted = start(database, port)
+    ledger.restarted = true
+    const restarted = start(database, port, currentOwner, {
+      ...(withDocker ? { OPENDOTS_TEST_COMPUTER:'live', PAGE_WRITER_DOTS:dot.id,
+        COMPUTER_SUPERVISOR_URL:'http://127.0.0.1:4312', COMPUTER_NAMESPACE:process.env.COMPUTER_NAMESPACE,
+        COMPUTER_TOKEN:process.env.COMPUTER_TOKEN, COMPUTER_SUPERVISOR_TOKEN:process.env.COMPUTER_SUPERVISOR_TOKEN } : {}),
+      VOICE_API_KEY: 'mock-voice', VOICE_MODEL: 'mock-model', COMPOSIO_API_KEY: 'mock-apps',
+      INTELLIGENCE_API_KEY: 'unused', SLACK_CHANNEL_NAME: 'unused',
+    })
     const reopened = await restarted.ready()
+    const setup = (await json(api(reopened, 'workspace'))).setup
+    assert.equal(setup.voice, true)
+    assert.equal(setup.composio, true)
+    assert.equal(setup.intelligence, false)
+    assert.equal(setup.slack, 'not_configured')
     assert.ok((await json(api(reopened, 'workspace'))).conversations.some(thread => thread.id === id))
     const replay = await connect(reopened)
     assert.ok(replay.some(event => event.type === 'MESSAGES_SNAPSHOT' &&
@@ -418,6 +544,8 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
     const requests = ledger.calls
     await run(reopened, followUp)
     assert.equal(ledger.calls, requests)
+    if (withDocker) await json(api(reopened, 'dots/' + dot.id + '/computer/permissions',
+      { method:'PATCH', body:{ enabled:true, files:true, scheduled:true } }))
     const delivered = async () => (await messages(reopened)).messages.filter(m => m.content === 'Respuesta diferida = 2')
     assert.equal((await delivered()).length, 0)
     await delay(Math.max(0, due - Date.now() - 1000))
@@ -426,7 +554,27 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
     assert.ok(performance.now() - elapsedStart >= 60000)
     assert.equal((await delivered()).length, 1)
     assert.equal((await delivered()).length, 1)
-    assert.equal(ledger.calls, requests)
+    const detail = () => json(api(reopened, 'tasks/' + task.id))
+    let result = await detail()
+    for (let n = 0; n < (withDocker ? 160 : 40) && ['queued', 'running'].includes(result.task.status); n++) {
+      await delay(250)
+      result = await detail()
+    }
+    assert.equal(result.task.status, 'completed', result.task.error)
+    assert.equal(result.runs.length, 1)
+    assert.ok(result.runs[0].startedAt >= task.nextRunAt)
+    assert.equal(result.runs[0].result.text, 'fixture reply')
+    assert.ok(result.task.nextRunAt >= result.runs[0].startedAt + 60000)
+    const transcript = await json(api(reopened, 'copilotkit/threads/' + clock.id + '/messages'))
+    assert.match(transcript.messages[0].id, /^opendots:scheduled_task:/)
+    assert.equal(transcript.messages.findLast(m => m.role === 'assistant').content, 'fixture reply')
+    if (withDocker) assert.equal(transcript.messages.filter(m => m.role === 'tool').length, 6)
+    assert.equal(ledger.calls, requests + (withDocker ? 7 : 1))
+    for (const action of ['pause', 'cancel']) {
+      const change = await json(api(reopened, 'tasks/' + task.id + '/actions', { method: 'POST', body: { action } }))
+      assert.equal(change.status, action === 'pause' ? 'paused' : 'cancelled')
+    }
+    console.log('SQLite scheduled task verified after restart, including reply, recurrence, pause and cancellation')
     await restarted.close()
     const sqlite = new DatabaseSync(database, { readOnly: true })
     try {
@@ -503,4 +651,21 @@ test('real Hybrid and Laya complete an authorized read in OpenDots local mode', 
     assert.ok(!server.output.includes(key) && !server.output.includes(token))
     assert.ok(!server.output.includes('local thread test blocked'))
   }
+})
+
+test('Local research uses evidence across channels and separates repeated links by thread', async () => {
+  const { researchContext } = await import(built('research-context.js'))
+  const forum = { title: 'Tutor wanted', url: 'https://forum.example/thread?id=1', text: 'A'.repeat(5500) }
+  const market = { ...forum, url: 'https://jobs.example/post' }
+  const history = [{ role: 'tool', content: JSON.stringify({ sources: [forum] }) }]
+  const observe = researchContext(history)
+  const result = observe([{ ...forum, url: forum.url + '&utm_medium=abc#top' }, market], false)
+  assert.equal(result.distinctHosts, 2)
+  assert.equal(result.unseenLinks, 1)
+  assert.equal(result.sources[0].previouslySeen, true)
+  assert.equal(result.sources[0].text.length, 1200)
+  assert.equal(observe([market], true).sources[0].text.length, 5000)
+  assert.equal(observe([market], true).unseenLinks, 0)
+  assert.equal(observe([{ ...forum, url: 'https://forum.example/thread?id=2' }], true).unseenLinks, 1)
+  assert.equal(researchContext([])([forum], false).unseenLinks, 1)
 })

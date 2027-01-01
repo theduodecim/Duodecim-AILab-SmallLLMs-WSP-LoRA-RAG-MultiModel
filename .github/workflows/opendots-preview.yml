@@ -86,3 +86,29 @@ jobs:
           path: |
             ${{ runner.temp }}/opendots/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe
             ${{ runner.temp }}/opendots/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe.sha256
+
+  openbot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Test actual OpenBot containers with the Desktop helper
+        run: |
+          app="$PWD/apps/opendots-desktop"
+          mkdir "$RUNNER_TEMP/od"
+          cd "$RUNNER_TEMP/od"
+          git init -q
+          git fetch --depth=1 https://github.com/CopilotKit/OpenDots.git 2f2884dfddc668e0496c0dc22707843fbc6292e7
+          git checkout -q --detach FETCH_HEAD
+          git apply --index "$app/patches/opendots-2f2884d-local-threads.patch"
+          cp "$app/scripts/"{desktop.yml,openbot.mjs} .
+          touch desktop.env
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+          node "$app/tests/openbot-live.mjs"

@@ -619,6 +619,18 @@ The [remote experiment](RAG/docs/v11-investigacion.md) compares generation, styl
 
 ## OpenDots Desktop
 
+La Preview 0.3.1 integra [OpenBot con Docker local](apps/opendots-desktop/OPENBOT.md) y permisos del reloj por Dot.
+
+La Preview 0.3.0 recupera las aprobaciones MCP y la revisión de páginas en SQLite. [Integraciones opcionales](apps/opendots-desktop/README.md#integraciones-opcionales) explica cómo conectar voz, OpenBot, Composio e Intelligence.
+
+La Preview 0.2.9 orienta al Dot para investigar objetivos con varias fuentes y distinguir enlaces ya vistos en el chat.
+
+La Preview 0.2.8 calcula en el chat local un resumen de indicadores de captación pegados desde Excel mediante `/embudo`.
+
+La Preview 0.2.7 conecta el reloj de tareas al historial SQLite y al ejecutor local del Dot.
+
+La Preview 0.2.6 usa limpieza nativa para el motor incluido y prueba el asistente de desinstalación en Windows.
+
 La Preview 0.2.5 permite pedir respuestas diferidas en el chat local. SQLite conserva el resultado preparado hasta la entrega.
 
 La Preview 0.2.4 agrega compatibilidad con proveedores que rechazan resultados de herramientas y diagnósticos por etapa.

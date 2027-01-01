@@ -1,0 +1,6 @@
+services:
+  computer-supervisor:
+    restart: "on-failure:3"
+    healthcheck:
+      interval: 4s
+      retries: 8
