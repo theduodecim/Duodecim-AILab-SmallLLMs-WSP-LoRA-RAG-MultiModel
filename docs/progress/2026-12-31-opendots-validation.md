@@ -18,3 +18,7 @@ El ensayo de SQLite usa el servidor compilado con proveedor y MCP simulados. Una
 - En la primera corrida Docker con dos Dots, el navegador rechazó navegar al reanudar sin una captura nueva. La segunda pasó la comprobación de persistencia de la cookie, el archivo, el control humano y las restricciones de permisos. También detectó una falla al recoger la respuesta de una tarea con múltiples llamadas. La respuesta final comparte el identificador del asistente que emitió las llamadas y puede preceder a sus resultados en SQLite. El ejecutor ahora valida ese identificador a partir del texto posterior a la última llamada. Se reprodujo y se comprobó la corrección con un servicio de diagnóstico local.
 - La prueba de CI de Linux usa contenedores reales y una web de prueba dentro del Dot. La ejecución con reloj utiliza el proveedor de texto, MCP y Parallel controlados. Verifica seis operaciones encadenadas, persistencia y la próxima fecha de ejecución. El ensayo de Windows cubre el instalador y el funcionamiento predeterminado sin Docker. Son ensayos separados.
 - Quedan por medir el arranque de Docker Desktop desde Windows con WSL2, la interacción manual en WebView2, el comportamiento con el modelo remoto y fuentes externas, el consumo en la notebook y el transporte de la VPS. No se usaron perfiles personales ni cuentas externas.
+
+## Preview 0.3.2
+
+Se añadió la ruta de Docker Desktop por usuario a la detección de OpenBot. Falta validar el arranque en la notebook.

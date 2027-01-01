@@ -1,9 +1,14 @@
 import { execFileSync } from 'node:child_process'
+import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const windows = process.platform === 'win32'
-const cli = windows ? join(process.env.ProgramFiles, 'Docker/Docker/resources/bin/docker.exe') : 'docker'
+const dockerDesktopPaths = [
+  [process.env.LOCALAPPDATA, 'Programs/DockerDesktop/resources/bin/docker.exe'],
+  [process.env.ProgramFiles, 'Docker/Docker/resources/bin/docker.exe'],
+].filter(([root]) => root).map(([root, suffix]) => join(root, suffix))
+const cli = windows ? dockerDesktopPaths.find(path => existsSync(path)) : 'docker'
 const ns = process.env.COMPUTER_NAMESPACE
 if (!/^od-[a-f0-9]{16}$/.test(ns)) throw Error('Invalid Desktop namespace')
 const cwd = fileURLToPath(new URL('.', import.meta.url))
@@ -33,6 +38,7 @@ function up() {
 }
 try {
   process.exitCode = 11
+  if (!cli) throw Error('Docker Desktop executable not found')
   const socket = docker(['context', 'inspect', '--format', '{{.Endpoints.docker.Host}}'])
   if (!(windows ? ['npipe:////./pipe/docker_engine', 'npipe:////./pipe/dockerDesktopLinuxEngine'].includes(socket)
     : socket.startsWith('unix:/'))) throw Error('Local engine required')
