@@ -619,6 +619,8 @@ The [remote experiment](RAG/docs/v11-investigacion.md) compares generation, styl
 
 ## OpenDots Desktop
 
+La Preview 0.3.0 recupera las aprobaciones MCP y la revisión de páginas en SQLite. [Integraciones opcionales](apps/opendots-desktop/README.md#integraciones-opcionales) explica cómo conectar voz, OpenBot, Composio e Intelligence.
+
 La Preview 0.2.9 orienta al Dot para investigar objetivos con varias fuentes y distinguir enlaces ya vistos en el chat.
 
 La Preview 0.2.8 calcula en el chat local un resumen de indicadores de captación pegados desde Excel mediante `/embudo`.

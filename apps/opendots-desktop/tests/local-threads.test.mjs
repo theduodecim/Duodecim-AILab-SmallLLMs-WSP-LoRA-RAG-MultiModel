@@ -197,6 +197,8 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
         assert.equal(input.messages.at(-2).content, '')
       } else assert.deepEqual(input.tools.map(tool => tool.function.name).sort(), [
         'list_authorized_spaces', 'list_space_pages', 'read_public_page', 'read_space_page', 'search_web',
+        ...(input.messages.some(m => m.content === 'review fixture')
+          ? ['test__write', 'test__gated', 'request_connection_action', 'review_space_page'] : []),
         ...readTools.map(tool => 'test__' + tool.name),
       ].sort())
       ledger.calls += 1
@@ -230,6 +232,26 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
       }) + '\n\n')
       send({ role: 'assistant' })
       if (delayed) send({ content: 'Respuesta diferida = 2' })
+      else if (latest === 'write fixture') {
+        const approval = toolOutput.role === 'tool' ? JSON.parse(toolOutput.content) : null
+        if (approval) assert.equal(approval.status, 'approval_required')
+        send({ tool_calls: [{ index: 0, id: approval ? 'action_call' : 'write_call', type: 'function',
+          function: approval ? { name: 'request_connection_action', arguments: JSON.stringify({
+            approvalId: approval.approvalId, summary: 'Confirm fixture',
+          }) } : { name: 'test__write', arguments: JSON.stringify({ query: 'example' }) } }] })
+        send({}, 'tool_calls')
+        response.end('data: [DONE]\n\n')
+        return
+      }
+      else if (latest === 'review fixture' && toolOutput.role !== 'tool') {
+        send({ tool_calls: [{ index: 0, id: 'review_call', type: 'function',
+          function: { name: 'review_space_page', arguments: JSON.stringify({
+            spaceId: page.spaceId, title: 'Draft', content: 'Proposed',
+          }) } }] })
+        send({}, 'tool_calls')
+        response.end('data: [DONE]\n\n')
+        return
+      }
       else if (latest === 'first message') {
         send({ content: 'first ' })
         reachedSlow()
@@ -333,6 +355,29 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
     const run = (url, input) => events(api(url, agent + '/run', { method: 'POST', body: input }))
     const connect = url => events(api(url, agent + '/connect', { method: 'POST', body: turn(id, randomUUID(), []) }))
     const messages = url => json(api(url, 'copilotkit/threads/' + id + '/messages'))
+    const review = await createConversation(origin, dot.id, 'Approval')
+    const interactive = message => run(origin, {
+      ...turn(review.id, randomUUID(), [message]),
+      tools: ['request_connection_action', 'review_space_page', 'arbitrary'].map(name =>
+        ({ name, description: 'untrusted', parameters: {} })),
+    })
+    const proposal = await interactive(user('review fixture'))
+    assert.equal(proposal.at(-1).type, 'RUN_FINISHED', JSON.stringify(proposal.slice(-2)))
+    assert.ok(proposal.some(e => e.toolCallName === 'review_space_page'))
+    const decline = { id: randomUUID(), role: 'tool', toolCallId: 'review_call', content: 'declined' }
+    assert.equal((await interactive({ ...decline, toolCallId: 'forged' })).at(-1).type, 'RUN_ERROR')
+    assert.equal(textDeltas(await interactive(decline)), 'fixture reply')
+    assert.equal((await interactive({ ...decline, id: randomUUID() })).at(-1).type, 'RUN_ERROR')
+    const gated = await interactive(user('write fixture'))
+    assert.ok(gated.some(e => e.toolCallName === 'request_connection_action'), JSON.stringify(gated.slice(-3)))
+    const { approvalId } = JSON.parse(gated.find(e => e.type === 'TOOL_CALL_RESULT').content)
+    const route = 'conversations/' + review.id + '/connection-actions'
+    assert.equal(await json(api(origin, route + '/action_call')), null)
+    const approve = toolCallId => api(origin, route, { method: 'POST', body: { approvalId, toolCallId } })
+    assert.match((await json(approve('action_call'))).text, /write fixture example/)
+    assert.equal((await approve('different_call')).status, 409)
+    console.log('Local page review and one-time MCP approval verified')
+    const initialCalls = ledger.calls
     const columns = ['Fecha (ART)', 'Nuevas oportunidades laborales', 'Contactos realizados',
       'Respuestas recibidas', 'Consultas de potenciales alumnos', 'Reuniones conseguidas',
       'Nuevos alumnos', 'Backlinks publicados y verificados'].join('\t')
@@ -346,7 +391,7 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
     assert.match(summary, /Nuevos alumnos · \*\*N\/D/)
     assert.match(summary, /excluidos del total de oportunidades · 2/)
     assert.match(textDeltas(await analyze(reportInput + row)), /Fecha duplicada/)
-    assert.equal(ledger.calls, 0)
+    assert.equal(ledger.calls, initialCalls)
     console.log('Local funnel report verified without inference')
     const first = user('first message')
     const payload = turn(id, randomUUID(), [first])
@@ -424,8 +469,16 @@ test('OpenDots SQLite pilot uses authoritative history, permissions and replay a
     const otherOrigin = await other.ready()
     assert.equal((await api(otherOrigin, 'copilotkit/threads/' + id + '/messages')).status, 401)
     assert.equal((await api(otherOrigin, 'copilotkit/threads/' + id + '/messages', { key: 'second-' + token })).status, 403)
-    const restarted = start(database, port)
+    const restarted = start(database, port, currentOwner, {
+      VOICE_API_KEY: 'mock-voice', VOICE_MODEL: 'mock-model', COMPOSIO_API_KEY: 'mock-apps',
+      INTELLIGENCE_API_KEY: 'unused', SLACK_CHANNEL_NAME: 'unused',
+    })
     const reopened = await restarted.ready()
+    const setup = (await json(api(reopened, 'workspace'))).setup
+    assert.equal(setup.voice, true)
+    assert.equal(setup.composio, true)
+    assert.equal(setup.intelligence, false)
+    assert.equal(setup.slack, 'not_configured')
     assert.ok((await json(api(reopened, 'workspace'))).conversations.some(thread => thread.id === id))
     const replay = await connect(reopened)
     assert.ok(replay.some(event => event.type === 'MESSAGES_SNAPSHOT' &&

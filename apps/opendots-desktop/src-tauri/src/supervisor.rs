@@ -330,7 +330,13 @@ impl Supervisor {
     ) -> Result<(Phase, &'static str), String> {
         let mut preferences = self.preferences()?;
         let bundled = selection.bundled_owner.is_some();
-        if bundled { preferences.local_threads = true; }
+        if bundled {
+            preferences.local_threads = match std::env::var("OPENDOTS_DESKTOP_MODE").as_deref() {
+                Ok("intelligence") => false,
+                Ok("local") | Err(std::env::VarError::NotPresent) => true,
+                _ => return Err("OPENDOTS_DESKTOP_MODE debe ser local o intelligence.".into()),
+            };
+        }
         let project = installation::production(selection)?;
         let port = project.port;
         self.session.lock().unwrap().snapshot.port = Some(port);
@@ -340,7 +346,7 @@ impl Supervisor {
         }
         match identity::port_state(port).map_err(|_| "No se pudo consultar el puerto local.")? {
             Port::Loopback(pid) => {
-                if preferences.local_threads || preferences.services.is_some() {
+                if bundled || preferences.local_threads || preferences.services.is_some() {
                     return Err(format!("Puerto {port} ocupado. La configuración elegida requiere un arranque propio."));
                 }
                 if let Some((entry, client)) = project.entries() {
@@ -398,6 +404,27 @@ impl Supervisor {
             ("PORT", port.to_string().into()),
             ("NODE_ENV", "production".into()),
         ]);
+        if bundled {
+            // Never inherit arbitrary Node options or credentials from the parent.
+            env.push(("OPENDOTS_DESKTOP", "1".into()));
+            let integration = |key: &'static str| {
+                std::env::var_os(format!("OPENDOTS_DESKTOP_{key}"))
+                    .filter(|value| !value.is_empty()).map(|value| (key, value))
+            };
+            env.extend(["COMPOSIO_API_KEY", "VOICE_API_KEY", "VOICE_MODEL", "VOICE_NAME",
+                "COMPUTER_SUPERVISOR_URL", "COMPUTER_SUPERVISOR_TOKEN", "COMPUTER_TOKEN",
+                "COMPUTER_NAMESPACE", "BROWSER_URL", "BROWSER_SECRET", "PARALLEL_API_KEY",
+                "WEB_SEARCH_PROVIDER", "PAGE_WRITER_DOTS"].into_iter().filter_map(integration));
+            if !preferences.local_threads {
+                let key = integration("INTELLIGENCE_API_KEY")
+                    .ok_or("Configurá OPENDOTS_DESKTOP_INTELLIGENCE_API_KEY antes de activar Intelligence.")?;
+                env.push(key);
+                env.extend(["SLACK_CHANNEL_NAME", "SLACK_TEAM_ID", "SLACK_USER_IDS", "SLACK_DOT_ID"]
+                    .into_iter().filter_map(integration));
+                let directory = self.log.parent().ok_or("Falta la carpeta de datos.")?;
+                env.push(("DATABASE_PATH", directory.join("threads/bundled/intelligence.sqlite").into_os_string()));
+            }
+        }
         let mut managed = None;
         if preferences.local_threads {
             let marker = project.root.join("dist/server/server/sqlite-agent-runner.js");
