@@ -22,3 +22,5 @@ El ensayo de SQLite usa el servidor compilado con proveedor y MCP simulados. Una
 ## Preview 0.3.2
 
 Se añadió la ruta de Docker Desktop por usuario a la detección de OpenBot. Falta validar el arranque en la notebook.
+
+Preview 0.3.2 · El chat muestra las acciones de computadora antes de la respuesta, permite plegarlas y admite tablas GFM. El panel muestra los 30 eventos más recientes primero. Pendiente de validación visual en Windows.

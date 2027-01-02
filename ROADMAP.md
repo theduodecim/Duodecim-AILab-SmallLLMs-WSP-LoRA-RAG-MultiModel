@@ -194,3 +194,5 @@ La [fase 1 de distribución](docs/progress/2026-12-31-opendots-distribution.md) 
 La [fase 2 de distribución](docs/progress/2026-12-31-opendots-managed.md) utiliza la revisión oficial fijada y el parche conservado en GitHub. Siguen pendientes la distribución de los runtimes de inferencia opcionales y la validación de actualizaciones desde la Preview anterior.
 
 [Distribución y seguimiento diario](docs/progress/2026-12-31-opendots-validation.md) cubre el ensayo de actualización y lectura entre sesiones. Quedan pendientes la evaluación con inferencia real y las integraciones de planillas.
+
+Preview 0.3.2 · El chat muestra las acciones de computadora antes de la respuesta, permite plegarlas y admite tablas GFM. El panel muestra los 30 eventos más recientes primero. Pendiente de validación visual en Windows.

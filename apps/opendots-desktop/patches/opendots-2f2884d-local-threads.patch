@@ -12,7 +12,7 @@ index e5cc646..528a18e 100644
                    calls={workspace.calls.filter(
                      (call) => call.threadId === thread.id,
 diff --git a/src/client/Chat.tsx b/src/client/Chat.tsx
-index 54f6bf2..7b4eb59 100644
+index 54f6bf2..320f022 100644
 --- a/src/client/Chat.tsx
 +++ b/src/client/Chat.tsx
 @@ -43,6 +43,7 @@ export function Chat({
@@ -31,7 +31,22 @@ index 54f6bf2..7b4eb59 100644
    voiceReady: boolean;
    calls: CallReceipt[];
    paused: boolean;
-@@ -244,6 +246,59 @@ export function Chat({
+@@ -185,8 +187,13 @@ export function Chat({
+     }
+   }, [loaded, contextReady, paused, initialPrompt]);
+   useEffect(() => {
++    const last = bottom.current?.previousElementSibling;
++    if (!running && last?.matches(".chat-bubble.assistant")) {
++      last.scrollIntoView({ behavior: "instant", block: "nearest" });
++      return;
++    }
+     bottom.current?.scrollIntoView({ behavior: 'instant', block: 'end' });
+-  }, [agent.messages.length, running]);
++  }, [agent.messages.length, running, loaded, thread.id]);
+   useEffect(() => {
+     if (paused && voice.status !== 'idle') void voice.end();
+   }, [paused]);
+@@ -244,6 +251,59 @@ export function Chat({
      },
      [dot.id, dot.name, running, latestBrowserCall?.id, onComputer],
    );
@@ -91,7 +106,40 @@ index 54f6bf2..7b4eb59 100644
    const visible = agent.messages.filter(
      (message) =>
        !isInternalVoiceReceipt(message) &&
-@@ -451,6 +506,15 @@ export function Chat({
+@@ -357,12 +417,26 @@ export function Chat({
+         <ChatTranscript
+           messages={visible}
+           calls={calls}
+-          renderTools={(message) => (
+-            <CopilotChatToolCallsView
+-              message={message}
+-              messages={agent.messages}
+-            />
+-          )}
++          renderTools={(message) => {
++            const tools = (
++              <CopilotChatToolCallsView
++                message={message}
++                messages={agent.messages}
++              />
++            );
++            const actions = message.toolCalls ?? [];
++            // Keep approvals, failures and ongoing interactions visible.
++            if (!actions.length || !actions.every(call =>
++              call.function.name.startsWith('computer_')) ||
++              !message.content?.trim() ||
++              (message === visible.at(-1) && (running || chatError))) return tools;
++            return (
++              <details className="computer-actions">
++                <summary>Response ready · {actions.length} computer {actions.length === 1 ? 'action' : 'actions'}</summary>
++                {tools}
++              </details>
++            );
++          }}
+         />
+         {running && (
+           <div className="thinking">
+@@ -451,6 +525,15 @@ export function Chat({
              rows={1}
              value={draft}
              maxLength={4000}
@@ -107,8 +155,44 @@ index 54f6bf2..7b4eb59 100644
              onChange={(e) => setDraft(e.target.value)}
              onKeyDown={(e) => {
                if (shouldSubmitComposerOnKeyDown(e)) {
+diff --git a/src/client/ChatTranscript.tsx b/src/client/ChatTranscript.tsx
+index 2e34d0d..e56a7f2 100644
+--- a/src/client/ChatTranscript.tsx
++++ b/src/client/ChatTranscript.tsx
+@@ -1,6 +1,7 @@
+ import { openPageLink } from './page-navigation';
+ import { Fragment, type ReactNode } from 'react';
+ import { PhoneOff } from 'lucide-react';
++import remarkGfm from 'remark-gfm';
+ import ReactMarkdown from 'react-markdown';
+ import type { AssistantMessage, Message } from '@ag-ui/core';
+ import type { CallReceipt } from '../shared/types';
+@@ -54,6 +55,7 @@ export function ChatTranscript({
+         ))}
+       {messages.map((message) => (
+         <Fragment key={message.id}>
++          {message.role === 'assistant' && renderTools?.(message)}
+           {typeof message.content === 'string' && message.content.trim() && (
+             <div
+               className={`chat-bubble ${message.role}${isScheduledTaskMessage(message) ? ' scheduled' : ''}`}
+@@ -62,6 +64,7 @@ export function ChatTranscript({
+                 <span className="scheduled-message-label">Scheduled</span>
+               )}
+               <ReactMarkdown
++                remarkPlugins={[remarkGfm]}
+                 components={{
+                   img: ({ alt }) => <span>{alt}</span>,
+                   a: ({ href, children }) => (
+@@ -87,7 +90,6 @@ export function ChatTranscript({
+               </ReactMarkdown>
+             </div>
+           )}
+-          {message.role === 'assistant' && renderTools?.(message)}
+           {calls
+             .filter((call) => call.anchorMessageId === message.id)
+             .map((call) => (
 diff --git a/src/client/ComputerPanel.tsx b/src/client/ComputerPanel.tsx
-index ff769e8..d98b7d2 100644
+index ff769e8..c4434cb 100644
 --- a/src/client/ComputerPanel.tsx
 +++ b/src/client/ComputerPanel.tsx
 @@ -247,7 +247,11 @@ export function ComputerPanel({ dot }: { dot: Dot }) {
@@ -124,7 +208,17 @@ index ff769e8..d98b7d2 100644
                    }}
                  >
                    <input
-@@ -636,12 +640,12 @@ export function ComputerPanel({ dot }: { dot: Dot }) {
+@@ -610,8 +614,7 @@ export function ComputerPanel({ dot }: { dot: Dot }) {
+             {status.audit.length ? (
+               <ol className="computer-audit">
+                 {status.audit
+-                  .slice(-30)
+-                  .reverse()
++                  .slice(0, 30)
+                   .map((entry) => (
+                     <li key={entry.id}>
+                       <strong>{entry.action.replaceAll('_', ' ')}</strong>
+@@ -636,12 +639,12 @@ export function ComputerPanel({ dot }: { dot: Dot }) {
                <p>
                  Choose what {dot.name} and the computer controls can access.
                </p>
@@ -139,7 +233,7 @@ index ff769e8..d98b7d2 100644
                        disabled={busy || !status.configured}
                        onChange={(event) =>
                          void run(
-@@ -657,6 +661,7 @@ export function ComputerPanel({ dot }: { dot: Dot }) {
+@@ -657,6 +660,7 @@ export function ComputerPanel({ dot }: { dot: Dot }) {
                          browser: 'Browser',
                          files: 'Workspace files',
                          shell: 'Terminal commands',
@@ -265,6 +359,30 @@ index a117a8b..39f926e 100644
                <a
                  href="https://github.com/CopilotKit/OpenDots/blob/main/docs/SETUP.md"
                  target="_blank"
+diff --git a/src/client/style.css b/src/client/style.css
+index 75be32d..ab71252 100644
+--- a/src/client/style.css
++++ b/src/client/style.css
+@@ -4280,3 +4280,19 @@ h3 {
+   overflow-wrap: anywhere;
+   font-size: 11px;
+ }
++
++.chat-bubble table {
++  display: block;
++  max-width: 100%;
++  overflow-x: auto;
++  border-collapse: collapse;
++}
++.chat-bubble :is(th, td) {
++  border: 1px solid currentColor;
++  padding: .35rem .6rem;
++}
++.computer-actions > summary {
++  cursor: pointer;
++  font-size: .875rem;
++  padding: .5rem 0;
++}
 diff --git a/src/server/app.ts b/src/server/app.ts
 index fe34b0c..88a1800 100644
 --- a/src/server/app.ts
