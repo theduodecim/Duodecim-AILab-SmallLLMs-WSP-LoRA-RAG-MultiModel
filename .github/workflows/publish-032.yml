@@ -1,0 +1,33 @@
+name: Publish OpenDots Preview 0.3.2
+on:
+  push:
+    branches: [release/opendots-032]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Verify Windows package and publish installer
+        run: |
+          set -euo pipefail
+          gh api repos/$GH_REPO/actions/artifacts/18435412769/zip > setup.zip
+          echo '6a8dec6b847b7d3fac375bcffc6b8db41a55e5f6fc6d38ebe38e5b6cfc838a18  setup.zip' | sha256sum -c -
+          file=OpenDots-Desktop-Preview-0.3.2-x64-setup.exe
+          unzip -p setup.zip '*.exe' > "$file"
+          hash=$(unzip -p setup.zip '*.exe.sha256' | cut -d' ' -f1)
+          [[ "$hash" =~ ^[a-f0-9]{64}$ ]]
+          echo "$hash  $file" | sha256sum -c -
+          gh release create opendots-v0.3.2 "$file" --target 6894f36ac921a310e2c37f73a7f9d50c42a406a8 --latest --title 'OpenDots Desktop Preview 0.3.2 · Windows x64' --notes "Instalador para Windows 10/11 x64 sin firma. Cerrá OpenDots desde la bandeja y respaldá tus datos antes de actualizar.
+
+          Detecta Docker Desktop instalado por usuario. OpenBot local es opcional y requiere WSL2 y contenedores Linux. Conserva el modo externo.
+
+          El chat muestra las acciones de la computadora antes de la respuesta, permite plegarlas y admite tablas Markdown GFM. Se ajustó el desplazamiento y la actividad muestra los 30 eventos más recientes primero.
+
+          [Pruebas de Windows y Linux](https://github.com/$GH_REPO/actions/runs/53222869256). Queda pendiente la prueba visual en Windows con WSL2.
+
+          SHA-256 $hash"
