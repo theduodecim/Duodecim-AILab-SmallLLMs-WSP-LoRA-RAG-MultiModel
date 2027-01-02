@@ -619,6 +619,8 @@ The [remote experiment](RAG/docs/v11-investigacion.md) compares generation, styl
 
 ## OpenDots Desktop
 
+La Preview 0.3.2 detecta Docker Desktop instalado por usuario.
+
 La Preview 0.3.1 integra [OpenBot con Docker local](apps/opendots-desktop/OPENBOT.md) y permisos del reloj por Dot.
 
 La Preview 0.3.0 recupera las aprobaciones MCP y la revisión de páginas en SQLite. [Integraciones opcionales](apps/opendots-desktop/README.md#integraciones-opcionales) explica cómo conectar voz, OpenBot, Composio e Intelligence.
@@ -646,3 +648,5 @@ La actualización de Preview recuperó la búsqueda y lectura de fuentes públic
 La [fase 2 de distribución](docs/progress/2026-12-31-opendots-managed.md) integra el servidor OpenDots, Node y SQLite en la Preview de Windows x64. [Cómo iniciar el motor incluido](apps/opendots-desktop/README.md#empezar-con-el-motor-incluido). Hybrid + Laya sigue requiriendo los runtimes y modelos del laboratorio.
 
 La [Preview 0.2.1](apps/opendots-desktop/README.md) separa el gateway del instalador. El flujo de Windows ensaya una actualización con preferencias y SQLite sintéticos. [Pruebas de distribución y seguimiento](docs/progress/2026-12-31-opendots-validation.md).
+
+Preview 0.3.2 · El chat muestra las acciones de computadora antes de la respuesta, permite plegarlas y admite tablas GFM. El panel muestra los 30 eventos más recientes primero. Pendiente de validación visual en Windows.
